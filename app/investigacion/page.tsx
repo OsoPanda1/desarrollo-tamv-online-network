@@ -8,6 +8,7 @@ import { PageIntro } from "@/components/shared/page-intro"
 import { resolveLocale } from "@/lib/i18n"
 import { ResearchFederatedSearch } from "@/components/research-federated-search"
 import { ResearchTopicCatalog } from "@/components/research/topic-catalog"
+import { OpenInvestigations } from "@/components/research/open-investigations"
 import { TamvMindMap } from "@/components/tamv-mind-map"
 
 export const dynamic = "force-dynamic"
@@ -30,6 +31,7 @@ export default async function ResearchIndexPage({ searchParams }: { searchParams
   return <TamvAppShell locale={locale}>
     <PageIntro number="01" eyebrow={english ? "RESEARCH & OPEN QUESTIONS" : "INVESTIGACIÓN Y PREGUNTAS ABIERTAS"} title={english ? "Research with room" : "Investigar con espacio"} accent={english ? "to contribute." : "para aportar."} description={english ? "Browse bilingual editorial topics, learn what evidence is needed, and register your interest privately. A topic is not a call for papers or a promise of publication." : "Explora temas editoriales bilingües, identifica qué evidencia se necesita y registra tu interés de forma privada. Un tema no es una convocatoria ni una promesa de publicación."} locale={locale} actions={<LanguageSwitch pathname="/investigacion" locale={locale} />} />
     <TamvMindMap mapId="research" locale={locale} />
+    <OpenInvestigations locale={locale} />
     <section className="section public-list-section"><div className="container">
       <div className="public-list-heading"><div><p className="eyebrow">{english ? "EDITORIAL AGENDA" : "AGENDA EDITORIAL"}</p><h2>{english ? "Six questions, multiple ways in." : "Seis preguntas, varias formas de entrar."}</h2></div><p>{english ? "Each topic includes a question, suggested contributors, and formats. The catalog is maintained as source data and served through a versioned API." : "Cada tema incluye una pregunta, perfiles que pueden aportar y formatos posibles. El catálogo se mantiene como dato fuente y se sirve mediante una API versionada."}</p></div>
       <ResearchTopicCatalog locale={locale} />
@@ -47,10 +49,10 @@ export default async function ResearchIndexPage({ searchParams }: { searchParams
         <ResearchFederatedSearch locale={locale} initialQuery={initialQuery} />
         <p className="federated-setup-note">{english
           ? "If the bridge is not configured or the institutional service is unavailable, the interface reports that state without simulating results."
-          : "Si el puente no está configurado o el servicio institucional no está disponible, la interfaz informa ese estado sin simular resultados."} <Link href={`/desarrolladores?lang=${locale}`}>{english ? "Read API and integration notes" : "Consultar la documentación de API e integración"} <ArrowUpRight aria-hidden="true" /></Link> · <Link href={`/ecosistema?lang=${locale}`}>{english ? "View repository metadata" : "Ver metadatos de repositorios"} <ArrowUpRight aria-hidden="true" /></Link></p>
+          : "Si el puente no está configurado o el servicio institucional no está disponible, la interfaz informa ese estado sin simular resultados."} <Link href={"/desarrolladores?lang=" + locale}>{english ? "Read API and integration notes" : "Consultar la documentación de API e integración"} <ArrowUpRight aria-hidden="true" /></Link> · <Link href={"/ecosistema?lang=" + locale}>{english ? "View repository metadata" : "Ver metadatos de repositorios"} <ArrowUpRight aria-hidden="true" /></Link></p>
       </div>
     </section>
     <section className="section research-cta-section"><div className="container"><div className="research-cta"><div><p className="eyebrow eyebrow-light">{english ? "HAVE YOUR OWN QUESTION?" : "¿TIENES UNA PREGUNTA PROPIA?"}</p><h2>{english ? "Bring a proposal, thesis, dataset, or working prototype." : "Trae una propuesta, tesis, conjunto de datos o prototipo."}</h2><p>{english ? "New submissions remain private by default; authors choose whether an accepted abstract may become public." : "Los envíos nuevos son privados por defecto; la persona autora decide si un resumen aceptado puede hacerse público."}</p></div><Link className="button button-copper" href="/portal/propuestas/nueva">{english ? "Start a submission" : "Iniciar propuesta"} <ArrowUpRight aria-hidden="true" /></Link></div></div></section>
-  <TamvSectionMedia area="research" locale={locale} />
-      </TamvAppShell>
+    <TamvSectionMedia area="research" locale={locale} />
+  </TamvAppShell>
 }
