@@ -21,7 +21,7 @@ function isTraceableEvidenceUri(value) {
   if (typeof value !== "string" || !value.trim()) return false;
   try {
     const uri = new URL(value);
-    if (uri.protocol !== "https:" && uri.protocol !== "http:") return false;
+    if (uri.protocol !== "https:") return false;
     if (uri.username || uri.password) return false;
     const hostname = uri.hostname.toLowerCase();
     if (
@@ -37,6 +37,21 @@ function isTraceableEvidenceUri(value) {
   } catch {
     return false;
   }
+}
+
+function hasApprovedCommitEvidence(evidence, approvedCommit) {
+  if (!Array.isArray(evidence) || typeof approvedCommit !== "string") return false;
+  const expectedSuffix = "/commit/" + approvedCommit.toLowerCase();
+  return evidence.some((item) => {
+    if (!item || typeof item.uri !== "string") return false;
+    try {
+      const uri = new URL(item.uri);
+      return uri.protocol === "https:" && uri.hostname.toLowerCase() === "github.com" &&
+        uri.pathname.toLowerCase().endsWith(expectedSuffix);
+    } catch {
+      return false;
+    }
+  });
 }
 
 function isIsoTimestamp(value) {
@@ -105,6 +120,8 @@ export function validateReviewRecord(record) {
     }
     if (typeof record.approvedCommit !== "string" || !/^[a-f0-9]{40}$/i.test(record.approvedCommit)) {
       errors.push("implementation states require a full 40-character approvedCommit SHA");
+    } else if (!hasApprovedCommitEvidence(record.evidence, record.approvedCommit)) {
+      errors.push("implementation states require an HTTPS GitHub commit evidence URI matching approvedCommit exactly");
     }
     if (typeof record.rollbackPlan !== "string" || record.rollbackPlan.trim().length < 20) {
       errors.push("implementation states require a concrete rollbackPlan of at least 20 characters");
