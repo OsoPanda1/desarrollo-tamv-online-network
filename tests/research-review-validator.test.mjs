@@ -46,13 +46,21 @@ test("G6 is post-implementation and does not block a valid pre-implementation ap
   } })), []);
 });
 
+test("approval evidence must pin the exact approved commit", () => {
+  const record = approvedRecord({ evidence: [{
+    uri: "https://github.com/OsoPanda1/desarrollo-tamv-online-network/commit/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    description: "Evidence points to a different commit",
+  }] });
+  assert.ok(validateReviewRecord(record).some((error) => error.includes("matching approvedCommit")));
+});
+
 test("the proposer cannot act as their own independent reviewer", () => {
   const record = approvedRecord({ reviewers: [{ id: template.proposer, independent: true }] });
   assert.ok(validateReviewRecord(record).some((error) => error.includes("independent reviewer")));
 });
 
 test("placeholder and non-HTTP evidence URIs cannot support implementation approval", () => {
-  for (const uri of ["https://example.invalid/evidence", "http://localhost/private", "file:///etc/passwd", "not a url"]) {
+  for (const uri of ["https://example.invalid/evidence", "http://github.com/OsoPanda1/desarrollo-tamv-online-network/commit/0123456789012345678901234567890123456789", "http://localhost/private", "file:///etc/passwd", "not a url"]) {
     const record = approvedRecord({ evidence: [{ uri, description: "Evidence description" }] });
     assert.ok(validateReviewRecord(record).some((error) => error.includes("evidence URIs")), uri);
   }
