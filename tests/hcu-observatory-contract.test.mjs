@@ -229,3 +229,20 @@ test("Origins timeline ties each milestone to a source and labels author-reporte
   assert.match(styles, /\.tamv-origins-milestone-card/)
   assert.match(styles, /@media \(max-width: 720px\)[\s\S]*?tamv-origins-milestone-list/)
 })
+
+
+test("homepage visibly previews the HCU map and improves the heptafederated heart visual hierarchy", () => {
+  const home = read("components/tamv-institutional-site.tsx")
+  assert.match(home, /className="hcu-map-preview"/)
+  assert.match(home, /src="\/visuals\/hcu-hypergraph-field\.svg"/)
+  assert.match(home, /INTERACTIVE MAP · OPEN EXPLORER|MAPA INTERACTIVO · ABRIR EXPLORADOR/)
+  const css = read("app/pearl.css")
+  for (const token of [
+    ".hcu-map-preview",
+    ".hcu-map-preview:focus-visible",
+    ".sovereign-atlas-wrap",
+    ".sovereign-node.is-selected .sovereign-node-halo",
+    "sovereign-heart-pulse",
+    "prefers-reduced-motion: reduce",
+  ]) assert.ok(css.includes(token), "missing homepage/heart visual contract: " + token)
+})
