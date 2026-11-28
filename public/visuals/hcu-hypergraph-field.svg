@@ -1,1 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc"><title id="title">HCU hypergraph field</title><desc id="desc">A conceptual multi-domain network with nodes and edges, intended as a visual introduction to the interactive HCU explorer.</desc><defs><radialGradient id="bg"><stop stop-color="#153c50"/><stop offset="1" stop-color="#06121f"/></radialGradient><pattern id="g" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#83d9d2" stroke-opacity=".08"/></pattern><filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="1200" height="675" fill="url(#bg)"/><rect width="1200" height="675" fill="url(#g)"/><text x="52" y="54" fill="#8de9df" font-family="Arial" font-size="14" letter-spacing="4">HCU / HYPERGRAPH OBSERVATORY</text><g fill="none" stroke-width="2"><path d="M600 330L310 190L250 370L430 500L600 330L870 170L990 350L810 500L600 330L600 115M310 190L600 115L870 170M250 370L600 540L810 500M990 350L600 540" stroke="#71d8cf" stroke-opacity=".58"/><path d="M310 190L990 350M250 370L870 170M430 500L600 115M810 500L310 190" stroke="#e7b87e" stroke-opacity=".35" stroke-dasharray="6 8"/></g><g filter="url(#glow)"><circle cx="600" cy="330" r="44" fill="#103f51" stroke="#a0eee6" stroke-width="3"/><circle cx="310" cy="190" r="25" fill="#1b4058" stroke="#86baff" stroke-width="3"/><circle cx="250" cy="370" r="20" fill="#403344" stroke="#e68eac" stroke-width="3"/><circle cx="430" cy="500" r="24" fill="#264b3e" stroke="#9bd8aa" stroke-width="3"/><circle cx="870" cy="170" r="27" fill="#443a2b" stroke="#edca79" stroke-width="3"/><circle cx="990" cy="350" r="23" fill="#253c5b" stroke="#86baff" stroke-width="3"/><circle cx="810" cy="500" r="24" fill="#423247" stroke="#b5a0f0" stroke-width="3"/><circle cx="600" cy="115" r="19" fill="#214a50" stroke="#6fe0d3" stroke-width="3"/><circle cx="600" cy="540" r="18" fill="#214a50" stroke="#6fe0d3" stroke-width="3"/></g><g fill="#eaf6fa" font-family="Arial" font-size="16"><text x="600" y="395" text-anchor="middle" font-weight="700">DOMAIN CORE</text><text x="310" y="150" text-anchor="middle">GOVERNANCE</text><text x="250" y="410" text-anchor="middle">RISK</text><text x="430" y="545" text-anchor="middle">EVIDENCE</text><text x="870" y="130" text-anchor="middle">RESEARCH</text><text x="990" y="390" text-anchor="middle">SECURITY</text><text x="810" y="545" text-anchor="middle">HUMAN</text><text x="600" y="85" text-anchor="middle">POLICY</text><text x="600" y="580" text-anchor="middle">PROVENANCE</text></g><text x="1155" y="635" fill="#9db7c4" font-family="monospace" font-size="13" text-anchor="end">ILLUSTRATIVE ONLY · OPEN THE INTERACTIVE HCU</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+<title id="title">HCU · mapa conceptual del hipergrafo de conocimiento</title>
+<desc id="desc">Vista conceptual de siete dominios conectados por relaciones de conocimiento, evidencia y procedencia alrededor de un núcleo. No representa métricas verificadas ni sustituye el explorador interactivo.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071725"/><stop offset=".52" stop-color="#0b2638"/><stop offset="1" stop-color="#07111f"/></linearGradient>
+  <radialGradient id="core"><stop stop-color="#3dd4c5" stop-opacity=".34"/><stop offset=".56" stop-color="#1c7f8a" stop-opacity=".15"/><stop offset="1" stop-color="#0a1d2b" stop-opacity="0"/></radialGradient>
+  <linearGradient id="wire" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#70e3d5" stop-opacity=".86"/><stop offset="1" stop-color="#d7ad72" stop-opacity=".5"/></linearGradient>
+  <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#8edbd9" stroke-opacity=".075" stroke-width="1"/></pattern>
+  <filter id="softGlow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="7" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="nodeShadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#000814" flood-opacity=".45"/></filter>
+</defs>
+<rect width="1200" height="675" fill="url(#bg)"/><rect width="1200" height="675" fill="url(#grid)"/>
+<g fill="none" stroke="#6adbd3" stroke-opacity=".14"><circle cx="600" cy="352" r="264"/><circle cx="600" cy="352" r="215" stroke-dasharray="3 9"/><circle cx="600" cy="352" r="155" stroke-dasharray="2 8"/></g>
+<ellipse cx="600" cy="350" rx="320" ry="230" fill="url(#core)"/>
+<g fill="none" stroke="url(#wire)" stroke-width="1.8">
+ <path d="M600 352L600 151L825 225L910 397L770 535L430 535L290 397L375 225Z"/>
+ <path d="M600 151L910 397L430 535L375 225L770 535L290 397L825 225L430 535" stroke-opacity=".38" stroke-dasharray="5 8"/>
+ <path d="M375 225L770 535M825 225L430 535M290 397L600 151M910 397L600 151" stroke-opacity=".24"/>
+</g>
+<g fill="none" stroke="#79c9d4" stroke-opacity=".22"><path d="M600 151L600 352L600 552"/><path d="M290 397L600 352L910 397"/><path d="M375 225L600 352L825 225"/><path d="M430 535L600 352L770 535"/></g>
+<g filter="url(#softGlow)"><circle cx="600" cy="352" r="78" fill="url(#core)" stroke="#75e5da" stroke-width="1.5"/><circle cx="600" cy="352" r="60" fill="#0b293a" stroke="#d4b47b" stroke-opacity=".86" stroke-width="1.2"/><circle cx="600" cy="352" r="48" fill="none" stroke="#6be0d4" stroke-opacity=".75" stroke-dasharray="3 6"/></g>
+<g fill="#f3fbfd" font-family="Arial,Helvetica,sans-serif" text-anchor="middle">
+ <text x="600" y="344" font-size="27" font-weight="700" letter-spacing="3">HCU</text><text x="600" y="369" font-size="10" fill="#9be7df" letter-spacing="2">KNOWLEDGE FIELD</text>
+</g>
+<g filter="url(#nodeShadow)">
+ <g><circle cx="600" cy="151" r="24" fill="#12384a" stroke="#8be9df" stroke-width="2"/><circle cx="600" cy="151" r="7" fill="#8be9df"/></g>
+ <g><circle cx="825" cy="225" r="25" fill="#152f49" stroke="#8dbdff" stroke-width="2"/><circle cx="825" cy="225" r="7" fill="#8dbdff"/></g>
+ <g><circle cx="910" cy="397" r="25" fill="#3a2e32" stroke="#f0a9c1" stroke-width="2"/><circle cx="910" cy="397" r="7" fill="#f0a9c1"/></g>
+ <g><circle cx="770" cy="535" r="25" fill="#3c3426" stroke="#edc77d" stroke-width="2"/><circle cx="770" cy="535" r="7" fill="#edc77d"/></g>
+ <g><circle cx="430" cy="535" r="25" fill="#183c35" stroke="#a4dfb0" stroke-width="2"/><circle cx="430" cy="535" r="7" fill="#a4dfb0"/></g>
+ <g><circle cx="290" cy="397" r="25" fill="#352d49" stroke="#c3b1ff" stroke-width="2"/><circle cx="290" cy="397" r="7" fill="#c3b1ff"/></g>
+ <g><circle cx="375" cy="225" r="25" fill="#3c3024" stroke="#e6b98d" stroke-width="2"/><circle cx="375" cy="225" r="7" fill="#e6b98d"/></g>
+</g>
+<g fill="#f0f7fa" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="700" letter-spacing=".6">
+ <text x="600" y="110" text-anchor="middle">GOVERNANCE</text>
+ <text x="866" y="195" text-anchor="start">RESEARCH</text>
+ <text x="950" y="402" text-anchor="start">SECURITY</text>
+ <text x="800" y="582" text-anchor="middle">PROVENANCE</text>
+ <text x="400" y="582" text-anchor="middle">EVIDENCE</text>
+ <text x="246" y="402" text-anchor="end">HUMAN</text>
+ <text x="335" y="195" text-anchor="end">KNOWLEDGE</text>
+</g>
+<g fill="#9ebac8" font-family="monospace" font-size="11" letter-spacing="1.5"><text x="48" y="48">TAMV / HCU OBSERVATORY</text><text x="1152" y="48" text-anchor="end">CONCEPTUAL MAP · V1.1</text><text x="48" y="632">SEVEN DOMAINS · MULTI-RELATIONAL MODEL</text><text x="1152" y="632" text-anchor="end">ILLUSTRATIVE ONLY · OPEN LIVE EXPLORER</text></g>
+</svg>
