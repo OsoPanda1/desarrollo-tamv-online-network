@@ -41,6 +41,10 @@ jobs:
           node --check scripts/db-migrate.mjs
           node --check scripts/db-preflight.mjs
           node --check scripts/db-migration-contract.mjs
+      - name: Validate research review record template
+        run: |
+          node --check scripts/validate-research-review.mjs
+          node scripts/validate-research-review.mjs docs/research/review-record-template.json
       - name: Automated tests
         run: pnpm test
       - name: TypeScript validation
