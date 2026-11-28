@@ -56,8 +56,8 @@ export function validateReviewRecord(record) {
     )) {
       errors.push("implementation states require at least one independent reviewer distinct from the proposer");
     }
-    if (!record.gates || !GATES.every((gate) => record.gates[gate] === "passed" || record.gates[gate] === "not_applicable")) {
-      errors.push("implementation states require all G0-G6 gates passed or explicitly not_applicable");
+    if (!record.gates || !GATES.filter((gate) => gate !== "G6").every((gate) => record.gates[gate] === "passed" || record.gates[gate] === "not_applicable")) {
+      errors.push("implementation approval requires G0-G5 passed or explicitly not_applicable; G6 is post-implementation validation");
     }
     if (!Array.isArray(record.evidence) || record.evidence.length === 0 ||
       !record.evidence.every((item) => item && typeof item.uri === "string" && item.uri.trim() &&
@@ -73,6 +73,7 @@ export function validateReviewRecord(record) {
   }
 
   if (record.status === "validated") {
+    if (!record.gates || record.gates.G6 !== "passed") errors.push("validated status requires G6=passed");
     if (record.decision !== "approved_for_limited_implementation") errors.push("validated status requires an approved decision");
     if (!record.validation || typeof record.validation !== "object") {
       errors.push("validated status requires a validation object");
