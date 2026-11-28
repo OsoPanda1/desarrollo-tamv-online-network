@@ -39,6 +39,21 @@ test("a fully evidenced limited approval requires every gate, a separate reviewe
   assert.deepEqual(validateReviewRecord(record), []);
 });
 
+test("G6 is post-implementation and must not block a valid pre-implementation approval", () => {
+  const record = {
+    ...template,
+    status: "approved_for_limited_implementation",
+    decision: "approved_for_limited_implementation",
+    conflictsDeclared: true,
+    reviewers: [{ id: "reviewer-2", independent: true }],
+    gates: { G0: "passed", G1: "passed", G2: "passed", G3: "passed", G4: "passed", G5: "passed", G6: "pending" },
+    evidence: [{ uri: "https://example.invalid/evidence", description: "Illustrative evidence record" }],
+    approvedCommit: "0123456789012345678901234567890123456789",
+    rollbackPlan: "Revert the approved commit and verify health checks before reopening the change.",
+  };
+  assert.deepEqual(validateReviewRecord(record), []);
+});
+
 test("the proposer cannot act as their own independent reviewer", () => {
   const record = {
     ...template,
