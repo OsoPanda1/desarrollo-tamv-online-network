@@ -39,11 +39,21 @@ export function TamvInstitutionalSite({ locale = "es" }: { locale?: Locale }) {
               </div>
             </div>
             <div className="hcu-launch-action">
-              <div className="hcu-launch-orbit" aria-hidden="true"><span /><span /><span /><i>Ω</i></div>
+              <a className="hcu-map-preview" href={english ? "/hcu?lang=en" : "/hcu"} aria-label={english ? "Open the interactive HCU map" : "Abrir el mapa interactivo HCU"}>
+                <img
+                  src="/visuals/hcu-hypergraph-field.svg"
+                  alt={english ? "Conceptual map of connected knowledge domains, evidence pathways and relationships in the HCU." : "Mapa conceptual de dominios de conocimiento conectados, rutas de evidencia y relaciones del HCU."}
+                  width={1200}
+                  height={675}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span className="hcu-map-preview-label">{english ? "INTERACTIVE MAP · OPEN EXPLORER" : "MAPA INTERACTIVO · ABRIR EXPLORADOR"} <ArrowUpRight aria-hidden="true" /></span>
+              </a>
               <a className="hcu-launch-button" href={english ? "/hcu?lang=en" : "/hcu"}>
                 {english ? "Open HCU Observatory" : "Abrir observatorio HCU"} <ArrowUpRight aria-hidden="true" />
               </a>
-              <p>{english ? "Graph values are declared and exploratory; the visualization does not imply independent verification or causal prediction." : "Los valores del grafo son declarados y exploratorios; la visualización no implica verificación independiente ni predicción causal."}</p>
+              <p>{english ? "Conceptual preview. Live graph values are declared and exploratory; the visualization does not imply independent verification or causal prediction." : "Vista conceptual. Los valores del grafo interactivo son declarados y exploratorios; la visualización no implica verificación independiente ni predicción causal."}</p>
             </div>
           </div>
         </section>
