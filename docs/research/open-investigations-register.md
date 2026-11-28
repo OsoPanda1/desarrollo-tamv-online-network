@@ -117,3 +117,11 @@ Las líneas públicas son una invitación editorial, no una convocatoria con fin
 ## 9. Próxima revisión
 
 Por cada línea, completar fuente canónica, repositorio y commit aplicables, responsable, riesgos, criterio de aceptación, revisores, fecha de revisión y estado de acceso a materiales. Si un dato no está verificado, debe permanecer explícitamente pendiente.
+
+## 7. Registro estructurado y validación automatizada
+
+El contrato ejecutable de expediente está documentado en [review-record-contract.md](./review-record-contract.md), con plantilla en [review-record-template.json](./review-record-template.json) y validador en scripts/validate-research-review.mjs. La suite tests/research-review-validator.test.mjs comprueba, entre otros casos, que no se apruebe una implementación sin revisión independiente, evidencia rastreable, declaración de conflictos, SHA completo y plan de reversión.
+
+La aprobación previa exige resolver G0–G5. G6 es una puerta posterior a la implementación y debe quedar aprobada antes de declarar la contribución validada. La plantilla es deliberadamente una propuesta sin aprobar. El workflow .github/workflows/research-review-contract.yml ejecuta validación estructural y pruebas específicas; esto no sustituye la protección de ramas, la revisión humana ni un almacén de auditoría resistente a modificaciones.
+
+**Límite actual:** el validador comprueba consistencia del expediente, no la veracidad de sus enlaces ni la competencia de las personas revisoras. No debe describirse como una cola de revisión operativa, base inmutable o autorización automática de despliegue.
