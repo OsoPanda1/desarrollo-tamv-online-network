@@ -23,10 +23,10 @@ Each evidence item must include a stable URI and a plain-language description. P
 ## Safety properties implemented by the validator
 
 - Unknown states and malformed gate records are rejected.
-- Implementation states fail closed unless all G0–G6 are passed or explicitly marked not applicable.
+- Pre-implementation approval fails closed unless G0–G5 are passed or explicitly marked not applicable; G6 is reserved for post-implementation validation.
 - The proposer cannot satisfy the independent-review requirement.
 - Approval requires a full 40-character commit SHA, conflict declaration, evidence and rollback plan.
-- `validated` requires an explicit environment, successful result and timestamp.
+- `validated` requires G6=passed plus an explicit environment, successful result and timestamp.
 
 ## Limits and rollout requirements
 
