@@ -17,15 +17,15 @@ test("sensitive authentication endpoints use the shared distributed limiter", ()
   ]) {
     assert.ok(route.includes(path), "missing sensitive auth route matcher: " + path);
   }
-  assert.match(route, /scope:\\s*"auth-sensitive"/);
-  assert.match(route, /limit:\\s*20\\b/);
-  assert.match(route, /windowMs:\\s*10 \\* 60 \\* 1000/);
-  assert.match(route, /if \\(rateLimited\\) return rateLimited/);
+  assert.match(route, /scope:\s*"auth-sensitive"/);
+  assert.match(route, /limit:\s*20\b/);
+  assert.match(route, /windowMs:\s*10 \* 60 \* 1000/);
+  assert.match(route, /if \(rateLimited\) return rateLimited/);
 });
 
 test("non-sensitive auth requests are delegated without the sensitive-operation limiter", () => {
-  assert.match(route, /const requiresAbuseLimit = SENSITIVE_AUTH_PATHS\\.some/);
-  assert.match(route, /if \\(requiresAbuseLimit\\) \\{/);
-  assert.match(route, /return authHandler\\.POST\\(request\\)/);
-  assert.match(route, /export const GET = authHandler\\.GET/);
+  assert.match(route, /const requiresAbuseLimit = SENSITIVE_AUTH_PATHS\.some/);
+  assert.match(route, /if \(requiresAbuseLimit\) \{/);
+  assert.match(route, /return authHandler\.POST\(request\)/);
+  assert.match(route, /export const GET = authHandler\.GET/);
 });
