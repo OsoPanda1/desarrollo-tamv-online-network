@@ -33,10 +33,12 @@ export function MembershipCheckout({
   planId,
   locale = "es",
   enabled = false,
+  available = true,
 }: {
   planId: PlanId
   locale?: Locale
   enabled?: boolean
+  available?: boolean
 }) {
   const english = locale === "en"
   const [businessName, setBusinessName] = useState("")
@@ -45,7 +47,7 @@ export function MembershipCheckout({
   const [error, setError] = useState("")
 
   async function beginCheckout() {
-    if (!enabled || busy || !termsAccepted || (planId === "business" && businessName.trim().length < 2)) return
+    if (!available || !enabled || busy || !termsAccepted || (planId === "business" && businessName.trim().length < 2)) return
     setBusy(true)
     setError("")
     try {
@@ -112,16 +114,18 @@ export function MembershipCheckout({
         className="button membership-checkout-button"
         type="button"
         onClick={beginCheckout}
-        disabled={!enabled || busy || !termsAccepted || (planId === "business" && businessName.trim().length < 2)}
+        disabled={!available || !enabled || busy || !termsAccepted || (planId === "business" && businessName.trim().length < 2)}
       >
         {busy ? <LoaderCircle className="billing-spinner" aria-hidden="true" /> : <CreditCard aria-hidden="true" />}
-        {!enabled ? (english ? "Live checkout unavailable" : "Cobro live no habilitado") : busy ? (english ? "Connecting to secure checkout…" : "Conectando con el checkout seguro…") : (english ? "Subscribe with Stripe" : "Contratar con Stripe")}
+        {!available ? (english ? "Business plan not available yet" : "Plan empresarial aún no disponible") : !enabled ? (english ? "Live checkout unavailable" : "Cobro live no habilitado") : busy ? (english ? "Connecting to secure checkout…" : "Conectando con el checkout seguro…") : (english ? "Subscribe with Stripe" : "Contratar con Stripe")}
         {!busy && <ArrowUpRight aria-hidden="true" />}
       </button>
       <p className="billing-hint">
-        {!enabled
-          ? (english ? "Live billing is closed on this deployment. No payment is initiated by this disabled control; configuration, policy approvals and server-side checks must pass before launch." : "La facturación live está cerrada en este despliegue. Este control deshabilitado no inicia ningún pago; la configuración, las aprobaciones y las validaciones del servidor deben cumplirse antes del lanzamiento.")
-          : (english ? "Recurring monthly subscription. Access activates only after Stripe confirms the subscription through its signed webhook. You can manage eligible cancellations in the customer portal." : "Suscripción mensual recurrente. El acceso se activa solo cuando Stripe confirma la suscripción mediante su webhook firmado. Podrás gestionar las cancelaciones disponibles en el portal de clientes.")}
+        {!available
+          ? (english ? "New business subscriptions are closed until organization seats, invitations, roles and shared-workspace access are implemented and validated. Existing subscriptions, if any, remain manageable." : "Las nuevas suscripciones empresariales están cerradas hasta implementar y validar asientos, invitaciones, roles y acceso a espacios organizacionales. Las suscripciones existentes, si las hubiera, siguen siendo administrables.")
+          : !enabled
+            ? (english ? "Live billing is closed on this deployment. No payment is initiated by this disabled control; configuration, policy approvals and server-side checks must pass before launch." : "La facturación live está cerrada en este despliegue. Este control deshabilitado no inicia ningún pago; la configuración, las aprobaciones y las validaciones del servidor deben cumplirse antes del lanzamiento.")
+            : (english ? "Recurring monthly subscription. Access activates only after Stripe confirms the subscription through its signed webhook. You can manage eligible cancellations in the customer portal." : "Suscripción mensual recurrente. El acceso se activa solo cuando Stripe confirma la suscripción mediante su webhook firmado. Podrás gestionar las cancelaciones disponibles en el portal de clientes de Stripe.")}
       </p>
       {error && <p className="billing-error" role="alert">{error}</p>}
     </div>

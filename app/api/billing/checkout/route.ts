@@ -2,7 +2,7 @@ import { auth } from "@/lib/auth"
 import { db } from "@/lib/db"
 import { membershipSubscriptions, user } from "@/lib/db/schema"
 import { apiError, apiJson, isSameOriginRequest, readJsonBody, RequestBodyError } from "@/lib/http"
-import { getMembershipPlan, LIVE_MEMBERSHIP_STATUSES, MEMBERSHIP_TERMS_VERSION } from "@/lib/billing/plans"
+import { getMembershipPlan, isMembershipCheckoutAvailable, LIVE_MEMBERSHIP_STATUSES, MEMBERSHIP_TERMS_VERSION } from "@/lib/billing/plans"
 import { isMembershipEntitled } from "@/lib/billing/entitlement"
 import { getAppBaseUrl, getStripeSecret, stripePost } from "@/lib/billing/stripe"
 import { and, desc, eq, inArray } from "drizzle-orm"
@@ -106,7 +106,11 @@ export async function POST(request: Request) {
   if (!parsed.success) return apiError("Acepta las condiciones vigentes y selecciona un plan válido.", 400)
   const input = parsed.data
   const plan = getMembershipPlan(input.planId)
-  if (!plan || (input.planId === "business" && !input.businessName)) {
+  if (!plan) return apiError("Selecciona un plan válido.", 400)
+  if (!isMembershipCheckoutAvailable(input.planId)) {
+    return apiError("La membresía empresarial está temporalmente cerrada hasta implementar y validar asientos, invitaciones, roles y acceso organizacional.", 503)
+  }
+  if (input.planId === "business" && !input.businessName) {
     return apiError("La membresía empresarial requiere el nombre de la organización.", 400)
   }
 
