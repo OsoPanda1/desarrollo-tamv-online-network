@@ -1,0 +1,24 @@
+{
+  "id": "TAMV-RI-001-CR-001",
+  "title": "Describe the contribution and the question it addresses",
+  "proposer": "github-user-or-team-id",
+  "status": "proposal",
+  "scope": "Define exactly what is and is not included; do not include secrets or personal data.",
+  "decision": "pending",
+  "conflictsDeclared": false,
+  "reviewers": [],
+  "gates": {
+    "G0": "pending",
+    "G1": "pending",
+    "G2": "pending",
+    "G3": "pending",
+    "G4": "pending",
+    "G5": "pending",
+    "G6": "pending"
+  },
+  "evidence": [],
+  "approvedCommit": null,
+  "rollbackPlan": "Pending: document a concrete rollback plan before any implementation approval.",
+  "validation": null,
+  "notes": "Template only. This record is not an approval, audit, validation, or production authorization."
+}
