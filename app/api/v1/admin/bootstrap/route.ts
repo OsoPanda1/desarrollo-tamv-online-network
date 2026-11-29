@@ -4,6 +4,7 @@ import { db } from "@/lib/db"
 import { adminBootstrapState, user } from "@/lib/db/schema"
 import { apiError, apiJson, isSameOriginRequest, readJsonBody, RequestBodyError } from "@/lib/http"
 import { and, eq, isNull, count } from "drizzle-orm"
+import { enforcePublicRateLimit } from "@/lib/rate-limit/server"
 import { z } from "zod"
 
 export const dynamic = "force-dynamic"
@@ -23,6 +24,13 @@ export async function POST(request: Request) {
   const session = await getRequestSession(request.headers)
   if (!session?.user) return apiError("Inicia sesión para configurar la moderación.", 401)
   if (await getAppRole(session.user.id) !== "member") return apiError("Esta cuenta no puede iniciar el proceso de configuración.", 409)
+
+  const rateLimited = await enforcePublicRateLimit(request, {
+    scope: "admin-bootstrap",
+    limit: 5,
+    windowMs: 10 * 60 * 1000,
+  })
+  if (rateLimited) return rateLimited
 
   const configuredToken = process.env.TAMV_ADMIN_BOOTSTRAP_TOKEN
   if (!configuredToken || configuredToken.length < 32) return apiError("La configuración inicial no está disponible.", 503)
