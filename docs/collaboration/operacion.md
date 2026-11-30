@@ -57,7 +57,7 @@ Configurar fuera del repositorio y sin imprimir valores:
 - `APP_URL` y `BETTER_AUTH_URL` con los orígenes canónicos del entorno.
 - `GITHUB_OAUTH_CLIENT_ID` y `GITHUB_OAUTH_CLIENT_SECRET`.
 - `GITHUB_TOKEN`, obligatorio para snapshots API de PR, archivos y blobs; debe tener permisos de lectura necesarios y no debe almacenarse en el repositorio.
-- `GITHUB_WEBHOOK_SECRET`, con al menos 16 caracteres.
+- `GITHUB_WEBHOOK_SECRET`, generado aleatoriamente y con al menos 32 caracteres. Si el secreto actual tiene menos de 32 caracteres, rota el secreto en GitHub y en el gestor de secretos antes de activar el webhook.
 - `TAMV_COLLAB_STAGING_REPOSITORY_OWNER` con el propietario GitHub exacto (usuario u organización) cuando algún `stagingRepo` se almacene como nombre corto sin `OWNER/REPOSITORY`. No uses una variable implícita del runner para ampliar la allowlist. Si el propietario no está configurado o no es válido, los nombres cortos no coinciden y el webhook falla de forma cerrada.
 
 El callback OAuth utiliza `/api/v1/collaboration/github/oauth/callback` y redirige a `/portal/colaboracion`. La página existe en este checkout; la verificación autenticada en navegador sigue pendiente por falta de PostgreSQL local y de una sesión autorizada. No debe darse por verificada ni desplegada por existencia del código.
