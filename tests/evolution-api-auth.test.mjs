@@ -28,6 +28,13 @@ test("rejects missing, malformed, and incorrect bearer credentials", () => {
   });
 });
 
+test("rejects bearer tokens containing unsupported characters", () => {
+  assert.deepEqual(authorizeEvolutionApi("Bearer tamv-internal-evolution-token-2026-11:30", TOKEN), {
+    ok: false,
+    reason: "unauthorized",
+  });
+});
+
 test("accepts the exact configured bearer token", () => {
   assert.deepEqual(authorizeEvolutionApi(`Bearer ${TOKEN}`, TOKEN), { ok: true });
 });

@@ -22,7 +22,7 @@ export function authorizeEvolutionApi(
     return { ok: false, reason: "unauthorized" };
   }
 
-  const match = /^Bearer ([A-Za-z0-9._~+\/-]+=*)$/u.exec(authorizationHeader);
+  const match = /^Bearer ([A-Za-z0-9._~+-]+=*)$/u.exec(authorizationHeader);
   if (!match) return { ok: false, reason: "unauthorized" };
 
   const supplied = Buffer.from(match[1], "utf8");
