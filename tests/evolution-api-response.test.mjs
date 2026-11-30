@@ -38,7 +38,7 @@ test("returns 304 only when the exact response ETag matches", async () => {
   const first = buildEvolutionRegistryResponse(new Request("https://tamv.example/api/v1/governance/evolution", { headers: { authorization: `Bearer ${TOKEN}` } }), registry, TOKEN);
   const etag = first.headers.get("etag");
   assert.ok(etag);
-  const second = buildEvolutionRegistryResponse(new Request("https://tamv.example/api/v1/governance/evolution", { headers: { authorization: `Bearer ${TOKEN}`, "if-none-match": etag! } }), registry, TOKEN);
+  const second = buildEvolutionRegistryResponse(new Request("https://tamv.example/api/v1/governance/evolution", { headers: { authorization: `Bearer ${TOKEN}`, "if-none-match": etag } }), registry, TOKEN);
   assert.equal(second.status, 304);
   assert.equal(await second.text(), "");
 });
