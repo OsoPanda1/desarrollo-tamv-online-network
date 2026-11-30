@@ -223,15 +223,16 @@
         "tests/evolution-api-auth.test.mjs"
       ],
       "evidence": [
-        "https://github.com/OsoPanda1/desarrollo-tamv-online-network/tree/feat/tamv-evolution-traceability-registry"
+        "https://github.com/OsoPanda1/desarrollo-tamv-online-network/pull/70",
+        "https://vercel.com/tamvonlinenetwork-7731s-projects/desarrollo-tamv-online-network/FSVqgLRniGRcgY3DWynpSasiDK7m"
       ],
       "blockers": [
-        "The endpoint requires TAMV_EVOLUTION_API_TOKEN to be configured in the deployment secret manager; no runtime configuration or deployment has been performed.",
-        "Tests, typecheck and production build are not yet confirmed on the current candidate SHA."
+        "The TAMV PR #70 was merged at commit 5032bbb69a51d9d5586900b60da06419403a9156 and Vercel reported success for that commit, but the runtime token is not configured or confirmed.",
+        "No authenticated HTTP smoke test has yet verified 503 without configuration, 401 with a bad token, 200 with the correct token and 304 with the matching ETag."
       ],
-      "next_action": "Run the new authentication tests, full suite, typecheck and production build; configure a unique high-entropy token in staging; verify 503 without configuration, 401 for invalid credentials, 200 for authorized consumers and 304 for a matching ETag.",
+      "next_action": "Configure a unique high-entropy TAMV_EVOLUTION_API_TOKEN in the deployment secret manager and run authenticated smoke tests against the deployed endpoint before connecting Isabella.",
       "environment": null,
-      "commit": "9fae73c352d8964a7249facc2be98770b7877421",
+      "commit": "5032bbb69a51d9d5586900b60da06419403a9156",
       "third_party_verification": null
     },
     {
