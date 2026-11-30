@@ -72,20 +72,27 @@
       "name": "BookPI integrity hash algorithm",
       "domain": "integrity",
       "severity": "high",
-      "status": "reported_risk_unverified",
+      "status": "proposed",
       "scope": "Verify whether the production path uses a cryptographic digest or arithmetic/non-cryptographic checksum; add known-answer and tamper tests.",
       "repository": "OsoPanda1/tamvonline-metanextgen",
-      "code_paths": [],
-      "test_paths": [],
+      "code_paths": [
+        "src/core/bookpi.ts",
+        "src/lib/tamv/bookpi.ts"
+      ],
+      "test_paths": [
+        "src/core/bookpi.test.ts"
+      ],
       "evidence": [
-        "User-supplied dossier summary, section 'Riesgos críticos documentados'."
+        "https://github.com/OsoPanda1/tamvonline-metanextgen/pull/6",
+        "https://github.com/OsoPanda1/tamvonline-metanextgen/blob/main/src/core/bookpi.ts"
       ],
       "blockers": [
-        "Repository access and authoritative implementation path have not been confirmed in this work session."
+        "The core implementation's arithmetic checksum was confirmed in code; the replacement is proposed in PR #6 and has no passing test/build evidence yet.",
+        "The separate persisted BookPI implementation uses Web Crypto SHA-256 but its module-global chain head and concurrent writes need separate analysis; persisted records require compatibility planning."
       ],
-      "next_action": "Inspect BookPI implementation and consumers; define a versioned migration plan before replacing any persisted digest.",
+      "next_action": "Validate PR #6 with tests, lint and build; then audit the separate persisted implementation for concurrency, restart continuity, canonicalization, privacy/redaction and database transaction guarantees before asserting chain integrity.",
       "environment": null,
-      "commit": null,
+      "commit": "11860639fe4c273c0bfb2925bc925c61db0d974c",
       "third_party_verification": null
     },
     {
@@ -93,20 +100,27 @@
       "name": "MSR ledger and blockchain terminology",
       "domain": "research-integrity",
       "severity": "high",
-      "status": "reported_risk_unverified",
+      "status": "proposed",
       "scope": "Align public claims with actual topology, consensus, replication, validator independence, persistence and tamper-resistance properties.",
-      "repository": null,
-      "code_paths": [],
-      "test_paths": [],
+      "repository": "OsoPanda1/tamvonline-metanextgen",
+      "code_paths": [
+        "src/lib/tamv/msr-blockchain.ts",
+        "src/msr/msr.engine.ts"
+      ],
+      "test_paths": [
+        "src/lib/tamv/msr-blockchain.test.ts"
+      ],
       "evidence": [
-        "User-supplied dossier summary, section 'Riesgos críticos documentados'."
+        "https://github.com/OsoPanda1/tamvonline-metanextgen/pull/6",
+        "https://github.com/OsoPanda1/tamvonline-metanextgen/blob/main/src/lib/tamv/msr-blockchain.ts"
       ],
       "blockers": [
-        "Implementation and deployment topology have not yet been inspected."
+        "The bridge prepares an external ledger payload but the inspected code does not submit it or independently verify confirmation; signature is null in the entry contract.",
+        "PR #6 corrects transaction ID recording, but test/build evidence is not yet available."
       ],
-      "next_action": "Inventory storage and trust boundaries; use 'application ledger' unless distributed-chain properties are demonstrated by code and reproducible tests.",
+      "next_action": "Validate PR #6; then specify and test the actual external ledger adapter, transaction confirmation verifier, signature/key lifecycle and persistence model before using blockchain or immutable-ledger claims.",
       "environment": null,
-      "commit": null,
+      "commit": "11860639fe4c273c0bfb2925bc925c61db0d974c",
       "third_party_verification": null
     },
     {
