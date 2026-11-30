@@ -61,7 +61,7 @@ Marca institucional: **TAMV ONLINE NETWORK** (sin renombrar).
 | Observabilidad web | Vercel Analytics y Speed Insights, sólo en producción |
 | Estilos | CSS por superficie, PostCSS y Tailwind 4 |
 
-La revisión contiene **50 archivos de página**, **70 archivos de ruta API**, **84 archivos de prueba Node**, **nueve archivos de migración SQL numerados (0001–0009)** y el paquete Python `govcard_unified/`. Estos conteos describen el árbol del repositorio, no el número de endpoints expuestos sin autorización. La ejecución local de `pnpm test` registró **587 pruebas correctas** en este árbol; ese resultado no se presenta como evidencia de producción. Las migraciones `0008` y `0009` están versionadas, pero no se consideran aplicadas hasta ejecutar el preflight y el plan correspondientes en un entorno autorizado.
+La revisión contiene **50 archivos de página**, **73 archivos de ruta API**, **86 archivos de prueba Node**, **nueve archivos de migración SQL numerados (0001–0009)** y el paquete Python `govcard_unified/`. Estos conteos describen el árbol del repositorio, no el número de endpoints expuestos sin autorización. La ejecución local de `npm test` registró **598 pruebas correctas** en este árbol; ese resultado no se presenta como evidencia de producción. Las migraciones `0008` y `0009` están versionadas, pero no se consideran aplicadas hasta ejecutar el preflight y el plan correspondientes en un entorno autorizado.
 
 ### Organización del código
 
@@ -360,9 +360,13 @@ Ejecución local realizada el **30 de noviembre de 2026**:
 
 | Comprobación | Resultado |
 |---|---|
-| `pnpm test` | **543 pruebas, 543 aprobadas, 0 fallos** |
-| `pnpm exec tsc --noEmit --incremental false` | Correcto |
-| `pnpm build` | Correcto; huella de evidencia de build recalculada por el script del repositorio |
+| `npm test` | **598 pruebas, 598 aprobadas, 0 fallos** |
+| `npm run typecheck` | Correcto |
+| `npm run build` | Correcto; huella de evidencia de build recalculada por el script del repositorio |
+| `npm run governance:audit-check` | 10 hallazgos con estado declarado |
+| `npm run audit:gaps -- --strict` | Sin brechas de enlaces, assets ni rutas GET sin clasificar |
+| `npm run security:secrets` | Sin credenciales de alta confianza en archivos versionados |
+| `npm run governance:ledger-check -- --self-test` | Verificador de ledger acepta el caso válido y rechaza el corrupto |
 | `python -B -m pytest -p no:cacheprovider -q` en `govcard_unified/` | 12 pruebas aprobadas |
 | `python -B demo_end_to_end.py` | `DENY`, `REQUIRE_APPROVAL`, ledger íntegro, `Claim permitido: False` |
 
@@ -377,6 +381,9 @@ El comportamiento intermitente observado en `tests/tamv-pass-verifier.test.mjs` 
 - El vínculo OAuth de GitHub usa PKCE S256. El verificador viaja únicamente en una cookie HttpOnly y se enlaza al `state` en la columna existente `state_hash`, sin cambios de esquema.
 - `public/openapi.yaml` cubre los GET públicos implementados y una prueba rechaza cualquier ruta GET sin clasificar como pública o privada.
 - `pnpm counts:derive` deriva el inventario de código fuente; no sustituye la ejecución de pruebas ni la evidencia de despliegue.
+- El contrato de escritura ambigua (`lib/governance/ambiguous-write.ts`, `migrations/0009_ambiguous_write_recovery.sql`) define digest canónico, clasificación de replay, máquina de estados y ledger append-only. Sus pruebas R1/R2 son de referencia: no hay verificación end-to-end contra una base viva ni un servicio desplegado.
+- `GET /api/v1/governance/operations/{id}` y `GET /api/v1/governance/operations/by-idempotency-key/{key}` son lectores internos de sólo lectura. Exigen `Authorization: Bearer $TAMV_EVOLUTION_API_TOKEN` y `DATABASE_URL`; responden 503 si falta configuración, se excede el presupuesto o el registro no valida. No crean, transicionan ni reintentan operaciones.
+- `pnpm security:secrets`, `pnpm audit:gaps` y `pnpm governance:ledger-check` son comprobaciones fail-closed de frontera de secretos, enlaces/assets/rutas y consistencia del ledger; sus resultados locales no sustituyen staging ni producción.
 - `pnpm db:preflight:0008` es un perfil opt-in que verifica, en modo de sólo lectura, las once tablas y las columnas críticas creadas por `0008` después de aplicarla. El preflight previo sigue sin exigirla para no bloquear su aplicación inicial.
 
 La verificación visual e interactiva en navegador —incluidos teclado, reduced-motion, 320 px, filtros, copia, descarga y mailto— sigue pendiente cuando el viewport nativo no está disponible.

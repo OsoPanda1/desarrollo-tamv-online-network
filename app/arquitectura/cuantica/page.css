@@ -145,7 +145,7 @@
 .quantum-section-heading > p {
   max-width: 360px;
   margin: 0;
-  color: #68747b;
+  color: #55636d;
   font-size: 10px;
   line-height: 1.7;
 }
@@ -169,7 +169,7 @@
 }
 
 .quantum-level-number {
-  color: #a56847;
+  color: #8a4f2f;
   font: 700 12px var(--mono);
 }
 
@@ -206,7 +206,7 @@
 }
 
 .quantum-flow-id {
-  color: #7a858b;
+  color: #5f6b74;
   font: 8px/1.5 var(--mono);
   letter-spacing: .04em;
   text-transform: uppercase;
@@ -399,13 +399,13 @@
 }
 
 .quantum-pipeline li span {
-  color: #a56847;
+  color: #8a4f2f;
 }
 
 .quantum-pipeline li:not(:last-child)::after {
   content: "→";
   margin-left: 4px;
-  color: #8aa19a;
+  color: #5f7a70;
 }
 
 .quantum-blockers {
@@ -426,7 +426,7 @@
   justify-content: space-between;
   align-items: center;
   margin-bottom: 7px;
-  color: #8a5c43;
+  color: #6f4a33;
   font: 700 9px var(--mono);
   letter-spacing: .06em;
 }
@@ -492,7 +492,7 @@
 }
 
 .quantum-refs > li > span {
-  color: #8a6a56;
+  color: #6f5544;
   font: 700 9px var(--mono);
 }
 

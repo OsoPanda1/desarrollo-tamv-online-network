@@ -1,0 +1,176 @@
+{
+  "schema_version": "tamv-audit-response/v1",
+  "audit": {
+    "id": "TAMV-ONLINE-NETWORK-2026-11-30",
+    "artifact": "desarrollo-tamv-online-network-main.zip",
+    "sha256": "6c4fe672bdaa41032daa20993a08e4b510dd83ac2967f87af5bd0568b5f2cc78",
+    "cutoff": "2026-11-30",
+    "independent_estimate_percent": 60,
+    "estimate_kind": "weighted_expert_estimate_not_certification"
+  },
+  "policy": "Un hallazgo solo se marca como implementado cuando el repositorio contiene el cambio y una comprobación reproducible. La verificación en staging, producción, gestor de secretos o por un tercero se registra por separado y no se infiere de este documento.",
+  "findings": [
+    {
+      "id": "A-01",
+      "severity": "high",
+      "title": "Recuperación de escritura ambigua BookPI/MSR",
+      "status": "partially_implemented",
+      "disposition": "Se incorporó el contrato durable de operaciones: digest canónico de la petición, clasificación de replay, máquina de estados, esquema PostgreSQL append-only con guardas de transición, pruebas R1/R2 a nivel de referencia, lector interno fail-closed y registro de gobernanza en estado implemented_unverified.",
+      "evidence_paths": [
+        "lib/governance/ambiguous-write.ts",
+        "lib/governance/operation-read.ts",
+        "lib/governance/operation-read-http.ts",
+        "app/api/v1/governance/operations/[id]/route.ts",
+        "app/api/v1/governance/operations/by-idempotency-key/[key]/route.ts",
+        "migrations/0009_ambiguous_write_recovery.sql",
+        "tests/ambiguous-write-governance.test.mjs",
+        "tests/operations-read-api.test.mjs",
+        "docs/governance/ambiguous-write-recovery-v1.md",
+        "docs/governance/evolution-registry.json"
+      ],
+      "remaining": [
+        "Falta el adaptador de persistencia transaccional real y la inyección de fallos R1/R2 contra PostgreSQL y el proveedor downstream.",
+        "Falta aplicar la migración 0009 y probar RLS/grants en staging desechable.",
+        "La recuperación de extremo a extremo no está acreditada; solo la lógica de decisión y el esquema están cubiertos por pruebas."
+      ]
+    },
+    {
+      "id": "A-02",
+      "severity": "high",
+      "title": "Clasificación OpenAPI de endpoints internos",
+      "status": "implemented",
+      "disposition": "Los endpoints internos de evolución y de proxy MSR se clasificaron explícitamente como GET privados en el contrato de allowlist; no se publican en OpenAPI y la prueba contractual deja de fallar por rutas sin clasificar.",
+      "evidence_paths": [
+        "tests/public-api-openapi.test.mjs",
+        "app/api/v1/governance/evolution/route.ts",
+        "app/api/v1/msr/[...path]/route.ts",
+        "public/openapi.yaml"
+      ],
+      "remaining": []
+    },
+    {
+      "id": "A-03",
+      "severity": "high",
+      "title": "CI y build acreditados para el candidato completo",
+      "status": "partially_implemented",
+      "disposition": "CI ejecuta instalación congelada, pruebas, typecheck, build, auditoría de dependencias, comprobación de la respuesta de auditoría, frontera de secretos, brechas de repositorio, integridad del ledger y auditoría i18n del sitio estático; las actions están fijadas por SHA en los workflows sensibles. Se añadió caché persistente de .next/cache y un job de pruebas Python para govcard_unified. La acreditación local de esta ronda se registra con typecheck, 598 pruebas y build ejecutados en el árbol actual.",
+      "evidence_paths": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/license-compliance.yml",
+        "scripts/check-audit-response.mjs",
+        "scripts/check-secret-boundary.mjs",
+        "scripts/audit-repository-gaps.mjs",
+        "scripts/ledger-integrity-check.mjs",
+        "package.json"
+      ],
+      "remaining": [
+        "Los logs de CI ligados al SHA deben obtenerse de una ejecución remota verde; este entorno no puede afirmar el resultado de GitHub Actions.",
+        "Falta publicar el artefacto de logs y la conclusión de cada job para el commit exacto."
+      ]
+    },
+    {
+      "id": "A-04",
+      "severity": "high",
+      "title": "Staging MSR y pin de génesis independiente",
+      "status": "not_verifiable_in_repo",
+      "disposition": "No hay evidencia verificable de un nodo MSR HTTPS en staging ni de un pin de génesis validado por un tercero. El repositorio no contiene credenciales ni configuración de staging utilizables.",
+      "evidence_paths": [
+        "docs/governance/evolution-registry.json"
+      ],
+      "remaining": [
+        "Desplegar un nodo HTTPS de staging con token dedicado y pin independiente.",
+        "Ejecutar pruebas autenticadas de info, balance, proof y transacción.",
+        "Guardar respuestas redactadas y conclusiones ligadas al SHA."
+      ]
+    },
+    {
+      "id": "A-05",
+      "severity": "high",
+      "title": "Proxy MSR nativo posterior al snapshot auditado",
+      "status": "implemented",
+      "disposition": "El PR #76 (proxy MSR nativo) ya está fusionado en main mediante el commit 54c2a4e. El snapshot auditado era anterior; el código no debe contarse como parte de ese artefacto, pero sí forma parte del estado actual del repositorio.",
+      "evidence_paths": [
+        "docs/governance/evolution-registry.json",
+        "README.md"
+      ],
+      "remaining": []
+    },
+    {
+      "id": "A-06",
+      "severity": "high",
+      "title": "Auditoría de secretos y configuración de Vercel",
+      "status": "not_verifiable_in_repo",
+      "disposition": "No se dispone de acceso al gestor de secretos, a los despliegues de Vercel ni al historial remoto completo con permisos de auditoría. Se añadió un escaneo estático fail-closed de credenciales de alta confianza y de archivos .env versionados, pero ese escaneo no sustituye la revisión del gestor de secretos ni del historial remoto.",
+      "evidence_paths": [
+        ".github/workflows/secret-scan.yml",
+        ".env.example",
+        "scripts/check-secret-boundary.mjs"
+      ],
+      "remaining": [
+        "Revisar variables de entorno y despliegues con permisos de propietario.",
+        "Escanear el historial Git completo y rotar cualquier credencial confirmada como expuesta.",
+        "Registrar hallazgos redactados y la rotación aplicada."
+      ]
+    },
+    {
+      "id": "A-07",
+      "severity": "high",
+      "title": "Limpieza de fingerprint derivado del correo en ID-NVIDA",
+      "status": "tracked",
+      "disposition": "El riesgo queda registrado: la limpieza dependiente del inicio de sesión no cubre usuarios inactivos, backups, exports ni logs. No se implementó una migración de flota sin staging ni autorización de retención.",
+      "evidence_paths": [
+        "docs/governance/evolution-registry.json"
+      ],
+      "remaining": [
+        "Definir una migración de flota con autorización, retención y evidencia.",
+        "Probar la limpieza en staging sobre usuarios inactivos, backups, exports y logs.",
+        "Documentar qué datos se conservan y durante cuánto tiempo."
+      ]
+    },
+    {
+      "id": "A-08",
+      "severity": "medium",
+      "title": "Límites explícitos de los recibos de gobernanza",
+      "status": "implemented",
+      "disposition": "Se mantienen los estados y disclaimers: integridad hash local no equivale a firma, timestamp confiable, testigo externo, anclaje ni PQC. La nueva evaluación de arquitectura cuántica separa explícitamente PQC de computación cuántica y marca los stubs como MOCK.",
+      "evidence_paths": [
+        "lib/governance/decision-receipt.ts",
+        "lib/governance/ambiguous-write.ts",
+        "app/arquitectura/cuantica/page.tsx",
+        "lib/architecture/quantum-readiness.ts"
+      ],
+      "remaining": []
+    },
+    {
+      "id": "A-09",
+      "severity": "medium",
+      "title": "Pruebas de restauración de base de datos y ledger",
+      "status": "tracked",
+      "disposition": "No existe en el repositorio un ensayo reproducible de backup/restore ni comparación de secuencias, hashes y recibos. El ledger append-only de la migración 0009 reduce la superficie de mutación y se añadió un verificador de instantáneas que valida secuencia, cadena de hashes y coherencia de estado, pero no demuestra restauración.",
+      "evidence_paths": [
+        "migrations/0009_ambiguous_write_recovery.sql",
+        "scripts/db-preflight.mjs",
+        "scripts/ledger-integrity-check.mjs"
+      ],
+      "remaining": [
+        "Ejecutar backup/restore sobre una base desechable.",
+        "Comparar secuencias, hashes de eventos y recibos antes y después.",
+        "Guardar el reporte de divergencias y el SHA del candidato."
+      ]
+    },
+    {
+      "id": "A-10",
+      "severity": "medium",
+      "title": "Actions de licencias/SBOM fijadas por SHA",
+      "status": "implemented",
+      "disposition": "Todas las actions de license-compliance.yml se fijaron a SHA completos verificados, incluidos checkout, setup-node, pnpm/action-setup, anchore/sbom-action y upload-artifact. Los demás workflows sensibles ya usaban SHA.",
+      "evidence_paths": [
+        ".github/workflows/license-compliance.yml",
+        ".github/workflows/ci.yml",
+        ".github/workflows/codeql.yml",
+        ".github/workflows/secret-scan.yml"
+      ],
+      "remaining": []
+    }
+  ]
+}

@@ -19,6 +19,10 @@
     "standard:check": "node --experimental-strip-types scripts/standard-check.mjs",
     "hf:snapshot": "node scripts/hf-evidence-snapshot.mjs",
     "hf:governance-snapshot": "node scripts/hf-governance-datasets-snapshot.mjs",
+    "governance:audit-check": "node scripts/check-audit-response.mjs",
+    "governance:ledger-check": "node scripts/ledger-integrity-check.mjs",
+    "security:secrets": "node scripts/check-secret-boundary.mjs",
+    "audit:gaps": "node scripts/audit-repository-gaps.mjs",
     "evolution:check": "node scripts/check-evolution-registry.mjs"
   },
   "dependencies": {

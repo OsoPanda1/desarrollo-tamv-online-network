@@ -5840,3 +5840,93 @@ body:has(.sovereign-hero) .sovereign-advanced-modules .sovereign-module-card a:h
   .collaboration-console .button, .collaboration-tab { transition: none; }
   .collaboration-console .button:hover { transform: none; }
 }
+
+/* Contrast hardening for muted text on light editorial surfaces.
+   Targets WCAG AA (>= 4.5:1) against #fffefa, #f7f6f2 and #f3f1eb.
+   Dark-surface variants use higher-specificity body:has(...) rules and are not overridden. */
+.search-field input::placeholder,
+.hcu-search-field input::placeholder,
+.results-count,
+.topics-results,
+.language-switch,
+.language-switch a,
+.directory-card-bottom,
+.project-provenance,
+.editorial-caveat,
+.hcu-overview-grid p,
+.hcu-evidence-select,
+.hcu-map-status,
+.hcu-atom-list li > div > span,
+.hcu-atom-list dt,
+.hcu-edge-meta,
+.hcu-source-record p,
+.hcu-record-atom > span,
+.hcu-run-metadata,
+.hcu-hash-line,
+.hcu-year-control p,
+.hcu-edge-detail-list dt,
+.hcu-related-list > p,
+.hcu-inspector-empty p,
+.hcu-trust-note,
+.hcu-meter-label,
+.source-repo-heading span,
+.source-status,
+.source-record span,
+.source-record p,
+.researcher-card > small,
+.auth-privacy,
+.content-card-heading > span,
+.form-note,
+.identity-chip small,
+.proposal-list-heading p,
+.proposal-detail-aside p,
+.evidence-list li span,
+.evidence-list li p,
+.proposal-timeline time,
+.proposal-timeline code,
+.proposal-timeline p,
+.review-feedback-list time,
+.publication-toolbar p,
+.hcu-graph-toolbar p:last-child,
+.hcu-network-figure figcaption,
+.section-rail span:last-child,
+.roadmap-disclaimer,
+.footer-main > p,
+.footer-bottom,
+.footer-bottom a,
+.facts-caveat {
+  color: #55636d;
+}
+
+.roadmap-step p,
+.hcu-simulator-head > p:last-child,
+.policy-cta p,
+.api-access,
+.api-endpoint p,
+.api-rate-limits p,
+.hcu-status-tag,
+.hcu-domain-summary,
+.hcu-related-link small {
+  color: #55636d;
+}
+
+.work-card-top,
+.topic-details dt,
+.provenance-panel dt,
+.proposal-record-data dt,
+.identity-chip > span,
+.review-feedback-list article > span,
+.hcu-model-note,
+.hcu-inspector-topline,
+.hcu-selection-kicker,
+.hcu-related-list h4 span,
+.hcu-source-record > span,
+.hcu-record-atom .hcu-record-scores,
+.hcu-results-empty span {
+  color: #6f5544;
+}
+
+.hcu-view-toggle button,
+.hcu-filter-chip {
+  color: #55636d;
+}

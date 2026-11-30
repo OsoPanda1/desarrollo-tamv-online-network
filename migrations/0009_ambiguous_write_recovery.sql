@@ -87,9 +87,9 @@ CREATE TRIGGER governance_operation_events_no_update BEFORE UPDATE OR DELETE ON 
 FOR EACH ROW EXECUTE FUNCTION public.tamv_reject_governance_event_mutation();
 
 CREATE OR REPLACE FUNCTION public.tamv_reject_governance_ledger_truncate()
-RETURNS trigger LANGUAGE plpgsql AS $
+RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN RAISE EXCEPTION 'governance ledger tables cannot be truncated'; END;
-$;
+$$;
 DROP TRIGGER IF EXISTS governance_operations_no_truncate ON public.governance_operations;
 CREATE TRIGGER governance_operations_no_truncate BEFORE TRUNCATE ON public.governance_operations
 FOR EACH STATEMENT EXECUTE FUNCTION public.tamv_reject_governance_ledger_truncate();

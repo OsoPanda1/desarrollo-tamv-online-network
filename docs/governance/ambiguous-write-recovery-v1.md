@@ -54,6 +54,16 @@ schema_version, operation_id, operation_version, tenant_id, operation_name, idem
 
 The reference helper in lib/governance/ambiguous-write.ts implements deterministic JSON canonicalization, SHA-256 request digests, replay classification, transition validation and event hashing. It is not a storage adapter or production API.
 
+## Internal read API
+
+- `GET /api/v1/governance/operations/{operation_id}`
+- `GET /api/v1/governance/operations/by-idempotency-key/{key}?tenantId=...&operationName=...`
+- Requires `Authorization: Bearer $TAMV_EVOLUTION_API_TOKEN` with at least 32 characters.
+- Returns 503 when the token or `DATABASE_URL` is missing, when the read exceeds its budget, or when a ledger row fails validation.
+- Returns 404 when no operation exists and 400 for malformed identifiers.
+- Always sends `Cache-Control: no-store`.
+- Read-only: the API does not create, transition or retry operations. It does not prove R1/R2 end-to-end behaviour by itself.
+
 ## Release gates
 
 - Apply migration on disposable staging PostgreSQL and test transaction/constraint behavior.
