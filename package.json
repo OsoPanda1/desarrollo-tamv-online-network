@@ -14,7 +14,8 @@
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "db:preflight": "node scripts/db-preflight.mjs",
     "standard:check": "node --experimental-strip-types scripts/standard-check.mjs",
-    "hf:snapshot": "node scripts/hf-evidence-snapshot.mjs"
+    "hf:snapshot": "node scripts/hf-evidence-snapshot.mjs",
+    "hf:governance-snapshot": "node scripts/hf-governance-datasets-snapshot.mjs"
   },
   "dependencies": {
     "@ai-sdk/react": "^4.0.186",

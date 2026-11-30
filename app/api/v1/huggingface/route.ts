@@ -1,3 +1,4 @@
+import { readGovernanceDatasetsSnapshot } from "../../../../lib/huggingface/governance-datasets-snapshot.ts";
 import { readPublicHfSnapshot } from "../../../../lib/huggingface/public-snapshot.ts";
 import { enforcePublicRateLimit } from "../../../../lib/rate-limit/server.ts";
 
@@ -20,12 +21,14 @@ export async function GET(request?: Request): Promise<Response> {
 
   try {
     const snapshot = readPublicHfSnapshot();
+    const governanceDatasets = readGovernanceDatasetsSnapshot();
     return Response.json(
       {
         ok: true,
         ...snapshot,
+        governance_datasets: governanceDatasets,
         semantics:
-          "Public repository metadata snapshot only. No inference, weights, credentials, peer review or external verification is implied.",
+          "Public repository metadata snapshot only. No inference, weights, credentials, peer review or external verification is implied. Governance dataset listings are discovery metadata only; no dataset rows were downloaded or evaluated.",
       },
       {
         status: 200,

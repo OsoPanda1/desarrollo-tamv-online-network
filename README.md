@@ -13,7 +13,7 @@ TAMV Online Network es una iniciativa mexicana independiente para tecnología, i
 
 ## Estado actual
 
-El repositorio implementa una plataforma Next.js bilingüe con navegación por audiencias, guía de inicio, investigación, atlas territorial, portal de propuestas, gobernanza, formación, membresías y un hub soberano de protección digital y gobernanza de IA.
+El repositorio implementa una plataforma Next.js bilingüe con navegación por audiencias, guía de inicio, investigación, atlas territorial, portal de propuestas, gobernanza, formación, membresías y un hub soberano de protección digital y gobernanza de IA. Esta revisión añade una capa nativa de gobernanza en TypeScript y congela dos snapshots públicos de Hugging Face bajo una sola superficie API.
 
 La distinción de estados es obligatoria:
 
@@ -31,13 +31,16 @@ Una ruta, un catálogo, un hash, un DOI, un ORCID o una puntuación interna no p
 - **Guía y onboarding:** tutorial por pasos conectado con rutas reales de investigación, publicación, formación, apoyo y participación.
 - **Living Atlas y HCU:** visualización territorial, grafo público, simulador y alternativas de lectura. Las posiciones y métricas son codificaciones descriptivas, no pruebas de causalidad.
 - **Investigación y portal:** proyectos, publicaciones, perfiles opt-in, propuestas, consentimiento, evidencias, apelaciones y moderación con controles de servidor.
-- **Gobernanza y evidencia:** evaluador LATAMV, estándar de integridad, recibos TPVA y dossier de auditoría con límites explícitos.
+- **Gobernanza y evidencia:** evaluador LATAMV, capa de unificación nativa, estándar de integridad, verificadores TPVA y CEV con límites explícitos.
 - **Soberanía digital e IA:** marco público `TAMV-SD-AI`, bibliografía consultable y protocolo de solicitud de auditoría externa.
+- **Gobernanza de agentes:** `govcard_unified/` como arnés Python aislado de evaluación previa al efecto, ledger encadenado y recibos offline.
 - **Formación y comunidad:** módulos de aprendizaje, progreso para usuarios autenticados y superficies de participación.
 - **Membresías y apoyo:** contratos de checkout, webhook, portal y estado de suscripción; el billing está deshabilitado por defecto y no se simulan pagos.
-- **API pública y federación:** salud, investigación, HCU, exportaciones, ecosistema, procedencia y metadatos públicos con contratos documentados.
+- **API pública y federación:** salud, investigación, HCU, exportaciones, ecosistema, procedencia, evidencia y metadatos públicos con contratos documentados.
 
 La presencia de una superficie no demuestra que todos sus proveedores, secretos, migraciones o permisos estén configurados en un entorno productivo.
+
+Producto institucional: **PLAY & GO** (sin renombrar).
 
 ## Arquitectura y stack
 
@@ -51,19 +54,22 @@ La presencia de una superficie no demuestra que todos sus proveedores, secretos,
 | Autenticación | Better Auth, email/password y sesiones |
 | Validación | Zod y validación de límites en el servidor |
 | IA | AI SDK 7 y `@ai-sdk/react` |
-| Criptografía | `jose` y utilidades de evidencia del proyecto |
+| Criptografía | `jose`, `node:crypto` y utilidades de evidencia del proyecto |
 | API | Route Handlers de Next.js y contrato OpenAPI |
-| Pruebas | `node:test` con ejecución directa de TypeScript |
+| Pruebas | `node:test` con ejecución directa de TypeScript y `pytest` en el arnés Python |
 | Observabilidad web | Vercel Analytics y Speed Insights, sólo en producción |
 | Estilos | CSS por superficie, PostCSS y Tailwind 4 |
 
-La revisión contiene **48 archivos de página**, **63 archivos de ruta API**, **57 archivos de prueba** y **ocho archivos de migración SQL numerados (0001–0008)**. Estos conteos describen el árbol del repositorio, no el número de endpoints expuestos sin autorización.
+La revisión contiene **48 archivos de página**, **63 archivos de ruta API**, **57 archivos de prueba Node**, **ocho archivos de migración SQL numerados (0001–0008)** y el paquete Python `govcard_unified/`. Estos conteos describen el árbol del repositorio, no el número de endpoints expuestos sin autorización.
 
 ### Organización del código
 
 - `app/`: páginas, layouts, metadatos, sitemap y Route Handlers.
 - `components/`: shell institucional, navegación, visualizaciones y componentes de investigación.
-- `lib/`: acceso a datos, autorización, gobernanza, pruebas, i18n, SEO y utilidades HTTP.
+- `lib/`: acceso a datos, autorización, gobernanza, evidencia, i18n, SEO y utilidades HTTP.
+- `lib/governance/`: LATAMV, unificación operativa, guardia de afirmaciones y adaptadores de registro.
+- `lib/huggingface/`: validadores de los snapshots públicos comiteados.
+- `govcard_unified/`: paquete Python de referencia, separado del runtime Next.js.
 - `migrations/`: cambios de esquema numerados; se aplican mediante el flujo del proyecto.
 - `public/`: recursos públicos, OpenAPI, bibliografía fuente y evidencia de build.
 - `scripts/`: generación determinista, migraciones, preflight y evidencia.
@@ -89,18 +95,15 @@ Las rutas protegidas requieren sesión y autorización. Una URL accesible o un e
 
 El Observatorio HCU utiliza un grafo público respaldado por PostgreSQL y ofrece visualización interactiva, simulador y lectura alternativa. El archivo `graph.js` del sitio institucional estático es documental y no se sincroniza automáticamente con el grafo de la aplicación.
 
-Las métricas y posiciones visuales son codificaciones descriptivas: no constituyen predicciones causales ni validación científica independiente. El apoyo institucional a esta superficie debe conservar fuente, versión, licencia y límites de uso de cada dato.
-
-Especificación: [HCU Observatory v2](docs/architecture/hcu-observatory-v2.md).
+Las métricas y posiciones visuales son codificaciones descriptivas: no constituyen predicciones causales ni validación científica independiente. Especificación: [HCU Observatory v2](docs/architecture/hcu-observatory-v2.md).
 
 ## Sistema visual tecnológico y recursos de investigación
 
-La portada y la galería principal priorizan investigación, ciencia abierta, gobernanza de IA, seguridad Zero Trust, integridad criptográfica, procedencia del conocimiento y supervisión humana. Los diagramas originales están en [`public/visuals/`](public/visuals/) y usan recursos locales en lugar de depender de imágenes remotas para estos temas.
+La portada y la galería principal priorizan investigación, ciencia abierta, gobernanza de IA, seguridad Zero Trust, integridad criptográfica, procedencia del conocimiento y supervisión humana. Los diagramas originales están en [`public/visuals/`](public/visuals/) y usan recursos locales.
 
-Los SVG son **diagramas conceptuales**, no capturas de producción, certificaciones, mediciones científicas ni resultados de auditoría. El territorio y la identidad de Real del Monte permanecen en las secciones de Orígenes, RDM Digital y Atlas territorial, donde aportan contexto.
+Los SVG son **diagramas conceptuales**, no capturas de producción, certificaciones, mediciones científicas ni resultados de auditoría. El territorio y la identidad de Real del Monte permanecen en las secciones de Orígenes, RDM Digital y Atlas territorial.
 
 - [Auditoría del sistema visual tecnológico](docs/audit/2026-11-28-research-first-visual-system.md)
-- [Auditoría de perfiles públicos, biografía fundacional y readiness de producción](docs/audit/2026-11-28-founder-profile-and-release-readiness.md)
 - [Observatorio HCU](app/hcu/page.tsx)
 - [Galería visual temática](components/tamv-visual-systems.tsx)
 
@@ -110,8 +113,7 @@ La ruta [`/soberania-digital`](app/soberania-digital/page.tsx) unifica el marco 
 
 Contenido implementado:
 
-- Ocho principios soberanos.
-- Cinco capas: infraestructura/cómputo, datos/conocimiento, modelos/cadenas de suministro, decisiones/personas y ecosistema/dependencias.
+- Ocho principios soberanos y cinco capas de análisis.
 - Ciclo operativo: gobernar, mapear, medir y gestionar.
 - Ocho métodos, ocho controles de gobernanza de IA y seis compromisos decoloniales.
 - Nueve pasos de protocolo de auditoría y ocho reglas de acceso.
@@ -122,16 +124,11 @@ Contenido implementado:
 
 La fuente pública es [`public/research/soberania-digital/search-papers.bib`](public/research/soberania-digital/search-papers.bib):
 
-- **364 registros BibTeX.**
-- **100646 bytes.**
+- **364 registros BibTeX** y **100646 bytes**.
 - **SHA-256:** `366fdc0e2ac88fdd5766965d0ee031378919fa7d26170b5b50aaad5003d23eed`.
 - Cobertura declarada: 2014–2026; 352 registros con DOI; 212 de 2024–2026.
 
-El generador [`scripts/build-sovereignty-bibliography.mjs`](scripts/build-sovereignty-bibliography.mjs) conserva la fuente exacta, rechaza campos y claves duplicados, preserva registros no anglófonos, proyecta únicamente URL HTTPS sin credenciales y señala metadatos inciertos en lugar de corregirlos silenciosamente. El resultado determinista está en [`data/governance/digital-sovereignty-bibliography.json`](data/governance/digital-sovereignty-bibliography.json).
-
-Los temas son inferencia editorial a partir de títulos y mapeos curados; no son palabras clave de autores, clasificación de revisión por pares ni validación científica. El corpus no se declara exhaustivo, sistemático, representativo ni completamente revisado por pares. La presencia de DOI no verifica resolución, autoría, calidad o licencia de reutilización.
-
-Para comprobar la integridad de la fuente y del manifiesto:
+El generador [`scripts/build-sovereignty-bibliography.mjs`](scripts/build-sovereignty-bibliography.mjs) conserva la fuente exacta, rechaza duplicados y proyecta únicamente URL HTTPS sin credenciales. Los temas son inferencia editorial a partir de títulos y mapeos curados; no son palabras clave de autores ni validación científica.
 
 ```bash
 node scripts/build-sovereignty-bibliography.mjs --check
@@ -141,11 +138,24 @@ node scripts/build-sovereignty-bibliography.mjs --check
 
 El hub incluye un generador local de solicitud o aviso de auditoría externa. Crea un borrador en memoria, permite copiarlo o descargarlo y abre un correo con **sólo el asunto**. No envía datos, no abre casos, no asigna auditores, no concede permisos ni persiste el formulario.
 
-Una solicitud o aviso es necesaria pero no suficiente. El protocolo exige revisar identidad, mandato, independencia, conflictos, alcance, versión, criterios, confidencialidad, minimización, acceso temporal de mínimo privilegio, supervisión, registro, hallazgos, respuesta, remediación, re-prueba, apelación y revocación.
-
 **No existen actualmente un rol de auditor externo, gestión de casos, concesión de acceso, anexos confidenciales, portal de auditor ni cierre auditado.**
 
 ## Gobernanza, procedencia y evidencia
+
+El documento único de estado es [Unificación operacional de gobernanza, evidencia y descubrimiento público](docs/governance/operational-unification.md). Separa especificación, código, prueba y superficie visible, y evita presentar un estado de evidencia interna como verificación de tercero. El [cuaderno de gobernanza para agentes de IA](docs/governance/agent-governance-notebook.md) se conserva como referencia editorial consolidada: nombres, cifras y capacidades de herramientas de terceros no se presentan como adoptadas ni verificadas por TAMV.
+
+### Unificación nativa
+
+`lib/governance/` contiene la capa TypeScript del runtime:
+
+- `unified-card.ts`: tarjeta validada y acotada, con `rule_id` único y posturas `prototype`, `production` y `enterprise`.
+- `unified-policy.ts`: compone LATAMV 2.0 con reglas de la tarjeta. LATAMV es el suelo **default-deny**; una regla de la tarjeta nunca convierte un `DENY` en `ALLOW`.
+- `claim-guard.ts`: bloquea afirmaciones prematuras de verificación, certificación o cumplimiento mientras haya evidencia pendiente.
+- `decision-log.ts`: reutiliza la cadena LGS existente; `REQUIRE_APPROVAL` se registra como `denied` con `pendingApproval: true`.
+- `decision-receipt.ts`: recibo interno `tamv-governance-decision/v1`, con hash SHA-256 canónico y `signature: "not-integrated"`.
+- `unified.ts`: orquestador en memoria que evalúa antes del efecto, encola aprobaciones y verifica integridad sin ejecutar acciones.
+
+Esta capa no firma, no persiste, no llama a red, no crea `/api/v1/proofs`, no concede autorización productiva y no implementa PQC.
 
 ### LATAMV 2.0
 
@@ -166,11 +176,15 @@ La Fase 1 incluye contrato de recibo, esquema JSON, canonicalización determinis
 - [Esquema JSON](docs/specs/tpva-receipt-v1.schema.json)
 - [Blueprint](docs/security-review/TPVA_MASTER_BLUEPRINT.md)
 
-La firma cubre los bytes canónicos definidos por el contrato. Los estados `VERIFIED`, `WITH NOTES`, `FAILED`, `UNVERIFIED` y `REVOKED` son estados de evidencia interna, no sellos externos. Las fases de empaquetado, KMS/HSM, persistencia append-only, API pública, UI pública y federación siguen sujetas a su propia evidencia de implementación.
+Los estados `VERIFIED`, `WITH NOTES`, `FAILED`, `UNVERIFIED` y `REVOKED` son estados de evidencia interna, no sellos externos. Las fases de empaquetado, KMS/HSM, persistencia append-only, API pública, UI pública y federación siguen sujetas a su propia evidencia de implementación.
 
-### Estándar de integridad
+### CEV y estándar de integridad
 
-La ruta `/estandar` y sus endpoints exponen el estándar TAMV y su evaluador. Una evaluación automatizada no sustituye revisión jurídica, auditoría independiente ni autorización humana.
+CEV v1 verifica forma e integridad de un sobre portable en `POST /api/v1/evidence/receipts/verify`; no firma, no descarga URLs, no persiste y no es intercambiable con TPVA. La ruta `/estandar` y sus endpoints exponen el estándar TAMV y su evaluador. Una evaluación automatizada no sustituye revisión jurídica, auditoría independiente ni autorización humana.
+
+### `govcard_unified`
+
+[`govcard_unified/`](govcard_unified/) es una librería Python sin dependencias de runtime y sin conexión al build de Next.js. Evalúa antes del efecto, mantiene un ledger SHA-256 encadenado, emite recibos offline, aplica `ClaimGuard` y exporta Markdown, JSON y SARIF. No es un servicio, no llama red, no descarga pesos, no ejecuta inferencia, no usa Ed25519, KMS/HSM ni PQC y no emite certificaciones. Es un arnés de referencia, no una implementación de los esquemas TPVA ni LATAMV 2.0.
 
 ## API pública y federación
 
@@ -187,29 +201,33 @@ El contrato machine-readable está en [`public/openapi.yaml`](public/openapi.yam
 | `GET /api/v1/exports/research` | Exportaciones JSON-LD/CSV |
 | `GET /api/v1/ecosystem` | Catálogo de sistemas |
 | `GET /api/v1/ecosystem/metadata` | Metadatos públicos de GitHub con dominio fijo |
-| `GET /api/v1/huggingface` | Snapshot local de metadatos públicos; sin llamadas al Hub en runtime |
+| `GET /api/v1/huggingface` | Snapshots locales de metadatos públicos; sin llamadas al Hub en runtime |
 | `POST /api/v1/provenance/validate` | Validación de envelope; no prueba autoría |
+| `POST /api/v1/evidence/receipts/verify` | Verificación stateless de forma e integridad CEV |
 | `POST /api/v1/research/federated` | Puente institucional, deshabilitado sin URL HTTPS configurada |
 
 Los estados del catálogo separan `catalogued`, `contracted`, `adapter_implemented` y `verified`. Un sistema catalogado no debe describirse como integrado o verificado sin evidencia reciente.
 
-Las rutas de autenticación, billing, LGS, moderación, asistentes y administración tienen controles y requisitos de configuración independientes. El acceso público no se extiende a ellas por aparecer en el árbol de `app/api`.
+Las rutas de autenticación, billing, LGS, moderación, asistentes y administración tienen controles y requisitos de configuración independientes.
 
-### Snapshot de Hugging Face
+### Snapshots de Hugging Face
 
-El snapshot se genera con `pnpm hf:snapshot` y se valida en `lib/huggingface/public-snapshot.ts`. No guarda tokens, repositorios privados o gated, pesos, embeddings ni resultados de inferencia. El endpoint lee el snapshot local; un listado público no demuestra evaluación, adopción, licencia para un uso concreto o revisión externa.
+El snapshot general se genera con `pnpm hf:snapshot` y se valida en `lib/huggingface/public-snapshot.ts`. El catálogo de gobernanza se genera con `pnpm hf:governance-snapshot`, se valida en `lib/huggingface/governance-datasets-snapshot.ts` y se sirve bajo `governance_datasets` en la misma ruta pública.
+
+El catálogo congela las páginas `p=3` a `p=7` de `sort=trending&search=governance`: **30 + 30 + 3 + 0 + 0 = 63 identificadores únicos**. La interfaz informó 153 resultados totales. Hay 62 repositorios públicos y uno etiquetado `gated-manual` del que no se descargó contenido.
+
+Ninguno de los snapshots guarda tokens, repositorios privados, descripciones, filas de datasets, pesos, embeddings ni resultados de inferencia. El endpoint lee archivos locales; un listado público no demuestra evaluación, adopción, licencia para un uso concreto ni revisión externa. Detalles en [docs/evidence/README.md](docs/evidence/README.md).
 
 ## Base de datos y operaciones
 
-- PostgreSQL es la persistencia principal documentada.
-- Drizzle ORM administra el acceso desde el código.
+- PostgreSQL es la persistencia principal documentada y Drizzle ORM administra el acceso desde el código.
 - `PG_POOL_MAX` admite enteros de 1 a 20; el valor por defecto es 3.
 - `pnpm db:preflight` es de sólo lectura.
 - `pnpm db:migrate:plan` genera un plan de sólo lectura; `pnpm db:migrate:apply --plan-digest DIGEST_DEL_PLAN` aplica las migraciones pendientes con las comprobaciones del runner.
-- La migración `0004_public_rate_limits.sql` debe existir en el entorno correcto. Si el almacén de rate limits no está disponible, el limitador puede responder 503 de forma fail-closed.
+- La migración `0004_public_rate_limits.sql` debe existir en el entorno correcto; si el almacén de rate limits no está disponible, el limitador responde 503 de forma fail-closed.
 - La migración `0005_lgs_audit_events.sql` y el resto del esquema deben verificarse en staging antes de producción.
 
-No ejecutes migraciones contra producción como parte de una validación local. No compartas cadenas de conexión, tokens, dumps ni datos personales en issues o PR. Antes de una migración se requiere identificar el destino, ejecutar preflight, respaldo, restauración ensayada y plan de reversión.
+No ejecutes migraciones contra producción como parte de una validación local. No compartas cadenas de conexión, tokens, dumps ni datos personales en issues o PR.
 
 ## Desarrollo local
 
@@ -218,6 +236,7 @@ No ejecutes migraciones contra producción como parte de una validación local. 
 - Node.js compatible con Next.js 16.4.6 y el lockfile.
 - pnpm 12.16.1, conforme a `packageManager`.
 - PostgreSQL de desarrollo o pruebas para comprobar rutas que requieren persistencia.
+- Python ≥ 3.10 sólo para el arnés `govcard_unified/`.
 
 ### Instalación y comandos
 
@@ -237,7 +256,16 @@ pnpm db:migrate
 pnpm db:migrate:plan
 pnpm standard:check
 pnpm hf:snapshot
+pnpm hf:governance-snapshot
 node scripts/build-sovereignty-bibliography.mjs --check
+```
+
+Arnés Python:
+
+```powershell
+cd govcard_unified
+python -m pytest -v
+python demo_end_to_end.py
 ```
 
 El build ejecuta esta secuencia:
@@ -269,7 +297,7 @@ Configuraciones opcionales y deshabilitadas por defecto:
 - Puente de investigación institucional.
 - Acceso de fundador y especificación privada LGS.
 
-En producción, `BETTER_AUTH_URL` y `BETTER_AUTH_SECRET` deben configurarse en el gestor de secretos. Un build local puede advertir sobre su ausencia; esa advertencia no debe interpretarse como autenticación productiva validada.
+En producción, `BETTER_AUTH_URL` y `BETTER_AUTH_SECRET` deben configurarse en el gestor de secretos. Una advertencia local no debe interpretarse como autenticación productiva validada.
 
 ## Colaboración gobernada
 
@@ -313,23 +341,19 @@ No se declara que el sistema esté al 100 % en producción, que tenga seguridad 
 
 ## Validación local de esta revisión
 
-Ejecución local realizada el **28 de noviembre de 2026** sobre el candidato de esta revisión:
+Ejecución local realizada el **30 de noviembre de 2026**:
 
 | Comprobación | Resultado |
 |---|---|
-| `pnpm test` | 369 pruebas, 369 aprobadas, 0 fallos |
-| `pnpm typecheck` | Correcto |
-| `pnpm build` | Correcto |
-| Biblioteca `--check` | Correcta; 364 registros y bytes/hash exactos |
-| Huella de evidencia de build | Recomcalculada y coincidente |
-| `git diff --check` | Correcto |
-| Escaneo de secretos de los archivos del cambio | Sin hallazgos |
-| HTTP local ES/EN de `/` y `/soberania-digital` | 200 |
-| Fuente BibTeX servida | 200; 100646 bytes y SHA-256 esperado |
-| Estructura DOM de inicio y hub | Sin IDs duplicados |
-| Formulario de auditoría renderizado | `method="dialog"`, sin `action` ni envío remoto |
+| `pnpm test` | **400 pruebas, 400 aprobadas, 0 fallos** |
+| `pnpm exec tsc --noEmit --incremental false` | Correcto |
+| `pnpm build` | Correcto; huella de evidencia de build recalculada por el script del repositorio |
+| `python -B -m pytest -p no:cacheprovider -q` en `govcard_unified/` | 6 pruebas aprobadas |
+| `python -B demo_end_to_end.py` | `DENY`, `REQUIRE_APPROVAL`, ledger íntegro, `Claim permitido: False` |
 
-La verificación visual e interactiva en navegador —incluidos teclado, reduced-motion, 320 px, filtros, copia, descarga y mailto— sigue pendiente cuando el viewport nativo no está disponible. Los resultados locales no sustituyen CI, staging, producción ni revisión externa.
+El detalle y el comportamiento intermitente observado en `tests/tamv-pass-verifier.test.mjs` están registrados en [operational-unification.md](docs/governance/operational-unification.md). Estos resultados son locales sobre un commit concreto; no sustituyen CI, staging, producción, despliegue ni verificación externa.
+
+La verificación visual e interactiva en navegador —incluidos teclado, reduced-motion, 320 px, filtros, copia, descarga y mailto— sigue pendiente cuando el viewport nativo no está disponible.
 
 ## Membresías y pagos
 
@@ -343,7 +367,7 @@ La verificación visual e interactiva en navegador —incluidos teclado, reduced
 - Los enlaces de AI Lounge son referencias de descubrimiento, no prueba de pase, patrocinio, afiliación o autorización.
 - ROR es una meta institucional futura; un identificador ROR no equivale a constitución legal ni verificación criptográfica.
 
-Antes de activar cobros, revisa el [runbook de membresías](docs/production/membership-billing-runbook.md) y la [auditoría de despliegue y membresías](docs/audit/2026-11-23-production-deployment-memberships-audit.md).
+Antes de activar cobros, revisa el [runbook de membresías](docs/production/membership-billing-runbook.md).
 
 ## Pruebas visuales y Meticulous
 
@@ -352,7 +376,7 @@ La integración con Meticulous está preparada como complemento para reproducci�
 - [Guía de integración](docs/qa/METICULOUS-INTEGRATION.md)
 - [Workflow manual](.github/workflows/meticulous-agent-swarm.yml)
 
-No se afirma que el proyecto Meticulous esté conectado, que el recorder esté instalado o que exista una ejecución satisfactoria. Las grabaciones deben usar staging y cuentas sintéticas; nunca datos personales reales, credenciales administrativas ni tokens.
+No se afirma que Meticulous esté conectado, que el recorder esté instalado o que exista una ejecución satisfactoria.
 
 ## Licenciamiento híbrido y derechos
 
@@ -374,7 +398,7 @@ Referencias:
 - [Plan de implementación](docs/legal/LICENSING-IMPLEMENTATION-PLAN.md)
 - [Registro de activos](docs/legal/asset-register.csv)
 
-El registro inicial está marcado `UNREVIEWED` y no prueba titularidad. La licencia privada no puede revocar retroactivamente derechos concedidos válidamente bajo Apache-2.0. CC BY no debe usarse para software. ODbL no autoriza por sí sola divulgar datos personales ni resolver todos los derechos de contenido individual.
+El registro inicial está marcado `UNREVIEWED` y no prueba titularidad. La licencia privada no puede revocar retroactivamente derechos concedidos válidamente bajo Apache-2.0. CC BY no debe usarse para software. ODbL no autoriza por sí sola divulgar datos personales.
 
 El CLA de colaboración `TAMV-CLA-1.0.0` ofrece el código original bajo Apache-2.0 y la documentación narrativa original bajo CC BY 4.0. Los datasets requieren una revisión de licencia específica; no se presupone ODbL. No existe evidencia para afirmar AGPL en el core ni aceptaciones CLA autenticadas de personas reales.
 
@@ -388,16 +412,19 @@ El CLA de colaboración `TAMV-CLA-1.0.0` ofrece el código original bajo Apache-
 - Los conectores académicos e institucionales conservan estados separados de catálogo, contrato, adaptador y verificación.
 - HCU y Atlas no constituyen modelos causales validados ni un gemelo territorial productivo.
 - TPVA Fase 1 no equivale a certificación externa; sus fases posteriores tienen estados independientes.
-- No existe un flujo operativo de auditor externo, casos, permisos temporales, anexos confidenciales ni portal auditor.
+- La unificación nativa no emite firmas, no resuelve aprobaciones humanas y no crea un flujo de auditor externo.
+- Los listados públicos de Hugging Face son descubrimiento: no evalúan, adoptan, licencian ni verifican repositorios.
+- Las herramientas y cifras del cuaderno de gobernanza para agentes son referencias atribuidas a esa fuente; no implican adopción, integración, prueba en producción ni verificación externa.
 - No se declaran seats empresariales, comunidad multiusuario persistente, memoria durable de IA ni agentes en producción sin evidencia específica.
 - Las métricas de rendimiento y uso no se declaran sin observación real.
 - La revisión visual e interactiva completa sigue pendiente.
+- Las referencias privadas a Isabella, Horizon y activos no públicos se reportan como **referencia privada omitida** y no se incorporan a este repositorio.
 
 La hoja de ruta y las dependencias de cierre están en [`docs/roadmap/module-completion-matrix-2026-11.md`](docs/roadmap/module-completion-matrix-2026-11.md).
 
 ## Seguridad de secretos y activos visuales
 
-La auditoría de límites de secretos del 28 de noviembre de 2026 documenta el estado de evidencia, los controles de código observados y el procedimiento para responder a una posible exposición. La lectura de variables de Vercel no estuvo disponible durante esa revisión; por ello no se afirma ni una filtración confirmada ni ausencia de filtraciones.
+La auditoría de límites de secretos del 28 de noviembre de 2026 documenta el estado de evidencia y los controles de código observados. La lectura de variables de Vercel no estuvo disponible durante esa revisión; por ello no se afirma ni una filtración confirmada ni ausencia de filtraciones.
 
 - [Auditoría de límites de secretos y activos](docs/audit/2026-11-28-secret-boundary-and-assets-audit.md)
 - [Workflow de escaneo histórico de secretos](.github/workflows/secret-scan.yml)
@@ -426,3 +453,5 @@ Conserva URL canónica, identificador, fecha de consulta, versión inspeccionada
 No publiques vulnerabilidades explotables, tokens, datos personales ni registros privados en issues públicos. Usa el mecanismo privado de reporte de vulnerabilidades de GitHub si está habilitado, o un canal institucional verificado. No asumas que un reporte fue recibido sin confirmación explícita.
 
 Las descripciones, estados de madurez, integraciones, licencias y métricas deben interpretarse respecto del commit, el entorno y la evidencia concreta. Este README no sustituye contratos, licencias completas, avisos de privacidad, documentación de terceros ni una auditoría independiente.
+
+**Proyecto impulsado con colaboración de tecnología latinoamericana TAMV ONLINE NETWORK Orgullosamente Realmontenses.**
