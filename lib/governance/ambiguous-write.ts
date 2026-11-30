@@ -96,7 +96,7 @@ export function buildOperationEvidence(input: {
   if (input.resultDigest !== null && !SHA256.test(input.resultDigest)) throw new TypeError("invalid resultDigest");
   if (!Number.isSafeInteger(input.eventSequence) || input.eventSequence < 1) throw new TypeError("invalid eventSequence");
   if (input.previousEventHash !== "GENESIS_EVENT" && !SHA256.test(input.previousEventHash)) throw new TypeError("invalid previousEventHash");
-  if (!/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$/u.test(input.observedAt) ||
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/u.test(input.observedAt) ||
       !Number.isFinite(Date.parse(input.observedAt)) ||
       new Date(input.observedAt).toISOString() !== input.observedAt) {
     throw new TypeError("observedAt must be canonical UTC milliseconds");
