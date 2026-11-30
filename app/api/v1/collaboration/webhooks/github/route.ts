@@ -14,7 +14,7 @@ import {
   readScannedDiffSha256,
   type GithubPullRequestSnapshot,
 } from "@/lib/collaboration/github-evidence"
-import { evaluateGithubEvidenceUpdate, matchesGithubRepository, normalizeGithubWebhookEvent, verifyGithubWebhookSignature, type GithubWebhookPayload } from "@/lib/collaboration/github-webhook"
+import { evaluateGithubEvidenceUpdate, matchesGithubRepository, normalizeGithubWebhookEvent, resolveConfiguredStagingRepositoryOwner, verifyGithubWebhookSignature, type GithubWebhookPayload } from "@/lib/collaboration/github-webhook"
 import { matchesAllowedPath } from "@/lib/collaboration/policy"
 import { evaluateProjectAccess } from "@/lib/collaboration/access"
 import { reviewGate, type WorkflowReview } from "@/lib/collaboration/workflow"
