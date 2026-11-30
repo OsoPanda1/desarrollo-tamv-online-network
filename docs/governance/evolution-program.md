@@ -107,3 +107,7 @@ pnpm audit --prod --audit-level high
 ```
 
 Estos comandos describen el procedimiento. Sólo se declararán ejecutados cuando exista una salida verificable vinculada al SHA candidato.
+
+## 10. Bloqueo operativo de CI
+
+En el corte de trabajo, varios workflows de GitHub Actions terminaron en fallo de inicio antes de ejecutar pasos; las ejecuciones consultadas reportaron cero pasos y no asignaron runner. Esto no demuestra un defecto del código ni una validación correcta. La liberación queda bloqueada hasta revisar la configuración de Actions/runner, obtener logs útiles y ejecutar pruebas, typecheck, build y auditoría en el SHA exacto. Los estados Vercel/Meticulous de un commit anterior no sustituyen esas pruebas del candidato más reciente.
