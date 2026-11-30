@@ -18,6 +18,10 @@ test("fails closed when the token is absent or too short", () => {
 test("rejects missing, malformed, and incorrect bearer credentials", () => {
   assert.deepEqual(authorizeEvolutionApi(null, TOKEN), { ok: false, reason: "unauthorized" });
   assert.deepEqual(authorizeEvolutionApi(TOKEN, TOKEN), { ok: false, reason: "unauthorized" });
+  assert.deepEqual(authorizeEvolutionApi("Bearer tamv-internal-evolution-token-2026-11-31", TOKEN), {
+    ok: false,
+    reason: "unauthorized",
+  });
   assert.deepEqual(authorizeEvolutionApi("Bearer wrong-token-value-which-is-long-enough", TOKEN), {
     ok: false,
     reason: "unauthorized",
