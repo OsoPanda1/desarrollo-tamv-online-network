@@ -38,7 +38,7 @@ export interface NormalizedGithubEvent {
 }
 
 const CONTROL_CHARACTERS = /[\u0000-\u001f\u007f-\u009f]/u;
-const SHA_PATTERN = /^[0-9a-fA-F]{7,40}$/u;
+const SHA_PATTERN = /^[0-9a-fA-F]{40}$/u;
 const EVENT_NAME_PATTERN = /^[A-Za-z0-9_-]{1,100}$/u;
 const ACTION_PATTERN = /^[A-Za-z0-9_-]{1,100}$/u;
 const DELIVERY_ID_PATTERN = /^[A-Za-z0-9._:-]{1,200}$/u;
