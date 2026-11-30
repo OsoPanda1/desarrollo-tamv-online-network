@@ -383,6 +383,33 @@
       "environment": null,
       "commit": "cf38f8749a0005df9b55f734805931f27b358790",
       "third_party_verification": null
+    },
+    {
+      "id": "AMBIGUOUS-WRITE-RECOVERY",
+      "name": "Durable ambiguous-write recovery contract",
+      "domain": "governance",
+      "severity": "critical",
+      "status": "implemented_unverified",
+      "scope": "Reference state machine, canonical request digests, idempotency replay classification, PostgreSQL operation ledger schema, append-only operation events, and R1/R2 acceptance design.",
+      "repository": "OsoPanda1/desarrollo-tamv-online-network",
+      "code_paths": [
+        "lib/governance/ambiguous-write.ts",
+        "migrations/0009_ambiguous_write_recovery.sql"
+      ],
+      "test_paths": [
+        "tests/ambiguous-write-governance.test.mjs",
+        "tests/public-api-openapi.test.mjs"
+      ],
+      "evidence": [],
+      "blockers": [
+        "Reference helper tests do not prove database transaction behavior or external side-effect atomicity.",
+        "Migration and row-level security/grants have not been applied and tested against staging PostgreSQL.",
+        "R1/R2 fault injection against the actual persistence adapter and downstream provider is not yet implemented."
+      ],
+      "next_action": "Add the transactional persistence adapter and concurrency/fault-injection tests; run migration, RLS tests, full CI, typecheck, production build and R1/R2 against a disposable staging database before advancing status.",
+      "environment": null,
+      "commit": null,
+      "third_party_verification": null
     }
   ]
 }
