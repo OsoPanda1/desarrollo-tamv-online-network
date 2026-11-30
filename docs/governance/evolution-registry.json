@@ -200,9 +200,10 @@
       ],
       "blockers": [
         "The recorded GitHub Actions jobs fail before executing steps; jobs report zero steps and no runner assignment. This does not establish a code failure or code success.",
-        "The latest candidate lacks a completed full test/typecheck/build/dependency-audit result."
+        "The latest candidate lacks a completed full test/typecheck/build/dependency-audit result.",
+        "The Vercel integration cannot currently manage TAMV project environment variables because the project team scope returns 403 and the consent-link action cannot resolve that team."
       ],
-      "next_action": "Inspect repository Actions settings, runner availability, billing/usage and workflow policy; restore runner execution, rerun checks on the exact PR head, and preserve logs as evidence.",
+      "next_action": "Restore Vercel team scope authorization, inspect Actions runner/billing/policy settings, then configure staging credentials and run checks on exact candidate SHAs.",
       "environment": null,
       "commit": null,
       "third_party_verification": null
@@ -257,9 +258,10 @@
       "blockers": [
         "PR #62 is open as a draft and has not been merged or deployed.",
         "TAMV_EVOLUTION_REGISTRY_URL and TAMV_EVOLUTION_API_TOKEN must be configured in the Isabella deployment secret manager; no runtime connection has been exercised.",
-        "CI jobs failed before actionable step logs were produced; local dependency-backed test/typecheck/build evidence is not yet available."
+        "The Vercel connector returned 403 for the TAMV project team scope; the consent-link action also returned team-not-found, so deployment secrets could not be configured through this connection.",
+        "CI jobs failed before producing actionable step logs; local dependency-backed test/typecheck/build evidence is not yet available."
       ],
-      "next_action": "Restore actionable CI execution; run Isabella test/typecheck/lint/build gates; configure URL and shared high-entropy token in staging; verify authenticated fetch, error mapping and schema rejection; then perform an end-to-end smoke test between the two deployed candidates.",
+      "next_action": "Restore Vercel team access for the TAMV project; configure URL and shared high-entropy token in both secret managers; obtain actionable CI execution; run Isabella tests/typecheck/lint/build and perform an end-to-end smoke test between deployed candidates.",
       "environment": null,
       "commit": "bb11fb02b4c138ed0308c15c1e8007c8a98ca3c5",
       "third_party_verification": null
