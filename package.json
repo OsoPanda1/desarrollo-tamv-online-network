@@ -18,7 +18,8 @@
     "counts:derive": "node scripts/derive-public-counts.mjs",
     "standard:check": "node --experimental-strip-types scripts/standard-check.mjs",
     "hf:snapshot": "node scripts/hf-evidence-snapshot.mjs",
-    "hf:governance-snapshot": "node scripts/hf-governance-datasets-snapshot.mjs"
+    "hf:governance-snapshot": "node scripts/hf-governance-datasets-snapshot.mjs",
+    "evolution:check": "node scripts/check-evolution-registry.mjs"
   },
   "dependencies": {
     "@ai-sdk/react": "^4.0.186",
