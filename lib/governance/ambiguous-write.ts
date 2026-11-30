@@ -63,6 +63,15 @@ export function decideReplay(identity: OperationIdentity, existing: ExistingOper
   if (existing.tenantId !== identity.tenantId || existing.operationName !== identity.operationName || existing.idempotencyKey !== identity.idempotencyKey) {
     throw new TypeError("existing operation does not match idempotency scope");
   }
+  if (!SAFE_ID.test(existing.operationId) || !Number.isSafeInteger(existing.version) || existing.version < 1) {
+    throw new TypeError("invalid existing operation record");
+  }
+  if (existing.state === "COMMITTED" && (typeof existing.resultDigest !== "string" || !SHA256.test(existing.resultDigest))) {
+    throw new TypeError("corrupt COMMITTED operation has no valid result digest");
+  }
+  if (existing.state !== "COMMITTED" && existing.resultDigest !== null) {
+    throw new TypeError("non-COMMITTED operation has an unexpected result digest");
+  }
   if (existing.requestDigest !== identity.requestDigest) return { kind: "KEY_REUSE_CONFLICT", operationId: existing.operationId };
   if (existing.state === "COMMITTED" || existing.state === "REJECTED") {
     return { kind: "REPLAY_RESULT", operationId: existing.operationId, state: existing.state, resultDigest: existing.resultDigest };
@@ -87,9 +96,20 @@ export function buildOperationEvidence(input: {
   if (input.resultDigest !== null && !SHA256.test(input.resultDigest)) throw new TypeError("invalid resultDigest");
   if (!Number.isSafeInteger(input.eventSequence) || input.eventSequence < 1) throw new TypeError("invalid eventSequence");
   if (input.previousEventHash !== "GENESIS_EVENT" && !SHA256.test(input.previousEventHash)) throw new TypeError("invalid previousEventHash");
-  if (!Number.isFinite(Date.parse(input.observedAt)) || !input.observedAt.endsWith("Z")) throw new TypeError("observedAt must be UTC");
+  if (!/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$/u.test(input.observedAt) ||
+      !Number.isFinite(Date.parse(input.observedAt)) ||
+      new Date(input.observedAt).toISOString() !== input.observedAt) {
+    throw new TypeError("observedAt must be canonical UTC milliseconds");
+  }
   assertCommitEvidence(input.toState, input.resultDigest);
-  if (input.fromState !== null) assertTransition(input.fromState, input.toState);
+  if (input.fromState === null) {
+    if (input.toState !== "PENDING" || input.eventSequence !== 1 || input.previousEventHash !== "GENESIS_EVENT" || input.resultDigest !== null) {
+      throw new TypeError("genesis event must be PENDING version 1");
+    }
+  } else {
+    if (input.eventSequence < 2 || input.previousEventHash === "GENESIS_EVENT") throw new TypeError("non-genesis event requires predecessor");
+    assertTransition(input.fromState, input.toState);
+  }
   const body = { schemaVersion: AMBIGUOUS_WRITE_SCHEMA, ...input };
   const eventHash = createHash("sha256").update(DOMAIN, "utf8").update(canonicalJson(body), "utf8").digest("hex");
   return { ...body, eventHash };
