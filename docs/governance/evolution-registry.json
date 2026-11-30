@@ -51,20 +51,28 @@
       "name": "ID-NVIDA email-derived digest correlation risk",
       "domain": "privacy",
       "severity": "high",
-      "status": "reported_risk_unverified",
+      "status": "proposed",
       "scope": "Inspect identity derivation, salt strategy, linkability, data retention and migration compatibility before proposing a replacement.",
-      "repository": null,
-      "code_paths": [],
-      "test_paths": [],
+      "repository": "OsoPanda1/atlas-genesis",
+      "code_paths": [
+        "src/lib/auth-hardening.ts",
+        "src/lib/auth-service.ts"
+      ],
+      "test_paths": [
+        "src/lib/__tests__/auth-hardening.test.mjs"
+      ],
       "evidence": [
-        "User-supplied dossier summary, section 'Riesgos críticos documentados'."
+        "https://github.com/OsoPanda1/atlas-genesis/pull/5",
+        "https://github.com/OsoPanda1/atlas-genesis/blob/main/src/lib/auth-hardening.ts"
       ],
       "blockers": [
-        "Target repository and implementation files have not yet been inspected in this work session."
+        "The fixed client-side namespace string and deterministic email-derived SHA-512 fingerprint were confirmed in code.",
+        "PR #5 removes generation for new signups and requests per-user cleanup on login; it remains a draft without passing test/typecheck/build evidence.",
+        "Historical values on inactive accounts, backups, exports or logs are not automatically erased."
       ],
-      "next_action": "Locate the authoritative ID-NVIDA implementation; document inputs, threat model, compatibility constraints and tests before changing the algorithm.",
+      "next_action": "Validate PR #5 with CI and a staging signup/login; confirm metadata cleanup behavior in Supabase; design privileged fleet-wide cleanup only if required and approved.",
       "environment": null,
-      "commit": null,
+      "commit": "2a919eba43721d1d3a80ade8e7e71da9833a89d5",
       "third_party_verification": null
     },
     {
