@@ -1218,3 +1218,78 @@
     transition: none;
   }
 }
+
+.sovereignty-evaluation-questions {
+  margin: 0 0 26px;
+  padding: 22px;
+  border: 1px solid #d8d2c8;
+  background: #fffefa;
+}
+
+.sovereignty-evaluation-questions h3 {
+  margin: 0 0 8px;
+  color: var(--navy);
+  font: 26px/1.1 var(--serif);
+}
+
+.sovereignty-evaluation-questions > p {
+  max-width: 780px;
+  margin: 0 0 16px;
+  color: #5f6d75;
+  font-size: 11px;
+  line-height: 1.75;
+}
+
+.sovereignty-evaluation-questions ol {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: sovereignty-question;
+}
+
+.sovereignty-evaluation-questions li {
+  position: relative;
+  padding: 12px 14px 12px 46px;
+  border: 1px solid #e2ddd3;
+  background: #faf8f3;
+  counter-increment: sovereignty-question;
+}
+
+.sovereignty-evaluation-questions li::before {
+  content: counter(sovereignty-question, decimal-leading-zero);
+  position: absolute;
+  left: 14px;
+  top: 13px;
+  color: #a56847;
+  font: 700 10px var(--mono);
+}
+
+.sovereignty-evaluation-questions h4 {
+  margin: 0 0 5px;
+  color: var(--navy);
+  font: 16px/1.25 var(--serif);
+}
+
+.sovereignty-evaluation-questions li p {
+  margin: 0;
+  color: #637078;
+  font-size: 10px;
+  line-height: 1.65;
+}
+
+@media (max-width: 520px) {
+  .sovereignty-evaluation-questions {
+    padding: 16px;
+  }
+
+  .sovereignty-evaluation-questions li {
+    padding-left: 38px;
+  }
+
+  .sovereignty-evaluation-questions li::before {
+    left: 10px;
+  }
+}

@@ -16,6 +16,7 @@ import {
   FRAMEWORK_LIMITATIONS,
   IMPLEMENTATION_MAP,
   SOVEREIGNTY_CYCLE,
+  SOVEREIGNTY_EVALUATION_QUESTIONS,
   SOVEREIGNTY_FRAMEWORK,
   SOVEREIGNTY_LAYERS,
   SOVEREIGNTY_METHODS,
@@ -159,6 +160,23 @@ test("framework is a public draft with eight principles, five layers, four cycle
   assert.equal(CORE_READING.length, 14);
   assert.ok(SOVEREIGNTY_PRINCIPLES.some((item) => item.id === "human-authority"));
   assert.ok(AI_GOVERNANCE_CONTROLS.some((item) => item.id === "authority-gate"));
+});
+
+test("five evaluation questions keep legitimacy, participation, control, appeal and exit visible", () => {
+  assert.equal(SOVEREIGNTY_EVALUATION_QUESTIONS.length, 5);
+  assert.deepEqual(SOVEREIGNTY_EVALUATION_QUESTIONS.map((item) => item.id), [
+    "legitimate-authority",
+    "effective-participation",
+    "material-control",
+    "audit-and-appeal",
+    "replaceable-dependencies",
+  ]);
+  for (const item of SOVEREIGNTY_EVALUATION_QUESTIONS) {
+    assert.ok(item.question.es.length > 0 && item.question.en.length > 0);
+    assert.ok(item.evidence.es.length > 0 && item.evidence.en.length > 0);
+  }
+  assert.ok(hubPage.includes("SOVEREIGNTY_EVALUATION_QUESTIONS"));
+  assert.ok(hubPage.includes("sovereignty-evaluation-questions"));
 });
 
 test("implementation map does not present external audit as operational", () => {

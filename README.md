@@ -33,6 +33,7 @@ Una ruta, un catálogo, un hash, un DOI, un ORCID o una puntuación interna no p
 - **Investigación y portal:** proyectos, publicaciones, perfiles opt-in, propuestas, consentimiento, evidencias, apelaciones y moderación con controles de servidor.
 - **Gobernanza y evidencia:** evaluador LATAMV, capa de unificación nativa, estándar de integridad, verificadores TPVA y CEV con límites explícitos.
 - **Soberanía digital e IA:** marco público `TAMV-SD-AI`, bibliografía consultable y protocolo de solicitud de auditoría externa.
+- **Arquitectura y preparación post-cuántica:** evaluación pública estática `TAMV-ARQ-PQC` con niveles de verificación, consolidación modular, ruta PQC y bloqueos P0 explícitos; no certifica FIPS, NIST ni capacidades cuánticas.
 - **Gobernanza de agentes:** runtime nativo con contratos de capacidad, kill switch, presupuesto, credenciales por referencia, redacción, aprobaciones y gate previo al efecto; `govcard_unified/` permanece como arnés Python aislado.
 - **Formación y comunidad:** módulos de aprendizaje, progreso para usuarios autenticados y superficies de participación.
 - **Membresías y apoyo:** contratos de checkout, webhook, portal y estado de suscripción; el apoyo institucional se documenta por separado y el billing está deshabilitado por defecto, sin pagos simulados.
@@ -60,7 +61,7 @@ Marca institucional: **TAMV ONLINE NETWORK** (sin renombrar).
 | Observabilidad web | Vercel Analytics y Speed Insights, sólo en producción |
 | Estilos | CSS por superficie, PostCSS y Tailwind 4 |
 
-La revisión contiene **48 archivos de página**, **63 archivos de ruta API**, **58 archivos de prueba Node**, **ocho archivos de migración SQL numerados (0001–0008)** y el paquete Python `govcard_unified/`. Estos conteos describen el árbol del repositorio, no el número de endpoints expuestos sin autorización.
+La revisión contiene **50 archivos de página**, **68 archivos de ruta API**, **77 archivos de prueba Node**, **ocho archivos de migración SQL numerados (0001–0008)** y el paquete Python `govcard_unified/`. Estos conteos describen el árbol del repositorio, no el número de endpoints expuestos sin autorización. La ejecución local de `pnpm test` registró **551 pruebas correctas** en este árbol; ese resultado no se presenta como evidencia de producción.
 
 ### Organización del código
 
@@ -84,7 +85,7 @@ La revisión contiene **48 archivos de página**, **63 archivos de ruta API**, *
 | Identidad y territorio | `/quienes-somos`, `/origenes`, `/logros`, `/utamv`, `/isabella` |
 | Investigación | `/investigacion`, `/investigacion/publicaciones`, `/investigadores`, `/fuentes`, `/proyectos` |
 | Gobernanza | `/gobernanza`, `/soberania-digital`, `/estandar`, `/auditoria-creator` |
-| Ecosistema técnico | `/arquitectura`, `/ecosistema`, `/desarrolladores`, `/desarrolladores/independiente` |
+| Ecosistema técnico | `/arquitectura`, `/arquitectura/cuantica`, `/ecosistema`, `/desarrolladores`, `/desarrolladores/independiente` |
 | Formación y participación | `/formacion`, `/comunidad`, `/membresias`, `/apoyar`, `/unete` |
 | Portal y cuenta | `/portal`, `/portal/perfil`, `/portal/propuestas`, `/cuenta`, `/sign-in`, `/sign-up` |
 | Institucional | `/institucionalizacion`, `/excelencia`, `/privacidad`, `/membresias/condiciones` |

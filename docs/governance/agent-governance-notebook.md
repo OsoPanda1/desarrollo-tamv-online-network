@@ -104,7 +104,7 @@ El evaluador de `/estandar` y CEV verifica forma e integridad; no sustituye revi
 
 ### 5.3 Plataforma, superficies y API
 
-La revisión descrita por el cuaderno usa Next.js 16.4.6, React 19.3.1, TypeScript 7.0.2, pnpm 12.16.1, PostgreSQL con `pg` y Drizzle, Better Auth, Zod, AI SDK 7, Tailwind 4 y pruebas `node:test`. El inventario derivado con `pnpm counts:derive` registra 49 páginas, 68 rutas API, 76 archivos de prueba y ocho migraciones numeradas del `0001` al `0008`; la ejecución local registró 543 pruebas correctas. Son conteos observados en este árbol, no métricas de producción ni garantía de ejecución futura.
+La revisión descrita por el cuaderno usa Next.js 16.4.6, React 19.3.1, TypeScript 7.0.2, pnpm 12.16.1, PostgreSQL con `pg` y Drizzle, Better Auth, Zod, AI SDK 7, Tailwind 4 y pruebas `node:test`. El inventario derivado con `pnpm counts:derive` registra 50 páginas, 68 rutas API, 77 archivos de prueba y ocho migraciones numeradas del `0001` al `0008`; la ejecución local registró 551 pruebas correctas. Son conteos observados en este árbol, no métricas de producción ni garantía de ejecución futura.
 
 Las superficies abarcan inicio y guía, identidad y territorio, investigación, gobernanza, ecosistema técnico, formación y participación, portal y cuenta, e institucional. Las rutas protegidas requieren sesión y autorización; una URL accesible no concede permisos.
 

@@ -125,6 +125,7 @@ export const organizationNavigation: NavigationGroup[] = [
     links: [
       { href: "/desarrolladores", labelEs: "Desarrolladores", labelEn: "Developers" },
       { href: "/arquitectura", labelEs: "Arquitectura", labelEn: "Architecture" },
+      { href: "/arquitectura/cuantica", labelEs: "Preparación PQC", labelEn: "PQC readiness" },
       { href: "/ecosistema", labelEs: "Ecosistema", labelEn: "Ecosystem" },
       { href: "/proyectos", labelEs: "Proyectos", labelEn: "Projects" },
     ],

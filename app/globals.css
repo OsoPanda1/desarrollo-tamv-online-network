@@ -1270,6 +1270,11 @@ svg { flex-shrink: 0; }
 .tqaf-editor-grid { width: 100%; display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: 10px; }
 .tqaf-proposal-summary { margin-bottom: 15px; color: #67747d; font-size: 11px; line-height: 1.8; white-space: pre-wrap; }
 .architecture-page-section { background: #f3f1eb; }
+.architecture-quantum-cta-section { background: #f3f1eb; padding-top: 0; }
+.architecture-quantum-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding: 26px; border: 1px solid #d8d2c8; background: linear-gradient(120deg, #fffefa, #eef5f3); }
+.architecture-quantum-cta h2 { margin: 4px 0 8px; color: var(--navy); font: clamp(24px, 3vw, 34px)/1.08 var(--serif); }
+.architecture-quantum-cta p:not(.eyebrow) { max-width: 680px; margin: 0; color: #5f6d75; font-size: 11px; line-height: 1.75; }
+.architecture-quantum-cta .button { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
 .architecture-reference { display: flex; flex-direction: column; gap: 46px; }
 .architecture-status-card { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(220px, .8fr); gap: 25px; align-items: center; padding: 25px; border: 1px solid #d8d2c8; background: #fffefa; }
 .architecture-status-card h2 { margin: 0 0 10px; color: var(--navy); font: 32px/1.05 var(--serif); }

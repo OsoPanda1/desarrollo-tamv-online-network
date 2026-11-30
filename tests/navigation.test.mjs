@@ -34,6 +34,7 @@ test("central navigation separates audiences without changing server authorizati
   assert.equal(userNavigation.flatMap((group) => group.links).some((link) => link.href === "/portal"), true);
   assert.equal(organizationNavigation.flatMap((group) => group.links).some((link) => link.href === "/gobernanza"), true);
   assert.equal(organizationNavigation.flatMap((group) => group.links).some((link) => link.href === "/auditoria-creator"), true);
+  assert.equal(organizationNavigation.flatMap((group) => group.links).some((link) => link.href === "/arquitectura/cuantica"), true);
   assert.equal(navigationLabel(primaryNavigation[0], "en"), "Projects");
   assert.equal(navigationLabel(primaryNavigation[0], "es"), "Proyectos");
 });

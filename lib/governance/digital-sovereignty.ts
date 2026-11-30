@@ -369,6 +369,34 @@ export const IMPLEMENTATION_MAP: { area: BilingualText; status: BilingualText; r
   },
 ]
 
+export const SOVEREIGNTY_EVALUATION_QUESTIONS: { id: string; question: BilingualText; evidence: BilingualText }[] = [
+  {
+    id: "legitimate-authority",
+    question: { es: "¿Quién gobierna con legitimidad y cómo puede una persona o comunidad modificar una regla?", en: "Who governs legitimately, and how can a person or community change a rule?" },
+    evidence: { es: "Matriz de autoridad, registro de cambios, revocación y una vía de impugnación que no dependa del mismo operador.", en: "Authority matrix, change log, revocation, and a challenge route that does not depend on the same operator." },
+  },
+  {
+    id: "effective-participation",
+    question: { es: "¿Qué participación efectiva tienen las comunidades afectadas, más allá de ser mencionadas?", en: "What effective participation do affected communities have, beyond being mentioned?" },
+    evidence: { es: "Consulta previa cuando corresponda, representación verificable, respuestas motivadas y constancia del disenso.", en: "Prior consultation where applicable, verifiable representation, reasoned responses, and a record of dissent." },
+  },
+  {
+    id: "material-control",
+    question: { es: "¿Quién controla los datos, los modelos y la infraestructura que sostienen la promesa?", en: "Who controls the data, models, and infrastructure behind the promise?" },
+    evidence: { es: "Mapa de datos, inventario de proveedores, localización, contratos, portabilidad y plan de salida.", en: "Data map, provider inventory, location, contracts, portability, and exit plan." },
+  },
+  {
+    id: "audit-and-appeal",
+    question: { es: "¿Cómo se auditan las decisiones y cómo se tramitan las apelaciones y la reparación?", en: "How are decisions audited, and how are appeals and remediation handled?" },
+    evidence: { es: "Registro de decisiones, motivo, evidencia consultada, responsable, plazo, reensayo y resultado.", en: "Decision record, reason, evidence consulted, owner, deadline, retest, and outcome." },
+  },
+  {
+    id: "replaceable-dependencies",
+    question: { es: "¿Qué dependencias pueden reemplazarse o abandonarse sin perder la función esencial?", en: "Which dependencies can be replaced or abandoned without losing the essential function?" },
+    evidence: { es: "Prueba de salida, tiempo de recuperación, costo de migración y alternativas realmente operables.", en: "Exit test, recovery time, migration cost, and genuinely operable alternatives." },
+  },
+]
+
 export const FRAMEWORK_LIMITATIONS: BilingualText[] = [
   { es: "No declaramos que TAMV sea soberano, independiente, libre de dependencias o inmune a incidentes.", en: "We do not claim TAMV is sovereign, independent, dependency-free, or immune to incidents." },
   { es: "No certificamos que la IA de TAMV sea justa, segura, explicable o imparcial sin evaluaciones específicas y revisión competente.", en: "We do not certify TAMV AI as fair, safe, explainable, or impartial without specific evaluations and competent review." },

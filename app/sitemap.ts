@@ -11,6 +11,7 @@ const publicPaths = [
   "/guia",
   "/proyectos",
   "/arquitectura",
+  "/arquitectura/cuantica",
   "/investigacion",
   "/investigacion/publicaciones",
   "/investigadores",

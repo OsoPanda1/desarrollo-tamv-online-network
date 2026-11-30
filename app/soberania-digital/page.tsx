@@ -19,6 +19,7 @@ import {
   IMPLEMENTATION_MAP,
   NORMATIVE_REFERENCES,
   SOVEREIGNTY_CYCLE,
+  SOVEREIGNTY_EVALUATION_QUESTIONS,
   SOVEREIGNTY_FRAMEWORK,
   SOVEREIGNTY_LAYERS,
   SOVEREIGNTY_METHODS,
@@ -217,6 +218,18 @@ export default async function DigitalSovereigntyPage({ searchParams }: { searchP
 
             <section id="limites" className="sovereignty-content-section">
               <div className="sovereignty-section-heading"><div><span className="eyebrow">12 / {english ? "LIMITATIONS" : "LÍMITES"}</span><h2>{english ? "Claims this framework does not make" : "Afirmaciones que este marco no hace"}</h2></div></div>
+              <div className="sovereignty-evaluation-questions">
+                <h3>{english ? "Five questions for any sovereignty claim" : "Cinco preguntas para cualquier declaración de soberanía"}</h3>
+                <p>{english ? "The literature does not ask only whether a system is local or self-hosted. It asks who governs, who participates, who controls the material layer, how decisions are appealed, and which dependencies can actually be left." : "La literatura no pregunta solo si un sistema es local o autoalojado. Pregunta quién gobierna, quién participa, quién controla la capa material, cómo se apelan las decisiones y qué dependencias pueden abandonarse de verdad."}</p>
+                <ol>
+                  {SOVEREIGNTY_EVALUATION_QUESTIONS.map((item) => (
+                    <li key={item.id}>
+                      <h4>{text(item.question)}</h4>
+                      <p><strong>{english ? "Evidence to demand:" : "Evidencia exigible:"}</strong> {text(item.evidence)}</p>
+                    </li>
+                  ))}
+                </ol>
+              </div>
               <ul className="sovereignty-limitations">{FRAMEWORK_LIMITATIONS.map((limitation) => <li key={text(limitation)}>{text(limitation)}</li>)}</ul>
               <div className="governance-notice"><ShieldCheck aria-hidden="true" /><p>{english ? "Transparent governance requires publishing both the rule and the gap. External scientific, legal, security, and operational validation remains pending." : "La gobernanza transparente exige publicar la regla y la brecha. La validación científica, jurídica, de seguridad y operacional externa sigue pendiente."}</p></div>
             </section>
