@@ -180,6 +180,32 @@
       "environment": null,
       "commit": null,
       "third_party_verification": null
+    },
+    {
+      "id": "CI-EXECUTION-EVIDENCE",
+      "name": "GitHub Actions runner startup and validation evidence",
+      "domain": "operations",
+      "severity": "high",
+      "status": "blocked",
+      "scope": "Ensure workflow jobs start on a runner and emit actionable test/build/security evidence tied to the candidate commit.",
+      "repository": "OsoPanda1/desarrollo-tamv-online-network",
+      "code_paths": [
+        ".github/workflows/ci.yml"
+      ],
+      "test_paths": [],
+      "evidence": [
+        "https://github.com/OsoPanda1/desarrollo-tamv-online-network/actions/runs/46499396522",
+        "https://github.com/OsoPanda1/desarrollo-tamv-online-network/actions/runs/46499396603",
+        "https://github.com/OsoPanda1/desarrollo-tamv-online-network/actions/runs/46499396571"
+      ],
+      "blockers": [
+        "The recorded GitHub Actions jobs fail before executing steps; jobs report zero steps and no runner assignment. This does not establish a code failure or code success.",
+        "The latest candidate lacks a completed full test/typecheck/build/dependency-audit result."
+      ],
+      "next_action": "Inspect repository Actions settings, runner availability, billing/usage and workflow policy; restore runner execution, rerun checks on the exact PR head, and preserve logs as evidence.",
+      "environment": null,
+      "commit": null,
+      "third_party_verification": null
     }
   ]
 }
