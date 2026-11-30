@@ -233,6 +233,34 @@
       "environment": null,
       "commit": "9fae73c352d8964a7249facc2be98770b7877421",
       "third_party_verification": null
+    },
+    {
+      "id": "ISABELLA-TAMV-REGISTRY-CONNECTOR",
+      "name": "Isabella server-side TAMV evolution registry connector",
+      "domain": "interoperability",
+      "severity": "high",
+      "status": "implemented_unverified",
+      "scope": "Consume the protected TAMV evolution registry over HTTPS from the Isabella server, validate schema and bounds, and expose a read-only admin-gated endpoint.",
+      "repository": "OsoPanda1/ISABELLA-VERSION-TERMINUS-V6",
+      "code_paths": [
+        "src/integrations/tamv-evolution-registry.ts",
+        "src/routes/tamv-evolution-registry.ts",
+        "src/server.ts"
+      ],
+      "test_paths": [
+        "test/routes/tamv-evolution-registry.test.ts"
+      ],
+      "evidence": [
+        "https://github.com/OsoPanda1/ISABELLA-VERSION-TERMINUS-V6/pull/62"
+      ],
+      "blockers": [
+        "PR #62 is open as a draft and has not been merged or deployed.",
+        "TAMV_EVOLUTION_REGISTRY_URL and TAMV_EVOLUTION_API_TOKEN must be configured in the Isabella deployment secret manager; no runtime connection has been exercised."
+      ],
+      "next_action": "Run the Isabella test/typecheck/lint/build gates; configure URL and shared high-entropy token in staging; verify authenticated fetch, error mapping and schema rejection; then perform an end-to-end smoke test between the two deployed candidates.",
+      "environment": null,
+      "commit": "6ca55fbaa93d08f1a595120a045b55117e177964",
+      "third_party_verification": null
     }
   ]
 }
