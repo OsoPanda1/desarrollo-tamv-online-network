@@ -26,7 +26,9 @@ export const runtime = "nodejs"
 
 export async function POST(request: Request) {
   const secret = process.env.GITHUB_WEBHOOK_SECRET
-  if (!secret) return apiError("El webhook no está configurado.", 503)
+  if (typeof secret !== "string" || secret.length < 32) {
+    return apiError("El webhook no está configurado correctamente.", 503)
+  }
   let rawBody: Uint8Array
   try {
     rawBody = await readRawBody(request, 1_048_576)
