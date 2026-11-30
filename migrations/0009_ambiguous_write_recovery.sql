@@ -8,9 +8,9 @@ CREATE TABLE IF NOT EXISTS public.governance_operations (
   tenant_id text NOT NULL CHECK (tenant_id ~ '^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$'),
   operation_name text NOT NULL CHECK (operation_name ~ '^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$'),
   idempotency_key text NOT NULL CHECK (char_length(idempotency_key) BETWEEN 8 AND 200),
-  request_digest char(64) NOT NULL CHECK (request_digest ~ '^[a-f0-9]{64}$'),
+  request_digest text NOT NULL CHECK (request_digest ~ '^[a-f0-9]{64}$'),
   state text NOT NULL DEFAULT 'PENDING' CHECK (state IN ('PENDING','IN_PROGRESS','RECONCILING','COMMITTED','REJECTED','MANUAL_REVIEW')),
-  result_digest char(64) CHECK (result_digest IS NULL OR result_digest ~ '^[a-f0-9]{64}$'),
+  result_digest text CHECK (result_digest IS NULL OR result_digest ~ '^[a-f0-9]{64}$'),
   requested_by text NOT NULL CHECK (char_length(requested_by) BETWEEN 1 AND 200),
   version integer NOT NULL DEFAULT 1 CHECK (version >= 1),
   recovery_reason text CHECK (recovery_reason IS NULL OR char_length(recovery_reason) <= 500),
@@ -29,10 +29,10 @@ CREATE TABLE IF NOT EXISTS public.governance_operation_events (
   event_type text NOT NULL CHECK (event_type IN ('CREATED','STARTED','COMMITTED','REJECTED','RECONCILIATION_REQUIRED','MANUAL_REVIEW')),
   from_state text CHECK (from_state IS NULL OR from_state IN ('PENDING','IN_PROGRESS','RECONCILING','COMMITTED','REJECTED','MANUAL_REVIEW')),
   to_state text NOT NULL CHECK (to_state IN ('PENDING','IN_PROGRESS','RECONCILING','COMMITTED','REJECTED','MANUAL_REVIEW')),
-  request_digest char(64) NOT NULL CHECK (request_digest ~ '^[a-f0-9]{64}$'),
-  result_digest char(64) CHECK (result_digest IS NULL OR result_digest ~ '^[a-f0-9]{64}$'),
-  previous_event_hash char(64) CHECK (previous_event_hash IS NULL OR previous_event_hash ~ '^[a-f0-9]{64}$'),
-  event_hash char(64) NOT NULL CHECK (event_hash ~ '^[a-f0-9]{64}$'),
+  request_digest text NOT NULL CHECK (request_digest ~ '^[a-f0-9]{64}$'),
+  result_digest text CHECK (result_digest IS NULL OR result_digest ~ '^[a-f0-9]{64}$'),
+  previous_event_hash text CHECK (previous_event_hash IS NULL OR previous_event_hash ~ '^[a-f0-9]{64}$'),
+  event_hash text NOT NULL CHECK (event_hash ~ '^[a-f0-9]{64}$'),
   observed_at timestamptz NOT NULL,
   actor_ref text NOT NULL CHECK (char_length(actor_ref) BETWEEN 1 AND 200),
   trace_id text NOT NULL CHECK (trace_id ~ '^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$'),
@@ -85,6 +85,17 @@ $$;
 DROP TRIGGER IF EXISTS governance_operation_events_no_update ON public.governance_operation_events;
 CREATE TRIGGER governance_operation_events_no_update BEFORE UPDATE OR DELETE ON public.governance_operation_events
 FOR EACH ROW EXECUTE FUNCTION public.tamv_reject_governance_event_mutation();
+
+CREATE OR REPLACE FUNCTION public.tamv_reject_governance_ledger_truncate()
+RETURNS trigger LANGUAGE plpgsql AS $
+BEGIN RAISE EXCEPTION 'governance ledger tables cannot be truncated'; END;
+$;
+DROP TRIGGER IF EXISTS governance_operations_no_truncate ON public.governance_operations;
+CREATE TRIGGER governance_operations_no_truncate BEFORE TRUNCATE ON public.governance_operations
+FOR EACH STATEMENT EXECUTE FUNCTION public.tamv_reject_governance_ledger_truncate();
+DROP TRIGGER IF EXISTS governance_operation_events_no_truncate ON public.governance_operation_events;
+CREATE TRIGGER governance_operation_events_no_truncate BEFORE TRUNCATE ON public.governance_operation_events
+FOR EACH STATEMENT EXECUTE FUNCTION public.tamv_reject_governance_ledger_truncate();
 
 CREATE OR REPLACE FUNCTION public.tamv_assert_governance_operation_event()
 RETURNS trigger LANGUAGE plpgsql AS $$
