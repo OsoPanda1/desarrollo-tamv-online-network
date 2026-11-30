@@ -162,3 +162,35 @@ test("public CDV panel is a local evaluator and never claims production authoriz
   assert.match(panel, /No verifica firmas, identidades, pruebas ZK ni cumplimiento legal/);
   assert.match(panel, /No es autorización de producción, un quórum criptográfico, una prueba ZK, cumplimiento legal ni una certificación/);
 });
+
+test("an applicable DENY defeats a higher-severity ALLOW from another jurisdiction", () => {
+  const denial = {
+    ruleId: "R-DENY-EU-LOW",
+    jurisdiction: "EU",
+    validFrom: "2026-01-01",
+    validUntil: "2027-12-31",
+    condition: "high_impact_action",
+    action: "DENY",
+    severity: "low",
+    source: "Synthetic denial",
+  };
+  const allowance = {
+    ruleId: "R-ALLOW-US-CRITICAL",
+    jurisdiction: "US",
+    validFrom: "2026-01-01",
+    validUntil: "2027-12-31",
+    condition: "high_impact_action",
+    action: "ALLOW",
+    severity: "critical",
+    source: "Synthetic allowance",
+  };
+
+  const decision = evaluateConstitution(
+    [allowance, denial],
+    { ...complete, jurisdiction: "EU" },
+    AT,
+  );
+  assert.equal(decision.allowed, false);
+  assert.equal(decision.reason, "rule_denied");
+  assert.equal(decision.matchedRuleId, "R-DENY-EU-LOW");
+});

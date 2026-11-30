@@ -13,6 +13,15 @@ POSTURE_ORDER: dict[GovernancePosture, int] = {
     GovernancePosture.ENTERPRISE: 3,
 }
 
+# Lower values degrade authority more strongly. Declaration order and broad
+# prefixes must never shadow a more restrictive matching rule.
+VERDICT_PRECEDENCE: dict[Verdict, int] = {
+    Verdict.DENY: 0,
+    Verdict.HOLD: 1,
+    Verdict.REQUIRE_APPROVAL: 2,
+    Verdict.ALLOW: 3,
+}
+
 
 @dataclass
 class GovernanceDecision:
@@ -63,10 +72,7 @@ class UnifiedGovernanceEngine:
         ctx = context or {}
         active_rank = POSTURE_ORDER[self.card.posture]
 
-        verdict: Verdict | None = None
-        matched_rule_id: str | None = None
-        reason = ""
-
+        matching: list[tuple[int, int, str, Any]] = []
         for rule in self.card.rules:
             if not action.startswith(rule.action_prefix):
                 continue
@@ -78,21 +84,34 @@ class UnifiedGovernanceEngine:
                 condition_met = ctx.get(rule.condition_key) == rule.expected_value
 
             if condition_met:
-                verdict = rule.verdict
-                matched_rule_id = rule.rule_id
-                reason = (
-                    f"Rule '{rule.rule_id}' ({rule.description}) applied in "
-                    f"posture '{self.card.posture.value}'."
+                matching.append(
+                    (
+                        VERDICT_PRECEDENCE[rule.verdict],
+                        -len(rule.action_prefix),
+                        rule.rule_id,
+                        rule,
+                    )
                 )
-                break
 
-        if verdict is None:
-            if self.card.posture == GovernancePosture.ENTERPRISE:
-                verdict = Verdict.DENY
-                reason = "Default deny in 'enterprise' posture with no explicit allow rule."
-            else:
-                verdict = Verdict.ALLOW
-                reason = f"Allowed by default in posture '{self.card.posture.value}'."
+        verdict: Verdict | None = None
+        matched_rule_id: str | None = None
+        reason = ""
+
+        if matching:
+            matching.sort(key=lambda item: (item[0], item[1], item[2]))
+            rule = matching[0][3]
+            verdict = rule.verdict
+            matched_rule_id = rule.rule_id
+            reason = (
+                f"Rule '{rule.rule_id}' ({rule.description}) applied in "
+                f"posture '{self.card.posture.value}'."
+            )
+        else:
+            verdict = Verdict.DENY
+            reason = (
+                f"Default deny in '{self.card.posture.value}' posture "
+                "with no explicit allow rule."
+            )
 
         receipt = self.receipt_chain.issue(
             receipt_id=f"{receipt_id}-{len(self.receipt_chain.receipts) + 1}",

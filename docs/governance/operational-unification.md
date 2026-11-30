@@ -81,12 +81,12 @@ Ejecutada sobre este árbol el 30 de noviembre de 2026:
 | Comando | Resultado |
 |---|---|
 | `pnpm exec tsc --noEmit --incremental false` | Correcto, sin errores de tipos. |
-| `pnpm test` | **505/505** pruebas, 0 fallos, incluidas las 12 nuevas del runtime de agentes. |
+| `pnpm test` | **543/543** pruebas, 0 fallos, incluidas las regresiones de gobernanza, verificación local de TAMV Pass, PKCE, catálogo HCU, procedencia, paquete TPVA, preflight `0008` y contrato OpenAPI. |
 | `pnpm build` | Correcto; huella de evidencia de build recalculada por el script del repositorio. |
-| `python -B -m pytest -p no:cacheprovider -q` en `govcard_unified/` | **6 passed**. |
+| `python -B -m pytest -p no:cacheprovider -q` en `govcard_unified/` | **12 passed**. |
 | `python -B demo_end_to_end.py` en `govcard_unified/` | Salida esperada: `DENY`, `REQUIRE_APPROVAL`, ledger íntegro, `Claim permitido: False`, 2 alertas de decay y 1 hallazgo SARIF. |
 
-Una ejecución intermedia de `pnpm test` registró 399/400 por el plazo de 180 s de `tests/tamv-pass-verifier.test.mjs`; el mismo archivo pasó aislado y la ejecución completa posterior quedó en 400/400. Durante esta revisión, otra ejecución registró 503/505: una prueba exigía la frase «apoyo institucional» en el README y otra conservaba una expectativa antigua del título bilingüe de `/origenes` frente al metadata SEO ya presente en `origin/main`. Ambos contratos se alinearon y la ejecución final quedó en 505/505. Se reportan como datos observados, no como evidencia de estabilidad en CI.
+Una ejecución intermedia de `pnpm test` registró 399/400 por el plazo de 180 s de `tests/tamv-pass-verifier.test.mjs`; el mismo archivo pasó aislado y la ejecución completa posterior quedó en 400/400. Durante esta revisión, otra ejecución registró 503/505: una prueba exigía la frase «apoyo institucional» en el README y otra conservaba una expectativa antigua del título bilingüe de `/origenes` frente al metadata SEO ya presente en `origin/main`. Ambos contratos se alinearon y la ejecución intermedia posterior quedó en 505/505. Tras cablear las superficies documentadas pendientes, la ejecución final de esta revisión quedó en 543/543. Se reportan como datos observados, no como evidencia de estabilidad en CI.
 
 Estos resultados son locales sobre un commit concreto. No sustituyen CI, staging, producción, despliegue ni verificación externa.
 

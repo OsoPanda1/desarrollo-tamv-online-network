@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { generateKeyPairSync } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { createServer } from "node:http";
+import { resolve } from "node:path";
 import test from "node:test";
 import { exportJWK, importPKCS8, SignJWT } from "jose";
 import { verifyTamvPassAccessToken } from "../lib/tamv-pass/verifier.ts";
@@ -96,4 +98,72 @@ test("resource-server verifier rejects a known but expired signature", async () 
   await assert.rejects(
     () => verifyTamvPassAccessToken(token, "https://api.example.test"),
   );
+});
+
+test("offline verifier consumes a public JWKS without contacting the issuer", async () => {
+  const token = await signedToken();
+  const identity = await verifyTamvPassAccessToken(token, "https://api.example.test", {
+    issuer,
+    localJwks: { keys: [jwk] },
+  });
+
+  assert.equal(identity.subject, "remote-user-42");
+  assert.deepEqual(identity.scopes, ["profile:read"]);
+  await assert.rejects(
+    () => verifyTamvPassAccessToken(token, "https://other.example.test", {
+      issuer,
+      localJwks: { keys: [jwk] },
+    }),
+  );
+});
+
+test("offline verifier rejects private key material and invalid JWKS shapes", async () => {
+  const token = await signedToken();
+  const privateJwk = pair.privateKey.export({ format: "jwk" });
+  privateJwk.kid = "remote-test-key";
+  privateJwk.alg = "RS256";
+
+  await assert.rejects(
+    () => verifyTamvPassAccessToken(token, "https://api.example.test", {
+      issuer,
+      localJwks: { keys: [privateJwk] },
+    }),
+    /public RSA verification keys only/,
+  );
+  await assert.rejects(
+    () => verifyTamvPassAccessToken(token, "https://api.example.test", {
+      issuer,
+      localJwks: { keys: [] },
+    }),
+    /non-empty keys array/,
+  );
+  const signingOps = { ...jwk, key_ops: "sign" };
+  await assert.rejects(
+    () => verifyTamvPassAccessToken(token, "https://api.example.test", {
+      issuer,
+      localJwks: { keys: [signingOps] },
+    }),
+    /may only permit verification/,
+  );
+  const partialPrivate = { ...jwk, dp: "c2lnbmluZw" };
+  await assert.rejects(
+    () => verifyTamvPassAccessToken(token, "https://api.example.test", {
+      issuer,
+      localJwks: { keys: [partialPrivate] },
+    }),
+    /public RSA verification keys only/,
+  );
+});
+
+test("consumer route is configured from the server and makes no outbound request", () => {
+  const route = readFileSync(
+    resolve(process.cwd(), "app/api/v1/tamv-pass/verify/route.ts"),
+    "utf8",
+  );
+  assert.match(route, /export async function POST/);
+  assert.match(route, /isTamvPassEnabled/);
+  assert.match(route, /TAMV_PASS_EXPECTED_AUDIENCE/);
+  assert.match(route, /TAMV_PASS_LOCAL_JWKS_JSON/);
+  assert.match(route, /localJwks/);
+  assert.doesNotMatch(route, /fetch\(|searchParams|json\(\)/);
 });

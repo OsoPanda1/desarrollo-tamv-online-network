@@ -13,7 +13,9 @@ import {
 } from "./decision-log.ts";
 import {
   issueDecisionReceipt,
+  parseDecisionReceipt,
   verifyDecisionReceiptChain,
+  verifyDecisionReceiptLedgerBinding,
   type DecisionReceipt,
 } from "./decision-receipt.ts";
 import {
@@ -47,6 +49,10 @@ function applyDecisionTransform(
   if (!base.allowed && next.allowed) {
     throw new Error("a runtime transform cannot grant an effect");
   }
+  const verdictAllowsEffect = next.verdict === "ALLOW";
+  if (next.allowed !== verdictAllowsEffect) {
+    throw new Error("a decision verdict and its effect flag must agree");
+  }
   return next;
 }
 
@@ -69,6 +75,7 @@ export interface PreEffectResult {
   approvalQueued: boolean;
   ledgerIntegrity: boolean;
   receiptChainIntegrity: boolean;
+  receiptLedgerIntegrity: boolean;
 }
 
 export interface UnifiedRuntimeState {
@@ -101,34 +108,38 @@ export function createUnifiedGovernance(card: UnifiedGovernanceCard) {
       );
       const decision = applyDecisionTransform(baseDecision, input.decisionTransform);
       const sequence = lgsEvents.length + 1;
-      const event = appendDecisionEvent(lgsEvents.at(-1) ?? null, {
-        eventId: `${input.eventId ?? "decision"}-${sequence}`,
-        decision,
-        actorRef: input.actor,
-        action: input.action,
-        subjectRef: input.subjectRef ?? input.action,
-        receiptHash: "pending",
-        policyVersion: card.version,
-      });
+      const eventId = `${input.eventId ?? "decision"}-${sequence}`;
+      const receiptId = `${input.receiptId ?? "rcpt"}-${sequence}`;
 
-      const receipt = issueDecisionReceipt(receipts.at(-1) ?? null, {
-        receiptId: `${input.receiptId ?? "rcpt"}-${sequence}`,
+      // The receipt hash excludes `lgsEventHash`, so it can be finalized before
+      // the LGS event exists. The event then embeds the receipt hash and the
+      // receipt is rebound to that exact stored event hash.
+      const receiptDraft = issueDecisionReceipt(receipts.at(-1) ?? null, {
+        receiptId,
         issuedAt: input.evaluatedAt,
         actor: input.actor,
         action: input.action,
         decision,
-        lgsEventHash: event.eventHash,
+        lgsEventHash: "0".repeat(64),
       });
 
       const recordedEvent = appendDecisionEvent(lgsEvents.at(-1) ?? null, {
-        eventId: `${input.eventId ?? "decision"}-${sequence}`,
+        eventId,
         decision,
         actorRef: input.actor,
         action: input.action,
         subjectRef: input.subjectRef ?? input.action,
-        receiptHash: receipt.receiptHash,
+        receiptHash: receiptDraft.receiptHash,
         policyVersion: card.version,
       });
+
+      const receipt = parseDecisionReceipt({
+        ...receiptDraft,
+        lgsEventHash: recordedEvent.eventHash,
+      });
+      if (receipt.receiptHash !== receiptDraft.receiptHash) {
+        throw new Error("rebinding a receipt changed its hash");
+      }
 
       lgsEvents = [...lgsEvents, recordedEvent];
       receipts = [...receipts, receipt];
@@ -155,6 +166,7 @@ export function createUnifiedGovernance(card: UnifiedGovernanceCard) {
         approvalQueued,
         ledgerIntegrity: verifyDecisionChain(lgsEvents).valid,
         receiptChainIntegrity: verifyDecisionReceiptChain(receipts).valid,
+        receiptLedgerIntegrity: verifyDecisionReceiptLedgerBinding(receipts, lgsEvents).valid,
       };
     },
   };

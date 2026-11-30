@@ -1,5 +1,7 @@
+import { cookies } from "next/headers"
 import { requireCollaboratorRequest } from "@/lib/collaboration/access"
 import { consumeGithubLinkState, exchangeGithubCode, githubOAuthRedirectUri, linkGithubIdentity } from "@/lib/collaboration/github-oauth"
+import { PKCE_COOKIE } from "@/lib/collaboration/pkce"
 import { apiError } from "@/lib/http"
 
 export const dynamic = "force-dynamic"
@@ -18,6 +20,10 @@ function redirect(request: Request, outcome: string) {
 }
 
 export async function GET(request: Request) {
+  const cookieStore = await cookies()
+  const codeVerifier = cookieStore.get(PKCE_COOKIE)?.value ?? ""
+  cookieStore.delete(PKCE_COOKIE)
+
   const url = new URL(request.url)
   const state = url.searchParams.get("state") ?? ""
   const code = url.searchParams.get("code") ?? ""
@@ -30,7 +36,7 @@ export async function GET(request: Request) {
   if (principal.collaborator.status !== "active") return apiError("La identidad no está activa.", 403)
   let stateRecord: Awaited<ReturnType<typeof consumeGithubLinkState>>
   try {
-    stateRecord = await consumeGithubLinkState(state)
+    stateRecord = await consumeGithubLinkState(state, codeVerifier)
   } catch {
     return apiError("No se pudo validar el estado de OAuth.", 503)
   }
@@ -38,7 +44,7 @@ export async function GET(request: Request) {
   if (principal.collaborator.githubVerificationStatus === "verified") return apiError("La identidad de GitHub ya está verificada.", 409)
 
   try {
-    const identity = await exchangeGithubCode(code)
+    const identity = await exchangeGithubCode(code, codeVerifier)
     await linkGithubIdentity(principal.user.id, identity)
     return redirect(request, "linked")
   } catch (error) {

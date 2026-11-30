@@ -42,7 +42,7 @@ Los triggers append-only se limitan a `collaborator_cla_acceptances` y `collabor
 
 Para aplicarla, generar primero `pnpm db:migrate:plan` y después ejecutar `pnpm db:migrate:apply --plan-digest DIGEST_DEL_PLAN` en un entorno autorizado. El plan debe mostrar `0008` como pendiente antes y aplicada después.
 
-**Límite del preflight:** la lista actual de `scripts/db-preflight.mjs` no incluye las tablas nuevas de colaboración. `pnpm db:preflight` no demuestra por sí solo que `0008` esté aplicada correctamente. Deben comprobarse también el tracker, el plan posterior y la respuesta de `GET /api/v1/collaboration/projects`.
+**Preflight:** `pnpm db:preflight` sigue siendo el perfil previo a la migración y no exige las tablas de `0008`. Después de aplicarla, ejecutar `pnpm db:preflight:0008` (equivalente a `pnpm db:preflight -- --strict --expect-0008`) comprueba, en modo de sólo lectura, la presencia de las once tablas y sus columnas críticas. No lee filas de siembra, nombres de proyectos ni contenido de CLA; no prueba constraints, triggers, datos ni despliegue. Deben comprobarse también el tracker, el plan posterior y la respuesta de `GET /api/v1/collaboration/projects`.
 
 Las APIs de migración y promoción sólo registran evidencia. No ejecutan SQL ni despliegan infraestructura.
 

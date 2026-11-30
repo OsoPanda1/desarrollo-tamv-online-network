@@ -44,7 +44,35 @@ function card(overrides = {}) {
       evaluationSuites: [],
       buildProvenance: "illustrative-label-only",
     },
-    rules: [],
+    rules: [
+      {
+        ruleId: "R-TEST-ALLOW-RESEARCH",
+        description: "Permite investigaciones sintéticas",
+        actionPrefix: "research.",
+        minPosture: "production",
+        verdict: "ALLOW",
+        conditionKey: null,
+        expectedValue: null,
+      },
+      {
+        ruleId: "R-TEST-ALLOW-BILLING",
+        description: "Permite evaluar flujos de cobro sintéticos",
+        actionPrefix: "billing.",
+        minPosture: "production",
+        verdict: "ALLOW",
+        conditionKey: null,
+        expectedValue: null,
+      },
+      {
+        ruleId: "R-TEST-ALLOW-UNCLASSIFIED",
+        description: "Permite que el gate clasifique intenciones no reconocidas",
+        actionPrefix: "unclassified.",
+        minPosture: "production",
+        verdict: "ALLOW",
+        conditionKey: null,
+        expectedValue: null,
+      },
+    ],
     frameworks: ["NIST AI RMF"],
     metadata: { source: "synthetic" },
     updatedAt: AT,
@@ -237,8 +265,37 @@ test("credential-requiring tools fail closed and injected material is never seri
   assert.equal(allowed.decision.verdict, "ALLOW");
   assert.equal(allowed.executed, true);
   assert.equal(JSON.stringify(allowed).includes(secret), false);
-  assert.match(allowed.effectSummary, /\[REDACTED:credential-material\]/);
+  assert.equal(allowed.effectSummary, "[REDACTED:effect-output]");
+  assert.ok(allowed.redactions.includes("credential-material"));
   assert.ok(allowed.redactions.includes("email"));
+});
+
+test("escaped credential material is never serialized in effect summaries", async () => {
+  const material = "opaque\"secret-9988776655";
+  const governed = runtime({
+    contractOverrides: {
+      allowedTools: ["tool.web.read", "tool.mail.send"],
+      credentialTools: ["tool.mail.send"],
+      credentialRefs: ["mail-ref"],
+    },
+    credentialProvider: {
+      provide: (reference) => reference === "mail-ref" ? { reference, material } : null,
+    },
+  });
+  const result = await governed.invoke({
+    requestId: "cred-escaped-1",
+    intentText: "Investiga la fuente",
+    tool: "tool.mail.send",
+    credentialRefs: ["mail-ref"],
+    evaluatedAt: AT,
+    effect: ({ credentialHandles }) => ({ nested: [credentialHandles[0].material] }),
+  });
+
+  assert.equal(result.decision.verdict, "ALLOW");
+  assert.equal(JSON.stringify(result).includes(material), false);
+  assert.equal(JSON.stringify(result).includes("opaque\\\"secret-9988776655"), false);
+  assert.equal(result.effectSummary, "[REDACTED:effect-output]");
+  assert.ok(result.redactions.includes("credential-material"));
 });
 
 test("budget exhaustion denies the next reservation", async () => {
@@ -354,4 +411,70 @@ test("agent runtime modules add no network, shell or environment reads", () => {
     assert.doesNotMatch(source, /from\s+["'](?:node:)?(?:http|https|net|dns|child_process)["']/);
     assert.doesNotMatch(source, /process\.env/);
   }
+});
+
+test("a caller cannot replace a routed intent with a different action", async () => {
+  const governed = runtime();
+  await assert.rejects(
+    governed.invoke({
+      requestId: "intent-override-1",
+      intentText: "Investiga la fuente",
+      action: "admin.role.assign",
+      tool: "tool.web.read",
+      evaluatedAt: AT,
+    }),
+    /cannot override the routed intent/,
+  );
+});
+
+test("a constructor cannot resume a required kill switch", async () => {
+  const governed = runtime({
+    contractOverrides: { requireKillSwitch: true },
+    initialKillSwitch: { halted: false, changedAt: AT },
+  });
+  let called = false;
+  const result = await governed.invoke({
+    requestId: "kill-init-1",
+    intentText: "Investiga la fuente",
+    tool: "tool.web.read",
+    evaluatedAt: AT,
+    effect: () => {
+      called = true;
+      return "should-not-run";
+    },
+  });
+  assert.equal(result.killSwitch.halted, true);
+  assert.equal(result.decision.verdict, "DENY");
+  assert.equal(result.decision.matchedRuleId, "CAP-KILL-SWITCH");
+  assert.equal(called, false);
+});
+
+test("request IDs are single-use and evaluation time cannot move backwards", async () => {
+  const governed = runtime();
+  const request = {
+    requestId: "replay-1",
+    intentText: "Investiga la fuente",
+    tool: "tool.web.read",
+    evaluatedAt: AT2,
+  };
+  assert.equal((await governed.invoke(request)).decision.verdict, "ALLOW");
+  await assert.rejects(governed.invoke(request), /already used/);
+  await assert.rejects(
+    governed.invoke({ ...request, requestId: "replay-2", evaluatedAt: AT }),
+    /cannot move backwards/,
+  );
+});
+
+test("receipts, ledger and Merkle checkpoint remain cross-bound in every result", async () => {
+  const governed = runtime();
+  const result = await governed.invoke({
+    requestId: "binding-1",
+    intentText: "Investiga la fuente",
+    tool: "tool.web.read",
+    evaluatedAt: AT,
+  });
+  assert.equal(result.receiptLedgerIntegrity, true);
+  assert.equal(result.lgsEvent.eventHash, result.receipt.lgsEventHash);
+  assert.equal(result.lgsEvent.metadata.receiptHash, result.receipt.receiptHash);
+  assert.equal(result.merkle.verified, true);
 });

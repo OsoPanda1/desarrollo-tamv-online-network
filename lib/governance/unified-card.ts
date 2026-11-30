@@ -103,6 +103,14 @@ export const POSTURE_ORDER: Record<UnifiedPosture, number> = {
   enterprise: 3,
 };
 
+/** Lower number means stronger authority degradation. ALLOW is the weakest claim. */
+export const VERDICT_PRECEDENCE: Record<UnifiedVerdict, number> = {
+  DENY: 0,
+  HOLD: 1,
+  REQUIRE_APPROVAL: 2,
+  ALLOW: 3,
+};
+
 export const unifiedGovernanceCardSchema = cardSchema;
 
 /** Fail-closed parser: unknown or cross-protocol fields are rejected. */
@@ -112,23 +120,39 @@ export function parseUnifiedGovernanceCard(input: unknown): UnifiedGovernanceCar
   return parsed.data;
 }
 
-/** Only matching, posture-eligible rules may influence a decision. */
+/**
+ * Every matching, posture-eligible rule is considered. Stronger verdicts win
+ * regardless of declaration order; longer prefixes and lexicographic IDs only
+ * break ties inside the same verdict.
+ */
+export function findCardRules(
+  card: UnifiedGovernanceCard,
+  action: string,
+  context: Record<string, unknown>,
+): UnifiedCardRule[] {
+  const activeRank = POSTURE_ORDER[card.posture];
+  return card.rules
+    .filter((rule) => {
+      if (!action.startsWith(rule.actionPrefix)) return false;
+      if (activeRank < POSTURE_ORDER[rule.minPosture]) return false;
+      if (rule.conditionKey !== null && context[rule.conditionKey] !== rule.expectedValue) {
+        return false;
+      }
+      return true;
+    })
+    .sort(
+      (left, right) =>
+        VERDICT_PRECEDENCE[left.verdict] - VERDICT_PRECEDENCE[right.verdict] ||
+        right.actionPrefix.length - left.actionPrefix.length ||
+        left.ruleId.localeCompare(right.ruleId),
+    );
+}
+
+/** Backward-compatible accessor for the strongest matching rule. */
 export function findCardRule(
   card: UnifiedGovernanceCard,
   action: string,
   context: Record<string, unknown>,
 ): UnifiedCardRule | null {
-  const activeRank = POSTURE_ORDER[card.posture];
-  for (const rule of card.rules) {
-    if (!action.startsWith(rule.actionPrefix)) continue;
-    if (activeRank < POSTURE_ORDER[rule.minPosture]) continue;
-    if (
-      rule.conditionKey !== null &&
-      context[rule.conditionKey] !== rule.expectedValue
-    ) {
-      continue;
-    }
-    return rule;
-  }
-  return null;
+  return findCardRules(card, action, context)[0] ?? null;
 }

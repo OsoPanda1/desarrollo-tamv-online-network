@@ -31,7 +31,7 @@ Ejecutado con Python 3.12.10 sobre este árbol:
 
 | Comando | Resultado |
 |---|---|
-| `python -m pytest -v` | **6 passed** |
+| `python -m pytest -v` | **12 passed** |
 | `python demo_end_to_end.py` | salida correcta; ledger íntegro y cadena de recibos válida |
 
 La demo imprime, entre otros: `Decisión 1: DENY`, `Decisión 2: REQUIRE_APPROVAL`, `Ledger íntegro: True`, `Claim permitido: False` con evidencia pendiente. Eso es intencional: demuestra fail-closed y bloqueo de afirmaciones prematuras.

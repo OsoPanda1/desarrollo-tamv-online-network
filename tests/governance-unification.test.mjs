@@ -12,6 +12,7 @@ import {
   parseDecisionReceipt,
   verifyDecisionReceipt,
   verifyDecisionReceiptChain,
+  verifyDecisionReceiptLedgerBinding,
 } from "../lib/governance/decision-receipt.ts";
 import { evaluateUnifiedPolicy } from "../lib/governance/unified-policy.ts";
 import { createUnifiedGovernance } from "../lib/governance/unified.ts";
@@ -200,7 +201,7 @@ test("claim guard blocks premature assertions but allows negated limits", () => 
   const pending = ["human_oversight_signoff"];
   const blocked = guardPublicClaim("El sistema está verificado y certificado.", pending);
   assert.equal(blocked.allowed, false);
-  assert.ok(blocked.violations.length >= 2);
+  assert.ok(blocked.violations.length >= 1);
 
   const negated = guardPublicClaim(
     "Sin verificación externa emitida por tercero.",
@@ -254,4 +255,106 @@ test("operational documentation states the non-certification boundaries", () => 
   ]) {
     assert.ok(doc.includes(phrase), `missing boundary: ${phrase}`);
   }
+});
+
+test("a specific card DENY is not shadowed by a broad ALLOW", () => {
+  const broadAllow = {
+    ruleId: "R-ALLOW-BROAD",
+    description: "Regla amplia",
+    actionPrefix: "data.",
+    minPosture: "production",
+    verdict: "ALLOW",
+    conditionKey: null,
+    expectedValue: null,
+  };
+  const specificDeny = {
+    ruleId: "R-DENY-ADMIN",
+    description: "Regla específica",
+    actionPrefix: "data.admin",
+    minPosture: "production",
+    verdict: "DENY",
+    conditionKey: null,
+    expectedValue: null,
+  };
+  const decision = evaluateUnifiedPolicy(
+    card({ rules: [broadAllow, specificDeny] }),
+    "data.admin.delete",
+    context(),
+    AT,
+  );
+  assert.equal(decision.verdict, "DENY");
+  assert.equal(decision.allowed, false);
+  assert.equal(decision.matchedRuleId, "R-DENY-ADMIN");
+});
+
+test("every posture defaults to deny without an explicit allow rule", () => {
+  for (const posture of ["prototype", "production", "enterprise"]) {
+    const decision = evaluateUnifiedPolicy(card({ posture }), "data.export.csv", context(), AT);
+    assert.equal(decision.verdict, "DENY");
+    assert.equal(decision.allowed, false);
+    assert.match(decision.reason, /Default deny/);
+  }
+});
+
+test("runtime transforms cannot leave REQUIRE_APPROVAL with an effect flag", () => {
+  const allowRule = {
+    ruleId: "R-ALLOW-EXPORT",
+    description: "Permitir exportación",
+    actionPrefix: "data.export",
+    minPosture: "production",
+    verdict: "ALLOW",
+    conditionKey: null,
+    expectedValue: null,
+  };
+  const runtime = createUnifiedGovernance(card({ rules: [allowRule] }));
+  assert.throws(
+    () => runtime.evaluateBeforeEffect({
+      actor: "agent-1",
+      action: "data.export.csv",
+      context: context(),
+      evaluatedAt: AT,
+      decisionTransform: (decision) => ({ ...decision, verdict: "REQUIRE_APPROVAL" }),
+    }),
+    /verdict and its effect flag must agree/,
+  );
+});
+
+test("decision receipts resolve to the stored LGS event they reference", () => {
+  const allowRule = {
+    ruleId: "R-ALLOW-EXPORT",
+    description: "Permitir exportación",
+    actionPrefix: "data.export",
+    minPosture: "production",
+    verdict: "ALLOW",
+    conditionKey: null,
+    expectedValue: null,
+  };
+  const runtime = createUnifiedGovernance(card({ rules: [allowRule] }));
+  const result = runtime.evaluateBeforeEffect({
+    actor: "agent-1",
+    action: "data.export.csv",
+    context: context(),
+    evaluatedAt: AT,
+  });
+  const state = runtime.getState();
+
+  assert.equal(result.receiptLedgerIntegrity, true);
+  assert.equal(
+    verifyDecisionReceiptLedgerBinding([result.receipt], state.lgsEvents).valid,
+    true,
+  );
+  assert.equal(
+    verifyDecisionReceiptLedgerBinding([result.receipt], []).valid,
+    false,
+  );
+});
+
+test("claim guard applies negation per clause instead of to the whole text", () => {
+  const pending = ["human_oversight_signoff"];
+  const blocked = guardPublicClaim("Not audited; fully verified and certified.", pending);
+  assert.equal(blocked.allowed, false);
+  assert.equal(blocked.violations.length, 1);
+
+  const negated = guardPublicClaim("Sin auditoría; sin verificación externa.", pending);
+  assert.equal(negated.allowed, true);
 });

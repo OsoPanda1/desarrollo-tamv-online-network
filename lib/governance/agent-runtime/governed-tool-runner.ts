@@ -46,7 +46,9 @@ import { createKillSwitch, type KillSwitchState } from "./kill-switch.ts";
 import { routeIntent, type IntentRoute } from "./intent-router.ts";
 import { redactSensitiveText, safeLabel } from "./redaction.ts";
 
-const REQUEST_ID = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,119}$/;
+const REQUEST_ID = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,99}$/;
+const TOOL_ID = /^[a-z][a-z0-9._:-]{0,79}$/;
+const UTC_MS = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/;
 type GateVerdict = Extract<UnifiedDecision["verdict"], "DENY" | "REQUIRE_APPROVAL" | "HOLD">;
 
 export interface MerkleCheckpoint {
@@ -95,6 +97,7 @@ export interface GovernedInvocationResult {
   lgsEvent: LgsAuditEvent;
   ledgerIntegrity: boolean;
   receiptChainIntegrity: boolean;
+  receiptLedgerIntegrity: boolean;
   merkle: MerkleCheckpoint;
   redactions: string[];
   budget: BudgetUsage;
@@ -170,18 +173,26 @@ function summarizeOutput(
     }
   }
 
+  let exposed = false;
   for (const handle of handles) {
-    if (handle.material.length > 0 && raw.includes(handle.material)) {
-      raw = raw.split(handle.material).join("[REDACTED:credential-material]");
-      if (!redactions.includes("credential-material")) redactions.push("credential-material");
+    if (handle.material.length === 0) continue;
+    const escaped = JSON.stringify(handle.material).slice(1, -1);
+    if (raw.includes(handle.material) || raw.includes(escaped)) {
+      exposed = true;
     }
+  }
+  if (exposed && !redactions.includes("credential-material")) {
+    redactions.push("credential-material");
   }
 
   const result = redactSensitiveText(raw);
   for (const label of result.redactions) {
     if (!redactions.includes(label)) redactions.push(label);
   }
-  return result.text.slice(0, 240);
+
+  // Never emit arbitrary effect output. The redaction labels above describe
+  // what was detected, but the summarized text is always an opaque placeholder.
+  return "[REDACTED:effect-output]";
 }
 
 /**
@@ -191,24 +202,44 @@ function summarizeOutput(
 export function createAgentGovernanceRuntime(options: AgentRuntimeOptions) {
   const governance = createUnifiedGovernance(options.card);
   const budget = createBudgetMeter(options.contract);
-  const killSwitch = createKillSwitch(
-    options.initialKillSwitch ?? {
-      halted: options.contract.requireKillSwitch,
-      reason: options.contract.requireKillSwitch
-        ? "default-deny: kill switch starts halted"
-        : null,
-      changedAt: options.card.updatedAt,
-    },
-  );
+  const requestedKillSwitch = options.initialKillSwitch;
+  const killSwitch = createKillSwitch({
+    halted: options.contract.requireKillSwitch
+      ? true
+      : (requestedKillSwitch?.halted ?? options.contract.requireKillSwitch),
+    reason: options.contract.requireKillSwitch
+      ? "default-deny: kill switch starts halted"
+      : (requestedKillSwitch?.reason ??
+        (requestedKillSwitch?.halted === false ? null : "default-deny: kill switch starts halted")),
+    changedAt: requestedKillSwitch?.changedAt ?? options.card.updatedAt,
+  });
   const broker = createCredentialBroker(options.credentialProvider);
+  const seenRequestIds = new Set<string>();
+  let lastEvaluatedAt: string | null = null;
 
   async function invoke(request: GovernedInvocation): Promise<GovernedInvocationResult> {
     if (typeof request.requestId !== "string" || !REQUEST_ID.test(request.requestId)) {
       throw new TypeError("requestId is invalid");
     }
-    if (typeof request.tool !== "string" || request.tool.length === 0) {
-      throw new TypeError("tool must be a non-empty string");
+    if (seenRequestIds.has(request.requestId)) {
+      throw new TypeError("requestId was already used in this runtime");
     }
+    if (typeof request.tool !== "string" || !TOOL_ID.test(request.tool)) {
+      throw new TypeError("tool is invalid");
+    }
+    if (typeof request.evaluatedAt !== "string" || !UTC_MS.test(request.evaluatedAt)) {
+      throw new TypeError("evaluatedAt must be UTC with milliseconds");
+    }
+    if (lastEvaluatedAt !== null && request.evaluatedAt < lastEvaluatedAt) {
+      throw new TypeError("evaluatedAt cannot move backwards in this runtime");
+    }
+    if (request.paths !== undefined && (!Array.isArray(request.paths) || request.paths.some((path) => typeof path !== "string"))) {
+      throw new TypeError("paths must be an array of strings");
+    }
+    if (request.credentialRefs !== undefined && (!Array.isArray(request.credentialRefs) || request.credentialRefs.some((ref) => typeof ref !== "string"))) {
+      throw new TypeError("credentialRefs must be an array of strings");
+    }
+    seenRequestIds.add(request.requestId);
 
     const intent = request.intentText !== undefined
       ? routeIntent(request.intentText)
@@ -218,7 +249,17 @@ export function createAgentGovernanceRuntime(options: AgentRuntimeOptions) {
           matchedRuleId: null,
           deterministic: true as const,
         };
-    const action = request.action ?? intent.action;
+    if (
+      request.intentText !== undefined &&
+      request.action !== undefined &&
+      request.action !== intent.action
+    ) {
+      throw new TypeError("an explicit action cannot override the routed intent");
+    }
+    const action = intent.action;
+    if (!/^[a-z][a-z0-9._:-]{0,119}$/.test(action)) {
+      throw new TypeError("action is invalid");
+    }
     const redactions: string[] = [];
     const subject = safeLabel(request.subjectRef ?? request.requestId, 120);
     redactions.push(...subject.redactions);
@@ -285,12 +326,16 @@ export function createAgentGovernanceRuntime(options: AgentRuntimeOptions) {
         if (!reservation.allowed) {
           return gateDecision(base, "DENY", "CAP-BUDGET", reservation.reason);
         }
-        if (requiresHumanApproval(options.contract, action)) {
+        if (
+          requiresHumanApproval(options.contract, action) ||
+          requiresHumanApproval(options.contract, intent.action)
+        ) {
           return gateDecision(base, "REQUIRE_APPROVAL", "CAP-HUMAN-APPROVAL", `Action '${action}' requires human approval.`);
         }
         return base;
       },
     });
+    lastEvaluatedAt = request.evaluatedAt;
 
     if (result.decision.allowed && request.effect) {
       try {
@@ -324,6 +369,7 @@ export function createAgentGovernanceRuntime(options: AgentRuntimeOptions) {
       lgsEvent: result.lgsEvent,
       ledgerIntegrity: result.ledgerIntegrity,
       receiptChainIntegrity: result.receiptChainIntegrity,
+      receiptLedgerIntegrity: result.receiptLedgerIntegrity,
       merkle: buildCheckpoint(state.lgsEvents),
       redactions: unique(redactions),
       budget: budget.usage(),

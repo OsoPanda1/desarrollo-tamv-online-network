@@ -29,7 +29,7 @@ const ASSERTIVE_CLAIMS = [
   /\b(?:pqc|post[\s-]cuántic[oa])\s+(?:operativ[oa]|efectiv[oa]|activo|activa)\b/i,
 ];
 
-const NEGATION = /\b(?:sin|no|not|without|pending|pendiente|ni)\b/i;
+const NEGATION = /\b(?:sin|no|not|without|pending|pendiente|ni|nunca|jam[aá]s)\b/i;
 
 export interface ClaimCheck {
   allowed: boolean;
@@ -50,9 +50,17 @@ export function guardPublicClaim(
   if (pendingEvidence.length === 0) return { allowed: true, violations: [] };
 
   const violations: string[] = [];
-  const negated = NEGATION.test(claimText);
-  for (const pattern of ASSERTIVE_CLAIMS) {
-    if (pattern.test(claimText) && !negated) {
+  const clauses = claimText
+    .split(/[.;!?\n]+/)
+    .map((clause) => clause.trim())
+    .filter((clause) => clause.length > 0);
+
+  for (const clause of clauses) {
+    // Negation is local to a clause: "Not audited; fully verified" must not
+    // suppress the second assertion.
+    if (NEGATION.test(clause)) continue;
+    const asserted = ASSERTIVE_CLAIMS.some((pattern) => pattern.test(clause));
+    if (asserted) {
       violations.push(
         `Afirmación bloqueada por evidencia pendiente: ${pendingEvidence.join(", ")}`,
       );

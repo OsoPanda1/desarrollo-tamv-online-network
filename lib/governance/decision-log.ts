@@ -28,7 +28,7 @@ export interface DecisionLogInput {
 export type DecisionChainResult = ReturnType<typeof verifyAuditChain>;
 
 export function lgsOutcomeFor(decision: UnifiedDecision): LgsAuditEventInput["outcome"] {
-  return decision.allowed ? "success" : "denied";
+  return decision.verdict === "ALLOW" && decision.allowed ? "success" : "denied";
 }
 
 export function appendDecisionEvent(

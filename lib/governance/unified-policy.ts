@@ -14,7 +14,7 @@ import {
   type RegulatoryGene,
 } from "./latamv-v2.ts";
 import {
-  findCardRule,
+  findCardRules,
   type UnifiedGovernanceCard,
   type UnifiedVerdict,
 } from "./unified-card.ts";
@@ -56,13 +56,15 @@ export function evaluateUnifiedPolicy(
   }
 
   const latamv = evaluateConstitution([...genes], context, evaluatedAt);
-  const cardRule = findCardRule(card, action, context);
+  const cardRules = findCardRules(card, action, context);
+  const cardRule = cardRules[0] ?? null;
 
   if (!latamv.allowed) {
+    const strongestDenial = cardRules.find((rule) => rule.verdict === "DENY");
     return {
       allowed: false,
       verdict: "DENY",
-      matchedRuleId: latamv.matchedRuleId ?? cardRule?.ruleId ?? null,
+      matchedRuleId: latamv.matchedRuleId ?? strongestDenial?.ruleId ?? cardRule?.ruleId ?? null,
       reason: `LATAMV 2.0 default-deny: ${latamv.reason}`,
       source: "latamv",
       requiredApprovals: latamv.requiredApprovals,
@@ -82,12 +84,12 @@ export function evaluateUnifiedPolicy(
     };
   }
 
-  if (card.posture === "enterprise" && !cardRule) {
+  if (!cardRule) {
     return {
       allowed: false,
       verdict: "DENY",
       matchedRuleId: null,
-      reason: "Default deny in 'enterprise' posture with no explicit allow rule.",
+      reason: `Default deny in '${card.posture}' posture with no explicit allow rule.`,
       source: "card",
       requiredApprovals: latamv.requiredApprovals,
       evaluatedAt,
@@ -97,11 +99,9 @@ export function evaluateUnifiedPolicy(
   return {
     allowed: true,
     verdict: "ALLOW",
-    matchedRuleId: cardRule?.ruleId ?? latamv.matchedRuleId,
-    reason: cardRule
-      ? `Rule '${cardRule.ruleId}' allowed the action; LATAMV 2.0 factors were satisfied.`
-      : `LATAMV 2.0 factors were satisfied in posture '${card.posture}'.`,
-    source: cardRule ? "composed" : "latamv",
+    matchedRuleId: cardRule.ruleId,
+    reason: `Rule '${cardRule.ruleId}' allowed the action; LATAMV 2.0 factors were satisfied.`,
+    source: "composed",
     requiredApprovals: latamv.requiredApprovals,
     evaluatedAt,
   };

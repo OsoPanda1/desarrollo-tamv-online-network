@@ -109,10 +109,10 @@ La verificación de flujo se limita a 5.000 eventos. Un resultado válido no sus
 
 ## Riesgos y pendientes antes de ampliar el piloto
 
-1. **Migración pendiente:** `0008` no está aplicada y el preflight actual no comprueba sus tablas.
+1. **Migración pendiente:** `0008` no está aplicada. El perfil previo `pnpm db:preflight` no la exige; tras aplicarla, `pnpm db:preflight:0008` comprueba la presencia de sus once tablas y columnas críticas en modo de sólo lectura.
 2. **Webhook no instalado:** falta instalación externa, secreto y allowlist verificada.
 3. **Portal pendiente de validación:** `/portal/colaboracion` existe en código, pero la verificación autenticada en navegador sigue pendiente por falta de PostgreSQL local y de una sesión autorizada.
-4. **PKCE no implementado:** el flujo OAuth actual usa `state`, pero no `code_challenge`. Evaluar su incorporación según el modelo de amenaza.
+4. **PKCE S256 implementado localmente:** el flujo OAuth usa `state` y `code_challenge` con método `S256`. El verificador se entrega al navegador sólo en una cookie HttpOnly, se enlaza al `state` en la columna existente `state_hash` y se envía a GitHub únicamente durante el intercambio. No sustituye la revisión del modelo de amenaza ni la instalación externa del webhook.
 5. **Catálogo amplio de proyectos:** cualquier identidad activa con CLA vigente puede enumerar los nueve proyectos; no se exponen secretos ni datos personales.
 6. **Paginación de contribuciones:** el listado filtra los 200 registros consultados por ruta; una paginación completa puede requerirse al crecer el piloto.
 7. **Alta de colaborador por sesión:** asegurar la fila de colaborador puede crear un registro y evento; verificar rate limits y protección contra abuso.

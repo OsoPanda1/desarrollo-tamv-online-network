@@ -1,5 +1,6 @@
 import { requireCollaboratorRequest } from "@/lib/collaboration/access"
 import { buildGithubAuthorizationUrl, createGithubLinkState, githubOAuthRedirectUri } from "@/lib/collaboration/github-oauth"
+import { PKCE_COOKIE } from "@/lib/collaboration/pkce"
 import { apiError, apiJson, isSameOriginRequest } from "@/lib/http"
 
 export const dynamic = "force-dynamic"
@@ -15,8 +16,21 @@ export async function POST(request: Request) {
   }
   try {
     const redirectUri = githubOAuthRedirectUri(request)
-    const { state, expiresAt } = await createGithubLinkState(principal.user.id)
-    return apiJson({ authorizationUrl: buildGithubAuthorizationUrl(state, redirectUri), expiresAtUtc: expiresAt.toISOString() })
+    const { state, codeChallenge, codeVerifier, expiresAt } = await createGithubLinkState(principal.user.id)
+    const response = apiJson({
+      authorizationUrl: buildGithubAuthorizationUrl(state, redirectUri, codeChallenge),
+      expiresAtUtc: expiresAt.toISOString(),
+    })
+    response.cookies.set({
+      name: PKCE_COOKIE,
+      value: codeVerifier,
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      path: "/",
+      maxAge: Math.floor((expiresAt.getTime() - Date.now()) / 1000),
+    })
+    return response
   } catch {
     return apiError("GitHub OAuth no está configurado correctamente.", 503)
   }

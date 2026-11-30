@@ -35,6 +35,14 @@ tags:
       TAMV Open Integrity Standard (ETIA/TOIS) v1: structural evaluation of
       classification, funding, publication and certification claims. Not a
       certification scheme, accreditation body or legal opinion.
+  - name: Governance
+    description: Local, offline governance status. No signature, external anchor, certification or production authorization is asserted.
+  - name: Observability
+    description: Bounded single-instance snapshots and readiness probes that never expose connection strings, secrets or private rows.
+  - name: Achievements
+    description: Public catalogue with earned state computed only for the signed-in owner.
+  - name: TAMV Pass
+    description: Public issuer metadata and offline consumer verification of locally signed tokens.
 paths:
   /api/v1/research/topics:
     get:
@@ -607,6 +615,166 @@ paths:
           description: Shared rate limit exceeded; retry after the indicated seconds.
         "503":
           description: The shared rate limiter is unavailable; the endpoint fails closed.
+  /api/v1/achievements:
+    get:
+      operationId: getPublicAchievementCatalog
+      tags: [Achievements]
+      summary: Public achievement catalogue
+      description: >-
+        The catalogue is public. Earned state is computed only for the signed-in
+        owner from aggregate counts of that owner's records; anonymous callers
+        receive the catalogue without personal progress.
+      responses:
+        "200":
+          description: Public achievement catalogue and optional owner progress.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+  /api/v1/observability:
+    get:
+      operationId: getPublicObservabilitySnapshot
+      tags: [Observability]
+      summary: Bounded single-instance observability snapshot
+      description: >-
+        Database readiness and four public counts share a 30-second snapshot.
+        Memory and uptime are request-specific. Counts may be null when a
+        bounded query fails. No host, connection string, driver text or secret
+        is returned. This is not fleet-wide monitoring or an SLA measurement.
+      responses:
+        "200":
+          description: Observability snapshot for this instance.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+  /api/v1/governance/provenance:
+    get:
+      operationId: getRuntimeProvenanceStatus
+      tags: [Governance]
+      summary: Fail-closed runtime provenance status
+      description: >-
+        Reports the documented `verifyRuntimeProvenance()` contract. It checks
+        only locally supplied chain booleans; `verified` is always false because
+        no signature, trusted timestamp, external anchor or post-quantum
+        primitive is integrated.
+      responses:
+        "200":
+          description: Local provenance status.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RuntimeProvenanceStatus"
+  /api/v1/hcu/seed:
+    get:
+      operationId: getDeclaredHcuSeedSummary
+      tags: [HCU]
+      summary: Declared HCU hypothesis seed summary
+      description: >-
+        Returns counts and a digest for the declared seed catalog. The seed has
+        not been applied to a database; it is not a measurement, prediction,
+        causal result or private project record.
+      responses:
+        "200":
+          description: Hypothesis-only seed summary.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HcuSeedSummary"
+        "503":
+          description: The declared seed catalog could not be read or validated locally.
+  /.well-known/jwks.json:
+    get:
+      operationId: getTamvPassPublicJwks
+      tags: [TAMV Pass]
+      summary: Public TAMV Pass verification keys
+      description: >-
+        Publishes public verification keys only when TAMV Pass is explicitly
+        enabled. Private key material is never served. The endpoint is not an
+        OpenID Connect discovery document.
+      responses:
+        "200":
+          description: Public JWKS document.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "503":
+          description: TAMV Pass is disabled or not configured.
+  /api/tamv-pass/metadata:
+    get:
+      operationId: getTamvPassIssuerMetadata
+      tags: [TAMV Pass]
+      summary: TAMV Pass issuer metadata
+      description: >-
+        Static issuer metadata for the locally signed token contract. It does
+        not create an OpenID Connect provider, authorization server or external
+        identity assertion.
+      responses:
+        "200":
+          description: Issuer metadata.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "503":
+          description: TAMV Pass is disabled or not configured.
+  /api/v1/tamv-pass/verify:
+    post:
+      operationId: verifyTamvPassAccessTokenOffline
+      tags: [TAMV Pass]
+      summary: Verify a TAMV Pass bearer token from a configured public JWKS
+      description: >-
+        Accepts an Authorization bearer token and verifies it against the
+        server-configured public JWKS with no HTTP request. Issuer and audience
+        are server configuration, never request parameters. Success means the
+        token passed offline signature and bounded claim checks; it is not an
+        external identity certification or production authorization.
+      responses:
+        "200":
+          description: Offline verification result with subject and scopes.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TamvPassVerification"
+        "401":
+          description: Missing, malformed or invalid token.
+        "503":
+          description: TAMV Pass or its offline JWKS is not configured.
+  /api/health:
+    get:
+      operationId: getApplicationHealth
+      tags: [Observability]
+      summary: Basic application health probe
+      description: Reports process liveness only. It is not a readiness, dependency, security or deployment certificate.
+      responses:
+        "200":
+          description: Process health snapshot.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+  /api/health/ready:
+    get:
+      operationId: getApplicationReadiness
+      tags: [Observability]
+      summary: Bounded dependency readiness probe
+      description: Runs a bounded database probe and fails closed on timeout or dependency error. No connection string or driver text is returned.
+      responses:
+        "200":
+          description: Dependency readiness snapshot.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "503":
+          description: A required dependency was unavailable within the budget.
 components:
   responses:
     CatalogUnavailable:
@@ -616,6 +784,53 @@ components:
           schema:
             $ref: "#/components/schemas/ErrorResponse"
   schemas:
+    RuntimeProvenanceStatus:
+      type: object
+      additionalProperties: false
+      required: [schema, verified, status, evaluatedAt, checks, reasons, limitations]
+      properties:
+        schema: { type: string, const: "tamv-runtime-provenance/v1" }
+        verified: { type: boolean, const: false }
+        status: { type: string, const: "not-integrated" }
+        evaluatedAt: { type: string, format: date-time, nullable: true }
+        checks:
+          type: object
+          additionalProperties: false
+          required: [receiptChainIntegrity, ledgerIntegrity, receiptLedgerIntegrity]
+          properties:
+            receiptChainIntegrity: { type: boolean, nullable: true }
+            ledgerIntegrity: { type: boolean, nullable: true }
+            receiptLedgerIntegrity: { type: boolean, nullable: true }
+        reasons: { type: array, items: { type: string } }
+        limitations: { type: array, items: { type: string } }
+    HcuSeedSummary:
+      type: object
+      additionalProperties: false
+      required: [schema, status, appliedToDatabase, counts, digestSha256, limitations]
+      properties:
+        schema: { type: string, const: "tamv-hcu-seed-summary/v1" }
+        status: { type: string, const: "declared-hypothesis-seed" }
+        appliedToDatabase: { type: boolean, const: false }
+        counts:
+          type: object
+          additionalProperties: false
+          required: [domains, atoms, hyperedges, preparedFailureCases]
+          properties:
+            domains: { type: integer, minimum: 0 }
+            atoms: { type: integer, minimum: 0 }
+            hyperedges: { type: integer, minimum: 0 }
+            preparedFailureCases: { type: integer, minimum: 0 }
+        digestSha256: { type: string, pattern: "^[a-f0-9]{64}$" }
+        limitations: { type: array, items: { type: string } }
+    TamvPassVerification:
+      type: object
+      additionalProperties: false
+      required: [verified, subject, scopes, semantics]
+      properties:
+        verified: { type: boolean, const: true }
+        subject: { type: string }
+        scopes: { type: array, items: { type: string } }
+        semantics: { type: string }
     FederatedResearchRequest:
       type: object
       additionalProperties: false

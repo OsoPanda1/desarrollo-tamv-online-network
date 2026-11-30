@@ -1,9 +1,25 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { readFileSync, readdirSync } from "node:fs";
+import { join, relative, resolve, sep } from "node:path";
 
 const read = (path) => readFileSync(resolve(process.cwd(), path), "utf8");
+
+function getRoutes(directory = resolve(process.cwd(), "app"), found = []) {
+  for (const entry of readdirSync(directory, { withFileTypes: true })) {
+    const path = join(directory, entry.name);
+    if (entry.isDirectory()) getRoutes(path, found);
+    else if (entry.name === "route.ts" && /export (async )?function GET/.test(readFileSync(path, "utf8"))) {
+      found.push("/" + relative(resolve(process.cwd(), "app"), path)
+        .split(sep).join("/").replace(/\/route\.ts$/, ""));
+    }
+  }
+  return found;
+}
+
+function documentedPaths(spec) {
+  return [...spec.matchAll(/^  (\/[^:]+):$/gm)].map((match) => match[1]);
+}
 
 test("published OpenAPI contract documents implemented public GET endpoints", () => {
   const spec = read("public/openapi.yaml");
@@ -76,4 +92,71 @@ test("bounded APIs disclose overflow and exports use the configured canonical or
   assert.match(spec, /maxItems: 1000/);
   assert.match(spec, /recordLimitPerCollection:/);
   assert.match(spec, /exceeded its operational record limit/);
+});
+
+test("the public contract uses an explicit allowlist for every GET route", () => {
+  const spec = read("public/openapi.yaml");
+  const paths = documentedPaths(spec);
+  assert.equal(new Set(paths).size, paths.length, "OpenAPI paths must be unique");
+
+  const publicGets = new Set([
+    "/.well-known/jwks.json",
+    "/api/health",
+    "/api/health/ready",
+    "/api/tamv-pass/metadata",
+    "/api/v1/achievements",
+    "/api/v1/ecosystem",
+    "/api/v1/ecosystem/metadata",
+    "/api/v1/exports/research",
+    "/api/v1/governance/provenance",
+    "/api/v1/hcu/graph",
+    "/api/v1/hcu/seed",
+    "/api/v1/huggingface",
+    "/api/v1/observability",
+    "/api/v1/research/projects",
+    "/api/v1/research/topics",
+    "/api/v1/researchers",
+    "/api/v1/standard",
+    "/api/v1/standard/references",
+    "/api/v1/standard/schema",
+  ]);
+  const privateGets = new Set([
+    "/api/billing/me",
+    "/api/lgs/audit",
+    "/api/memberships/course-progress",
+    "/api/v1/collaboration/contributions",
+    "/api/v1/collaboration/contributions/[id]",
+    "/api/v1/collaboration/events",
+    "/api/v1/collaboration/events/verify",
+    "/api/v1/collaboration/github/oauth/callback",
+    "/api/v1/collaboration/grants",
+    "/api/v1/collaboration/identity",
+    "/api/v1/collaboration/migrations",
+    "/api/v1/collaboration/projects",
+    "/api/v1/collaboration/promotions",
+    "/api/v1/hcu/runs",
+    "/api/v1/hcu/runs/[id]/export",
+    "/api/v1/research/proposals",
+    "/api/v1/researcher-profile",
+  ]);
+
+  const allGets = getRoutes().sort();
+  assert.deepEqual(
+    allGets.filter((path) => !publicGets.has(path) && !privateGets.has(path)),
+    [],
+    "every GET route must be classified explicitly",
+  );
+  for (const path of publicGets) {
+    assert.ok(paths.includes(path), "undocumented public GET route: " + path);
+  }
+  for (const path of privateGets) {
+    assert.equal(paths.includes(path), false, "private GET route must not be published: " + path);
+  }
+
+  assert.ok(paths.includes("/api/v1/tamv-pass/verify"));
+  assert.match(spec, /post:\s*\n\s*operationId: verifyTamvPassAccessTokenOffline/);
+  for (const schema of ["RuntimeProvenanceStatus", "HcuSeedSummary", "TamvPassVerification"]) {
+    assert.match(spec, new RegExp(`#/components/schemas/${schema}`));
+    assert.match(spec, new RegExp(`    ${schema}:`));
+  }
 });

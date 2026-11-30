@@ -1,8 +1,16 @@
-import { createHash, randomBytes } from "node:crypto"
+import { randomBytes } from "node:crypto"
 import { and, eq, lt, sql } from "drizzle-orm"
 import { db } from "@/lib/db"
 import { collaborationOauthStates, collaborators } from "@/lib/db/schema"
 import { ensureCollaborator } from "@/lib/collaboration/store"
+import {
+  createPkceChallenge,
+  createPkceVerifier,
+  hashLinkState,
+  isPkceChallenge,
+  isPkceVerifier,
+  PKCE_METHOD,
+} from "@/lib/collaboration/pkce"
 
 const STATE_TTL_MS = 10 * 60 * 1000
 
@@ -35,41 +43,47 @@ export interface GithubIdentity {
   login: string
 }
 
-function hashState(state: string) {
-  return createHash("sha256").update(state, "utf8").digest("hex")
-}
-
-export function buildGithubAuthorizationUrl(state: string, redirectUri: string) {
+export function buildGithubAuthorizationUrl(
+  state: string,
+  redirectUri: string,
+  codeChallenge: string,
+) {
   const clientId = process.env.GITHUB_OAUTH_CLIENT_ID
   if (!clientId) throw new Error("github_oauth_not_configured")
+  if (!isPkceChallenge(codeChallenge)) throw new Error("github_oauth_pkce_required")
   const url = new URL("https://github.com/login/oauth/authorize")
   url.searchParams.set("client_id", clientId)
   url.searchParams.set("redirect_uri", redirectUri)
   url.searchParams.set("scope", "read:user")
   url.searchParams.set("state", state)
+  url.searchParams.set("code_challenge", codeChallenge)
+  url.searchParams.set("code_challenge_method", PKCE_METHOD)
   return url.toString()
 }
 
 export async function createGithubLinkState(userId: string) {
   const state = randomBytes(32).toString("base64url")
+  const codeVerifier = createPkceVerifier()
+  const codeChallenge = createPkceChallenge(codeVerifier)
   const expiresAt = new Date(Date.now() + STATE_TTL_MS)
   await db.transaction(async (transaction) => {
     await transaction.delete(collaborationOauthStates).where(lt(collaborationOauthStates.expiresAt, new Date()))
     await transaction.insert(collaborationOauthStates).values({
-      stateHash: hashState(state),
+      stateHash: hashLinkState(state, codeVerifier),
       userId,
       expiresAt,
     })
   })
-  return { state, expiresAt }
+  return { state, codeChallenge, codeVerifier, expiresAt }
 }
 
-export async function consumeGithubLinkState(state: string) {
-  if (!/^[A-Za-z0-9_-]{43}$/.test(state)) return null
+export async function consumeGithubLinkState(state: string, codeVerifier: string) {
+  if (!/^[A-Za-z0-9_-]{43}$/.test(state) || !isPkceVerifier(codeVerifier)) return null
+  const stateHash = hashLinkState(state, codeVerifier)
   return db.transaction(async (transaction) => {
     const [record] = await transaction.delete(collaborationOauthStates)
       .where(and(
-        eq(collaborationOauthStates.stateHash, hashState(state)),
+        eq(collaborationOauthStates.stateHash, stateHash),
         sql`${collaborationOauthStates.expiresAt} > now()`,
       ))
       .returning({ userId: collaborationOauthStates.userId })
@@ -77,16 +91,25 @@ export async function consumeGithubLinkState(state: string) {
   })
 }
 
-export async function exchangeGithubCode(code: string): Promise<GithubIdentity> {
+export async function exchangeGithubCode(
+  code: string,
+  codeVerifier: string,
+): Promise<GithubIdentity> {
   const clientId = process.env.GITHUB_OAUTH_CLIENT_ID
   const clientSecret = process.env.GITHUB_OAUTH_CLIENT_SECRET
   if (!clientId || !clientSecret) throw new Error("github_oauth_not_configured")
   if (!/^[A-Za-z0-9_-]{10,200}$/.test(code)) throw new Error("github_oauth_invalid_code")
+  if (!isPkceVerifier(codeVerifier)) throw new Error("github_oauth_pkce_invalid")
 
   const tokenResponse = await fetch("https://github.com/login/oauth/access_token", {
     method: "POST",
     headers: { Accept: "application/json", "Content-Type": "application/json" },
-    body: JSON.stringify({ client_id: clientId, client_secret: clientSecret, code }),
+    body: JSON.stringify({
+      client_id: clientId,
+      client_secret: clientSecret,
+      code,
+      code_verifier: codeVerifier,
+    }),
     signal: AbortSignal.timeout(10_000),
     cache: "no-store",
   })

@@ -38,8 +38,11 @@ export function redactSensitiveText(input: string): RedactionResult {
   return { text, redactions };
 }
 
-/** Redacts before rendering a label in a ledger reason or user-facing summary. */
+/** Redacts and control-character-sanitizes labels before ledger serialization. */
 export function safeLabel(input: string, maxLength = 120): RedactionResult {
   const result = redactSensitiveText(input);
-  return { text: result.text.slice(0, maxLength), redactions: result.redactions };
+  return {
+    text: result.text.replace(/[\u0000-\u001f\u007f]/g, " ").slice(0, maxLength),
+    redactions: result.redactions,
+  };
 }

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 
 
@@ -53,14 +54,37 @@ class RegulatoryMapper:
 class ClaimGuard:
     """Blocks 'completed/verified/certified/compliant' claims while evidence is pending."""
 
-    FORBIDDEN_COMPLETION_TOKENS = ("completed", "verified", "certified", "compliant")
+    FORBIDDEN_COMPLETION_TOKENS = (
+        "completed",
+        "verified",
+        "certified",
+        "compliant",
+        "audited",
+        "completado",
+        "completada",
+        "verificado",
+        "verificada",
+        "certificado",
+        "certificada",
+        "auditado",
+        "auditada",
+        "cumplimiento",
+    )
+    NEGATION_TOKENS = ("sin", "no ", "not ", "without ", "pending ", "pendiente ", "ni ")
 
     def scan_claim(
         self, claim_text: str, pending_evidence_items: list[str]
     ) -> tuple[bool, list[str]]:
-        lowered = claim_text.lower()
         violations: list[str] = []
-        if pending_evidence_items:
+        if not pending_evidence_items:
+            return True, violations
+
+        # Negation is local to a clause: "Not audited; fully verified" must
+        # still block the second assertion.
+        for clause in re.split(r"[.;!?\n]+", claim_text):
+            lowered = clause.lower()
+            if any(token in lowered for token in self.NEGATION_TOKENS):
+                continue
             for token in self.FORBIDDEN_COMPLETION_TOKENS:
                 if token in lowered:
                     violations.append(

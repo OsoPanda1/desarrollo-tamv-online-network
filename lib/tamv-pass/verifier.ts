@@ -1,4 +1,5 @@
 import {
+  createLocalJWKSet,
   createRemoteJWKSet,
   decodeProtectedHeader,
   jwtVerify,
@@ -16,7 +17,10 @@ const TOKEN_TYPE = "tamv-pass+jwt";
 const TOKEN_PURPOSE = "tamv_pass";
 const ALGORITHM = "RS256";
 const MAX_TOKEN_BYTES = 8_192;
+const MAX_LOCAL_KEYS = 16;
 const ISSUER_KEYS = new Map<string, ReturnType<typeof createRemoteJWKSet>>();
+
+type KeyResolver = ReturnType<typeof createRemoteJWKSet> | ReturnType<typeof createLocalJWKSet>;
 
 function normalizeOrigin(value: string, label: string): string {
   let url: URL;
@@ -70,6 +74,55 @@ function getJwks(issuer: string): ReturnType<typeof createRemoteJWKSet> {
   return resolver;
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+/**
+ * Local JWKS mode: the caller supplies public verification keys only. Private
+ * key material, signing capabilities and non-RSA keys are rejected so the
+ * verifier cannot become an issuer or leak secrets through configuration.
+ */
+function getLocalJwks(value: unknown): ReturnType<typeof createLocalJWKSet> {
+  if (!isRecord(value) || !Array.isArray(value.keys) || value.keys.length === 0) {
+    throw new Error("TAMV_PASS_LOCAL_JWKS_JSON must contain a non-empty keys array.");
+  }
+  if (value.keys.length > MAX_LOCAL_KEYS) {
+    throw new Error("TAMV_PASS_LOCAL_JWKS_JSON exceeds the key limit.");
+  }
+  const privateParameters = ["d", "p", "q", "dp", "dq", "qi", "oth"];
+  for (const key of value.keys) {
+    if (
+      !isRecord(key) ||
+      key.kty !== "RSA" ||
+      typeof key.n !== "string" ||
+      typeof key.e !== "string" ||
+      privateParameters.some((parameter) => parameter in key)
+    ) {
+      throw new Error("Local JWKS entries must be public RSA verification keys only.");
+    }
+    if (
+      (Array.isArray(key.key_ops) && key.key_ops.some((operation) => operation !== "verify")) ||
+      (typeof key.key_ops === "string" && key.key_ops !== "verify")
+    ) {
+      throw new Error("Local JWKS entries may only permit verification.");
+    }
+    if (key.use !== undefined && key.use !== "sig") {
+      throw new Error("Local JWKS entries may only be used for signatures.");
+    }
+  }
+  return createLocalJWKSet(
+    { keys: value.keys } as Parameters<typeof createLocalJWKSet>[0],
+  );
+}
+
+export interface TamvPassConsumerOptions {
+  /** Explicit trusted issuer origin. Never accept this from a request parameter. */
+  issuer?: string;
+  /** Public JWKS object. When present, no HTTP request is made. */
+  localJwks?: unknown;
+}
+
 export interface VerifiedTamvPassIdentity {
   subject: string;
   scopes: TamvPassScope[];
@@ -77,19 +130,28 @@ export interface VerifiedTamvPassIdentity {
 }
 
 /**
- * Consumer-side verifier. It does not load or require the issuer's private key:
- * it fetches public verification keys from the configured, trusted issuer.
+ * Consumer-side verifier. It never loads or requires the issuer's private key.
+ * By default it fetches public keys from the configured trusted issuer; an
+ * explicit `localJwks` switches it to an offline, fail-closed key source.
  * Never derive issuer or audience from an untrusted HTTP request parameter.
  */
 export async function verifyTamvPassAccessToken(
   token: string,
   expectedAudience: string,
+  options: TamvPassConsumerOptions = {},
 ): Promise<VerifiedTamvPassIdentity> {
   if (typeof token !== "string" || token.length === 0 || Buffer.byteLength(token, "utf8") > MAX_TOKEN_BYTES) {
     throw new Error("TAMV Pass token is missing or too large.");
   }
+  if (!isRecord(options)) throw new Error("Invalid TAMV Pass verifier options.");
 
-  const issuer = getIssuer();
+  const issuerOption: unknown = options.issuer;
+  const issuer = typeof issuerOption === "string"
+    ? normalizeOrigin(issuerOption, "issuer option")
+    : getIssuer();
+  if (typeof expectedAudience !== "string" || expectedAudience.length === 0) {
+    throw new Error("Expected audience is missing.");
+  }
   const audience = normalizeOrigin(expectedAudience, "expected audience");
   const untrustedHeader = decodeProtectedHeader(token);
   if (
@@ -102,7 +164,11 @@ export async function verifyTamvPassAccessToken(
     throw new Error("Invalid TAMV Pass token header.");
   }
 
-  const { payload, protectedHeader } = await jwtVerify(token, getJwks(issuer), {
+  const keyResolver: KeyResolver = options.localJwks !== undefined
+    ? getLocalJwks(options.localJwks)
+    : getJwks(issuer);
+
+  const { payload, protectedHeader } = await jwtVerify(token, keyResolver, {
     algorithms: [ALGORITHM],
     issuer,
     audience,

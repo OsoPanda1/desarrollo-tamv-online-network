@@ -359,13 +359,24 @@ Ejecución local realizada el **30 de noviembre de 2026**:
 
 | Comprobación | Resultado |
 |---|---|
-| `pnpm test` | **505 pruebas, 505 aprobadas, 0 fallos** |
+| `pnpm test` | **543 pruebas, 543 aprobadas, 0 fallos** |
 | `pnpm exec tsc --noEmit --incremental false` | Correcto |
 | `pnpm build` | Correcto; huella de evidencia de build recalculada por el script del repositorio |
-| `python -B -m pytest -p no:cacheprovider -q` en `govcard_unified/` | 6 pruebas aprobadas |
+| `python -B -m pytest -p no:cacheprovider -q` en `govcard_unified/` | 12 pruebas aprobadas |
 | `python -B demo_end_to_end.py` | `DENY`, `REQUIRE_APPROVAL`, ledger íntegro, `Claim permitido: False` |
 
 El comportamiento intermitente observado en `tests/tamv-pass-verifier.test.mjs` y los dos desajustes de contrato documental corregidos durante esta revisión están registrados en [operational-unification.md](docs/governance/operational-unification.md). Estos resultados son locales sobre un commit concreto; no sustituyen CI, staging, producción, despliegue ni verificación externa.
+
+### Superficies documentadas cableadas en esta revisión
+
+- `verifyRuntimeProvenance()` está implementado en `lib/governance/runtime-provenance.ts` y servido por `GET /api/v1/governance/provenance`. Devuelve siempre `verified: false` y `status: "not-integrated"`: no hay firma, anclaje externo, sello de tiempo de confianza, PQC efectivo ni certificación.
+- El catálogo semilla HCU de `data/seed/hcu-graph.json` tiene un lector estricto en `lib/hcu/seed-catalog.ts` y un resumen público en `GET /api/v1/hcu/seed`. Sólo expone conteos, digest y limitaciones; no aplica la hipótesis a la base de datos ni la presenta como medición.
+- TAMV Pass tiene un consumidor offline en `POST /api/v1/tamv-pass/verify`: valida un bearer contra un JWKS público configurado en el servidor, sin red. La audiencia y el emisor son configuración del servidor, nunca parámetros de la petición. No constituye certificación externa ni autorización de producción.
+- `pnpm evidence:pack` genera un manifiesto local de TPVA con digests de archivos verificados y estados `not_available`; no firma, no usa KMS/HSM, no sube artefactos y no declara `VERIFIED`.
+- El vínculo OAuth de GitHub usa PKCE S256. El verificador viaja únicamente en una cookie HttpOnly y se enlaza al `state` en la columna existente `state_hash`, sin cambios de esquema.
+- `public/openapi.yaml` cubre los GET públicos implementados y una prueba rechaza cualquier ruta GET sin clasificar como pública o privada.
+- `pnpm counts:derive` deriva el inventario de código fuente; no sustituye la ejecución de pruebas ni la evidencia de despliegue.
+- `pnpm db:preflight:0008` es un perfil opt-in que verifica, en modo de sólo lectura, las once tablas y las columnas críticas creadas por `0008` después de aplicarla. El preflight previo sigue sin exigirla para no bloquear su aplicación inicial.
 
 La verificación visual e interactiva en navegador —incluidos teclado, reduced-motion, 320 px, filtros, copia, descarga y mailto— sigue pendiente cuando el viewport nativo no está disponible.
 

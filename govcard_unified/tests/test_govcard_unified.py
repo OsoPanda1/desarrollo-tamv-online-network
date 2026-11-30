@@ -167,3 +167,89 @@ def test_posture_transition_is_recorded():
     assert card.posture is GovernancePosture.ENTERPRISE
     assert engine.ledger.entries[-1].event_type == "POSTURE_TRANSITION"
     assert engine.ledger.verify_integrity() is True
+
+
+def test_all_postures_default_deny_without_an_explicit_allow_rule():
+    for posture in GovernancePosture:
+        decision = govern(
+            UnifiedGovernanceEngine(make_sample_card(posture)),
+            "agent-1",
+            "unlisted.action",
+            {},
+            0,
+        )
+        assert decision.allowed is False
+        assert decision.verdict is Verdict.DENY
+        assert "Default deny" in decision.reason
+
+
+def test_specific_deny_is_not_shadowed_by_a_broad_allow():
+    card = make_sample_card()
+    card.rules = [
+        PolicyRule(
+            rule_id="R-BROAD",
+            description="Broad allow",
+            action_prefix="data.",
+            verdict=Verdict.ALLOW,
+        ),
+        PolicyRule(
+            rule_id="R-SPECIFIC",
+            description="Specific deny",
+            action_prefix="data.admin.",
+            verdict=Verdict.DENY,
+        ),
+    ]
+    decision = govern(
+        UnifiedGovernanceEngine(card), "agent-1", "data.admin.delete", {}, 0
+    )
+    assert decision.verdict is Verdict.DENY
+    assert decision.matched_rule_id == "R-SPECIFIC"
+
+
+def test_missing_telemetry_metric_fails_closed():
+    ok, breaches = DomainTelemetryGate(
+        "clinical", [DomainThreshold("drift", max_allowed=0.02)]
+    ).evaluate({})
+    assert ok is False
+    assert len(breaches) == 1
+    assert "is missing" in breaches[0]
+
+
+def test_delegation_requires_declared_parent_scopes():
+    grant = DelegationGrant(
+        issuer_id="root",
+        delegate_id="sub",
+        allowed_scopes={"read"},
+        parent_scopes=None,
+        channel_type="mcp",
+    )
+    assert grant.is_monotonically_scoped() is False
+    ok, _ = ChannelGuard().authorize_grant(grant, "read")
+    assert ok is False
+
+
+def test_empty_channel_allowlist_is_not_replaced_by_defaults():
+    guard = ChannelGuard(set())
+    grant = DelegationGrant(
+        issuer_id="root",
+        delegate_id="sub",
+        allowed_scopes={"read"},
+        parent_scopes={"read"},
+        channel_type="mcp",
+    )
+    ok, _ = guard.authorize_grant(grant, "read")
+    assert ok is False
+
+
+def test_claim_guard_negation_is_per_clause():
+    ok, violations = ClaimGuard().scan_claim(
+        "Not audited; fully verified and certified.", ["signoff"]
+    )
+    assert ok is False
+    assert len(violations) >= 1
+
+    ok, violations = ClaimGuard().scan_claim(
+        "Sin auditoría; sin verificación externa.", ["signoff"]
+    )
+    assert ok is True
+    assert violations == []

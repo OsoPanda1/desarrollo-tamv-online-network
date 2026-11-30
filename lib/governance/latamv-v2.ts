@@ -77,6 +77,18 @@ export function requiredApprovals(impact: ImpactLevel): number {
   return 1;
 }
 
+function deterministicGene(
+  genes: RegulatoryGene[],
+  jurisdiction: Jurisdiction,
+): RegulatoryGene | null {
+  return genes.reduce<RegulatoryGene | null>((winner, gene) => {
+    if (!winner) return gene;
+    if (gene.jurisdiction === jurisdiction && winner.jurisdiction !== jurisdiction) return gene;
+    if (gene.jurisdiction !== jurisdiction && winner.jurisdiction === jurisdiction) return winner;
+    return gene.ruleId < winner.ruleId ? gene : winner;
+  }, null);
+}
+
 function strictestGene(genes: RegulatoryGene[], jurisdiction: Jurisdiction): RegulatoryGene | null {
   return genes.reduce<RegulatoryGene | null>((winner, gene) => {
     if (!winner) return gene;
@@ -84,7 +96,8 @@ function strictestGene(genes: RegulatoryGene[], jurisdiction: Jurisdiction): Reg
     if (rankDifference > 0) return gene;
     if (rankDifference < 0) return winner;
     if (gene.jurisdiction === jurisdiction && winner.jurisdiction !== jurisdiction) return gene;
-    return winner.ruleId <= gene.ruleId ? winner : gene;
+    if (gene.jurisdiction !== jurisdiction && winner.jurisdiction === jurisdiction) return winner;
+    return gene.ruleId < winner.ruleId ? gene : winner;
   }, null);
 }
 
@@ -104,11 +117,23 @@ export function evaluateConstitution(
   const matching = genes.filter(
     (gene) => gene.condition === context.condition && isGeneActive(gene, at),
   );
+  if (matching.length === 0) {
+    return { ...base, allowed: false, reason: "no_active_rule", matchedRuleId: null };
+  }
+
+  // Any active, matching DENY wins before severity arbitration. Otherwise a
+  // higher-severity unrelated ALLOW could shadow an applicable jurisdiction
+  // denial and silently elevate the decision.
+  const denial = deterministicGene(
+    matching.filter((gene) => gene.action === "DENY"),
+    context.jurisdiction,
+  );
+  if (denial) {
+    return { ...base, allowed: false, reason: "rule_denied", matchedRuleId: denial.ruleId };
+  }
+
   const gene = strictestGene(matching, context.jurisdiction);
   if (!gene) return { ...base, allowed: false, reason: "no_active_rule", matchedRuleId: null };
-  if (gene.action === "DENY") {
-    return { ...base, allowed: false, reason: "rule_denied", matchedRuleId: gene.ruleId };
-  }
 
   const factors = [
     ["identity", context.identity],

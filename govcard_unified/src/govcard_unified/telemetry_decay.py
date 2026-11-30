@@ -22,6 +22,10 @@ class DomainTelemetryGate:
         breaches: list[str] = []
         for threshold in self.thresholds:
             if threshold.metric_name not in metrics:
+                breaches.append(
+                    f"[{self.domain}] {threshold.metric_name} is missing "
+                    f"(required threshold: {threshold.rationale or 'unspecified'})"
+                )
                 continue
             value = metrics[threshold.metric_name]
             if threshold.max_allowed is not None and value > threshold.max_allowed:

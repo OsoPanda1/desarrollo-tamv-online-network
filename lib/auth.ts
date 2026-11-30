@@ -1,8 +1,10 @@
 import { betterAuth } from "better-auth"
 import { pool } from "@/lib/db"
+import { assertAuthRuntimeConfig, createAuthRuntimeConfig } from "@/lib/auth-runtime-config"
 
 const isDevelopment = process.env.NODE_ENV === "development"
 const isProduction = process.env.NODE_ENV === "production"
+const authRuntime = createAuthRuntimeConfig()
 
 function trustedOrigin(value?: string): string | null {
   if (!value) return null
@@ -22,22 +24,53 @@ function trustedOrigin(value?: string): string | null {
 
 const configuredTrustedOrigins = [
   ...(isDevelopment ? ["http://localhost:3000", process.env.V0_RUNTIME_URL, process.env.V0_DEV_APP_URL, process.env.V0_BUILD_URL, process.env.V0_SANDBOX_URL] : []),
+  ...(authRuntime.placeholderBaseURL ? [] : [authRuntime.baseURL]),
   process.env.APP_URL,
   process.env.BETTER_AUTH_URL,
   ...(isProduction ? [process.env.VERCEL_URL, process.env.VERCEL_PROJECT_PRODUCTION_URL] : []),
 ]
 const trustedOrigins = [...new Set(configuredTrustedOrigins.map(trustedOrigin).filter((origin): origin is string => origin !== null))]
 
-export const auth = betterAuth({
+/**
+ * Better Auth is constructed with an explicit random secret and canonical
+ * base URL. Any call that can issue, read or mutate a session is guarded so a
+ * production deployment without configured secrets fails closed instead of
+ * silently using Better Auth's public default signing secret.
+ */
+function withRuntimeGuard<T extends object>(instance: T): T {
+  return new Proxy(instance, {
+    get(target, property, receiver) {
+      const value: unknown = Reflect.get(target, property, receiver);
+
+      if (property === "api" && value !== null && typeof value === "object") {
+        return new Proxy(value as Record<string, unknown>, {
+          get(apiTarget, apiProperty, apiReceiver) {
+            const apiValue: unknown = Reflect.get(apiTarget, apiProperty, apiReceiver);
+            if (typeof apiValue !== "function") return apiValue;
+            return (...args: unknown[]) => {
+              assertAuthRuntimeConfig();
+              return (apiValue as (...args: unknown[]) => unknown).apply(apiTarget, args);
+            };
+          },
+        });
+      }
+
+      if (property === "handler" && typeof value === "function") {
+        return (...args: unknown[]) => {
+          assertAuthRuntimeConfig();
+          return (value as (...args: unknown[]) => unknown).apply(target, args);
+        };
+      }
+
+      return value;
+    },
+  }) as T;
+}
+
+export const auth = withRuntimeGuard(betterAuth({
   database: pool,
-  baseURL:
-    process.env.APP_URL ||
-    process.env.BETTER_AUTH_URL ||
-    (process.env.VERCEL_PROJECT_PRODUCTION_URL
-      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-      : process.env.VERCEL_URL
-        ? `https://${process.env.VERCEL_URL}`
-        : process.env.V0_RUNTIME_URL),
+  secret: authRuntime.secret,
+  baseURL: authRuntime.baseURL,
   emailAndPassword: {
     enabled: true,
     autoSignIn: true,
@@ -55,4 +88,4 @@ export const auth = betterAuth({
       path: "/",
     },
   },
-})
+}))

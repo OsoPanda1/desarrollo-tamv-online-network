@@ -15,7 +15,7 @@ class DelegationGrant:
     def is_monotonically_scoped(self) -> bool:
         """A delegate must never receive authority its issuer does not hold."""
         if self.parent_scopes is None:
-            return True
+            return False
         return self.allowed_scopes.issubset(self.parent_scopes)
 
 
@@ -23,7 +23,11 @@ class ChannelGuard:
     """Validates machine-to-machine channels and monotonic delegation."""
 
     def __init__(self, allowed_channels: set[str] | None = None) -> None:
-        self.allowed_channels = allowed_channels or {"mcp", "a2a", "m2m"}
+        # An explicitly empty allowlist must stay empty; only an omitted
+        # argument receives the harness defaults.
+        self.allowed_channels = (
+            {"mcp", "a2a", "m2m"} if allowed_channels is None else set(allowed_channels)
+        )
 
     def authorize_grant(
         self, grant: DelegationGrant, required_scope: str

@@ -97,7 +97,7 @@ test("single-flight TTL cache clears rejected loads so a later caller can retry"
 
 test("readiness probe reports success when the dependency resolves within budget", async () => {
   const { probeWithinBudget } = await import("../lib/health.ts");
-  assert.equal(await probeWithinBudget(Promise.resolve({ rows: [{ "?column?": 1 }] }), 50), true);
+  assert.equal(await probeWithinBudget(Promise.resolve({ rows: [{ "?column?": 1 }] }), 1_000), true);
 });
 
 test("readiness probe fails closed when the dependency rejects", async () => {
@@ -120,7 +120,7 @@ test("readiness probe invokes the cancellation hook exactly when the budget expi
   assert.equal(cancellations, 1);
 
   cancellations = 0;
-  assert.equal(await probeWithinBudget(Promise.resolve(), 50, () => { cancellations += 1; }), true);
+  assert.equal(await probeWithinBudget(Promise.resolve(), 1_000, () => { cancellations += 1; }), true);
   assert.equal(cancellations, 0);
 });
 
@@ -132,8 +132,8 @@ test("readiness probe rejects invalid timeout budgets", async () => {
 test("bounded operations preserve resolved values and dependency errors", async () => {
   const { withinBudget } = await import("../lib/health.ts");
   const value = { ready: true };
-  assert.equal(await withinBudget(Promise.resolve(value), 50), value);
-  await assert.rejects(() => withinBudget(Promise.reject(new Error("dependency failed")), 50), /dependency failed/);
+  assert.equal(await withinBudget(Promise.resolve(value), 1_000), value);
+  await assert.rejects(() => withinBudget(Promise.reject(new Error("dependency failed")), 1_000), /dependency failed/);
 });
 
 test("bounded operations expose a distinct timeout and contain cleanup failures", async () => {

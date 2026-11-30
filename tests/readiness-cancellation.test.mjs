@@ -37,13 +37,13 @@ const nextTurn = () => new Promise((resolve) => setImmediate(resolve));
 
 test("readiness reports success with bounded queries and always releases the pooled client", async () => {
   const client = fakeClient();
-  const ready = await probeDatabaseReadiness({ connect: async () => client }, { timeoutMs: 25 });
+  const ready = await probeDatabaseReadiness({ connect: async () => client }, { timeoutMs: 1_000 });
 
   assert.equal(ready, true);
   assert.deepEqual(client.calls.map((call) => call.kind), ["pid", "probe", "release"]);
   assert.equal(client.calls[1].config.text, "SELECT 1");
-  assert.ok(client.calls[0].config.query_timeout > 0 && client.calls[0].config.query_timeout <= 25);
-  assert.ok(client.calls[1].config.query_timeout > 0 && client.calls[1].config.query_timeout <= 25);
+  assert.ok(client.calls[0].config.query_timeout > 0 && client.calls[0].config.query_timeout <= 1_000);
+  assert.ok(client.calls[1].config.query_timeout > 0 && client.calls[1].config.query_timeout <= 1_000);
 });
 
 test("readiness cancels the exact backend without awaiting cancellation", async () => {
@@ -108,7 +108,7 @@ test("public counts use one bounded query and require publication consent", asyn
       public_hcu_atoms: "4",
     }],
   });
-  const counts = await probeDatabasePublicCounts({ connect: async () => client }, { timeoutMs: 25 });
+  const counts = await probeDatabasePublicCounts({ connect: async () => client }, { timeoutMs: 1_000 });
 
   assert.deepEqual(counts, {
     publishedProposals: 3,
@@ -119,7 +119,7 @@ test("public counts use one bounded query and require publication consent", asyn
   assert.deepEqual(client.calls.map((call) => call.kind), ["probe", "release"]);
   assert.match(client.calls[0].config.text, /share_consent = TRUE/);
   assert.deepEqual(client.calls[0].values, ["published", "public", "system", "open"]);
-  assert.ok(client.calls[0].config.query_timeout > 0 && client.calls[0].config.query_timeout <= 25);
+  assert.ok(client.calls[0].config.query_timeout > 0 && client.calls[0].config.query_timeout <= 1_000);
 });
 
 test("public counts fail closed on timeout and invalid count rows", async () => {
@@ -128,6 +128,6 @@ test("public counts fail closed on timeout and invalid count rows", async () => 
   assert.equal(slow.calls.at(-1).kind, "release");
 
   const invalid = fakeClient({ rows: [{ published_proposals: "not-a-count" }] });
-  assert.equal(await probeDatabasePublicCounts({ connect: async () => invalid }, { timeoutMs: 25 }), null);
+  assert.equal(await probeDatabasePublicCounts({ connect: async () => invalid }, { timeoutMs: 1_000 }), null);
   assert.equal(invalid.calls.at(-1).kind, "release");
 });

@@ -1,15 +1,11 @@
 import pg from "pg"
+import { dirname, resolve } from "node:path"
+import { fileURLToPath } from "node:url"
 
 const { Pool } = pg
-const databaseUrl = process.env.DATABASE_URL
-const strict = process.argv.includes("--strict")
 
-if (!databaseUrl) {
-  console.error("DATABASE_URL is required. Preflight did not connect or change data.")
-  process.exit(1)
-}
-
-const required = {
+/** Tables required before applying the historical migration set. */
+export const REQUIRED_SCHEMA = {
   user: ["id"],
   research_proposals: ["id", "user_id", "topic_id", "created_at", "status", "visibility", "share_consent"],
   proposal_events: ["id", "user_id", "proposal_id", "created_at"],
@@ -27,7 +23,26 @@ const required = {
   hcu_shocks: ["id", "user_id", "atom_id", "year", "intensity"],
 }
 
-const checks = [
+/**
+ * Opt-in post-migration profile. It checks table and critical-column presence
+ * only; it does not read seed rows, project names, CLA contents or private data,
+ * and it does not prove that constraints, triggers or a deployment were applied.
+ */
+export const EXPECTED_0008_SCHEMA = {
+  collaboration_projects: ["id", "name_es", "staging_repo", "status", "security_review_required", "tjg_scan_required"],
+  collaborators: ["id", "did", "status", "github_verification_status", "cla_sha512"],
+  collaborator_cla_acceptances: ["id", "collaborator_id", "version", "sha512", "accepted_at"],
+  collaboration_grants: ["id", "collaborator_id", "project_id", "role", "allowed_paths", "status"],
+  collaboration_contributions: ["id", "project_id", "proposer_id", "state", "revision", "scan_status"],
+  collaboration_reviews: ["id", "contribution_id", "reviewer_id", "kind", "outcome", "revision"],
+  collaboration_migrations: ["id", "project_id", "environment", "status", "migration_name", "sha256"],
+  collaboration_promotions: ["id", "project_id", "contribution_id", "status", "source_sha256"],
+  collaboration_events: ["id", "stream_key", "sequence", "event_id", "action", "previous_hash", "event_hash"],
+  github_webhook_events: ["delivery_id", "event_name", "payload_sha256", "status"],
+  collaboration_oauth_states: ["state_hash", "user_id", "expires_at"],
+}
+
+const CHECKS = [
   ["orphan research proposals", `SELECT count(*)::int AS n FROM research_proposals p LEFT JOIN "user" u ON u.id = p.user_id WHERE u.id IS NULL`],
   ["orphan proposal events (proposal)", `SELECT count(*)::int AS n FROM proposal_events e LEFT JOIN research_proposals p ON p.id = e.proposal_id WHERE p.id IS NULL`],
   ["orphan proposal events (actor)", `SELECT count(*)::int AS n FROM proposal_events e LEFT JOIN "user" u ON u.id = e.user_id WHERE u.id IS NULL`],
@@ -63,62 +78,94 @@ const checks = [
   ["invalid HCU simulation horizons", `SELECT count(*)::int AS n FROM hcu_runs WHERE start_year > end_year OR end_year - start_year > 24 OR seed < 0`],
 ]
 
-const pool = new Pool({ connectionString: databaseUrl, max: 1, connectionTimeoutMillis: 10_000, idleTimeoutMillis: 5_000 })
-let failed = false
-let warnings = 0
-
-try {
-  const client = await pool.connect()
-  try {
-    // Make the diagnostic connection fail closed against accidental writes and
-    // bound long scans so the preflight cannot run indefinitely.
-    await client.query("SET search_path TO public")
-    await client.query("SET default_transaction_read_only = on")
-    await client.query("SET statement_timeout = '15000ms'")
-    const schema = await client.query(
-      "SELECT table_name, column_name FROM information_schema.columns WHERE table_schema = 'public'",
-    )
-    const columns = new Map()
-    for (const row of schema.rows) {
-      if (!columns.has(row.table_name)) columns.set(row.table_name, new Set())
-      columns.get(row.table_name).add(row.column_name)
-    }
-
-    for (const [table, expectedColumns] of Object.entries(required)) {
-      const actual = columns.get(table)
-      const missing = expectedColumns.filter((column) => !actual?.has(column))
-      if (missing.length) {
-        console.error(`FAIL schema ${table}: missing table/columns: ${missing.join(", ")}`)
-        failed = true
-      } else {
-        console.log(`PASS schema ${table}`)
-      }
-    }
-
-    if (!failed) {
-      for (const [label, query] of checks) {
-        const result = await client.query(query)
-        const count = Number(result.rows[0]?.n ?? 0)
-        if (count > 0) {
-          console.warn(`WARN ${label}: ${count} finding(s)`)
-          warnings += 1
-        } else {
-          console.log(`PASS ${label}`)
-        }
-      }
-    }
-  } finally {
-    client.release()
+export function parsePreflightArgs(argv = []) {
+  const allowed = new Set(["--strict", "--expect-0008"])
+  for (const argument of argv) {
+    if (!allowed.has(argument)) throw new Error(`Unknown preflight argument: ${argument}`)
   }
-} catch (error) {
-  console.error("Database preflight failed. No data was changed.")
-  console.error(error instanceof Error ? error.message : "Unknown database error")
-  process.exitCode = 1
-} finally {
-  await pool.end()
+  return {
+    strict: argv.includes("--strict"),
+    expect0008: argv.includes("--expect-0008"),
+  }
 }
 
-if (!process.exitCode && (failed || (strict && warnings > 0))) {
-  process.exitCode = 1
-  console.error(strict && warnings > 0 ? "Strict preflight failed; review data findings before adding constraints." : "Schema preflight failed.")
+export function schemaProfiles(expect0008) {
+  return expect0008
+    ? [REQUIRED_SCHEMA, EXPECTED_0008_SCHEMA]
+    : [REQUIRED_SCHEMA]
+}
+
+async function main() {
+  const args = parsePreflightArgs(process.argv.slice(2))
+  const databaseUrl = process.env.DATABASE_URL
+  if (!databaseUrl) {
+    console.error("DATABASE_URL is required. Preflight did not connect or change data.")
+    process.exitCode = 1
+    return
+  }
+
+  const pool = new Pool({ connectionString: databaseUrl, max: 1, connectionTimeoutMillis: 10_000, idleTimeoutMillis: 5_000 })
+  let failed = false
+  let warnings = 0
+
+  try {
+    const client = await pool.connect()
+    try {
+      await client.query("SET search_path TO public")
+      await client.query("SET default_transaction_read_only = on")
+      await client.query("SET statement_timeout = '15000ms'")
+      const schema = await client.query(
+        "SELECT table_name, column_name FROM information_schema.columns WHERE table_schema = 'public'",
+      )
+      const columns = new Map()
+      for (const row of schema.rows) {
+        if (!columns.has(row.table_name)) columns.set(row.table_name, new Set())
+        columns.get(row.table_name).add(row.column_name)
+      }
+
+      for (const profile of schemaProfiles(args.expect0008)) {
+        for (const [table, expectedColumns] of Object.entries(profile)) {
+          const actual = columns.get(table)
+          const missing = expectedColumns.filter((column) => !actual?.has(column))
+          if (missing.length) {
+            console.error(`FAIL schema ${table}: missing table/columns: ${missing.join(", ")}`)
+            failed = true
+          } else {
+            console.log(`PASS schema ${table}`)
+          }
+        }
+      }
+
+      if (!failed) {
+        for (const [label, query] of CHECKS) {
+          const result = await client.query(query)
+          const count = Number(result.rows[0]?.n ?? 0)
+          if (count > 0) {
+            console.warn(`WARN ${label}: ${count} finding(s)`)
+            warnings += 1
+          } else {
+            console.log(`PASS ${label}`)
+          }
+        }
+      }
+    } finally {
+      client.release()
+    }
+  } catch (error) {
+    console.error("Database preflight failed. No data was changed.")
+    console.error(error instanceof Error ? error.message : "Unknown database error")
+    process.exitCode = 1
+  } finally {
+    await pool.end()
+  }
+
+  if (!process.exitCode && (failed || (args.strict && warnings > 0))) {
+    process.exitCode = 1
+    console.error(args.strict && warnings > 0 ? "Strict preflight failed; review data findings before adding constraints." : "Schema preflight failed.")
+  }
+}
+
+const invokedPath = process.argv[1] ? resolve(process.argv[1]) : ""
+if (invokedPath === fileURLToPath(import.meta.url)) {
+  await main()
 }

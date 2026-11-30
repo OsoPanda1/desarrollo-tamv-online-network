@@ -88,6 +88,42 @@ curl -fsS -X POST http://localhost:3000/api/v1/evidence/receipts/verify \
 
 The endpoint is stateless. It validates the strict `tamv.evidence_receipt.v1` shape and recomputes the canonical SHA-256 digest. It does not receive evidence files, fetch declared URLs, persist the receipt, or establish authorship, ownership, truth, trusted time, review, accreditation, or payment eligibility. A `200` response means shape and payload integrity hold; file binding, registered origin, and human review are separate levels. Bodies are limited to 65536 bytes.
 
+### 9. Local provenance status
+
+```sh
+curl -fsS http://localhost:3000/api/v1/governance/provenance
+```
+
+Returns `verified: false` and `status: "not-integrated"` with the local checks available at evaluation time. Local hashes only describe internal consistency. This route does not assert a signature, trusted timestamp, external witness, post-quantum proof, certification or production authorization.
+
+### 10. Declared HCU seed summary
+
+```sh
+curl -fsS http://localhost:3000/api/v1/hcu/seed
+```
+
+Returns counts, a digest and caveats for the declared hypothesis seed. The seed has not been applied to a database; it is not a measurement, prediction, causal result or private project record.
+
+### 11. Public issuer metadata and offline TAMV Pass verification
+
+```sh
+curl -fsS http://localhost:3000/api/tamv-pass/metadata
+curl -fsS http://localhost:3000/.well-known/jwks.json
+curl -fsS -X POST http://localhost:3000/api/v1/tamv-pass/verify \
+  -H 'authorization: Bearer LOCAL_TOKEN'
+```
+
+The issuer routes are disabled unless TAMV Pass is explicitly configured. The verification route requires `TAMV_PASS_LOCAL_JWKS_JSON` with public RSA keys only and makes no HTTP request. Issuer and audience come from server configuration, never from request parameters. A successful response means offline signature and bounded claim checks passed; it is not an external identity certification or production authorization.
+
+### 12. Health and readiness probes
+
+```sh
+curl -fsS http://localhost:3000/api/health
+curl -fsS http://localhost:3000/api/health/ready
+```
+
+`/api/health` reports process liveness only. `/api/health/ready` runs a bounded database probe and fails closed within its time budget. Neither response returns connection strings, secrets, private rows or a deployment certificate.
+
 ## Authentication boundary
 
 | Route family | Access |
@@ -100,6 +136,11 @@ The endpoint is stateless. It validates the strict `tamv.evidence_receipt.v1` sh
 | `GET /api/v1/huggingface` | Public read of a committed public-metadata snapshot; no runtime Hub call |
 | `POST /api/v1/research/federated` | Public read-only query proxy; direct anonymous research fallback when the institutional URL is absent; organization search requires that URL |
 | `POST /api/v1/evidence/receipts/verify` | Public stateless shape and integrity check; no file upload and no persistence |
+| `GET /api/v1/governance/provenance` | Public fail-closed local status; never verified |
+| `GET /api/v1/hcu/seed` | Public declared-hypothesis summary; no database write and no measurement claim |
+| `GET /api/tamv-pass/metadata` and `GET /.well-known/jwks.json` | Public when TAMV Pass is explicitly enabled; public keys only |
+| `POST /api/v1/tamv-pass/verify` | Public when offline JWKS is configured; no outbound request |
+| `GET /api/health` and `GET /api/health/ready` | Public liveness and bounded dependency readiness; no deployment certificate |
 | `POST /api/v1/research/proposals` | Authenticated session and same-origin request required; private by default |
 | `POST /api/v1/research/interests` | Authenticated session and same-origin request required |
 | `POST /api/v1/hcu/simulate` | Authenticated session and same-origin request required; rate and model-work limits apply |

@@ -9,6 +9,7 @@
  */
 
 import { createHash } from "node:crypto";
+import type { LgsAuditEvent } from "../lgs/audit-chain.ts";
 import { canonicalizeMerkleRecord } from "../lgs/merkle.ts";
 import { z } from "zod";
 import type { UnifiedDecision } from "./unified-policy.ts";
@@ -76,13 +77,29 @@ export interface DecisionReceiptInput {
   lgsEventHash: string;
 }
 
-type ReceiptBase = Omit<DecisionReceipt, "receiptHash">;
+/**
+ * The receipt hash deliberately excludes `lgsEventHash`. That breaks the
+ * circular dependency: the receipt is hashed first, the LGS event embeds that
+ * hash, and the final event hash is then bound to the receipt as a separate
+ * field that cross-reference verification checks against the stored ledger.
+ */
+type ReceiptHashInput = Omit<DecisionReceipt, "receiptHash" | "lgsEventHash">;
 
-function hashInput(receipt: ReceiptBase): ReceiptBase {
-  return { ...receipt };
+function hashInput(receipt: ReceiptHashInput): ReceiptHashInput {
+  return {
+    schema: receipt.schema,
+    receiptId: receipt.receiptId,
+    issuedAt: receipt.issuedAt,
+    actor: receipt.actor,
+    action: receipt.action,
+    decision: receipt.decision,
+    payloadDigest: receipt.payloadDigest,
+    previousReceiptHash: receipt.previousReceiptHash,
+    verification: receipt.verification,
+  };
 }
 
-export function computeDecisionReceiptHash(receipt: ReceiptBase): string {
+export function computeDecisionReceiptHash(receipt: ReceiptHashInput): string {
   return sha256Hex(hashInput(receipt));
 }
 
@@ -97,7 +114,7 @@ export function issueDecisionReceipt(
   previous: DecisionReceipt | null,
   input: DecisionReceiptInput,
 ): DecisionReceipt {
-  const base: ReceiptBase = {
+  const base: ReceiptHashInput = {
     schema: "tamv-governance-decision/v1",
     receiptId: input.receiptId,
     issuedAt: input.issuedAt,
@@ -110,7 +127,6 @@ export function issueDecisionReceipt(
       decision: input.decision,
     }),
     previousReceiptHash: previous?.receiptHash ?? "GENESIS_RECEIPT",
-    lgsEventHash: input.lgsEventHash,
     verification: {
       scheme: "canonical-json-sha256-chain",
       offlineVerifiable: true,
@@ -119,14 +135,17 @@ export function issueDecisionReceipt(
       pqc: "not-used",
     },
   };
-  return { ...base, receiptHash: computeDecisionReceiptHash(base) };
+  return parseDecisionReceipt({
+    ...base,
+    lgsEventHash: input.lgsEventHash,
+    receiptHash: computeDecisionReceiptHash(base),
+  });
 }
 
 export function verifyDecisionReceipt(input: unknown): boolean {
   try {
     const receipt = parseDecisionReceipt(input);
-    const { receiptHash, ...base } = receipt;
-    return computeDecisionReceiptHash(base) === receiptHash;
+    return computeDecisionReceiptHash(receipt) === receipt.receiptHash;
   } catch {
     return false;
   }
@@ -147,11 +166,32 @@ export function verifyDecisionReceiptChain(
     if (receipt.previousReceiptHash !== expectedPrevious) {
       return { valid: false, index, reason: "previous-hash-mismatch" };
     }
-    const { receiptHash, ...base } = receipt;
-    if (computeDecisionReceiptHash(base) !== receiptHash) {
+    if (computeDecisionReceiptHash(receipt) !== receipt.receiptHash) {
       return { valid: false, index, reason: "receipt-hash-mismatch" };
     }
     previous = receipt;
+  }
+  return { valid: true, index: null, reason: null };
+}
+
+/** A receipt is only meaningful when its `lgsEventHash` resolves to a stored event. */
+export function verifyDecisionReceiptLedgerBinding(
+  receipts: readonly unknown[],
+  events: readonly LgsAuditEvent[],
+): { valid: boolean; index: number | null; reason: string | null } {
+  const byHash = new Map(events.map((event) => [event.eventHash, event]));
+  for (let index = 0; index < receipts.length; index += 1) {
+    let receipt: DecisionReceipt;
+    try {
+      receipt = parseDecisionReceipt(receipts[index]);
+    } catch {
+      return { valid: false, index, reason: "invalid-receipt" };
+    }
+    const event = byHash.get(receipt.lgsEventHash);
+    if (!event) return { valid: false, index, reason: "lgs-event-not-found" };
+    if (event.metadata?.receiptHash !== receipt.receiptHash) {
+      return { valid: false, index, reason: "receipt-hash-mismatch" };
+    }
   }
   return { valid: true, index: null, reason: null };
 }
