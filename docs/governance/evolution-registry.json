@@ -374,12 +374,12 @@
         "https://github.com/OsoPanda1/desarrollo-tamv-online-network/commit/cf38f8749a0005df9b55f734805931f27b358790"
       ],
       "blockers": [
-        "PR #76 is a draft and no GitHub Actions run has been recorded for its current head; tests, typecheck, production build and dependency/security gates are unverified.",
+        "GitHub Actions ran Secret scanning, CodeQL, CI and License/SBOM workflows for the candidate branch, but all reported failure and available job metadata contains no step-level logs; the cause is unresolved and no test/typecheck/build pass is established.",
         "TAMV_MSR_NODE_URL, TAMV_MSR_CHAIN and TAMV_MSR_PROXY_TOKEN have not been configured in a deployment secret manager; no staging node or live HTTP smoke test is available.",
         "The proxy does not include a durable distributed rate limiter; edge/platform rate limiting is required before production.",
         "The connected Python MSR remains a single-node pilot without BFT consensus, external anchoring or key recovery."
       ],
-      "next_action": "Pass tests, typecheck, build and security gates on the exact PR head; configure server-only secrets and an independently obtained chain pin; apply edge rate limiting; deploy the node and proxy to staging; run auth, chain-mismatch, info, balance, proof, signed-transaction, restart and restore tests.",
+      "next_action": "Obtain actionable workflow logs and fix the confirmed cause; pass tests, typecheck, build and security gates on the exact PR head; configure server-only secrets and an independently obtained chain pin; apply edge rate limiting; deploy the node and proxy to staging; run auth, chain-mismatch, info, balance, proof, signed-transaction, restart and restore tests.",
       "environment": null,
       "commit": "cf38f8749a0005df9b55f734805931f27b358790",
       "third_party_verification": null
