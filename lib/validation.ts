@@ -1,4 +1,5 @@
 import { z } from "zod"
+import { isValidAllowedPathPattern, isValidIsoTimestamp, normalizeRepositoryPath } from "./collaboration/policy.ts"
 
 export function isSafeReferenceUrl(value: string) {
   try {
@@ -135,6 +136,139 @@ export const tqafAssessmentSchema = z.object({
   status: z.enum(["verified", "declared", "partial", "pending", "external"]),
   rationale: z.string().trim().max(1200).optional(),
   evidenceUrl: safeHttpUrl.optional().nullable(),
+})
+
+const sha256Hex = z.string().regex(/^[a-f0-9]{64}$/)
+const sha512Hex = z.string().regex(/^[a-f0-9]{128}$/)
+const safeUtcTimestamp = z.string().refine(isValidIsoTimestamp, "Usa una fecha UTC válida.")
+
+function isSafePathPattern(value: string) {
+  if (!value || value.length > 512 || value.startsWith("/") || /^[A-Za-z]:/.test(value)) return false
+  if (value.includes("\\") || value.includes("//") || value.endsWith("/") || /[\u0000-\u001f\u007f]/.test(value)) return false
+  return value.split("/").every((segment) => segment.length > 0 && segment !== "." && segment !== "..")
+}
+
+const safePathPattern = z.string().max(512).refine(
+  (value) => isSafePathPattern(value) && isValidAllowedPathPattern(value),
+  "La ruta debe ser relativa, canónica y no contener recorrido.",
+)
+
+const safeRepositoryPath = z.string().max(512).refine(
+  (value) => normalizeRepositoryPath(value) !== null,
+  "La ruta debe ser relativa, canónica y no contener recorrido.",
+)
+
+export const collaboratorRegistrationSchema = z.object({
+  githubHandle: z.string().trim().min(1).max(39).regex(/^[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?$/).nullable().optional(),
+})
+
+export const claAcceptanceSchema = z.object({
+  version: z.string().trim().min(1).max(80),
+  sha512: sha512Hex,
+  accepted: z.literal(true),
+})
+
+export const collaboratorStatusSchema = z.object({
+  status: z.enum(["active", "suspended", "revoked", "alumni"]),
+  reason: z.string().trim().min(10).max(1000),
+})
+
+export const collaborationGrantSchema = z.object({
+  collaboratorId: z.string().trim().min(1).max(120),
+  projectId: z.string().trim().min(1).max(120),
+  role: z.enum(["admin", "project_owner", "developer", "reviewer", "read_only", "external_cocreator"]),
+  allowedPaths: z.array(safePathPattern).min(1).max(64),
+  startsAtUtc: safeUtcTimestamp.optional(),
+  expiresAtUtc: safeUtcTimestamp.nullable().optional(),
+}).superRefine((input, context) => {
+  if (new Set(input.allowedPaths).size !== input.allowedPaths.length) {
+    context.addIssue({ code: "custom", path: ["allowedPaths"], message: "No repitas rutas autorizadas." })
+  }
+  if (input.expiresAtUtc && Date.parse(input.expiresAtUtc) <= Date.now()) {
+    context.addIssue({ code: "custom", path: ["expiresAtUtc"], message: "La concesión debe vencer en el futuro." })
+  }
+  if (input.expiresAtUtc && input.startsAtUtc && Date.parse(input.expiresAtUtc) <= Date.parse(input.startsAtUtc)) {
+    context.addIssue({ code: "custom", path: ["expiresAtUtc"], message: "El vencimiento debe ser posterior al inicio." })
+  }
+})
+
+export const projectAccessCheckSchema = z.object({
+  collaboratorId: z.string().trim().min(1).max(120),
+  projectId: z.string().trim().min(1).max(120),
+  requestedPath: safeRepositoryPath,
+  requestedAction: z.enum(["read", "write", "review"]),
+})
+
+export const grantRevocationSchema = z.object({
+  reason: z.string().trim().min(10).max(1000),
+})
+
+export const connectorManifestSchema = z.object({
+  allowedDomains: z.array(z.string().trim().min(1).max(253)).max(64),
+  allowedEnvVars: z.array(z.string().trim().min(1).max(120).regex(/^[A-Z_][A-Z0-9_]*$/)).max(64).optional(),
+})
+
+export const contributionCreateSchema = z.object({
+  projectId: z.string().trim().min(1).max(120),
+  title: z.string().trim().min(8).max(160),
+  summary: z.string().trim().min(40).max(5000),
+  requestedPath: safeRepositoryPath,
+  contributionType: z.enum(["feature", "fix", "documentation", "dataset", "other"]),
+  sourceUrl: safeHttpUrl.optional().nullable(),
+  connectorManifest: connectorManifestSchema.nullable().optional(),
+})
+
+export const contributionScanSchema = z.object({
+  contributionId: z.string().trim().min(1).max(120),
+  connectorManifest: connectorManifestSchema.optional(),
+}).strict()
+
+export const githubPullRequestSyncSchema = z.object({
+  pullRequestUrl: safeHttpUrl,
+}).strict()
+
+export const contributionTransitionSchema = z.object({
+  toState: z.enum(["analysis", "development", "review", "authorization", "migration", "closed", "rejected"]),
+  feedback: z.string().trim().max(2000).optional(),
+})
+
+export const contributionReviewSchema = z.object({
+  kind: z.enum(["security", "license", "interface", "general"]),
+  outcome: z.enum(["approved", "changes_requested", "rejected", "recused"]),
+  feedback: z.string().trim().min(10).max(3000),
+  evidenceUrl: safeHttpUrl.optional().nullable(),
+  evidenceSha256: sha256Hex.optional().nullable(),
+  conflictOfInterest: z.boolean().default(false),
+})
+
+export const governanceMigrationSchema = z.object({
+  projectId: z.string().trim().min(1).max(120),
+  contributionId: z.string().trim().min(1).max(120).nullable().optional(),
+  environment: z.enum(["staging", "production"]),
+  migrationName: z.string().trim().regex(/^\d{4}_[a-z0-9_-]+\.sql$/).max(160),
+  sha256: sha256Hex,
+  planDigest: sha256Hex.optional().nullable(),
+  rollbackPlan: z.string().trim().min(20).max(3000),
+})
+
+export const governanceMigrationActionSchema = z.object({
+  action: z.enum(["authorize", "applied", "verified", "rolled_back", "failed"]),
+  note: z.string().trim().min(10).max(3000),
+  stagingMergeSha: z.string().regex(/^[a-fA-F0-9]{7,40}$/).optional().nullable(),
+  productionPromotionSha: z.string().regex(/^[a-fA-F0-9]{7,40}$/).optional().nullable(),
+})
+
+export const governancePromotionSchema = z.object({
+  contributionId: z.string().trim().min(1).max(120),
+  sourceSha256: sha256Hex,
+  stagingMergeSha: z.string().regex(/^[a-fA-F0-9]{7,40}$/),
+  rollbackPlan: z.string().trim().min(20).max(3000),
+})
+
+export const governancePromotionActionSchema = z.object({
+  action: z.enum(["authorize", "promoted", "verified", "rolled_back", "failed"]),
+  note: z.string().trim().min(10).max(3000),
+  productionSha: z.string().regex(/^[a-fA-F0-9]{7,40}$/).optional().nullable(),
 })
 
 export type ProposalInput = z.infer<typeof proposalSchema>

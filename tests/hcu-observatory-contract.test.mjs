@@ -97,9 +97,9 @@ test("homepage exposes the live HCU observatory and does not substitute a flat p
   assert.match(styles, /@media \(max-width: 760px\)/)
 })
 
-test("homepage leads with technology and exposes a research-first visual system", () => {
+test("homepage leads with the supplied technology banner and exposes a research-first visual system", () => {
   const home = read("components/tamv-institutional-site.tsx")
-  assert.match(home, /src="\/visuals\/tamv-innovation-hub-hero\.svg"/)
+  assert.match(home, /src="\/tamv-hero-banner\.jpg"/)
   assert.match(home, /<TamvVisualSystems locale=\{locale\} \/>/)
   assert.match(home, /AI governance|gobernanza de IA/i)
   const gallery = read("components/tamv-visual-systems.tsx")
@@ -133,7 +133,7 @@ test("homepage leads with technology and exposes a research-first visual system"
     assert.match(asset, /<desc/)
   }
   const media = read("components/tamv-section-media.tsx")
-  assert.doesNotMatch(home, /src="\/tamv-hero-banner\.jpg"/)
+  assert.equal((home.match(/src="\/tamv-hero-banner\.jpg"/g) ?? []).length, 1)
   assert.match(media, /src: "\/visuals\/tamv-innovation-hub-hero\.svg"/)
   assert.match(media, /src: "\/visuals\/zero-trust-security\.svg"/)
   assert.match(media, /src: "\/visuals\/hcu-hypergraph-field\.svg"/)
@@ -182,7 +182,7 @@ test("Origins exposes traceable author profiles, DOI records, and the founder-su
   const styles = read("app/globals.css")
   assert.match(origins, /https:\/\/orcid\.org\/0009-0008-5050-1539/)
   assert.match(origins, /https:\/\/isni\.org\/isni\/0000000531699229/)
-  assert.match(origins, /https:\/\/ai\.lounge\.ai\/@tamvonline/)
+  assert.match(origins, /https:\/\/lounge\.ai\/@tamvonline/)
   assert.match(origins, /https:\/\/www\.facebook\.com\/share\/p\/1Fku3aeEfZ\//)
   assert.match(origins, /https:\/\/citis\.ups\.edu\.ec\/es\//)
   assert.match(origins, /10\.6084\/m9\.figshare\.32135389/)
@@ -199,7 +199,7 @@ test("Origins references the confirmed ResearchGate identity and its listed Isab
   assert.match(origins, /researchgate\.net\/profile\/Edwin-Oswaldo-Castillo-Trejo/)
   assert.match(origins, /10\.5281\/zenodo\.23418238/)
   assert.match(origins, /ResearchGate profile was located|perfil de ResearchGate sí fue localizado/)
-  assert.match(origins, /not proof of peer review|no evidencia de revisión por pares/)
+  assert.match(origins, /does not prove peer review|not proof of peer review|no (?:evidencia de revisión|demuestra revisión|prueba de revisión) por pares/)
 })
 
 

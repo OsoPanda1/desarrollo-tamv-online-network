@@ -15,7 +15,7 @@ export function TamvInstitutionalSite({ locale = "es" }: { locale?: Locale }) {
       <main id="contenido" lang={locale}>
         <section id="inicio" className="tamv-hero-banner" aria-label={english ? "TAMV Online Network institutional banner" : "Banner institucional de TAMV Online Network"}>
           <img
-            src="/visuals/tamv-innovation-hub-hero.svg"
+            src="/tamv-hero-banner.jpg"
             alt={english
               ? "Original TAMV technology artwork: research, AI governance, security, open knowledge and digital sovereignty represented as a luminous network."
               : "Arte tecnológico original de TAMV: investigación, gobernanza de IA, seguridad, conocimiento abierto y soberanía digital representados como una red luminosa."}

@@ -47,6 +47,6 @@ testRunner("the collaboration protocol distinguishes evidence states and protect
     assert.ok(register.includes(term), "missing register contract: " + term);
   }
   assert.match(register, /No se usará el término \*\*certificada\*\*/);
-  assert.match(register, /No publicar secretos, claves privadas, credenciales/);
+  assert.match(register, /no publicar secretos, claves privadas, credenciales/i);
   assert.match(register, /no afirma que exista un foro público de comentarios en tiempo real/);
 });

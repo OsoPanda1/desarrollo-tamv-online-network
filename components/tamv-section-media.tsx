@@ -153,15 +153,6 @@ const publishedAssets: Record<string, PublishedAsset> = {
     sourceLabelEs: "Diagrama original TAMV · red de evidencia",
     sourceLabelEn: "Original TAMV diagram · evidence network",
   },
-  "IMG-19": {
-    kind: "image",
-    src: "/visuals/open-science-lab.svg",
-    altEs: "Flujo conceptual de artefactos de investigación versionados y reproducibles; no es una captura de un repositorio activo.",
-    altEn: "Conceptual workflow for versioned, reproducible research artifacts; not a screenshot of an active repository.",
-    sourceUrl: "https://github.com/OsoPanda1/desarrollo-tamv-online-network/blob/security/secret-boundary-and-visual-audit/public/visuals/open-science-lab.svg",
-    sourceLabelEs: "Diagrama original TAMV · documentación reproducible",
-    sourceLabelEn: "Original TAMV diagram · reproducible documentation",
-  },
   "IMG-16": {
     kind: "image",
     src: "/visuals/learning-pathway.svg",

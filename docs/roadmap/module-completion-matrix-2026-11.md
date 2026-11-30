@@ -1,8 +1,8 @@
 # TAMV Online Network — matriz de cierre modular
 
-**Versión:** 1.0.0  
-**Corte de evidencia:** 27 de noviembre de 2026  
-**Uso:** tablero de trabajo para completar el producto módulo por módulo.  
+**Versión:** 1.1.0
+**Corte de evidencia:** 29 de noviembre de 2026
+**Uso:** tablero de trabajo para completar el producto módulo por módulo.
 **Regla:** un módulo sólo puede marcarse como terminado si su código, pruebas y estado de entorno están demostrados en el mismo SHA o release. Una especificación o una pantalla no prueba una integración operativa.
 
 ## Cómo leer el estado
@@ -177,6 +177,38 @@ No se asignan porcentajes de avance sin una medición reproducible.
 - Mantener separados “policy evaluation” y “identity/approval verification”.
 
 **Aceptación:** pruebas de política y documentación reproducible; no presentar aprobaciones aritméticas como quórum real.
+
+### M3.4 Colaboración externa y gobernanza de aportaciones
+**Estado:** marco implementado en código y documentado en [`docs/collaboration/README.md`](../collaboration/README.md). La migración `0008` está creada pero **no aplicada**; los nueve proyectos sólo se siembran al ejecutarla. Isabella Terminus V6 queda en `pilot` y los otros ocho en `paused`. El webhook GitHub no está instalado y no hay evidencia de aceptaciones CLA autenticadas de personas reales.
+
+**Puntos de entrada**
+- migrations/0008_collaboration_governance.sql
+- lib/collaboration/policy.ts
+- lib/collaboration/access.ts
+- lib/collaboration/cla.ts
+- lib/collaboration/workflow.ts
+- lib/collaboration/scanner.ts
+- lib/collaboration/github-oauth.ts
+- lib/collaboration/github-webhook.ts
+- lib/collaboration/store.ts
+- app/api/v1/collaboration/**/route.ts
+- tests/collaboration-policy.test.mjs
+- tests/collaboration-workflow.test.mjs
+- tests/collaboration-github-webhook.test.mjs
+- tests/collaboration-scanner.test.mjs
+
+**Trabajo de cierre**
+1. Aplicar `0008` en staging mediante plan, digest y tracker; verificar backup/restauración y las once tablas. El preflight actual no cubre el esquema nuevo.
+2. Ejecutar `pnpm test`, `pnpm typecheck` y `pnpm build` asociados al SHA candidato.
+3. Revisar jurídicamente el CLA `TAMV-CLA-1.0.0` y confirmar Apache-2.0 para código original, CC BY 4.0 para documentación narrativa original y revisión específica de datasets.
+4. Configurar OAuth y verificar `/portal/colaboracion` en navegador, destino actual del callback.
+5. Instalar el webhook fuera del repositorio con `GITHUB_WEBHOOK_SECRET`, allowlist de repositorios staging y branch protection.
+6. Validar el flujo externo completo: escaneo, cuatro revisiones actuales, al menos dos revisores independientes, PR, merge, migración y promoción.
+7. Verificar en navegador el portal y en staging el procedimiento ante cambios de head o base.
+8. Revisar los límites de lectura de proyectos y contribuciones antes de ampliar el piloto.
+9. Ejecutar el piloto de Isabella Terminus V6 sólo dentro de `connectors/**` y `sdk/**`.
+
+**Aceptación:** evidencia reproducible al SHA, migración aplicada y verificada, webhook instalado, CLA revisado, promoción productiva verificada antes del cierre y límites de escaneo/hash-chain documentados. No se afirma AGPL en el core, ODbL automático para datasets, runtimes BookPI/CROWN/TPG/TJG desplegados, certificación de seguridad ni deuda técnica cero.
 
 ## Fase 4 — HCU, Living Atlas y gemelo territorial
 
@@ -400,7 +432,7 @@ No se asignan porcentajes de avance sin una medición reproducible.
 
 1. M0.1 build + M0.2 CI + M0.3 rate-limit/migraciones.
 2. M1.1 Better Auth + M1.2 TAMV Pass; luego M1.3 OIDC.
-3. M2.1 TPVA y M3.1–M3.2 LGS, en ramas aisladas.
+3. M2.1 TPVA, M3.1–M3.2 LGS y M3.4 colaboración, en ramas aisladas.
 4. M4.1 contrato HCU antes de ampliar el gemelo y simulaciones.
 5. M5.1 privacidad/perfiles antes de ampliar conectores de identidad.
 6. M6.1 contratos API antes de activar federación.

@@ -24,7 +24,7 @@ test("live membership checkout remains fail-closed across all entry points", () 
   assert.match(page, /Los botones de contratación permanecen cerrados/);
   assert.match(formation, /El checkout live está cerrado en este despliegue/);
   assert.match(checkout, /enabled = false/);
-  assert.match(checkout, /disabled=\{!enabled \|\| busy/);
+  assert.match(checkout, /disabled=\{!available \|\| !enabled \|\| busy \|\| !termsAccepted \|\| \(planId === "business" && businessName\.trim\(\)\.length < 2\)\}/);
   assert.match(checkout, /Cobro live no habilitado/);
 });
 
