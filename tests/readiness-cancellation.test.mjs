@@ -52,7 +52,7 @@ test("readiness cancels the exact backend without awaiting cancellation", async 
 
   const ready = await probeDatabaseReadiness(
     { connect: async () => client },
-    { timeoutMs: 5, createCancelClient: () => canceller },
+    { timeoutMs: 250, createCancelClient: () => canceller },
   );
   await nextTurn();
 

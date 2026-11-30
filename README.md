@@ -61,7 +61,7 @@ Marca institucional: **TAMV ONLINE NETWORK** (sin renombrar).
 | Observabilidad web | Vercel Analytics y Speed Insights, sólo en producción |
 | Estilos | CSS por superficie, PostCSS y Tailwind 4 |
 
-La revisión contiene **50 archivos de página**, **68 archivos de ruta API**, **77 archivos de prueba Node**, **ocho archivos de migración SQL numerados (0001–0008)** y el paquete Python `govcard_unified/`. Estos conteos describen el árbol del repositorio, no el número de endpoints expuestos sin autorización. La ejecución local de `pnpm test` registró **551 pruebas correctas** en este árbol; ese resultado no se presenta como evidencia de producción.
+La revisión contiene **50 archivos de página**, **70 archivos de ruta API**, **83 archivos de prueba Node**, **ocho archivos de migración SQL numerados (0001–0008)** y el paquete Python `govcard_unified/`. Estos conteos describen el árbol del repositorio, no el número de endpoints expuestos sin autorización. La ejecución local de `pnpm test` registró **580 pruebas correctas** en este árbol; ese resultado no se presenta como evidencia de producción.
 
 ### Organización del código
 
