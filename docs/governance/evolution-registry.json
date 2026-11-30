@@ -1,0 +1,388 @@
+{
+  "schema_version": "tamv-evolution-registry/v1",
+  "title": "TAMV Online Network — registro de evolución técnica y operativa",
+  "policy": {
+    "rule": "SPECIFIED != IMPLEMENTED != TESTED != DEPLOYED != EXTERNALLY_VERIFIED",
+    "as_of": "2026-11-30",
+    "status_values": [
+      "proposed",
+      "reported_risk_unverified",
+      "not_assessed",
+      "implemented_unverified",
+      "tested",
+      "deployed",
+      "externally_verified",
+      "blocked"
+    ],
+    "advancement_rule": "No status may be advanced without an artifact tied to a commit or dated third-party record. A document describing a test is not execution evidence.",
+    "secret_policy": "Never store secret values, tokens, private keys, personal identifiers, or production environment values in this registry."
+  },
+  "systems": [
+    {
+      "id": "SEC-WEBHOOK-ALLOWLIST",
+      "name": "GitHub collaboration webhook trust boundary",
+      "domain": "security",
+      "severity": "critical",
+      "status": "proposed",
+      "scope": "Explicit staging owner allowlist, exact repository matching, full-length commit SHA validation, and minimum webhook secret length.",
+      "repository": "OsoPanda1/desarrollo-tamv-online-network",
+      "code_paths": [
+        "lib/collaboration/github-webhook.ts",
+        "app/api/v1/collaboration/webhooks/github/route.ts"
+      ],
+      "test_paths": [
+        "tests/collaboration-staging-owner-config.test.mjs",
+        "tests/collaboration-github-webhook.test.mjs"
+      ],
+      "evidence": [
+        "https://github.com/OsoPanda1/desarrollo-tamv-online-network/pull/69"
+      ],
+      "blockers": [
+        "PR #69 is open as a draft; no passing full CI evidence for its latest head is recorded here.",
+        "Runtime secret and explicit staging owner must be configured outside GitHub."
+      ],
+      "next_action": "Run tests, typecheck, production build and independent security review on the exact PR head; configure runtime and external webhook only after approval.",
+      "environment": null,
+      "commit": "db8074efeebfd8d61d25e1f729b699ec5770712c",
+      "third_party_verification": null
+    },
+    {
+      "id": "ID-NVIDA-CORRELATION",
+      "name": "ID-NVIDA email-derived digest correlation risk",
+      "domain": "privacy",
+      "severity": "high",
+      "status": "implemented_unverified",
+      "scope": "Inspect identity derivation, salt strategy, linkability, data retention and migration compatibility before proposing a replacement.",
+      "repository": "OsoPanda1/atlas-genesis",
+      "code_paths": [
+        "src/lib/auth-hardening.ts",
+        "src/lib/auth-service.ts"
+      ],
+      "test_paths": [
+        "src/lib/__tests__/auth-hardening.test.mjs"
+      ],
+      "evidence": [
+        "https://github.com/OsoPanda1/atlas-genesis/pull/5",
+        "https://github.com/OsoPanda1/atlas-genesis/blob/main/src/lib/auth-hardening.ts"
+      ],
+      "blockers": [
+        "PR #5 removes generation of the deterministic email-derived fingerprint for new signups and requests per-user cleanup on login; it remains a draft without passing test/typecheck/build evidence.",
+        "The cleanup applies only to users who sign in and does not prove removal from inactive accounts, backups, exports or logs.",
+        "No staging signup/login validation has been recorded."
+      ],
+      "next_action": "Validate PR #5 with CI and a staging signup/login; confirm metadata cleanup behavior in Supabase; design a privileged fleet-wide cleanup only if required and approved.",
+      "environment": null,
+      "commit": "2a919eba43721d1d3a80ade8e7e71da9833a89d5",
+      "third_party_verification": null
+    },
+    {
+      "id": "BOOKPI-HASH-CRYPTOGRAPHIC",
+      "name": "BookPI integrity hash algorithm",
+      "domain": "integrity",
+      "severity": "high",
+      "status": "implemented_unverified",
+      "scope": "Use a cryptographic digest, stable JSON serialization, default recursive credential-field redaction, explicit previous-hash linkage and ordered writes; distinguish in-memory chain integrity from persistence or external ledger anchoring.",
+      "repository": "OsoPanda1/tamvonline-metanextgen",
+      "code_paths": [
+        "src/core/bookpi.ts",
+        "src/lib/tamv/bookpi.ts"
+      ],
+      "test_paths": [
+        "src/core/bookpi.test.ts"
+      ],
+      "evidence": [
+        "https://github.com/OsoPanda1/tamvonline-metanextgen/pull/6",
+        "https://github.com/OsoPanda1/tamvonline-metanextgen/commit/53e8887e587343d2885e9db8a0702b223fc9ebbd"
+      ],
+      "blockers": [
+        "PR #6 contains the cryptographic digest replacement, recursive credential-like field redaction, stable key ordering, circular-reference rejection and regression tests, but remains a draft.",
+        "GitHub Actions run 46508552120 failed before exposing executable steps; no tests, lint or production build are verified for the current head.",
+        "The redaction is key-based and does not replace data minimization or schema-level classification; the record remains in memory."
+      ],
+      "next_action": "Restore actionable CI execution; pass tests, lint and production build on exact SHA 53e8887e587343d2885e9db8a0702b223fc9ebbd; then review the separate persisted BookPI implementation for concurrency and database transaction guarantees.",
+      "environment": null,
+      "commit": "53e8887e587343d2885e9db8a0702b223fc9ebbd",
+      "third_party_verification": null
+    },
+    {
+      "id": "MSR-LEDGER-SEMANTICS",
+      "name": "MSR ledger and blockchain terminology",
+      "domain": "research-integrity",
+      "severity": "high",
+      "status": "implemented_unverified",
+      "scope": "Align public claims with actual topology, consensus, replication, validator independence, persistence and tamper-resistance properties.",
+      "repository": "OsoPanda1/tamvonline-metanextgen",
+      "code_paths": [
+        "src/lib/tamv/msr-blockchain.ts",
+        "src/msr/msr.engine.ts"
+      ],
+      "test_paths": [
+        "src/lib/tamv/msr-blockchain.test.ts"
+      ],
+      "evidence": [
+        "https://github.com/OsoPanda1/tamvonline-metanextgen/pull/6",
+        "https://github.com/OsoPanda1/tamvonline-metanextgen/commit/53e8887e587343d2885e9db8a0702b223fc9ebbd"
+      ],
+      "blockers": [
+        "PR #6 fixes transaction-ID recording and distinguishes an external receipt identifier from independent transaction verification, but remains a draft.",
+        "The bridge prepares an external ledger payload but the inspected code does not submit it or independently verify confirmation; signature remains null in the entry contract.",
+        "GitHub Actions run 46508552120 failed before exposing executable steps; no tests, lint or production build are verified for the current head."
+      ],
+      "next_action": "Validate PR #6 with tests, lint and build; then specify the external ledger adapter, transaction confirmation verifier, signature/key lifecycle and persistence model before using blockchain or immutable-ledger claims.",
+      "environment": null,
+      "commit": "53e8887e587343d2885e9db8a0702b223fc9ebbd",
+      "third_party_verification": null
+    },
+    {
+      "id": "GOV-AGENT-RUNTIME-BOUNDARY",
+      "name": "Governed-agent runtime effect boundary",
+      "domain": "governance",
+      "severity": "high",
+      "status": "implemented_unverified",
+      "scope": "Capability contracts, default-deny policy, kill switch, budgets, credential references, redaction and approval gate before effects.",
+      "repository": "OsoPanda1/desarrollo-tamv-online-network",
+      "code_paths": [
+        "lib/governance/agent-runtime/",
+        "lib/governance/unified.ts"
+      ],
+      "test_paths": [
+        "tests/agent-governance-runtime.test.mjs"
+      ],
+      "evidence": [
+        "docs/governance/operational-unification.md"
+      ],
+      "blockers": [
+        "The current evidence describes an in-process boundary; it does not demonstrate production deployment or external security review."
+      ],
+      "next_action": "Run tests against the exact candidate SHA and add adversarial tests for bypass attempts before enabling real side effects.",
+      "environment": null,
+      "commit": null,
+      "third_party_verification": null
+    },
+    {
+      "id": "EVIDENCE-CLAIM-DISCIPLINE",
+      "name": "Evidence-aware public claims and verification states",
+      "domain": "research-integrity",
+      "severity": "high",
+      "status": "implemented_unverified",
+      "scope": "Keep declarations, implementation, test, deployment and external verification as separate states.",
+      "repository": "OsoPanda1/desarrollo-tamv-online-network",
+      "code_paths": [
+        "lib/governance/claim-guard.ts",
+        "docs/governance/operational-unification.md"
+      ],
+      "test_paths": [],
+      "evidence": [
+        "docs/governance/operational-unification.md"
+      ],
+      "blockers": [
+        "The registry validator enforces structural traceability only; it does not prove underlying claims."
+      ],
+      "next_action": "Bind each status change to CI artifacts, deployment commit identifiers or named third-party evidence; review entries each release.",
+      "environment": null,
+      "commit": null,
+      "third_party_verification": null
+    },
+    {
+      "id": "CI-EXECUTION-EVIDENCE",
+      "name": "GitHub Actions runner startup and validation evidence",
+      "domain": "operations",
+      "severity": "high",
+      "status": "blocked",
+      "scope": "Ensure workflow jobs start on a runner and emit actionable test/build/security evidence tied to the candidate commit.",
+      "repository": "OsoPanda1/desarrollo-tamv-online-network",
+      "code_paths": [
+        ".github/workflows/ci.yml"
+      ],
+      "test_paths": [],
+      "evidence": [
+        "https://github.com/OsoPanda1/desarrollo-tamv-online-network/actions/runs/46499396522",
+        "https://github.com/OsoPanda1/desarrollo-tamv-online-network/actions/runs/46499396603",
+        "https://github.com/OsoPanda1/desarrollo-tamv-online-network/actions/runs/46499396571"
+      ],
+      "blockers": [
+        "The recorded GitHub Actions jobs fail before executing steps; jobs report zero steps and no runner assignment. This does not establish a code failure or code success.",
+        "The latest candidate lacks a completed full test/typecheck/build/dependency-audit result.",
+        "The Vercel integration cannot currently manage TAMV project environment variables because the project team scope returns 403 and the consent-link action cannot resolve that team."
+      ],
+      "next_action": "Restore Vercel team scope authorization, inspect Actions runner/billing/policy settings, then configure staging credentials and run checks on exact candidate SHAs.",
+      "environment": null,
+      "commit": null,
+      "third_party_verification": null
+    },
+    {
+      "id": "EVOLUTION-REGISTRY-INTERNAL-API",
+      "name": "Authenticated internal evolution registry API",
+      "domain": "interoperability",
+      "severity": "high",
+      "status": "implemented_unverified",
+      "scope": "Expose a machine-readable, read-only registry to approved TAMV system consumers through a server-side Bearer token; fail closed when the token is missing or weak.",
+      "repository": "OsoPanda1/desarrollo-tamv-online-network",
+      "code_paths": [
+        "app/api/v1/governance/evolution/route.ts",
+        "lib/governance/evolution-api-auth.ts"
+      ],
+      "test_paths": [
+        "tests/evolution-api-auth.test.mjs"
+      ],
+      "evidence": [
+        "https://github.com/OsoPanda1/desarrollo-tamv-online-network/pull/70",
+        "https://vercel.com/tamvonlinenetwork-7731s-projects/desarrollo-tamv-online-network/FSVqgLRniGRcgY3DWynpSasiDK7m"
+      ],
+      "blockers": [
+        "The TAMV PR #70 was merged at commit 5032bbb69a51d9d5586900b60da06419403a9156 and Vercel reported success for that commit, but the runtime token is not configured or confirmed.",
+        "No authenticated HTTP smoke test has yet verified 503 without configuration, 401 with a bad token, 200 with the correct token and 304 with the matching ETag."
+      ],
+      "next_action": "Configure a unique high-entropy TAMV_EVOLUTION_API_TOKEN in the deployment secret manager and run authenticated smoke tests against the deployed endpoint before connecting Isabella.",
+      "environment": null,
+      "commit": "5032bbb69a51d9d5586900b60da06419403a9156",
+      "third_party_verification": null
+    },
+    {
+      "id": "ISABELLA-TAMV-REGISTRY-CONNECTOR",
+      "name": "Isabella server-side TAMV evolution registry connector",
+      "domain": "interoperability",
+      "severity": "high",
+      "status": "implemented_unverified",
+      "scope": "Consume the protected TAMV evolution registry over HTTPS from the Isabella server, validate schema and bounds, and expose a read-only admin-gated endpoint.",
+      "repository": "OsoPanda1/ISABELLA-VERSION-TERMINUS-V6",
+      "code_paths": [
+        "src/integrations/tamv-evolution-registry.ts",
+        "src/routes/tamv-evolution-registry.ts",
+        "src/server.ts"
+      ],
+      "test_paths": [
+        "test/routes/tamv-evolution-registry.test.ts"
+      ],
+      "evidence": [
+        "https://github.com/OsoPanda1/ISABELLA-VERSION-TERMINUS-V6/pull/62"
+      ],
+      "blockers": [
+        "PR #62 is open as a draft and has not been merged or deployed.",
+        "TAMV_EVOLUTION_REGISTRY_URL and TAMV_EVOLUTION_API_TOKEN must be configured in the Isabella deployment secret manager; no runtime connection has been exercised.",
+        "The Vercel connector returned 403 for the TAMV project team scope; the consent-link action also returned team-not-found, so deployment secrets could not be configured through this connection.",
+        "CI jobs failed before producing actionable step logs; local dependency-backed test/typecheck/build evidence is not yet available."
+      ],
+      "next_action": "Restore Vercel team access for the TAMV project; configure URL and shared high-entropy token in both secret managers; obtain actionable CI execution; run Isabella tests/typecheck/lint/build and perform an end-to-end smoke test between deployed candidates.",
+      "environment": null,
+      "commit": "bb11fb02b4c138ed0308c15c1e8007c8a98ca3c5",
+      "third_party_verification": null
+    },
+    {
+      "id": "EVOLUTION-API-HTTP-CONTRACT",
+      "name": "Evolution registry HTTP authentication and ETag contract",
+      "domain": "security",
+      "severity": "high",
+      "status": "implemented_unverified",
+      "scope": "Separate the registry API HTTP response contract into a pure helper and test fail-closed auth, status codes, ETag consistency, cache headers and non-disclosure.",
+      "repository": "OsoPanda1/desarrollo-tamv-online-network",
+      "code_paths": [
+        "lib/governance/evolution-api-response.ts",
+        "app/api/v1/governance/evolution/route.ts"
+      ],
+      "test_paths": [
+        "tests/evolution-api-response.test.mjs",
+        "tests/evolution-api-auth.test.mjs"
+      ],
+      "evidence": [
+        "https://github.com/OsoPanda1/desarrollo-tamv-online-network/pull/73"
+      ],
+      "blockers": [
+        "PR #73 is a draft and not merged.",
+        "An isolated Node.js harness passed 10/10 auth/response assertions; repository CI jobs fail before steps and full CI is unavailable."
+      ],
+      "next_action": "Get CI runners producing actionable logs, then pass the full repository test/typecheck/build/audit gates before merging.",
+      "environment": null,
+      "commit": "e4bdf1a0e073209024cfc91e1ef74310b1b4fbb3",
+      "third_party_verification": null
+    },
+    {
+      "id": "MSR-PYTHON-NODE-CONTRACT",
+      "name": "TAMV MSR 0.1.x pilot node integration contract",
+      "domain": "integrity",
+      "severity": "high",
+      "status": "implemented_unverified",
+      "scope": "Connect TAMV server-side consumers to the existing Python MSR HTTP contract with trusted genesis-chain pinning, bounded response parsing, HTTPS enforcement and forwarding of caller-signed hybrid transaction envelopes.",
+      "repository": "OsoPanda1/tamvonline-metanextgen",
+      "code_paths": [
+        "src/lib/tamv/msr-node-client.ts"
+      ],
+      "test_paths": [
+        "src/lib/tamv/msr-node-client.test.ts"
+      ],
+      "evidence": [
+        "https://github.com/OsoPanda1/tamvonline-metanextgen/pull/7",
+        "https://github.com/OsoPanda1/tamvonline-metanextgen/commit/a2b1599899037e5f1b555df588f4cf8ac635e025"
+      ],
+      "blockers": [
+        "PR #7 remains a draft; GitHub Actions has not produced a run for the current candidate SHA.",
+        "The client now validates transaction receipt hashes and has expanded proof, malformed-receipt and non-JSON response tests, but those tests are not yet confirmed by a successful CI run.",
+        "The Python node is a single-node pilot; no deployed node URL, independent chain pin or live HTTP test is available."
+      ],
+      "next_action": "Run repository CI, typecheck, tests, lint and production build on the exact PR head; deploy the Python node in staging behind HTTPS; pin genesis independently; run authenticated info, balance, proof and signed-transaction smoke tests.",
+      "environment": null,
+      "commit": "a2b1599899037e5f1b555df588f4cf8ac635e025",
+      "third_party_verification": null
+    },
+    {
+      "id": "ISABELLA-MSR-NODE-PROXY",
+      "name": "Isabella authenticated TAMV MSR node proxy",
+      "domain": "integration-security",
+      "severity": "high",
+      "status": "implemented_unverified",
+      "scope": "Expose authenticated, rate-limited Isabella proxy routes for MSR node info, balances, BookPI inclusion proofs and caller-signed transactions; verify the pinned genesis chain before operations.",
+      "repository": "OsoPanda1/ISABELLA-VERSION-TERMINUS-V6",
+      "code_paths": [
+        "src/integrations/tamv-msr-node.ts",
+        "src/routes/tamv-msr-node.ts",
+        "src/server.ts"
+      ],
+      "test_paths": [
+        "test/tamv-msr-node.test.ts"
+      ],
+      "evidence": [
+        "https://github.com/OsoPanda1/ISABELLA-VERSION-TERMINUS-V6/pull/63",
+        "https://github.com/OsoPanda1/ISABELLA-VERSION-TERMINUS-V6/commit/63a98887bc5cd8898f89e01373de88242cd947e0"
+      ],
+      "blockers": [
+        "PR #63 remains a draft; the last observed Actions run failed in multiple jobs without exposing step-level logs, and no successful run is recorded for the latest candidate SHA.",
+        "Connector tests now include malformed receipt hashes and rejection of malformed proof inputs before network access, but tests/typecheck/lint/build are not verified.",
+        "TAMV_MSR_NODE_URL and TAMV_MSR_CHAIN are not configured in the deployment secret manager; no live staging smoke test exists."
+      ],
+      "next_action": "Restore actionable CI logs; pass typecheck, tests, lint and build; configure staging URL, independently pinned chain and existing admin authorization in the approved secret manager; run authenticated smoke tests.",
+      "environment": null,
+      "commit": "63a98887bc5cd8898f89e01373de88242cd947e0",
+      "third_party_verification": null
+    },
+    {
+      "id": "TAMV-MSR-NATIVE-API-PROXY",
+      "name": "TAMV primary application MSR API proxy",
+      "domain": "integration-security",
+      "severity": "high",
+      "status": "implemented_unverified",
+      "scope": "Expose a server-side allowlisted API for MSR node info, cell balance, BookPI inclusion proof and forwarding caller-signed transactions; enforce a dedicated Bearer token, independent chain pin, HTTPS, bounded I/O, response validation and no-store semantics.",
+      "repository": "OsoPanda1/desarrollo-tamv-online-network",
+      "code_paths": [
+        "app/api/v1/msr/[...path]/route.ts",
+        "lib/msr/msr-proxy.ts"
+      ],
+      "test_paths": [
+        "tests/msr-proxy.test.mjs"
+      ],
+      "evidence": [
+        "https://github.com/OsoPanda1/desarrollo-tamv-online-network/pull/76",
+        "https://github.com/OsoPanda1/desarrollo-tamv-online-network/commit/cf38f8749a0005df9b55f734805931f27b358790"
+      ],
+      "blockers": [
+        "GitHub Actions ran Secret scanning, CodeQL, CI and License/SBOM workflows for the candidate branch, but all reported failure and available job metadata contains no step-level logs; the cause is unresolved and no test/typecheck/build pass is established.",
+        "TAMV_MSR_NODE_URL, TAMV_MSR_CHAIN and TAMV_MSR_PROXY_TOKEN have not been configured in a deployment secret manager; no staging node or live HTTP smoke test is available.",
+        "The proxy does not include a durable distributed rate limiter; edge/platform rate limiting is required before production.",
+        "The connected Python MSR remains a single-node pilot without BFT consensus, external anchoring or key recovery."
+      ],
+      "next_action": "Obtain actionable workflow logs and fix the confirmed cause; pass tests, typecheck, build and security gates on the exact PR head; configure server-only secrets and an independently obtained chain pin; apply edge rate limiting; deploy the node and proxy to staging; run auth, chain-mismatch, info, balance, proof, signed-transaction, restart and restore tests.",
+      "environment": null,
+      "commit": "cf38f8749a0005df9b55f734805931f27b358790",
+      "third_party_verification": null
+    }
+  ]
+}
