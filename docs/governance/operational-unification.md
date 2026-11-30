@@ -73,6 +73,7 @@ La interfaz informó 153 resultados totales; el snapshot conserva los 63 identif
 - No inferencia, pesos, filas de datasets, tokens ni repositorios privados.
 - No autorización de producción: la evaluación es local, determinista y sobre datos de ejemplo.
 - Producto institucional: **PLAY & GO** (sin renombrar).
+- Alerta abierta de Dependabot n.º 23 (`CVE-2026-118764` / `GHSA-g3hv-75wg-m249`): `minimatch@10.2.6`, dependencia transitiva de desarrollo vía `@ts-morph/common` en `pnpm-lock.yaml`. No hay versión parcheada publicada en la serie 10.x al revisar este árbol; no se aplicó una actualización especulativa. Requiere seguimiento del mantenedor y reclasificación cuando exista una corrección verificable. No sustituye revisión de seguridad externa.
 
 ## 7. Validación local
 
