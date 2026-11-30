@@ -312,16 +312,16 @@
       ],
       "evidence": [
         "https://github.com/OsoPanda1/tamvonline-metanextgen/pull/7",
-        "https://github.com/OsoPanda1/tamvonline-metanextgen/commit/1156db8feff4ea3755f40ec149ff2465c7f79c2a8"
+        "https://github.com/OsoPanda1/tamvonline-metanextgen/commit/a2b1599899037e5f1b555df588f4cf8ac635e025"
       ],
       "blockers": [
-        "PR #7 remains a draft; no successful CI status is recorded for its current head.",
-        "The uploaded Python node is a single-node pilot; it has no distributed consensus, external anchoring, private Tamvcrumbs, EOCT risk engine or key recovery.",
-        "No deployed node URL or out-of-band trusted chain pin has been supplied; no live HTTP integration test has run."
+        "PR #7 remains a draft; GitHub Actions has not produced a run for the current candidate SHA.",
+        "The client now validates transaction receipt hashes and has expanded proof, malformed-receipt and non-JSON response tests, but those tests are not yet confirmed by a successful CI run.",
+        "The Python node is a single-node pilot; no deployed node URL, independent chain pin or live HTTP test is available."
       ],
-      "next_action": "Pass typecheck, tests, lint and build on the exact PR head; deploy the Python node in staging behind HTTPS; pin its genesis hash through an independent channel; run info, balance, proof and signed-transaction smoke tests.",
+      "next_action": "Run repository CI, typecheck, tests, lint and production build on the exact PR head; deploy the Python node in staging behind HTTPS; pin genesis independently; run authenticated info, balance, proof and signed-transaction smoke tests.",
       "environment": null,
-      "commit": "1156db8feff4ea3755f40ec149ff2465c7f79c2a8",
+      "commit": "a2b1599899037e5f1b555df588f4cf8ac635e025",
       "third_party_verification": null
     },
     {
@@ -342,16 +342,46 @@
       ],
       "evidence": [
         "https://github.com/OsoPanda1/ISABELLA-VERSION-TERMINUS-V6/pull/63",
-        "https://github.com/OsoPanda1/ISABELLA-VERSION-TERMINUS-V6/commit/cda78e0df5a76f5b0259adf33d7d425554913eed"
+        "https://github.com/OsoPanda1/ISABELLA-VERSION-TERMINUS-V6/commit/63a98887bc5cd8898f89e01373de88242cd947e0"
       ],
       "blockers": [
-        "PR #63 remains a draft; current GitHub Actions runs failed without exposing step logs, and Vercel status was pending at the last check.",
-        "TAMV_MSR_NODE_URL and TAMV_MSR_CHAIN are not configured in the deployment secret manager.",
-        "No live staging HTTP smoke test or successful transaction receipt has been recorded."
+        "PR #63 remains a draft; the last observed Actions run failed in multiple jobs without exposing step-level logs, and no successful run is recorded for the latest candidate SHA.",
+        "Connector tests now include malformed receipt hashes and rejection of malformed proof inputs before network access, but tests/typecheck/lint/build are not verified.",
+        "TAMV_MSR_NODE_URL and TAMV_MSR_CHAIN are not configured in the deployment secret manager; no live staging smoke test exists."
       ],
-      "next_action": "Resolve CI failures with actionable logs; pass typecheck, tests, lint and build; configure staging URL and chain pin plus GENESIS_ADMIN_API_TOKEN in the approved secret manager; then run authenticated staging smoke tests.",
+      "next_action": "Restore actionable CI logs; pass typecheck, tests, lint and build; configure staging URL, independently pinned chain and existing admin authorization in the approved secret manager; run authenticated smoke tests.",
       "environment": null,
-      "commit": "cda78e0df5a76f5b0259adf33d7d425554913eed",
+      "commit": "63a98887bc5cd8898f89e01373de88242cd947e0",
+      "third_party_verification": null
+    },
+    {
+      "id": "TAMV-MSR-NATIVE-API-PROXY",
+      "name": "TAMV primary application MSR API proxy",
+      "domain": "integration-security",
+      "severity": "high",
+      "status": "implemented_unverified",
+      "scope": "Expose a server-side allowlisted API for MSR node info, cell balance, BookPI inclusion proof and forwarding caller-signed transactions; enforce a dedicated Bearer token, independent chain pin, HTTPS, bounded I/O, response validation and no-store semantics.",
+      "repository": "OsoPanda1/desarrollo-tamv-online-network",
+      "code_paths": [
+        "app/api/v1/msr/[...path]/route.ts",
+        "lib/msr/msr-proxy.ts"
+      ],
+      "test_paths": [
+        "tests/msr-proxy.test.mjs"
+      ],
+      "evidence": [
+        "https://github.com/OsoPanda1/desarrollo-tamv-online-network/pull/76",
+        "https://github.com/OsoPanda1/desarrollo-tamv-online-network/commit/cf38f8749a0005df9b55f734805931f27b358790"
+      ],
+      "blockers": [
+        "PR #76 is a draft and no GitHub Actions run has been recorded for its current head; tests, typecheck, production build and dependency/security gates are unverified.",
+        "TAMV_MSR_NODE_URL, TAMV_MSR_CHAIN and TAMV_MSR_PROXY_TOKEN have not been configured in a deployment secret manager; no staging node or live HTTP smoke test is available.",
+        "The proxy does not include a durable distributed rate limiter; edge/platform rate limiting is required before production.",
+        "The connected Python MSR remains a single-node pilot without BFT consensus, external anchoring or key recovery."
+      ],
+      "next_action": "Pass tests, typecheck, build and security gates on the exact PR head; configure server-only secrets and an independently obtained chain pin; apply edge rate limiting; deploy the node and proxy to staging; run auth, chain-mismatch, info, balance, proof, signed-transaction, restart and restore tests.",
+      "environment": null,
+      "commit": "cf38f8749a0005df9b55f734805931f27b358790",
       "third_party_verification": null
     }
   ]
