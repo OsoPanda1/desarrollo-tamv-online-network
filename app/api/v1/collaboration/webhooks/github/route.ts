@@ -80,7 +80,8 @@ export async function POST(request: Request) {
       if (!inserted) return { duplicate: true as const }
 
       const projects = await transaction.select().from(collaborationProjects)
-      const project = projects.find((candidate) => matchesGithubRepository(candidate.stagingRepo, normalized.repository, process.env.GITHUB_REPOSITORY_OWNER))
+      const stagingOwner = resolveConfiguredStagingRepositoryOwner(process.env.TAMV_COLLAB_STAGING_REPOSITORY_OWNER)
+      const project = projects.find((candidate) => matchesGithubRepository(candidate.stagingRepo, normalized.repository, stagingOwner))
       if (!project || project.status === "paused") {
         await transaction.update(githubWebhookEvents).set({ status: "ignored", errorCode: "repository_not_allowed", processedAt: new Date() })
           .where(eq(githubWebhookEvents.deliveryId, normalized.deliveryId))
