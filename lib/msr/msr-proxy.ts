@@ -117,6 +117,8 @@ export async function handleMsrProxyRequest(
           }
           chunks.push(value);
         }
+      } catch {
+        return json(400, { success: false, error: "REQUEST_READ_FAILED" });
       } finally {
         reader.releaseLock();
       }
