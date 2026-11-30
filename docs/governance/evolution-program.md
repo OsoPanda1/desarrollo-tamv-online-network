@@ -111,3 +111,7 @@ Estos comandos describen el procedimiento. Sólo se declararán ejecutados cuand
 ## 10. Bloqueo operativo de CI
 
 En el corte de trabajo, varios workflows de GitHub Actions terminaron en fallo de inicio antes de ejecutar pasos; las ejecuciones consultadas reportaron cero pasos y no asignaron runner. Esto no demuestra un defecto del código ni una validación correcta. La liberación queda bloqueada hasta revisar la configuración de Actions/runner, obtener logs útiles y ejecutar pruebas, typecheck, build y auditoría en el SHA exacto. Los estados Vercel/Meticulous de un commit anterior no sustituyen esas pruebas del candidato más reciente.
+
+## 11. Primera integración entre TAMV e Isabella
+
+Se ha fusionado en la rama principal el endpoint interno protegido de TAMV (`GET /api/v1/governance/evolution`). El consumidor server-side de Isabella (`GET /api/v1/integrations/tamv/evolution`) está propuesto en [Isabella PR #62](https://github.com/OsoPanda1/ISABELLA-VERSION-TERMINUS-V6/pull/62), todavía no fusionado. El consumidor exige HTTPS, valida el esquema y los identificadores, limita la respuesta a 1 MB, rechaza redirecciones y usa timeout de 5 segundos. Para activar la conexión real se debe generar un token aleatorio de al menos 32 caracteres y configurarlo en ambos gestores de secretos, junto con la URL exacta del endpoint TAMV. No se debe exponer el token al navegador. El cliente de Isabella está cableado en una rama de propuesta, pero no se ha ejecutado aún una conexión entre despliegues.
