@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { authorizeEvolutionApi } from "./evolution-api-auth";
+import { authorizeEvolutionApi } from "./evolution-api-auth.ts";
 
 export interface EvolutionRegistryResponsePayload {
   schema_version: string;
