@@ -265,6 +265,34 @@
       "environment": null,
       "commit": "bb11fb02b4c138ed0308c15c1e8007c8a98ca3c5",
       "third_party_verification": null
+    },
+    {
+      "id": "EVOLUTION-API-HTTP-CONTRACT",
+      "name": "Evolution registry HTTP authentication and ETag contract",
+      "domain": "security",
+      "severity": "high",
+      "status": "implemented_unverified",
+      "scope": "Separate the registry API HTTP response contract into a pure helper and test fail-closed auth, status codes, ETag consistency, cache headers and non-disclosure.",
+      "repository": "OsoPanda1/desarrollo-tamv-online-network",
+      "code_paths": [
+        "lib/governance/evolution-api-response.ts",
+        "app/api/v1/governance/evolution/route.ts"
+      ],
+      "test_paths": [
+        "tests/evolution-api-response.test.mjs",
+        "tests/evolution-api-auth.test.mjs"
+      ],
+      "evidence": [
+        "https://github.com/OsoPanda1/desarrollo-tamv-online-network/pull/73"
+      ],
+      "blockers": [
+        "PR #73 is a draft and not merged.",
+        "An isolated Node.js harness passed 10/10 auth/response assertions; repository CI jobs fail before steps and full CI is unavailable."
+      ],
+      "next_action": "Get CI runners producing actionable logs, then pass the full repository test/typecheck/build/audit gates before merging.",
+      "environment": null,
+      "commit": "e4bdf1a0e073209024cfc91e1ef74310b1b4fbb3",
+      "third_party_verification": null
     }
   ]
 }
