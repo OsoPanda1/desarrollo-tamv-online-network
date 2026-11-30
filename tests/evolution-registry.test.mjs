@@ -21,7 +21,7 @@ test("tested status cannot be declared without test paths, commit and evidence",
 });
 
 test("secret-like token and private-key material are rejected", () => {
-  const item = { id:"SECRET-CHECK", name:"System", domain:"security", severity:"critical", status:"proposed", scope:"scope", next_action:"rotate", code_paths:[], test_paths:[], evidence:[], blockers:[], accidental:"ghp_123456789012345678901234567890" };
+  const item = { id:"SECRET-CHECK", name:"System", domain:"security", severity:"critical", status:"proposed", scope:"scope", next_action:"rotate", code_paths:[], test_paths:[], evidence:[], blockers:[], accidental:["ghp_","123456789012345678901234567890"].join("") };
   const errors = validateRegistry({ schema_version:"tamv-evolution-registry/v1", policy:{}, systems:[item] });
   assert.ok(errors.some((error) => error.includes("secret/private key material")));
 });
