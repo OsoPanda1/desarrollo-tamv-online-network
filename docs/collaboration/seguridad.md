@@ -53,7 +53,7 @@ El CLA no es asesoramiento legal ni firma electrónica avanzada. No hay evidenci
 ### Webhook
 
 - HMAC-SHA-256 sobre cuerpo bruto y comparación en tiempo constante.
-- Secreto mínimo de 16 caracteres, sin valor por defecto.
+- Secreto sin valor por defecto, con longitud mínima de 32 caracteres; debe generarse aleatoriamente y mantenerse fuera del repositorio.
 - Cuerpo máximo de 1 MiB.
 - Idempotencia por `x-github-delivery`.
 - Allowlist derivada de proyectos staging no pausados.
