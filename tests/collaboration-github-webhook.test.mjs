@@ -9,7 +9,7 @@ import {
   verifyGithubWebhookSignature,
 } from "../lib/collaboration/github-webhook.ts";
 
-const TEST_SECRET = "unit-test-webhook-secret-2026";
+const TEST_SECRET = "unit-test-webhook-secret-2026-long-enough";
 
 function signatureFor(body, secret = TEST_SECRET) {
   return `sha256=${createHmac("sha256", secret).update(body).digest("hex")}`;

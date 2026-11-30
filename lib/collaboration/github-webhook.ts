@@ -38,7 +38,7 @@ export interface NormalizedGithubEvent {
 }
 
 const CONTROL_CHARACTERS = /[\u0000-\u001f\u007f-\u009f]/u;
-const SHA_PATTERN = /^[0-9a-fA-F]{7,40}$/u;
+const SHA_PATTERN = /^[0-9a-fA-F]{40}$/u;
 const EVENT_NAME_PATTERN = /^[A-Za-z0-9_-]{1,100}$/u;
 const ACTION_PATTERN = /^[A-Za-z0-9_-]{1,100}$/u;
 const DELIVERY_ID_PATTERN = /^[A-Za-z0-9._:-]{1,200}$/u;
@@ -60,6 +60,13 @@ export function parseGithubPullRequestUrl(value: unknown): GithubPullRequestRefe
   const number = Number(match[3]);
   if (!Number.isSafeInteger(number)) return null;
   return { repository: `${match[1]}/${match[2]}`, number, url };
+}
+
+export function resolveConfiguredStagingRepositoryOwner(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  const owner = value.trim();
+  if (!/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/u.test(owner)) return null;
+  return owner;
 }
 
 export function matchesGithubRepository(configured: string, repository: string, defaultOwner?: string | null) {
@@ -104,7 +111,7 @@ export function verifyGithubWebhookSignature(
   secret: string,
 ): boolean {
   if (!(rawBody instanceof Uint8Array)) return false;
-  if (typeof secret !== "string" || secret.length < 16) return false;
+  if (typeof secret !== "string" || secret.length < 32) return false;
   if (typeof signatureHeader !== "string") return false;
 
   const match = /^sha256=([0-9a-fA-F]{64})$/u.exec(signatureHeader);
