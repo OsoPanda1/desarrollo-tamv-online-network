@@ -1,4 +1,4 @@
-import { authorizeEvolutionApi } from "@/lib/governance/evolution-api-auth";
+import { authorizeEvolutionApi } from "../governance/evolution-api-auth.ts";
 
 type Env = Readonly<Record<string, string | undefined>>;
 type FetchLike = typeof fetch;
@@ -98,8 +98,32 @@ export async function handleMsrProxyRequest(
 
   let transaction: Record<string, unknown> | undefined;
   if (method === "POST") {
-    const bytes = new Uint8Array(await request.arrayBuffer());
-    if (bytes.byteLength > MAX_REQUEST_BYTES) return json(413, { success: false, error: "REQUEST_TOO_LARGE" });
+    const declaredLength = Number(request.headers.get("content-length") ?? 0);
+    if (Number.isFinite(declaredLength) && declaredLength > MAX_REQUEST_BYTES) {
+      return json(413, { success: false, error: "REQUEST_TOO_LARGE" });
+    }
+    const reader = request.body?.getReader();
+    const chunks: Uint8Array[] = [];
+    let total = 0;
+    if (reader) {
+      try {
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          total += value.byteLength;
+          if (total > MAX_REQUEST_BYTES) {
+            await reader.cancel();
+            return json(413, { success: false, error: "REQUEST_TOO_LARGE" });
+          }
+          chunks.push(value);
+        }
+      } finally {
+        reader.releaseLock();
+      }
+    }
+    const bytes = new Uint8Array(total);
+    let offset = 0;
+    for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
     try {
       transaction = JSON.parse(new TextDecoder().decode(bytes)) as Record<string, unknown>;
     } catch {
