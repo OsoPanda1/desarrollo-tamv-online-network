@@ -21,7 +21,7 @@ Un estado no se deduce de otro. Un hash no prueba autoría; un test unitario no 
 
 ## 3. Registro operativo
 
-La fuente machine-readable es docs/governance/evolution-registry.json. Cada sistema tiene ID estable, dominio, severidad, estado, alcance, referencias de código y prueba, evidencia, bloqueos y siguiente acción. El validador `pnpm evolution:check` comprueba la estructura y evita estados de prueba, despliegue o verificación externa sin referencias mínimas.
+La fuente machine-readable es `docs/governance/evolution-registry.json`. Cada sistema tiene ID estable, dominio, severidad, estado, alcance, referencias de código y prueba, evidencia, bloqueos y siguiente acción. Se añade el endpoint interno `GET /api/v1/governance/evolution`, protegido por Bearer token y deshabilitado de forma segura si `TAMV_EVOLUTION_API_TOKEN` no está configurado con al menos 32 caracteres. La respuesta incluye ETag calculado sobre el cuerpo exacto y no se almacena en cachés compartidas. Los consumidores externos deben recibir el token por un gestor de secretos y nunca desde el navegador. El validador `pnpm evolution:check` comprueba la estructura y evita estados de prueba, despliegue o verificación externa sin referencias mínimas.
 
 El validador no ejecuta pruebas de los sistemas listados, no consulta despliegues, no verifica URLs y no realiza auditorías.
 
