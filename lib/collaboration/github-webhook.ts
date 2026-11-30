@@ -62,6 +62,13 @@ export function parseGithubPullRequestUrl(value: unknown): GithubPullRequestRefe
   return { repository: `${match[1]}/${match[2]}`, number, url };
 }
 
+export function resolveConfiguredStagingRepositoryOwner(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  const owner = value.trim();
+  if (!/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/u.test(owner)) return null;
+  return owner;
+}
+
 export function matchesGithubRepository(configured: string, repository: string, defaultOwner?: string | null) {
   const normalizedRepository = repository.toLowerCase();
   if (configured.includes("/")) return configured.toLowerCase() === normalizedRepository;
