@@ -1,0 +1,109 @@
+# TAMV Online Network — programa maestro de evolución técnico-operativa
+
+**Versión:** 1.0  
+**Corte documental:** 2026-11-30  
+**Estado:** instrumento operativo inicial; no constituye auditoría externa ni certificación.
+
+## 1. Objetivo
+
+Convertir la visión unificada del ecosistema TAMV en una secuencia verificable de cambios de software, seguridad, interoperabilidad, operación y producción académica. El programa se ejecuta por repositorio y componente; no supone que todos los sistemas compartan base de datos, identidad, despliegue, claves o ciclo de vida.
+
+## 2. Regla de evidencia
+
+Los estados son independientes y no intercambiables:
+1. **Declarado:** aparece en una especificación o documento.
+2. **Implementado:** existe código o configuración identificable.
+3. **Probado:** existe ejecución reproducible ligada al SHA exacto.
+4. **Desplegado:** se identifica entorno, artefacto y commit desplegado.
+5. **Verificado externamente:** existe evidencia atribuible a un tercero identificable.
+
+Un estado no se deduce de otro. Un hash no prueba autoría; un test unitario no prueba seguridad total; una URL pública no prueba que corresponda al commit revisado; un DOI no prueba revisión por pares. El registro es un índice de trabajo, no una autoridad automática sobre la verdad de cada afirmación.
+
+## 3. Registro operativo
+
+La fuente machine-readable es docs/governance/evolution-registry.json. Cada sistema tiene ID estable, dominio, severidad, estado, alcance, referencias de código y prueba, evidencia, bloqueos y siguiente acción. El validador `pnpm evolution:check` comprueba la estructura y evita estados de prueba, despliegue o verificación externa sin referencias mínimas.
+
+El validador no ejecuta pruebas de los sistemas listados, no consulta despliegues, no verifica URLs y no realiza auditorías.
+
+## 4. Orden de ejecución
+
+### P0 — Seguridad y privacidad
+
+- **SEC-WEBHOOK-ALLOWLIST:** cerrar PR #69 con CI completo en el SHA candidato y revisión independiente. Mantener el webhook deshabilitado hasta configurar secreto fuerte y propietario de staging en el entorno correspondiente.
+- **ID-NVIDA-CORRELATION:** localizar la implementación real, medir correlabilidad y documentar el modelo de amenaza antes de migrar. No reemplazar hashes persistidos sin plan de compatibilidad.
+- **BOOKPI-HASH-CRYPTOGRAPHIC:** inspeccionar el repositorio autoritativo y distinguir checksum de digest criptográfico; crear vectores conocidos, pruebas de manipulación y plan de versionado.
+- **SECRETOS:** buscar secretos en código, historial, artefactos, documentación, logs y variables públicas. Si un secreto fue expuesto, revocarlo o rotarlo en su proveedor; borrar el texto no invalida una credencial comprometida.
+
+### P1 — Integridad, gobernanza e interoperabilidad
+
+- **MSR-LEDGER-SEMANTICS:** validar topología, persistencia, consenso y control de operadores; corregir terminología hasta que la evidencia respalde la afirmación.
+- **GOV-AGENT-RUNTIME-BOUNDARY:** añadir pruebas adversariales sobre denegación por defecto, bypass de aprobación, presupuesto, revocación, redacción y kill switch; no conectar efectos reales hasta revisar el modelo de amenaza.
+- **INTEROPERABILIDAD:** definir contratos explícitos por sistema: identidad, autorización, esquema/versionado, procedencia, idempotencia, errores, reintentos, límites de datos, retención y observabilidad. Un enlace entre repositorios no equivale a integración funcional.
+- **MIGRACIONES:** planificar, ejecutar preflight, aplicar en staging, verificar esquema, ensayar rollback/restauración y adjuntar evidencia asociada al commit. No ejecutar migraciones productivas sin aprobación y respaldo verificado.
+
+### P2 — Investigación y publicación
+
+- Mantener una matriz afirmación → fuente → artefacto → método → resultado → limitación.
+- Separar contribución conceptual, artefacto de software, evaluación empírica y validación externa.
+- Registrar versiones, dependencias, entorno, comandos, semillas/datasets cuando aplique, resultados negativos y amenazas a la validez.
+- No presentar una invitación editorial como aceptación ni una especificación como resultado experimental.
+- Preparar el manuscrito de Frontiers después de cerrar reproducibilidad, estado del arte, límites, ética, privacidad, disponibilidad del código y evidencia de evaluación.
+
+## 5. Contrato mínimo de integración entre sistemas
+
+Toda integración nueva debe documentar y probar:
+- **Identidad:** identificador interno, emisor, sujeto, nivel de confianza, revocación y minimización de datos.
+- **Autorización:** acción, recurso, contexto, política default-deny, aprobador independiente y decisión auditable.
+- **Datos:** esquema versionado, validación en frontera, clasificación, minimización, retención y eliminación.
+- **Integridad:** algoritmo explícito, codificación canónica, versión del formato, vectores de prueba y modelo de claves cuando existan firmas.
+- **Transporte:** autenticación apropiada al riesgo, límites, timeout, idempotencia, reintentos y protección contra replay.
+- **Observabilidad:** trace_id no sensible, evento estructurado, correlación con commit y redacción de secretos/datos personales.
+- **Operación:** health/readiness, rate limits, alertas, backups, recuperación y procedimiento de incidente.
+- **Evidencia:** tests automatizados, resultados CI en el SHA exacto, enlace al despliegue cuando exista y revisión externa cuando se afirme.
+
+Ningún adaptador debe elevar confianza, permisos o estado epistémico por el mero hecho de transformar o reenviar datos.
+
+## 6. Puertas de liberación
+
+Una liberación sólo avanza si se cumple todo lo aplicable:
+1. Revisión del diff y del modelo de amenaza.
+2. Instalación reproducible con lockfile congelado.
+3. Suite de pruebas.
+4. Typecheck.
+5. Build de producción.
+6. Auditoría de dependencias y secretos.
+7. Preflight y pruebas de migración cuando aplique.
+8. Revisión de accesibilidad, privacidad y regresión visual para cambios de UI.
+9. Configuración externa validada sin exponer valores.
+10. Aprobación independiente para cambios de alto riesgo.
+11. Despliegue identificado por commit y smoke tests.
+12. Plan de rollback y registro de resultados.
+
+Un fallo en un gate bloquea el release correspondiente; no se sustituye por una cifra de avance subjetiva.
+
+## 7. Gobierno del cambio
+
+- Cada cambio debe tener alcance acotado, issue/PR, responsable, riesgo, pruebas y criterio de aceptación.
+- Los cambios de seguridad no se mezclan con rediseños no relacionados.
+- No se fusiona ni despliega un PR de seguridad sólo porque el código esté escrito.
+- Los cambios de estado del registro deben asociarse con evidencia controlada por acceso y ligada a una versión.
+- Los secretos nunca se guardan en este registro.
+- Los resultados que no pudieron ejecutarse se declaran como no verificados; no se infieren.
+
+## 8. Primera línea base
+
+El registro inicial conserva como **riesgos reportados aún no verificados en código** los puntos de ID-NVIDA, BookPI y MSR señalados en el dossier recibido. Se requiere inspeccionar los repositorios autoritativos antes de convertirlos en hallazgos confirmados o implementar una migración.
+
+El hardening del webhook está en el PR #69, separado de la rama principal. Su estado es **propuesto**, no desplegado. Esta lista es un punto de partida vivo; no implica que todas las áreas del ecosistema hayan sido auditadas.
+
+## 9. Comandos de validación
+
+```bash
+pnpm evolution:check
+pnpm test
+pnpm typecheck
+pnpm build
+pnpm audit --prod --audit-level high
+```
+
+Estos comandos describen el procedimiento. Sólo se declararán ejecutados cuando exista una salida verificable vinculada al SHA candidato.
