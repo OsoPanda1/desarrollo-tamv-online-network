@@ -57,7 +57,7 @@ La presencia de una superficie no demuestra que todos sus proveedores, secretos,
 | Observabilidad web | Vercel Analytics y Speed Insights, sólo en producción |
 | Estilos | CSS por superficie, PostCSS y Tailwind 4 |
 
-La revisión contiene **48 archivos de página**, **44 archivos de ruta API**, **53 archivos de prueba** y **siete migraciones SQL**. Estos conteos describen el árbol del repositorio, no el número de endpoints expuestos sin autorización.
+La revisión contiene **48 archivos de página**, **63 archivos de ruta API**, **57 archivos de prueba** y **ocho archivos de migración SQL numerados (0001–0008)**. Estos conteos describen el árbol del repositorio, no el número de endpoints expuestos sin autorización.
 
 ### Organización del código
 
@@ -205,7 +205,7 @@ El snapshot se genera con `pnpm hf:snapshot` y se valida en `lib/huggingface/pub
 - Drizzle ORM administra el acceso desde el código.
 - `PG_POOL_MAX` admite enteros de 1 a 20; el valor por defecto es 3.
 - `pnpm db:preflight` es de sólo lectura.
-- `pnpm db:migrate` ejecuta el flujo de migraciones con sus comprobaciones.
+- `pnpm db:migrate:plan` genera un plan de sólo lectura; `pnpm db:migrate:apply --plan-digest DIGEST_DEL_PLAN` aplica las migraciones pendientes con las comprobaciones del runner.
 - La migración `0004_public_rate_limits.sql` debe existir en el entorno correcto. Si el almacén de rate limits no está disponible, el limitador puede responder 503 de forma fail-closed.
 - La migración `0005_lgs_audit_events.sql` y el resto del esquema deben verificarse en staging antes de producción.
 
@@ -270,6 +270,14 @@ Configuraciones opcionales y deshabilitadas por defecto:
 - Acceso de fundador y especificación privada LGS.
 
 En producción, `BETTER_AUTH_URL` y `BETTER_AUTH_SECRET` deben configurarse en el gestor de secretos. Un build local puede advertir sobre su ausencia; esa advertencia no debe interpretarse como autenticación productiva validada.
+
+## Colaboración gobernada
+
+El marco de contribuciones externas está implementado en código y documentado en [`docs/collaboration/README.md`](docs/collaboration/README.md). Incluye identidad interna, CLA versionado, concesiones por rutas y vigencia, revisiones independientes, escaneo heurístico, webhook GitHub y evidencia de migración y promoción.
+
+**Estado real:** `migrations/0008_collaboration_governance.sql` está creada pero **no aplicada**. Los nueve proyectos sólo se siembran al ejecutarla: Isabella Terminus V6 queda en `pilot` y los otros ocho en `paused`. El webhook debe instalarse y configurarse fuera del repositorio; no está instalado. No hay evidencia de aceptaciones CLA autenticadas de personas reales.
+
+Las APIs de migración y promoción sólo registran evidencia; no ejecutan SQL ni despliegues. `did:tamv:collab` es un identificador interno, no un método DID registrado ante W3C. La hash-chain LGS aporta evidencia de integridad dentro de la secuencia consultada, no prueba autoría, verdad, firma externa ni anclaje externo.
 
 ## Seguridad y preparación para producción
 
@@ -353,7 +361,7 @@ La propuesta distingue capas que no se aplican automáticamente al mismo activo:
 | Capa | Instrumento | Estado |
 |---|---|---|
 | Software original público | Apache-2.0 | `LICENSE` existe; el alcance por activo requiere revisión |
-| Documentación editorial identificada | CC BY 4.0 | No se aplica por extensión a todo `docs/` |
+| Documentación narrativa original en `docs/**` y Markdown de proyecto | CC BY 4.0 | No cubre código, datasets, imágenes ni material de terceros |
 | Datasets públicos seleccionados | ODbL 1.0 | Reservada para datasets revisados y autorizados |
 | Activos privados enumerados | Borrador de licencia privada TAMV | No aprobado ni firmado |
 | Marca y afiliación | Política y autorizaciones separadas | Borrador pendiente de verificación |
@@ -367,6 +375,8 @@ Referencias:
 - [Registro de activos](docs/legal/asset-register.csv)
 
 El registro inicial está marcado `UNREVIEWED` y no prueba titularidad. La licencia privada no puede revocar retroactivamente derechos concedidos válidamente bajo Apache-2.0. CC BY no debe usarse para software. ODbL no autoriza por sí sola divulgar datos personales ni resolver todos los derechos de contenido individual.
+
+El CLA de colaboración `TAMV-CLA-1.0.0` ofrece el código original bajo Apache-2.0 y la documentación narrativa original bajo CC BY 4.0. Los datasets requieren una revisión de licencia específica; no se presupone ODbL. No existe evidencia para afirmar AGPL en el core ni aceptaciones CLA autenticadas de personas reales.
 
 **Revisión profesional pendiente:** la política final, la cadena de titularidad, los contratos de contribución, la protección de datos, las condiciones de membresía y los derechos de marca requieren asesoría jurídica cualificada en México antes de adoptarse como vinculantes.
 

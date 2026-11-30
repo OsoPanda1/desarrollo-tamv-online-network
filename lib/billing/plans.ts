@@ -27,6 +27,15 @@ export function getMembershipPlan(value: unknown) {
   return isMembershipPlanId(value) ? MEMBERSHIP_PLANS[value] : null
 }
 
+/**
+ * Business billing is intentionally closed until organization seats, invitations,
+ * role enforcement and shared-workspace entitlements are implemented and tested.
+ * Existing subscriptions remain manageable; this only gates new checkout.
+ */
+export function isMembershipCheckoutAvailable(value: unknown): value is MembershipPlanId {
+  return isMembershipPlanId(value) && value === "individual"
+}
+
 export const LIVE_MEMBERSHIP_STATUSES = [
   "pending",
   "active",

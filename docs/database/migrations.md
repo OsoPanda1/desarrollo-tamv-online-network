@@ -4,7 +4,7 @@
 
 - Migrations are forward-only, versioned SQL files named `NNNN_description.sql` in `migrations/`.
 - Never edit a migration after it has been applied. The runner stores the SHA-256 digest and refuses to rerun a file whose content changed.
-- Apply migrations deliberately with `pnpm db:migrate` from a trusted operator environment. CI and application startup must not mutate production schema automatically.
+- Generate a read-only plan with `pnpm db:migrate:plan`; apply only with `pnpm db:migrate:apply --plan-digest DIGEST_DEL_PLAN` from a trusted operator environment. CI and application startup must not mutate production schema automatically.
 - The runner uses a PostgreSQL advisory lock and a transaction per migration. It logs filenames and safe status only; it does not print DATABASE_URL.
 - Keep a tested backup and a reviewed rollback/recovery plan before any production migration.
 
@@ -28,7 +28,23 @@ Run `pnpm db:preflight` against the intended database before any migration. It v
 
 `0004_public_rate_limits.sql` adds `public.tamv_rate_limit_counters` with a `(bucket, window_start_ms)` primary key so the shared limiter increments atomically across instances. Bucket identifiers use **HMAC-SHA-256** with the secret `TAMV_RATE_LIMIT_SALT`; the salt must be unique per environment, secret, high-entropy and at least 32 characters. There is no default/fallback salt. Raw IP addresses are not persisted.
 
-**Deployment ordering is mandatory:** before deploying a build to Vercel production (where the shared limiter is enabled automatically unless deliberately disabled) or setting `TAMV_RATE_LIMIT_ENABLED=true` elsewhere, verify the intended database and then run `pnpm db:preflight`, `pnpm db:migrate`, and `pnpm db:preflight` again from the trusted operator environment. Take and verify a recoverable backup first. The migration must be applied only through `scripts/db-migrate.mjs`, which enforces the repository's preflight, advisory lock, transaction, and SHA-256 checksum safeguards. Do not apply the SQL manually. A missing migration or missing/weak salt causes the limiter to fail closed and protected routes can return HTTP 503; that is an operational block, not a reason to silently bypass the limiter.
+**Deployment ordering is mandatory:** before deploying a build to Vercel production (where the shared limiter is enabled automatically unless deliberately disabled) or setting `TAMV_RATE_LIMIT_ENABLED=true` elsewhere, verify the intended database and then run `pnpm db:preflight`, `pnpm db:migrate:plan`, `pnpm db:migrate:apply --plan-digest DIGEST_DEL_PLAN`, and `pnpm db:preflight` again from the trusted operator environment. Take and verify a recoverable backup first. The migration must be applied only through `scripts/db-migrate.mjs`, which enforces the repository's preflight, advisory lock, transaction, and SHA-256 checksum safeguards. Do not apply the SQL manually. A missing migration or missing/weak salt causes the limiter to fail closed and protected routes can return HTTP 503; that is an operational block, not a reason to silently bypass the limiter.
+
+## 0008 — gobernanza de colaboración (creada, no aplicada)
+
+`0008_collaboration_governance.sql` existe en el repositorio, pero **no está aplicada**. Crea once tablas: proyectos, colaboradores, aceptaciones CLA, concesiones, contribuciones, revisiones, migraciones, promociones, eventos, eventos de webhook y estados OAuth.
+
+La siembra inserta nueve proyectos sólo cuando se ejecuta la migración. Isabella Terminus V6 queda en `pilot`; Método 4L, Aegis, RDM Digital, Atlas TAMV, Litle, Xclusive, TAMV Intelligence Creator y Play and Go quedan en `paused`.
+
+La migración impone `security_review_required = true` y `tjg_scan_required = true` mediante CHECK. Un propietario de proyecto no puede desactivarlos. También restringe `did` al formato interno `did:tamv:collab:<id>`; no es un método DID registrado ante W3C.
+
+Los triggers append-only se limitan a `collaborator_cla_acceptances` y `collaboration_events`. Las demás tablas conservan operaciones de actualización autorizadas. La hash-chain detecta alteraciones dentro de la secuencia consultada; no prueba autoría, verdad, firma externa ni anclaje externo.
+
+Para aplicarla, generar primero `pnpm db:migrate:plan` y después ejecutar `pnpm db:migrate:apply --plan-digest DIGEST_DEL_PLAN` en un entorno autorizado. El plan debe mostrar `0008` como pendiente antes y aplicada después.
+
+**Límite del preflight:** la lista actual de `scripts/db-preflight.mjs` no incluye las tablas nuevas de colaboración. `pnpm db:preflight` no demuestra por sí solo que `0008` esté aplicada correctamente. Deben comprobarse también el tracker, el plan posterior y la respuesta de `GET /api/v1/collaboration/projects`.
+
+Las APIs de migración y promoción sólo registran evidencia. No ejecutan SQL ni despliegan infraestructura.
 
 ## Important limitation
 

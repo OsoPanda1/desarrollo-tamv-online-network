@@ -370,3 +370,220 @@ export const lgsAuditEvents = pgTable("lgs_audit_events", {
   index("lgs_audit_events_occurred_at_idx").on(table.occurredAt),
   index("lgs_audit_events_actor_idx").on(table.actorUserId, table.occurredAt),
 ])
+
+export const collaborationProjects = pgTable("collaboration_projects", {
+  id: text("id").primaryKey(),
+  nameEs: text("name_es").notNull(),
+  stagingRepo: text("staging_repo").notNull(),
+  productionRepo: text("production_repo"),
+  reachabilityEs: text("reachability_es").notNull(),
+  defaultBranch: text("default_branch").notNull().default("main"),
+  externalContributionPaths: text("external_contribution_paths").array().notNull(),
+  securityReviewRequired: boolean("security_review_required").notNull().default(true),
+  tjgScanRequired: boolean("tjg_scan_required").notNull().default(true),
+  status: text("status").$type<"pilot" | "active" | "paused">().notNull().default("pilot"),
+  createdAt: timestamptz("created_at").notNull().defaultNow(),
+  updatedAt: timestamptz("updated_at").notNull().defaultNow(),
+}, (table) => [
+  uniqueIndex("collaboration_projects_staging_repo_uq").on(table.stagingRepo),
+])
+
+export const collaborators = pgTable("collaborators", {
+  id: text("id").primaryKey().references(() => user.id, { onDelete: "restrict" }),
+  did: text("did").notNull(),
+  status: text("status").$type<"active" | "suspended" | "revoked" | "alumni">().notNull().default("active"),
+  githubHandle: text("github_handle"),
+  githubUserId: text("github_user_id"),
+  githubVerificationStatus: text("github_verification_status").$type<"unlinked" | "declared" | "verified">().notNull().default("unlinked"),
+  claVersion: text("cla_version"),
+  claSha512: text("cla_sha512"),
+  claSignedAt: timestamptz("cla_signed_at"),
+  createdAt: timestamptz("created_at").notNull().defaultNow(),
+  updatedAt: timestamptz("updated_at").notNull().defaultNow(),
+}, (table) => [
+  uniqueIndex("collaborators_did_uq").on(table.did),
+  uniqueIndex("collaborators_github_handle_uq").on(table.githubHandle),
+  uniqueIndex("collaborators_github_user_id_uq").on(table.githubUserId),
+])
+
+export const collaboratorClaAcceptances = pgTable("collaborator_cla_acceptances", {
+  id: text("id").primaryKey(),
+  collaboratorId: text("collaborator_id").notNull().references(() => collaborators.id, { onDelete: "restrict" }),
+  version: text("version").notNull(),
+  sha512: text("sha512").notNull(),
+  acceptedAt: timestamptz("accepted_at").notNull(),
+  createdAt: timestamptz("created_at").notNull().defaultNow(),
+}, (table) => [
+  uniqueIndex("collaborator_cla_acceptances_id_uq").on(table.id),
+  index("collaborator_cla_acceptances_collaborator_idx").on(table.collaboratorId, table.acceptedAt),
+])
+
+export const collaborationGrants = pgTable("collaboration_grants", {
+  id: text("id").primaryKey(),
+  collaboratorId: text("collaborator_id").notNull().references(() => collaborators.id, { onDelete: "restrict" }),
+  projectId: text("project_id").notNull().references(() => collaborationProjects.id, { onDelete: "restrict" }),
+  role: text("role").$type<"admin" | "project_owner" | "developer" | "reviewer" | "read_only" | "external_cocreator">().notNull(),
+  allowedPaths: text("allowed_paths").array().notNull(),
+  status: text("status").$type<"active" | "revoked">().notNull().default("active"),
+  startsAt: timestamptz("starts_at").notNull().defaultNow(),
+  expiresAt: timestamptz("expires_at"),
+  grantedBy: text("granted_by").notNull().references(() => user.id, { onDelete: "restrict" }),
+  revokedBy: text("revoked_by").references(() => user.id, { onDelete: "restrict" }),
+  revocationReason: text("revocation_reason"),
+  createdAt: timestamptz("created_at").notNull().defaultNow(),
+  revokedAt: timestamptz("revoked_at"),
+}, (table) => [
+  index("collaboration_grants_collaborator_idx").on(table.collaboratorId, table.status),
+  index("collaboration_grants_project_idx").on(table.projectId, table.status),
+])
+
+export const collaborationContributions = pgTable("collaboration_contributions", {
+  id: text("id").primaryKey(),
+  projectId: text("project_id").notNull().references(() => collaborationProjects.id, { onDelete: "restrict" }),
+  proposerId: text("proposer_id").notNull().references(() => collaborators.id, { onDelete: "restrict" }),
+  title: text("title").notNull(),
+  summary: text("summary").notNull(),
+  requestedPath: text("requested_path").notNull(),
+  contributionType: text("contribution_type").$type<"feature" | "fix" | "documentation" | "dataset" | "other">().notNull(),
+  requiresDatabaseMigration: boolean("requires_database_migration").notNull().default(false),
+  state: text("state").$type<"submitted" | "analysis" | "development" | "review" | "authorization" | "migration" | "closed" | "rejected">().notNull().default("submitted"),
+  revision: integer("revision").notNull().default(1),
+  externalCode: boolean("external_code").notNull().default(true),
+  securityReviewRequired: boolean("security_review_required").notNull().default(true),
+  sourceUrl: text("source_url"),
+  connectorManifest: jsonb("connector_manifest").$type<{ allowedDomains: string[]; allowedEnvVars?: string[] } | null>(),
+  scanStatus: text("scan_status").$type<"pending" | "passed" | "failed">().notNull().default("pending"),
+  scanEvidenceSha256: text("scan_evidence_sha256"),
+  scanResult: jsonb("scan_result").$type<Record<string, unknown> | null>(),
+  stagingPrNumber: integer("staging_pr_number"),
+  stagingPrUrl: text("staging_pr_url"),
+  baseSha: text("base_sha"),
+  headSha: text("head_sha"),
+  createdAt: timestamptz("created_at").notNull().defaultNow(),
+  updatedAt: timestamptz("updated_at").notNull().defaultNow(),
+  closedAt: timestamptz("closed_at"),
+}, (table) => [
+  index("collaboration_contributions_project_state_idx").on(table.projectId, table.state),
+  index("collaboration_contributions_proposer_idx").on(table.proposerId, table.createdAt),
+  uniqueIndex("collaboration_contributions_project_pr_uq").on(table.projectId, table.stagingPrNumber).where(sql`${table.stagingPrNumber} IS NOT NULL`),
+])
+
+export const collaborationReviews = pgTable("collaboration_reviews", {
+  id: text("id").primaryKey(),
+  contributionId: text("contribution_id").notNull().references(() => collaborationContributions.id, { onDelete: "restrict" }),
+  reviewerId: text("reviewer_id").notNull().references(() => collaborators.id, { onDelete: "restrict" }),
+  kind: text("kind").$type<"security" | "license" | "interface" | "general">().notNull(),
+  outcome: text("outcome").$type<"pending" | "approved" | "changes_requested" | "rejected" | "recused">().notNull(),
+  feedback: text("feedback").notNull(),
+  evidenceUrl: text("evidence_url"),
+  evidenceSha256: text("evidence_sha256"),
+  conflictOfInterest: boolean("conflict_of_interest").notNull().default(false),
+  revision: integer("revision").notNull(),
+  createdAt: timestamptz("created_at").notNull().defaultNow(),
+}, (table) => [
+  uniqueIndex("collaboration_reviews_revision_reviewer_kind_uq").on(table.contributionId, table.revision, table.kind, table.reviewerId),
+  index("collaboration_reviews_contribution_idx").on(table.contributionId, table.createdAt),
+])
+
+export const collaborationMigrations = pgTable("collaboration_migrations", {
+  id: text("id").primaryKey(),
+  projectId: text("project_id").notNull().references(() => collaborationProjects.id, { onDelete: "restrict" }),
+  contributionId: text("contribution_id").references(() => collaborationContributions.id, { onDelete: "restrict" }),
+  contributionRevision: integer("contribution_revision"),
+  scanEvidenceSha256: text("scan_evidence_sha256"),
+  headSha: text("head_sha"),
+  baseSha: text("base_sha"),
+  environment: text("environment").$type<"staging" | "production">().notNull(),
+  status: text("status").$type<"planned" | "authorized" | "applied" | "verified" | "rolled_back" | "failed">().notNull().default("planned"),
+  migrationName: text("migration_name").notNull(),
+  sha256: text("sha256").notNull(),
+  planDigest: text("plan_digest"),
+  rollbackPlan: text("rollback_plan").notNull(),
+  requestedBy: text("requested_by").notNull().references(() => user.id, { onDelete: "restrict" }),
+  authorizedBy: text("authorized_by").references(() => user.id, { onDelete: "restrict" }),
+  appliedBy: text("applied_by").references(() => user.id, { onDelete: "restrict" }),
+  stagingMergeSha: text("staging_merge_sha"),
+  productionPromotionSha: text("production_promotion_sha"),
+  appliedAt: timestamptz("applied_at"),
+  verifiedAt: timestamptz("verified_at"),
+  createdAt: timestamptz("created_at").notNull().defaultNow(),
+  updatedAt: timestamptz("updated_at").notNull().defaultNow(),
+}, (table) => [
+  uniqueIndex("collaboration_migrations_identity_uq").on(table.projectId, table.environment, table.migrationName, table.sha256).where(sql`${table.status} IN ('planned', 'authorized', 'applied', 'verified')`),
+  index("collaboration_migrations_project_status_idx").on(table.projectId, table.status),
+])
+
+export const collaborationPromotions = pgTable("collaboration_promotions", {
+  id: text("id").primaryKey(),
+  projectId: text("project_id").notNull().references(() => collaborationProjects.id, { onDelete: "restrict" }),
+  contributionId: text("contribution_id").notNull().references(() => collaborationContributions.id, { onDelete: "restrict" }),
+  contributionRevision: integer("contribution_revision").notNull(),
+  scanEvidenceSha256: text("scan_evidence_sha256").notNull(),
+  headSha: text("head_sha").notNull(),
+  baseSha: text("base_sha").notNull(),
+  status: text("status").$type<"planned" | "authorized" | "promoted" | "verified" | "rolled_back" | "failed">().notNull().default("planned"),
+  sourceSha256: text("source_sha256").notNull(),
+  stagingMergeSha: text("staging_merge_sha").notNull(),
+  productionSha: text("production_sha"),
+  rollbackPlan: text("rollback_plan").notNull(),
+  requestedBy: text("requested_by").notNull().references(() => user.id, { onDelete: "restrict" }),
+  authorizedBy: text("authorized_by").references(() => user.id, { onDelete: "restrict" }),
+  promotedBy: text("promoted_by").references(() => user.id, { onDelete: "restrict" }),
+  verifiedBy: text("verified_by").references(() => user.id, { onDelete: "restrict" }),
+  createdAt: timestamptz("created_at").notNull().defaultNow(),
+  updatedAt: timestamptz("updated_at").notNull().defaultNow(),
+  promotedAt: timestamptz("promoted_at"),
+  verifiedAt: timestamptz("verified_at"),
+}, (table) => [
+  uniqueIndex("collaboration_promotions_contribution_uq").on(table.contributionId).where(sql`${table.status} IN ('planned', 'authorized', 'promoted')`),
+  index("collaboration_promotions_project_status_idx").on(table.projectId, table.status),
+])
+
+export const collaborationEvents = pgTable("collaboration_events", {
+  id: text("id").primaryKey(),
+  projectId: text("project_id").references(() => collaborationProjects.id, { onDelete: "restrict" }),
+  streamKey: text("stream_key").notNull(),
+  contributionId: text("contribution_id").references(() => collaborationContributions.id, { onDelete: "restrict" }),
+  sequence: integer("sequence").notNull(),
+  eventId: text("event_id").notNull(),
+  occurredAt: timestamptz("occurred_at").notNull(),
+  actorUserId: text("actor_user_id").references(() => user.id, { onDelete: "restrict" }),
+  actorRef: text("actor_ref").notNull(),
+  action: text("action").notNull(),
+  subjectRef: text("subject_ref").notNull(),
+  outcome: text("outcome").notNull(),
+  policyVersion: text("policy_version").notNull(),
+  metadata: jsonb("metadata").$type<Record<string, string | number | boolean | null>>().notNull().default({}),
+  previousHash: text("previous_hash").notNull(),
+  eventHash: text("event_hash").notNull(),
+  createdAt: timestamptz("created_at").notNull().defaultNow(),
+}, (table) => [
+  uniqueIndex("collaboration_events_stream_sequence_uq").on(table.streamKey, table.sequence),
+  uniqueIndex("collaboration_events_event_id_uq").on(table.eventId),
+  uniqueIndex("collaboration_events_event_hash_uq").on(table.eventHash),
+  index("collaboration_events_project_occurred_idx").on(table.projectId, table.occurredAt),
+  index("collaboration_events_contribution_sequence_idx").on(table.contributionId, table.sequence),
+])
+
+export const githubWebhookEvents = pgTable("github_webhook_events", {
+  deliveryId: text("delivery_id").primaryKey(),
+  eventName: text("event_name").notNull(),
+  repositoryFullName: text("repository_full_name").notNull(),
+  action: text("action").notNull(),
+  payloadSha256: text("payload_sha256").notNull(),
+  status: text("status").$type<"received" | "processed" | "ignored" | "failed">().notNull().default("received"),
+  errorCode: text("error_code"),
+  receivedAt: timestamptz("received_at").notNull().defaultNow(),
+  processedAt: timestamptz("processed_at"),
+}, (table) => [
+  index("github_webhook_events_repository_idx").on(table.repositoryFullName, table.receivedAt),
+])
+
+export const collaborationOauthStates = pgTable("collaboration_oauth_states", {
+  stateHash: text("state_hash").primaryKey(),
+  userId: text("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
+  expiresAt: timestamptz("expires_at").notNull(),
+  createdAt: timestamptz("created_at").notNull().defaultNow(),
+}, (table) => [
+  index("collaboration_oauth_states_expiry_idx").on(table.expiresAt),
+])

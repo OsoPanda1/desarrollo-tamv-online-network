@@ -36,11 +36,10 @@ jobs:
           cache: pnpm
       - name: Install locked dependencies
         run: pnpm install --frozen-lockfile
-      - name: Validate database script syntax
+      - name: Validate repository JavaScript module syntax
         run: |
-          node --check scripts/db-migrate.mjs
-          node --check scripts/db-preflight.mjs
-          node --check scripts/db-migration-contract.mjs
+          node --check next.config.mjs
+          find scripts -type f -name '*.mjs' -print0 | xargs -0 -r -n1 node --check
       - name: Automated tests
         run: pnpm test
       - name: TypeScript validation

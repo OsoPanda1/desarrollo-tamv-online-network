@@ -12,22 +12,23 @@
 
 ## Fase B — política por capa
 
-- **Software abierto existente:** mantener Apache-2.0 en el alcance real de la licencia raíz; no reetiquetar código sin confirmar titularidad y contribuciones. Usar encabezados y avisos específicos para material excluido.
-- **Documentación:** CC BY 4.0 sólo por documento o directorio expresamente identificado, con atribución, historial de cambios y exclusiones visibles. No usar CC BY para software.
-- **Datos públicos:** ODbL 1.0 sólo para bases de datos autorizadas y con manifiesto; licenciar separadamente el contenido individual cuando proceda. Evaluar ODbL con asesoría jurídica para el territorio y derechos concretos.
+- **Software abierto existente:** mantener Apache-2.0 en el alcance real de la licencia raíz; no reetiquetar código sin confirmar titularidad y contribuciones. No existe evidencia para afirmar AGPL en el core. Usar encabezados y avisos específicos para material excluido.
+- **Documentación narrativa original:** CC BY 4.0 para la documentación narrativa original de `docs/**` y el Markdown de proyecto, con atribución, historial de cambios y exclusiones visibles. No usar CC BY para software, datasets, imágenes ni material de terceros.
+- **Datos públicos:** requieren revisión específica de derechos, procedencia, privacidad y contenido. ODbL 1.0 sólo se aplica a bases de datos autorizadas y con manifiesto explícito; no se presupone. Licenciar separadamente el contenido individual cuando proceda y evaluar ODbL con asesoría jurídica para el territorio y derechos concretos.
 - **Código/know-how privado:** usar licencia privada sólo para componentes excluidos del repositorio público y descritos en un anexo firmado. No tratar una licencia privada como forma de recuperar derechos ya concedidos por Apache-2.0.
 - **Marca y afiliación:** publicar política de marca una vez verificada la titularidad y establecer autorizaciones escritas para uso oficial.
 - **Datos personales:** redactar aviso de privacidad, contratos de tratamiento, términos de membresía, retención, exportación y eliminación por separado. La licencia no es base jurídica para el tratamiento.
 
 ## Fase C — aportaciones y cadena de titularidad
 
-**Recomendación de entrada:** para contribuciones al proyecto abierto que se mantendrán bajo la misma licencia, empezar con DCO (Developer Certificate of Origin) y revisión obligatoria de procedencia. Adoptar CLA sólo si TAMV necesita derechos adicionales concretos —por ejemplo, dual licensing comercial— y después de explicar al contribuyente qué derechos se conceden, para qué fines, si hay sublicencia y cómo se conservan los derechos personales/morales que no puedan cederse. No exigir cesión exclusiva de forma implícita ni convertir el envío de un PR en una transferencia automática de titularidad.
+**Estado implementado:** el marco de colaboración usa el CLA `TAMV-CLA-1.0.0`, con texto exacto, hash SHA-512 y registro append-only de aceptación. El CLA ofrece el código original bajo Apache-2.0 y la documentación narrativa original bajo CC BY 4.0; los datasets requieren revisión específica. No es asesoramiento legal ni firma electrónica avanzada, y no hay evidencia de aceptaciones autenticadas de personas reales. La revisión jurídica sigue pendiente antes de un piloto externo. DCO puede aportar trazabilidad complementaria, pero no sustituye el CLA cuando el marco lo exige.
 
-1. Elegir un flujo de contribución. Para una base abierta con contribuciones bajo la misma licencia, DCO puede aportar trazabilidad; una CLA puede ser necesaria si el proyecto requiere derechos adicionales o dual licensing.
+1. Mantener versiones y hashes del CLA, con aceptación expresa vinculada a la sesión y sin cambios retrospectivos ambiguos.
 2. No introducir CLA retrospectiva ni exigir cesiones ambiguas sin explicación y aceptación expresa.
 3. Definir política de contribuciones, código de conducta, proceso de revisión, derechos de empleadores/contratistas y tratamiento de aportaciones de terceros.
 4. No asumir que una contribución enviada por GitHub, chat, foro o afiliación se cedió a TAMV.
 5. Mantener registro de consentimientos y versiones de acuerdos, con acceso restringido y conservación limitada.
+6. No afirmar AGPL en el core ni ODbL automático para datasets sin evidencia y autorización específicas.
 
 ## Fase D — publicación y enforcement
 
@@ -43,7 +44,7 @@
 - 100% de dependencias de producción con licencia/SPDX revisado o excepción aprobada.
 - Cada dataset público con procedencia, manifiesto, derechos de contenido y revisión de privacidad.
 - Cada módulo privado separado técnicamente y excluido de los bundles/repositorios públicos.
-- Cada contribución con evidencia de procedencia y términos aceptados.
+- Cada contribución con evidencia de procedencia y términos aceptados; en el marco de colaboración, aceptación del CLA vigente cuando corresponda.
 - Política de marcas, aviso de privacidad y términos de afiliación publicados en documentos independientes.
 - No existen afirmaciones de empresa constituida, titularidad de marca registrada, certificación o afiliación oficial sin documentación.
 

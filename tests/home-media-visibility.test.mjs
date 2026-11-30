@@ -48,9 +48,12 @@ test("homepage keeps one assigned image slot and one assigned video slot", () =>
   assert.ok(homeSlots.some((slot) => /id: "VID-01"/.test(slot)), "the institutional homepage video slot must remain assigned")
 })
 
-test("homepage media remains explicitly editorial until real assets are supplied", () => {
+test("homepage media distinguishes verified assets from pending editorial resources", () => {
   const media = read("components/tamv-section-media.tsx")
-  assert.match(media, /no son imágenes publicadas ni videos reproducibles/)
-  assert.match(media, /Not published yet/)
-  assert.match(media, /rights and accessibility review required/)
+  assert.match(media, /Verified assets appear beside the topic they support/)
+  assert.match(media, /Los activos verificables aparecen junto al tema que ilustran/)
+  assert.match(media, /remain marked as pending rather than being represented as real/)
+  assert.match(media, /permanecen marcadas como pendientes/)
+  assert.match(media, /Editorial status: pending asset and rights review/)
+  assert.match(media, /Estado editorial: recurso pendiente y revisión de derechos/)
 })

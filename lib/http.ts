@@ -117,6 +117,63 @@ export async function readJsonBody(request: Request, maxBytes = 32_768): Promise
   }
 }
 
+export async function readRawBody(request: Request, maxBytes = 32_768): Promise<Uint8Array> {
+  const declaredLength = Number(request.headers.get("content-length") ?? 0)
+  if (Number.isFinite(declaredLength) && declaredLength > maxBytes) {
+    try {
+      await request.body?.cancel()
+    } catch {
+      // A cancellation failure must not change the size classification.
+    }
+    throw new RequestBodyError("La solicitud excede el tamaño permitido.", "payload_too_large")
+  }
+
+  let reader: ReadableStreamDefaultReader<Uint8Array> | undefined
+  try {
+    reader = request.body?.getReader()
+  } catch {
+    throw new RequestBodyError("No se pudo leer el cuerpo de la solicitud.", "request_body_unreadable")
+  }
+
+  const chunks: Uint8Array[] = []
+  let totalBytes = 0
+  if (reader) {
+    try {
+      while (true) {
+        const { done, value } = await reader.read()
+        if (done) break
+        totalBytes += value.byteLength
+        if (totalBytes > maxBytes) {
+          try {
+            await reader.cancel()
+          } catch {
+            // Preserve payload_too_large even when the stream cannot be cancelled.
+          }
+          throw new RequestBodyError("La solicitud excede el tamaño permitido.", "payload_too_large")
+        }
+        chunks.push(value)
+      }
+    } catch (error) {
+      if (error instanceof RequestBodyError) throw error
+      throw new RequestBodyError("No se pudo leer el cuerpo de la solicitud.", "request_body_unreadable")
+    } finally {
+      try {
+        reader.releaseLock()
+      } catch {
+        // Releasing a broken stream must not mask its established error classification.
+      }
+    }
+  }
+
+  const bytes = new Uint8Array(totalBytes)
+  let offset = 0
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset)
+    offset += chunk.byteLength
+  }
+  return bytes
+}
+
 export function apiError(message: string, status: number) {
   return NextResponse.json({ error: message }, { status, headers: { "Cache-Control": "no-store" } })
 }

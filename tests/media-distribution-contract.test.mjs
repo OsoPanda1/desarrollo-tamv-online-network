@@ -65,11 +65,16 @@ test("every media area has inventory slots and exactly one route/component mount
 
   for (const [area, path] of areaRoutes) {
     const source = read(path)
-    const mountPattern = new RegExp(`<TamvSectionMedia\\b[^>]*\\barea="${area}"[^>]*\\/>`, "g")
-    const mounts = source.match(mountPattern) ?? []
     const assignedSlots = slots.filter((slot) => slot.area === area)
 
     assert.ok(assignedSlots.length > 0, `${area} must have at least one assigned media slot`)
+    if (area === "hcu") {
+      assert.match(source, /<HcuExperience\b[^>]*\/>/, "the HCU route must mount its live observatory instead of a flat media placeholder")
+      assert.doesNotMatch(source, /<TamvSectionMedia\b[^>]*\barea="hcu"/)
+      continue
+    }
+    const mountPattern = new RegExp(`<TamvSectionMedia\\b[^>]*\\barea="${area}"[^>]*\\/>`, "g")
+    const mounts = source.match(mountPattern) ?? []
     assert.equal(mounts.length, 1, `${path} must mount exactly one TamvSectionMedia area="${area}"`)
   }
 })

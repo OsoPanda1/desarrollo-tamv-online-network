@@ -44,9 +44,25 @@ Some pages and APIs depend on PostgreSQL and a configured Better Auth secret. A 
 - [ ] External assets and dependencies have compatible licenses and a documented purpose.
 - [ ] The PR explains any unmet checks or deployment requirement.
 
+## External contributions / Contribuciones externas
+
+Las contribuciones externas se rigen por el marco documentado en [`docs/collaboration/README.md`](docs/collaboration/README.md). El flujo es `submitted → analysis → development → review → authorization → migration → closed`, con `rejected` y retornos controlados.
+
+- Toda contribución externa exige escaneo `passed` y revisiones vigentes de `security`, `license`, `interface` y `general`.
+- Se requieren al menos dos revisores independientes, sin conflictos de interés y sin auto-revisión.
+- Cada revisión debe corresponder a la revisión actual. Si cambia el head o el base del PR durante `development`, `review` o `authorization`, el webhook regresa a `development`, incrementa la revisión y exige repetir el escaneo y obtener nuevas revisiones.
+- `authorization` exige un PR de staging vinculado. `migration` exige merge evidenciado. `closed` exige promoción de producción verificada.
+- Las APIs de migración y promoción sólo registran evidencia; no ejecutan SQL ni despliegues.
+- `security_review_required` y `tjg_scan_required` son obligatorios por CHECK y no puede desactivarlos un propietario de proyecto.
+- El webhook GitHub debe instalarse y configurarse fuera del repositorio, con `GITHUB_WEBHOOK_SECRET` y allowlist de repositorios staging. No está instalado.
+- La migración `0008` está creada pero no aplicada. Los nueve proyectos sólo se siembran al ejecutarla; Isabella Terminus V6 es el piloto y los otros ocho quedan `paused`.
+- `did:tamv:collab` es un identificador interno de TAMV, no un método DID registrado ante W3C.
+
 ## Licensing and permission to reuse
 
-The repository uses a layered asset model: Apache-2.0 for original software and CC BY 4.0 for authored narrative documentation, with ODbL-1.0 reserved for individually cleared public datasets and a separate private-license draft for specifically listed private assets. Review [the scope matrix](LICENSES.md), [hybrid license map](LICENSES/README.md), and [license status](docs/governance/licensing-status.md) before redistributing any component. The scope separation becomes the project's published policy only when accepted into the default branch and remains limited to work whose rightsholders can grant those rights.
+The repository uses a layered asset model: Apache-2.0 for original software and CC BY 4.0 for original narrative documentation, with datasets requiring a specific rights, provenance and privacy review. ODbL-1.0 is reserved for individually cleared public datasets and is not presumed; a separate private-license draft remains limited to specifically listed private assets. Review [the scope matrix](LICENSES.md), [hybrid license map](LICENSES/README.md), and [license status](docs/governance/licensing-status.md) before redistributing any component. The scope separation becomes the project's published policy only when accepted into the default branch and remains limited to work whose rightsholders can grant those rights.
+
+The collaboration CLA `TAMV-CLA-1.0.0` offers original code under Apache-2.0 and original narrative documentation under CC BY 4.0. It is not legal advice or an advanced electronic signature, and its text requires legal review before an external pilot. There is no evidence to assert AGPL in the core or authenticated CLA acceptance by any real person.
 
 `CITATION.cff` attributes the repository but does not grant reuse rights. Do not apply a document license to source code, images, models, datasets or third-party material by implication. When introducing outside code or assets, record source URL, version, license and compatibility. Do not relicense material you do not own or have permission to redistribute.
 
@@ -70,4 +86,6 @@ Submitting a PR is not a guarantee of acceptance or a response deadline. Maintai
 - Acompaña cambios de código con pruebas; los cambios visuales también necesitan capturas en un entorno de navegador autorizado.
 - No compartas secretos, datos personales, dumps ni credenciales.
 - Distingue claramente lo propuesto, implementado, desplegado y verificado.
+- Para contribuciones externas, consulta [`docs/collaboration/README.md`](docs/collaboration/README.md) y respeta el flujo, las revisiones independientes y el escaneo obligatorio.
+- No presentes a una persona real como aceptante del CLA sin evidencia autenticada; no presupongas AGPL en el core ni ODbL para datasets.
 - La recepción de una contribución no garantiza su aceptación; las decisiones deben estar justificadas y conservar la atribución.
