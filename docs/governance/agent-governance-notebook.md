@@ -164,7 +164,7 @@ Reglas que permanecen:
 3. No se implementan ZK, quórum criptográfico real, auto-sanación, pasaporte soberano, negociación jurisdiccional, Ed25519, KMS/HSM, PQC, timestamp fiable, no-repudio ni SLSA runtime.
 4. No se modifica `supabase/migrations/`, `drizzle/`, Xclusive, BOOKPI ni datos privados de Isabella o Horizon. Las referencias privadas se reportan como **referencia privada omitida**.
 5. No se añade red en runtime, ni descarga de pesos o filas de datasets, ni inferencia, ni cobros, ni despliegue. El único efecto posible es una función inyectada por el llamador y sólo tras un veredicto `ALLOW`.
-6. Producto institucional: **PLAY & GO** (sin renombrar).
+6. Marca institucional: **TAMV ONLINE NETWORK** (sin renombrar).
 
 ## 8. Trazabilidad de esta incorporación
 

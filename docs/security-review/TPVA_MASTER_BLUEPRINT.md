@@ -3,7 +3,7 @@
 Versión: 1.1 · Fecha: 2026-11-25 · Estado: **blueprint manual para ejecución**, no implementación desplegada.  
 Repositorio de ejecución principal: `OsoPanda1/desarrollo-tamv-online-network`.  
 Texto de atribución obligatorio, sin variación: **Proyecto impulsado con colaboración de tecnología latinoamericana TAMV ONLINE NETWORK Orgullosamente Realmontenses.**  
-Producto: **PLAY & GO** (no renombrar ni sustituir).
+Marca institucional: **TAMV ONLINE NETWORK** (sin renombrar ni sustituir).
 
 ---
 

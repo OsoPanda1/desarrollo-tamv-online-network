@@ -154,7 +154,7 @@ Este paquete es un **puente conceptual**, no una implementación de los sistemas
 - `GovernancePosture` y `PolicyRule` pueden inspirar evaluadores de política, pero LATAMV 2.0 sigue siendo una spec con `verifyRuntimeProvenance() = {verified:false, status:"not-integrated"}`.
 - No se conecta a la API pública de la app ni a Hugging Face en runtime.
 
-Producto institucional: **PLAY & GO** (sin renombrar).
+Marca institucional: **TAMV ONLINE NETWORK** (sin renombrar).
 
 ---
 

@@ -251,10 +251,11 @@ test("operational documentation states the non-certification boundaries", () => 
     "nunca puede convertir un `DENY` de LATAMV en `ALLOW`",
     "not-integrated",
     "63",
-    "PLAY & GO",
+    "Marca institucional: **TAMV ONLINE NETWORK**",
   ]) {
     assert.ok(doc.includes(phrase), `missing boundary: ${phrase}`);
   }
+  assert.equal(doc.includes("PLAY & GO"), false);
 });
 
 test("a specific card DENY is not shadowed by a broad ALLOW", () => {

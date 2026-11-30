@@ -40,7 +40,7 @@ Una ruta, un catálogo, un hash, un DOI, un ORCID o una puntuación interna no p
 
 La presencia de una superficie no demuestra que todos sus proveedores, secretos, migraciones o permisos estén configurados en un entorno productivo.
 
-Producto institucional: **PLAY & GO** (sin renombrar).
+Marca institucional: **TAMV ONLINE NETWORK** (sin renombrar).
 
 ## Arquitectura y stack
 
