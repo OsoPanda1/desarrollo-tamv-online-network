@@ -111,7 +111,7 @@ export function verifyGithubWebhookSignature(
   secret: string,
 ): boolean {
   if (!(rawBody instanceof Uint8Array)) return false;
-  if (typeof secret !== "string" || secret.length < 16) return false;
+  if (typeof secret !== "string" || secret.length < 32) return false;
   if (typeof signatureHeader !== "string") return false;
 
   const match = /^sha256=([0-9a-fA-F]{64})$/u.exec(signatureHeader);
