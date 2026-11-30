@@ -295,6 +295,64 @@
       "environment": null,
       "commit": "e4bdf1a0e073209024cfc91e1ef74310b1b4fbb3",
       "third_party_verification": null
+    },
+    {
+      "id": "MSR-PYTHON-NODE-CONTRACT",
+      "name": "TAMV MSR 0.1.x pilot node integration contract",
+      "domain": "integrity",
+      "severity": "high",
+      "status": "implemented_unverified",
+      "scope": "Connect TAMV server-side consumers to the existing Python MSR HTTP contract with trusted genesis-chain pinning, bounded response parsing, HTTPS enforcement and forwarding of caller-signed hybrid transaction envelopes.",
+      "repository": "OsoPanda1/tamvonline-metanextgen",
+      "code_paths": [
+        "src/lib/tamv/msr-node-client.ts"
+      ],
+      "test_paths": [
+        "src/lib/tamv/msr-node-client.test.ts"
+      ],
+      "evidence": [
+        "https://github.com/OsoPanda1/tamvonline-metanextgen/pull/7",
+        "https://github.com/OsoPanda1/tamvonline-metanextgen/commit/1156db8feff4ea3755f40ec149ff2465c7f79c2a8"
+      ],
+      "blockers": [
+        "PR #7 remains a draft; no successful CI status is recorded for its current head.",
+        "The uploaded Python node is a single-node pilot; it has no distributed consensus, external anchoring, private Tamvcrumbs, EOCT risk engine or key recovery.",
+        "No deployed node URL or out-of-band trusted chain pin has been supplied; no live HTTP integration test has run."
+      ],
+      "next_action": "Pass typecheck, tests, lint and build on the exact PR head; deploy the Python node in staging behind HTTPS; pin its genesis hash through an independent channel; run info, balance, proof and signed-transaction smoke tests.",
+      "environment": null,
+      "commit": "1156db8feff4ea3755f40ec149ff2465c7f79c2a8",
+      "third_party_verification": null
+    },
+    {
+      "id": "ISABELLA-MSR-NODE-PROXY",
+      "name": "Isabella authenticated TAMV MSR node proxy",
+      "domain": "integration-security",
+      "severity": "high",
+      "status": "implemented_unverified",
+      "scope": "Expose authenticated, rate-limited Isabella proxy routes for MSR node info, balances, BookPI inclusion proofs and caller-signed transactions; verify the pinned genesis chain before operations.",
+      "repository": "OsoPanda1/ISABELLA-VERSION-TERMINUS-V6",
+      "code_paths": [
+        "src/integrations/tamv-msr-node.ts",
+        "src/routes/tamv-msr-node.ts",
+        "src/server.ts"
+      ],
+      "test_paths": [
+        "test/tamv-msr-node.test.ts"
+      ],
+      "evidence": [
+        "https://github.com/OsoPanda1/ISABELLA-VERSION-TERMINUS-V6/pull/63",
+        "https://github.com/OsoPanda1/ISABELLA-VERSION-TERMINUS-V6/commit/cda78e0df5a76f5b0259adf33d7d425554913eed"
+      ],
+      "blockers": [
+        "PR #63 remains a draft; current GitHub Actions runs failed without exposing step logs, and Vercel status was pending at the last check.",
+        "TAMV_MSR_NODE_URL and TAMV_MSR_CHAIN are not configured in the deployment secret manager.",
+        "No live staging HTTP smoke test or successful transaction receipt has been recorded."
+      ],
+      "next_action": "Resolve CI failures with actionable logs; pass typecheck, tests, lint and build; configure staging URL and chain pin plus GENESIS_ADMIN_API_TOKEN in the approved secret manager; then run authenticated staging smoke tests.",
+      "environment": null,
+      "commit": "cda78e0df5a76f5b0259adf33d7d425554913eed",
+      "third_party_verification": null
     }
   ]
 }

@@ -115,3 +115,34 @@ En el corte de trabajo, varios workflows de GitHub Actions terminaron en fallo d
 ## 11. Primera integración entre TAMV e Isabella
 
 Se ha fusionado en la rama principal el endpoint interno protegido de TAMV (`GET /api/v1/governance/evolution`). El contrato HTTP de autorización y ETag se aisló para pruebas en [TAMV PR #73](https://github.com/OsoPanda1/desarrollo-tamv-online-network/pull/73); un arnés Node aislado ejecutó 10/10 aserciones de autenticación y respuesta, pero los workflows del repositorio continúan fallando antes de ejecutar pasos, por lo que no se declara CI completo. El consumidor server-side de Isabella (`GET /api/v1/integrations/tamv/evolution`) está propuesto en [Isabella PR #62](https://github.com/OsoPanda1/ISABELLA-VERSION-TERMINUS-V6/pull/62), todavía no fusionado. El consumidor exige HTTPS, valida el esquema y los identificadores, limita la respuesta a 1 MB, rechaza redirecciones y usa timeout de 5 segundos. Para activar la conexión real se debe generar un token aleatorio de al menos 32 caracteres y configurarlo en ambos gestores de secretos, junto con la URL exacta del endpoint TAMV. No se debe exponer el token al navegador. El cliente de Isabella está cableado en una rama de propuesta, pero no se ha ejecutado aún una conexión entre despliegues.
+
+
+## MSR pilot-node integration — 2026-11-30
+
+Two implementation artifacts now have dedicated draft PRs:
+
+- TAMV client: [PR #7](https://github.com/OsoPanda1/tamvonline-metanextgen/pull/7), current client commit `1156db8feff4ea3755f40ec149ff2465c7f79c2a8`.
+- Isabella proxy: [PR #63](https://github.com/OsoPanda1/ISABELLA-VERSION-TERMINUS-V6/pull/63), current connector commit `cda78e0df5a76f5b0259adf33d7d425554913eed`.
+
+### Acceptance criteria
+
+1. Typecheck, lint, test suite and production build pass against each exact PR head.
+2. Remote node URL uses HTTPS; the 64-character lowercase genesis hash is pinned through an independent trusted channel.
+3. Every upstream operation checks the node's reported chain against the configured pin.
+4. Isabella proxy routes require `GENESIS_ADMIN_API_TOKEN`, apply a dedicated rate limiter and return `Cache-Control: no-store`.
+5. Transaction proxy forwards a caller-signed envelope; it does not sign transactions or store user/governance keys.
+6. Staging smoke test records request class, HTTP status, deployment SHA and returned transaction sequence/hash without recording tokens or private data.
+7. Inclusion proofs are checked against a master root obtained through an independent trusted channel; a proof response alone does not establish an externally anchored root.
+
+### Evidence status
+
+Both PRs remain drafts. At the last check, Isabella GitHub Actions failed without exposing executed steps, and its Vercel check was pending. The local Python test attempt was blocked because the available runtime had `cryptography 46.0.4`, while the artifact pins `cryptography 50.0.1` (ML-DSA support in the pinned dependency is required). Python `compileall` succeeded, but this is syntax evidence only—not a functional test pass.
+
+The uploaded MSR 0.1.0 README explicitly identifies the implementation as a single-node pilot, without BFT/multi-node consensus, external blockchain anchoring, private Tamvcrumbs, a computed EOCT risk engine, key revocation/recovery or external audit. The connector must not be represented as delivering those missing capabilities.
+
+### Deployment blockers
+
+- No staging MSR node URL or independently pinned genesis hash is recorded.
+- `TAMV_MSR_NODE_URL` and `TAMV_MSR_CHAIN` are not configured in the Isabella deployment secret manager.
+- No authenticated live HTTP smoke test or successful transaction receipt has been recorded.
+- CI must expose actionable failure logs and pass before either connector PR is merged.
