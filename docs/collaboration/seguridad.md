@@ -53,14 +53,14 @@ El CLA no es asesoramiento legal ni firma electrónica avanzada. No hay evidenci
 ### Webhook
 
 - HMAC-SHA-256 sobre cuerpo bruto y comparación en tiempo constante.
-- Secreto mínimo de 16 caracteres, sin valor por defecto.
+- Secreto sin valor por defecto, con longitud mínima de 32 caracteres; debe generarse aleatoriamente y mantenerse fuera del repositorio.
 - Cuerpo máximo de 1 MiB.
 - Idempotencia por `x-github-delivery`.
 - Allowlist derivada de proyectos staging no pausados.
 - Eventos y acciones limitados; base `main`; URL de PR canónica.
 - Merge bloqueado sin escaneo, revisiones vigentes, autor verificado, SHA de merge y coincidencia de `diffSha256` con el snapshot de GitHub.
 
-La allowlist debe revisarse: un `stagingRepo` sin propietario se resuelve con `GITHUB_REPOSITORY_OWNER`, lo que puede ampliar el conjunto aceptado si esa variable no se controla.
+La allowlist exige ahora configuración explícita mediante `TAMV_COLLAB_STAGING_REPOSITORY_OWNER` para resolver los `stagingRepo` que sólo contienen un nombre corto. La variable se valida como propietario GitHub y no se deriva de `GITHUB_REPOSITORY_OWNER` ni de otra variable implícita. Si falta o es inválida, los nombres cortos no coinciden: el webhook falla de forma cerrada. Los `stagingRepo` completos (`OWNER/REPOSITORY`) se comparan exactamente y no dependen de esa variable.
 
 ### Workflow y escaneo
 

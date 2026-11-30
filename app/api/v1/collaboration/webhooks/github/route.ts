@@ -14,7 +14,7 @@ import {
   readScannedDiffSha256,
   type GithubPullRequestSnapshot,
 } from "@/lib/collaboration/github-evidence"
-import { evaluateGithubEvidenceUpdate, matchesGithubRepository, normalizeGithubWebhookEvent, verifyGithubWebhookSignature, type GithubWebhookPayload } from "@/lib/collaboration/github-webhook"
+import { evaluateGithubEvidenceUpdate, matchesGithubRepository, normalizeGithubWebhookEvent, resolveConfiguredStagingRepositoryOwner, verifyGithubWebhookSignature, type GithubWebhookPayload } from "@/lib/collaboration/github-webhook"
 import { matchesAllowedPath } from "@/lib/collaboration/policy"
 import { evaluateProjectAccess } from "@/lib/collaboration/access"
 import { reviewGate, type WorkflowReview } from "@/lib/collaboration/workflow"
@@ -26,7 +26,9 @@ export const runtime = "nodejs"
 
 export async function POST(request: Request) {
   const secret = process.env.GITHUB_WEBHOOK_SECRET
-  if (!secret) return apiError("El webhook no está configurado.", 503)
+  if (typeof secret !== "string" || secret.length < 32) {
+    return apiError("El webhook no está configurado correctamente.", 503)
+  }
   let rawBody: Uint8Array
   try {
     rawBody = await readRawBody(request, 1_048_576)
@@ -80,7 +82,8 @@ export async function POST(request: Request) {
       if (!inserted) return { duplicate: true as const }
 
       const projects = await transaction.select().from(collaborationProjects)
-      const project = projects.find((candidate) => matchesGithubRepository(candidate.stagingRepo, normalized.repository, process.env.GITHUB_REPOSITORY_OWNER))
+      const stagingOwner = resolveConfiguredStagingRepositoryOwner(process.env.TAMV_COLLAB_STAGING_REPOSITORY_OWNER)
+      const project = projects.find((candidate) => matchesGithubRepository(candidate.stagingRepo, normalized.repository, stagingOwner))
       if (!project || project.status === "paused") {
         await transaction.update(githubWebhookEvents).set({ status: "ignored", errorCode: "repository_not_allowed", processedAt: new Date() })
           .where(eq(githubWebhookEvents.deliveryId, normalized.deliveryId))
