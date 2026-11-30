@@ -206,6 +206,33 @@
       "environment": null,
       "commit": null,
       "third_party_verification": null
+    },
+    {
+      "id": "EVOLUTION-REGISTRY-INTERNAL-API",
+      "name": "Authenticated internal evolution registry API",
+      "domain": "interoperability",
+      "severity": "high",
+      "status": "implemented_unverified",
+      "scope": "Expose a machine-readable, read-only registry to approved TAMV system consumers through a server-side Bearer token; fail closed when the token is missing or weak.",
+      "repository": "OsoPanda1/desarrollo-tamv-online-network",
+      "code_paths": [
+        "app/api/v1/governance/evolution/route.ts",
+        "lib/governance/evolution-api-auth.ts"
+      ],
+      "test_paths": [
+        "tests/evolution-api-auth.test.mjs"
+      ],
+      "evidence": [
+        "https://github.com/OsoPanda1/desarrollo-tamv-online-network/tree/feat/tamv-evolution-traceability-registry"
+      ],
+      "blockers": [
+        "The endpoint requires TAMV_EVOLUTION_API_TOKEN to be configured in the deployment secret manager; no runtime configuration or deployment has been performed.",
+        "Tests, typecheck and production build are not yet confirmed on the current candidate SHA."
+      ],
+      "next_action": "Run the new authentication tests, full suite, typecheck and production build; configure a unique high-entropy token in staging; verify 503 without configuration, 401 for invalid credentials, 200 for authorized consumers and 304 for a matching ETag.",
+      "environment": null,
+      "commit": "9fae73c352d8964a7249facc2be98770b7877421",
+      "third_party_verification": null
     }
   ]
 }
