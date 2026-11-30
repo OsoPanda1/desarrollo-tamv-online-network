@@ -48,8 +48,8 @@ test("ORÍGENES is a first-class bilingual section linked throughout TAMV", () =
   for (const phrase of ["Edwin Oswaldo Castillo Trejo", "Anubis Villaseñor", "The Alfa RedHat", "No estás solo.", "Tu oveja negra logró algo importante.", "Te amo, mamá.", "extorsión, el acoso y las amenazas digitales", "En 2019"]) {
     assert.ok(originsPage.includes(phrase), "missing founding testimony phrase: " + phrase);
   }
-  assert.match(originsPage, /title: "Orígenes \| TAMV Online Network"/);
-  assert.match(originsPage, /title: "Origins \| TAMV Online Network"/);
+  assert.match(originsPage, /"Edwin Oswaldo Castillo Trejo \| Orígenes — TAMV"/);
+  assert.match(originsPage, /"Edwin Oswaldo Castillo Trejo \| Origins — TAMV"/);
   assert.match(navigation, /href: "\/origenes", labelEs: "Orígenes", labelEn: "Origins"/);
   assert.match(appShell, /localizedPath\("\/origenes", locale\)/);
   assert.match(institutionalSite, /localizedPath\("\/origenes", locale\)/);

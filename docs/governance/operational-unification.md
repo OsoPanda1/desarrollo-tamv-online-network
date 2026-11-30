@@ -11,6 +11,7 @@ Este documento es el índice honesto entre especificación, código, prueba y su
 | CEV v1 | `docs/architecture/evidence-receipt-v1.md` | `lib/evidence/receipt.ts` y `POST /api/v1/evidence/receipts/verify` | Forma e integridad stateless. Sin firma, URL fetching, persistencia, autoría ni revisión humana. No es TPVA. |
 | Tarjeta de gobernanza Python | `govcard_unified/README.md` | `govcard_unified/src/govcard_unified/`; 6 pruebas y demo end-to-end | Arnés de referencia aislado. No se importa desde Next.js, no corre en el build, no llama red y no emite certificación. |
 | Unificación nativa | Este documento | `lib/governance/unified-card.ts`, `unified-policy.ts`, `claim-guard.ts`, `decision-log.ts`, `decision-receipt.ts`, `unified.ts` | Capa TypeScript en memoria. Reutiliza LATAMV como suelo `default-deny` y LGS como cadena. Sin firma, KMS/HSM, persistencia, aprobación real ni efectos sobre acciones. |
+| Runtime de agentes gobernados | `docs/governance/agent-governance-notebook.md` | `lib/governance/agent-runtime/*.ts`; 12 pruebas en `tests/agent-governance-runtime.test.mjs` | Patrones del cuaderno forjados como código propio: capacidades, router, kill switch, presupuesto, credenciales por referencia, redacción, aprobación y gate previo al efecto. Sin dependencias, red, shell, secretos ni efectos incorporados. |
 | Cadena LGS | `lib/lgs/audit-chain.ts`, `merkle.ts` | Funciones puras de hash encadenado y Merkle | Detecta cambios dentro de la secuencia entregada. No prueba autoría, tiempo confiable, no-repudio ni impide truncado completo. |
 | Puente Hugging Face | `docs/evidence/README.md` | `lib/huggingface/public-snapshot.ts`, `governance-datasets-snapshot.ts`, `GET /api/v1/huggingface` | Metadatos públicos comiteados y acotados. Sin red en runtime, tokens, filas de datasets, pesos, inferencia ni revisión externa. |
 | Auditoría externa | `lib/governance/external-audit-request.ts` | Borrador local con `mailto:` de asunto | No envía, no abre caso, no concede acceso y no acredita auditoría completada. |
@@ -80,12 +81,12 @@ Ejecutada sobre este árbol el 30 de noviembre de 2026:
 | Comando | Resultado |
 |---|---|
 | `pnpm exec tsc --noEmit --incremental false` | Correcto, sin errores de tipos. |
-| `pnpm test` | **400/400** pruebas, 0 fallos. |
+| `pnpm test` | **505/505** pruebas, 0 fallos, incluidas las 12 nuevas del runtime de agentes. |
 | `pnpm build` | Correcto; huella de evidencia de build recalculada por el script del repositorio. |
 | `python -B -m pytest -p no:cacheprovider -q` en `govcard_unified/` | **6 passed**. |
 | `python -B demo_end_to_end.py` en `govcard_unified/` | Salida esperada: `DENY`, `REQUIRE_APPROVAL`, ledger íntegro, `Claim permitido: False`, 2 alertas de decay y 1 hallazgo SARIF. |
 
-Una ejecución intermedia de `pnpm test` registró 399/400 por el plazo de 180 s de `tests/tamv-pass-verifier.test.mjs`; el mismo archivo pasó aislado y la ejecución completa posterior quedó en 400/400. Se reporta ese comportamiento intermitente como dato observado, no como fallo corregido ni como evidencia de estabilidad en CI.
+Una ejecución intermedia de `pnpm test` registró 399/400 por el plazo de 180 s de `tests/tamv-pass-verifier.test.mjs`; el mismo archivo pasó aislado y la ejecución completa posterior quedó en 400/400. Durante esta revisión, otra ejecución registró 503/505: una prueba exigía la frase «apoyo institucional» en el README y otra conservaba una expectativa antigua del título bilingüe de `/origenes` frente al metadata SEO ya presente en `origin/main`. Ambos contratos se alinearon y la ejecución final quedó en 505/505. Se reportan como datos observados, no como evidencia de estabilidad en CI.
 
 Estos resultados son locales sobre un commit concreto. No sustituyen CI, staging, producción, despliegue ni verificación externa.
 
@@ -93,6 +94,25 @@ Estos resultados son locales sobre un commit concreto. No sustituyen CI, staging
 
 El documento `docs/governance/agent-governance-notebook.md` conserva el cuaderno **Kit de Gobernanza para Agentes de IA** aportado en esta revisión. Registra el ecosistema citado, la taxonomía, los fundamentos para flujos asistidos, la correspondencia con TAMV y una matriz integrada de control.
 
-Su estado es **Declarado** como fuente e **Implementado** como documento Markdown. Las herramientas de terceros, sus métricas y sus afirmaciones de cumplimiento no se presentan como adoptadas, probadas en producción, desplegadas ni verificadas externamente. No modifica la precedencia de la capa nativa, no añade red ni credenciales y no crea rutas, migraciones ni secretos.
+Su estado es **Declarado** como fuente e **Implementado** como documento Markdown. Las herramientas de terceros, sus métricas y sus afirmaciones de cumplimiento no se presentan como productos adoptados, probados en producción, desplegados ni verificados externamente. Los patrones operativos que describe se forjaron como código propio en la sección 9.
+
+## 9. Patrones forjados como código nativo
+
+No se añadió ninguna librería de las herramientas citadas. Se implementaron sus patrones con módulos TypeScript del repositorio, bajo la precedencia LATAMV y la cadena LGS:
+
+| Patrón del cuaderno | Implementación nativa | Límite |
+|---|---|---|
+| Anillos de ejecución y gate de baja latencia | `governed-tool-runner.ts` con `decisionTransform` de degradación controlada en `unified.ts` | No mide latencia p99, no es un motor de políticas externo y no sustituye autorización del servidor. |
+| Mínimo privilegio, contrato de herramientas y rutas permitidas | `capability-contract.ts` | Contrato sintético estricto; no concede permisos de sistema ni de producto. |
+| Credenciales por llamada | `credential-broker.ts` | Sin proveedor integrado: las herramientas que requieren credencial se deniegan. El material nunca se serializa. |
+| Kill switch y aprobación humana | `kill-switch.ts` y `CAP-HUMAN-APPROVAL` en el runner | Empieza detenido; `resume()` es estado en memoria, no aprobación real ni firma. |
+| Ledger encadenado y puntos de control Merkle | `decision-log.ts` y `buildMerkleTree()` de `lib/lgs/merkle.ts` | Reutiliza LGS; no crea un segundo ledger ni anclaje externo. |
+| DLP en ruta de ejecución | `redaction.ts` | Heurística local y acotada; no es DLP certificado ni detectable exhaustivo. |
+| Control de costos | `budget-meter.ts` | Contabilidad en memoria; no paga, factura ni consulta precios. |
+| Router de intención determinista | `intent-router.ts` | Seis intenciones fijas; sin LLM, red, persistencia ni efecto. |
+| Compuertas previas al código y posturas | Posturas `prototype`, `production`, `enterprise` ya presentes en `unified-card.ts` | No se añadió pre-commit propio ni se adoptó Squelette, sofagent ni SEMAPRAX. |
+| Recibos verificables offline | `decision-receipt.ts`, `tamv-governance-decision/v1` | No es TPVA, CEV, atestación SLSA ni credencial externa. |
+
+El runner ejecuta sólo un efecto **inyectado por el llamador** y únicamente cuando el veredicto final es `ALLOW`. No trae efecto, herramienta, red, shell ni lectura de `process.env`; las pruebas lo comprueban. Este diseño evita incorporar decenas de productos inutilizables: adopta el comportamiento verificable, no el nombre comercial.
 
 **Proyecto impulsado con colaboración de tecnología latinoamericana TAMV ONLINE NETWORK Orgullosamente Realmontenses.**

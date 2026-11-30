@@ -32,6 +32,24 @@ export interface ApprovalRequest {
   evaluatedAt: string;
 }
 
+/** Runtime policies may only downgrade a decision; they can never grant access. */
+export type DecisionTransform = (decision: UnifiedDecision) => UnifiedDecision;
+
+function applyDecisionTransform(
+  base: UnifiedDecision,
+  transform: DecisionTransform | undefined,
+): UnifiedDecision {
+  if (!transform) return base;
+  const next = transform(base);
+  if (base.verdict === "DENY" && next.verdict !== "DENY") {
+    throw new Error("a runtime transform cannot upgrade a LATAMV DENY");
+  }
+  if (!base.allowed && next.allowed) {
+    throw new Error("a runtime transform cannot grant an effect");
+  }
+  return next;
+}
+
 export interface PreEffectInput {
   actor: string;
   action: string;
@@ -41,6 +59,7 @@ export interface PreEffectInput {
   eventId?: string;
   receiptId?: string;
   genes?: Parameters<typeof evaluateUnifiedPolicy>[4];
+  decisionTransform?: DecisionTransform;
 }
 
 export interface PreEffectResult {
@@ -73,13 +92,14 @@ export function createUnifiedGovernance(card: UnifiedGovernanceCard) {
     },
 
     evaluateBeforeEffect(input: PreEffectInput): PreEffectResult {
-      const decision = evaluateUnifiedPolicy(
+      const baseDecision = evaluateUnifiedPolicy(
         card,
         input.action,
         input.context,
         input.evaluatedAt,
         input.genes,
       );
+      const decision = applyDecisionTransform(baseDecision, input.decisionTransform);
       const sequence = lgsEvents.length + 1;
       const event = appendDecisionEvent(lgsEvents.at(-1) ?? null, {
         eventId: `${input.eventId ?? "decision"}-${sequence}`,

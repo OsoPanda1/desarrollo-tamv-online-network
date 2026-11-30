@@ -140,21 +140,37 @@ La política final, cadena de titularidad, contratos de contribución, protecci�
 | Trazabilidad e integridad | Ledgers append-only, hash-chain, Merkle, recibos canónicos y verificadores offline. | Distinguir integridad de la cadena o recibo de certificación externa, firma productiva o validación jurídica. |
 | Cumplimiento, código y operación | EU AI Act, NIST AI RMF, OCDE, UNESCO, TAMV-SD-AI v1.0, compuertas de código, Skills bajo demanda y runbooks. | Validar migraciones, conectores, rate limits y revisión legal según jurisdicción y postura `prototype`, `production` u `enterprise`. |
 
-## 7. Reglas de incorporación a este repositorio
+## 7. Adopción de patrones, no de productos
 
-1. El cuaderno es una referencia editorial; **ninguna herramienta de terceros se declara adoptada, integrada, probada en producción ni verificada**.
-2. Las cifras y capacidades citadas permanecen atribuidas al cuaderno. No se añade evidencia externa nueva con este documento.
-3. La unificación nativa existente en `lib/governance/` conserva su precedencia: LATAMV 2.0 como suelo default-deny, reglas de tarjeta que no convierten DENY en ALLOW, ClaimGuard para prosa pública y recibos internos sin firma.
-4. No se implementan ZK, quórum criptográfico real, auto-sanación, pasaporte soberano, negociación jurisdiccional, Ed25519, KMS/HSM, PQC, timestamp fiable, no-repudio ni SLSA runtime por este documento.
-5. No se modifica `supabase/migrations/`, `drizzle/`, Xclusive, BOOKPI ni datos privados de Isabella o Horizon. Las referencias privadas se reportan como **referencia privada omitida**.
-6. No se añade red en runtime, ni descarga de pesos o filas de datasets, ni inferencia, ni cobros, ni despliegue.
-7. Producto institucional: **PLAY & GO** (sin renombrar).
+El cuaderno se implementa **forjando sus patrones como código propio** en `lib/governance/agent-runtime/`. No se añaden las librerías ni los servicios citados: se adopta el comportamiento verificable, no el nombre comercial. Esto evita acumular dependencias que no podrían operarse.
+
+| Patrón citado | Implementación nativa | Estado real |
+|---|---|---|
+| Anillos de ejecución, compuertas y gate previo al efecto | `governed-tool-runner.ts` y `decisionTransform` de degradación controlada | Implementado y probado localmente; sin métrica p99 ni motor externo. |
+| Mínimo privilegio y contratos de herramientas/rutas | `capability-contract.ts` | Contrato estricto `tamv-agent-capability/v1`; no concede permisos de producto. |
+| Credenciales por llamada | `credential-broker.ts` | Sólo por proveedor inyectado; sin proveedor, la herramienta se deniega. Nunca se serializa el material. |
+| Kill switch y aprobación humana | `kill-switch.ts`, `CAP-HUMAN-APPROVAL` | Halted por defecto; `resume()` es memoria, no firma ni aprobación real. |
+| Auditoría encadenada y Merkle | `decision-log.ts` y `lib/lgs/merkle.ts` | Reutiliza LGS; no crea un segundo ledger ni anclaje externo. |
+| Redacción DLP en la ruta | `redaction.ts` | Heurística acotada; no es DLP certificado. |
+| Control de costos | `budget-meter.ts` | Llamadas y costo estimado en memoria; no paga ni factura. |
+| Router de intención determinista | `intent-router.ts` | Seis intenciones fijas; sin LLM, red ni persistencia. |
+| Posturas de calidad | `unified-card.ts` | `prototype`, `production` y `enterprise` ya existentes. |
+| Recibos offline | `decision-receipt.ts` | `tamv-governance-decision/v1`; no es TPVA, CEV ni atestación SLSA. |
+
+Reglas que permanecen:
+
+1. Las cifras y capacidades de terceros siguen atribuidas al cuaderno; no se añade evidencia externa nueva con este documento.
+2. La precedencia no cambia: LATAMV 2.0 es el suelo default-deny; una transformación de runtime sólo puede degradar, nunca convertir `DENY` en `ALLOW`.
+3. No se implementan ZK, quórum criptográfico real, auto-sanación, pasaporte soberano, negociación jurisdiccional, Ed25519, KMS/HSM, PQC, timestamp fiable, no-repudio ni SLSA runtime.
+4. No se modifica `supabase/migrations/`, `drizzle/`, Xclusive, BOOKPI ni datos privados de Isabella o Horizon. Las referencias privadas se reportan como **referencia privada omitida**.
+5. No se añade red en runtime, ni descarga de pesos o filas de datasets, ni inferencia, ni cobros, ni despliegue. El único efecto posible es una función inyectada por el llamador y sólo tras un veredicto `ALLOW`.
+6. Producto institucional: **PLAY & GO** (sin renombrar).
 
 ## 8. Trazabilidad de esta incorporación
 
 - Fecha de incorporación: 30 de noviembre de 2026.
 - Origen: texto proporcionado por el usuario en la conversación de trabajo; sin URL canónica ni versión externa verificada adjunta.
-- Estado: **Declarado** como referencia consolidada e **Implementado** únicamente como documento Markdown en `docs/governance/`.
-- No **Probado** como control de runtime, no **Desplegado** y no **Verificado externamente**.
+- Estado: **Declarado** como fuente, **Implementado** como documento Markdown y como módulos TypeScript nativos, y **Probado** localmente con `tests/agent-governance-runtime.test.mjs`.
+- No **Desplegado** como servicio de agentes y no **Verificado externamente**. Los controles no constituyen certificación ni cumplimiento.
 
 **Proyecto impulsado con colaboración de tecnología latinoamericana TAMV ONLINE NETWORK Orgullosamente Realmontenses.**

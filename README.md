@@ -33,9 +33,9 @@ Una ruta, un catálogo, un hash, un DOI, un ORCID o una puntuación interna no p
 - **Investigación y portal:** proyectos, publicaciones, perfiles opt-in, propuestas, consentimiento, evidencias, apelaciones y moderación con controles de servidor.
 - **Gobernanza y evidencia:** evaluador LATAMV, capa de unificación nativa, estándar de integridad, verificadores TPVA y CEV con límites explícitos.
 - **Soberanía digital e IA:** marco público `TAMV-SD-AI`, bibliografía consultable y protocolo de solicitud de auditoría externa.
-- **Gobernanza de agentes:** `govcard_unified/` como arnés Python aislado de evaluación previa al efecto, ledger encadenado y recibos offline.
+- **Gobernanza de agentes:** runtime nativo con contratos de capacidad, kill switch, presupuesto, credenciales por referencia, redacción, aprobaciones y gate previo al efecto; `govcard_unified/` permanece como arnés Python aislado.
 - **Formación y comunidad:** módulos de aprendizaje, progreso para usuarios autenticados y superficies de participación.
-- **Membresías y apoyo:** contratos de checkout, webhook, portal y estado de suscripción; el billing está deshabilitado por defecto y no se simulan pagos.
+- **Membresías y apoyo:** contratos de checkout, webhook, portal y estado de suscripción; el apoyo institucional se documenta por separado y el billing está deshabilitado por defecto, sin pagos simulados.
 - **API pública y federación:** salud, investigación, HCU, exportaciones, ecosistema, procedencia, evidencia y metadatos públicos con contratos documentados.
 
 La presencia de una superficie no demuestra que todos sus proveedores, secretos, migraciones o permisos estén configurados en un entorno productivo.
@@ -60,7 +60,7 @@ Producto institucional: **PLAY & GO** (sin renombrar).
 | Observabilidad web | Vercel Analytics y Speed Insights, sólo en producción |
 | Estilos | CSS por superficie, PostCSS y Tailwind 4 |
 
-La revisión contiene **48 archivos de página**, **63 archivos de ruta API**, **57 archivos de prueba Node**, **ocho archivos de migración SQL numerados (0001–0008)** y el paquete Python `govcard_unified/`. Estos conteos describen el árbol del repositorio, no el número de endpoints expuestos sin autorización.
+La revisión contiene **48 archivos de página**, **63 archivos de ruta API**, **58 archivos de prueba Node**, **ocho archivos de migración SQL numerados (0001–0008)** y el paquete Python `govcard_unified/`. Estos conteos describen el árbol del repositorio, no el número de endpoints expuestos sin autorización.
 
 ### Organización del código
 
@@ -156,6 +156,20 @@ El documento único de estado es [Unificación operacional de gobernanza, eviden
 - `unified.ts`: orquestador en memoria que evalúa antes del efecto, encola aprobaciones y verifica integridad sin ejecutar acciones.
 
 Esta capa no firma, no persiste, no llama a red, no crea `/api/v1/proofs`, no concede autorización productiva y no implementa PQC.
+
+### Runtime de agentes gobernados
+
+`lib/governance/agent-runtime/` convierte los patrones del cuaderno en controles nativos, sin añadir dependencias ni productos de terceros:
+
+- `capability-contract.ts`: contratos estrictos `tamv-agent-capability/v1` con herramientas y rutas permitidas, límites de llamadas y costo, disparadores de aprobación y referencias de credenciales.
+- `intent-router.ts`: router determinista local con seis intenciones permitidas; lo demás queda `unclassified` y se deniega. No usa LLM, red ni persistencia.
+- `kill-switch.ts`: parada explícita que empieza detenida por defecto; `resume()` es un cambio en memoria del llamador, no autorización productiva.
+- `credential-broker.ts`: resuelve referencias sólo si el llamador inyecta un proveedor; el material se entrega únicamente al efecto y nunca se serializa en ledger, recibo ni checkpoint.
+- `budget-meter.ts`: reserva llamadas y costo estimado por ejecución; no factura, no paga y no consulta proveedores.
+- `redaction.ts`: redacción heurística y acotada de correos, tokens, cabeceras de autorización y secretos en query strings; no es DLP certificado.
+- `governed-tool-runner.ts`: gatea antes del efecto, reutiliza LATAMV y LGS, registra cada invocación, genera un checkpoint Merkle y sólo ejecuta un efecto inyectado cuando el veredicto final es `ALLOW`.
+
+El gate no puede convertir un `DENY` de LATAMV en `ALLOW`: las transformaciones de runtime sólo pueden degradar la decisión. Un `REQUIRE_APPROVAL` se encola sin ejecutarse. No hay herramientas, conectores ni efectos incorporados; el runtime no trae red, shell, lectura de `process.env`, firmas ni persistencia. Las pruebas en `tests/agent-governance-runtime.test.mjs` cubren estos límites.
 
 ### LATAMV 2.0
 
@@ -345,13 +359,13 @@ Ejecución local realizada el **30 de noviembre de 2026**:
 
 | Comprobación | Resultado |
 |---|---|
-| `pnpm test` | **400 pruebas, 400 aprobadas, 0 fallos** |
+| `pnpm test` | **505 pruebas, 505 aprobadas, 0 fallos** |
 | `pnpm exec tsc --noEmit --incremental false` | Correcto |
 | `pnpm build` | Correcto; huella de evidencia de build recalculada por el script del repositorio |
 | `python -B -m pytest -p no:cacheprovider -q` en `govcard_unified/` | 6 pruebas aprobadas |
 | `python -B demo_end_to_end.py` | `DENY`, `REQUIRE_APPROVAL`, ledger íntegro, `Claim permitido: False` |
 
-El detalle y el comportamiento intermitente observado en `tests/tamv-pass-verifier.test.mjs` están registrados en [operational-unification.md](docs/governance/operational-unification.md). Estos resultados son locales sobre un commit concreto; no sustituyen CI, staging, producción, despliegue ni verificación externa.
+El comportamiento intermitente observado en `tests/tamv-pass-verifier.test.mjs` y los dos desajustes de contrato documental corregidos durante esta revisión están registrados en [operational-unification.md](docs/governance/operational-unification.md). Estos resultados son locales sobre un commit concreto; no sustituyen CI, staging, producción, despliegue ni verificación externa.
 
 La verificación visual e interactiva en navegador —incluidos teclado, reduced-motion, 320 px, filtros, copia, descarga y mailto— sigue pendiente cuando el viewport nativo no está disponible.
 
@@ -414,7 +428,7 @@ El CLA de colaboración `TAMV-CLA-1.0.0` ofrece el código original bajo Apache-
 - TPVA Fase 1 no equivale a certificación externa; sus fases posteriores tienen estados independientes.
 - La unificación nativa no emite firmas, no resuelve aprobaciones humanas y no crea un flujo de auditor externo.
 - Los listados públicos de Hugging Face son descubrimiento: no evalúan, adoptan, licencian ni verifican repositorios.
-- Las herramientas y cifras del cuaderno de gobernanza para agentes son referencias atribuidas a esa fuente; no implican adopción, integración, prueba en producción ni verificación externa.
+- Los patrones del cuaderno se implementan como módulos nativos propios, no como productos externos adoptados; las cifras y capacidades de terceros siguen siendo referencias atribuidas a esa fuente, sin integración, prueba en producción ni verificación externa.
 - No se declaran seats empresariales, comunidad multiusuario persistente, memoria durable de IA ni agentes en producción sin evidencia específica.
 - Las métricas de rendimiento y uso no se declaran sin observación real.
 - La revisión visual e interactiva completa sigue pendiente.
