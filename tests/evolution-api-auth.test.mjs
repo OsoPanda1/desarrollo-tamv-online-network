@@ -29,7 +29,7 @@ test("rejects missing, malformed, and incorrect bearer credentials", () => {
 });
 
 test("rejects bearer tokens containing unsupported characters", () => {
-  assert.deepEqual(authorizeEvolutionApi("Bearer tamv-token-with\\backslash-2026-11-30", TOKEN), {
+  assert.deepEqual(authorizeEvolutionApi("Bearer tamv-internal-evolution-token-2026-11:30", TOKEN), {
     ok: false,
     reason: "unauthorized",
   });
