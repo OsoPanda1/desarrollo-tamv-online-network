@@ -256,11 +256,12 @@
       ],
       "blockers": [
         "PR #62 is open as a draft and has not been merged or deployed.",
-        "TAMV_EVOLUTION_REGISTRY_URL and TAMV_EVOLUTION_API_TOKEN must be configured in the Isabella deployment secret manager; no runtime connection has been exercised."
+        "TAMV_EVOLUTION_REGISTRY_URL and TAMV_EVOLUTION_API_TOKEN must be configured in the Isabella deployment secret manager; no runtime connection has been exercised.",
+        "CI jobs failed before actionable step logs were produced; local dependency-backed test/typecheck/build evidence is not yet available."
       ],
-      "next_action": "Run the Isabella test/typecheck/lint/build gates; configure URL and shared high-entropy token in staging; verify authenticated fetch, error mapping and schema rejection; then perform an end-to-end smoke test between the two deployed candidates.",
+      "next_action": "Restore actionable CI execution; run Isabella test/typecheck/lint/build gates; configure URL and shared high-entropy token in staging; verify authenticated fetch, error mapping and schema rejection; then perform an end-to-end smoke test between the two deployed candidates.",
       "environment": null,
-      "commit": "6ca55fbaa93d08f1a595120a045b55117e177964",
+      "commit": "bb11fb02b4c138ed0308c15c1e8007c8a98ca3c5",
       "third_party_verification": null
     }
   ]
