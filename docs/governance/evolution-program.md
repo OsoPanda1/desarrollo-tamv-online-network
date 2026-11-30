@@ -92,7 +92,7 @@ Un fallo en un gate bloquea el release correspondiente; no se sustituye por una 
 
 ## 8. Primera línea base
 
-El registro inicial conserva como **riesgos reportados aún no verificados en código** los puntos de ID-NVIDA, BookPI y MSR señalados en el dossier recibido. Se requiere inspeccionar los repositorios autoritativos antes de convertirlos en hallazgos confirmados o implementar una migración.
+El registro distingue entre riesgos reportados y hallazgos confirmados. La inspección de `OsoPanda1/tamvonline-metanextgen` confirmó que `src/core/bookpi.ts` utilizaba un checksum aritmético no criptográfico; la corrección está propuesta en [PR #6](https://github.com/OsoPanda1/tamvonline-metanextgen/pull/6), todavía sin validación completa. También se confirmó que el puente MSR prepara un payload externo, pero no lo envía ni verifica por sí mismo una transacción; el mismo PR corrige el registro del identificador recibido. La implementación persistida separada de BookPI aún requiere auditoría de concurrencia, continuidad tras reinicio, canonicalización, privacidad y transacciones de base de datos. ID-NVIDA continúa como riesgo reportado pendiente de localizar y verificar en su repositorio autoritativo.
 
 El hardening del webhook está en el PR #69, separado de la rama principal. Su estado es **propuesto**, no desplegado. Esta lista es un punto de partida vivo; no implica que todas las áreas del ecosistema hayan sido auditadas.
 
