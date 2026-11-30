@@ -60,7 +60,7 @@ El CLA no es asesoramiento legal ni firma electrónica avanzada. No hay evidenci
 - Eventos y acciones limitados; base `main`; URL de PR canónica.
 - Merge bloqueado sin escaneo, revisiones vigentes, autor verificado, SHA de merge y coincidencia de `diffSha256` con el snapshot de GitHub.
 
-La allowlist debe revisarse: un `stagingRepo` sin propietario se resuelve con `GITHUB_REPOSITORY_OWNER`, lo que puede ampliar el conjunto aceptado si esa variable no se controla.
+La allowlist exige ahora configuración explícita mediante `TAMV_COLLAB_STAGING_REPOSITORY_OWNER` para resolver los `stagingRepo` que sólo contienen un nombre corto. La variable se valida como propietario GitHub y no se deriva de `GITHUB_REPOSITORY_OWNER` ni de otra variable implícita. Si falta o es inválida, los nombres cortos no coinciden: el webhook falla de forma cerrada. Los `stagingRepo` completos (`OWNER/REPOSITORY`) se comparan exactamente y no dependen de esa variable.
 
 ### Workflow y escaneo
 
