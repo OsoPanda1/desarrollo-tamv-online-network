@@ -1,0 +1,50 @@
+import { auth } from "@/lib/auth"
+import { db } from "@/lib/db"
+import { accountPolicyConsents } from "@/lib/db/schema"
+import { apiError, apiJson, isSameOriginRequest, readJsonBody, RequestBodyError } from "@/lib/http"
+import { ACCOUNT_POLICY_VERSION } from "@/lib/account-policy"
+import { z } from "zod"
+
+export const runtime = "nodejs"
+export const dynamic = "force-dynamic"
+
+const consentSchema = z.object({
+  accepted: z.literal(true),
+  policyVersion: z.literal(ACCOUNT_POLICY_VERSION),
+}).strict()
+
+export async function POST(request: Request) {
+  if (!isSameOriginRequest(request)) return apiError("Origen no autorizado.", 403)
+
+  const session = await auth.api.getSession({ headers: request.headers })
+  if (!session?.user) return apiError("Inicia sesión para registrar la aceptación de la política.", 401)
+
+  let body: unknown
+  try {
+    body = await readJsonBody(request, 2_048)
+  } catch (error) {
+    return apiError(error instanceof RequestBodyError ? error.message : "Solicitud no válida.", 400)
+  }
+
+  const parsed = consentSchema.safeParse(body)
+  if (!parsed.success) return apiError("La versión de la política no es válida o no se confirmó su aceptación.", 400)
+
+  try {
+    await db.insert(accountPolicyConsents).values({
+      id: crypto.randomUUID(),
+      userId: session.user.id,
+      policyKey: "privacy_participation",
+      policyVersion: ACCOUNT_POLICY_VERSION,
+      policyPath: "/privacidad",
+      source: "signup",
+      acceptedAt: new Date(),
+    }).onConflictDoNothing()
+
+    return apiJson({ saved: true, policyVersion: ACCOUNT_POLICY_VERSION })
+  } catch (error) {
+    console.error("TAMV account policy consent could not be persisted", {
+      errorType: error instanceof Error ? error.name : "unknown",
+    })
+    return apiError("No fue posible guardar la aceptación. Puedes reintentar sin crear otra cuenta.", 503)
+  }
+}

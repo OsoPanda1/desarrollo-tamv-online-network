@@ -61,6 +61,20 @@ export const verification = pgTable("verification", {
   updatedAt: timestamptz("updatedAt").defaultNow(),
 })
 
+export const accountPolicyConsents = pgTable("account_policy_consents", {
+  id: text("id").primaryKey(),
+  userId: text("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
+  policyKey: text("policy_key").notNull(),
+  policyVersion: text("policy_version").notNull(),
+  policyPath: text("policy_path").notNull(),
+  source: text("source").notNull().default("signup"),
+  acceptedAt: timestamptz("accepted_at").notNull(),
+  createdAt: timestamptz("created_at").notNull().defaultNow(),
+}, (table) => [
+  uniqueIndex("account_policy_consents_user_policy_version_uq").on(table.userId, table.policyKey, table.policyVersion),
+  index("account_policy_consents_user_accepted_idx").on(table.userId, table.acceptedAt),
+])
+
 export const membershipSubscriptions = pgTable("membership_subscriptions", {
   id: text("id").primaryKey(),
   userId: text("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
