@@ -195,3 +195,16 @@ test("navigation styling covers narrow screens, visible focus and reduced motion
     ":focus-visible",
   ]) assert.ok(css.includes(token), `missing navigation style: ${token}`);
 });
+
+
+test("shared footer publishes the exact Latin American pride statement in both site shells", async () => {
+  const pride = await readFile(new URL("../components/shared/tamv-latin-american-pride.tsx", import.meta.url), "utf8");
+  assert.match(pride, /TAMV ONLINE NETWORK, Orgullosamente Latinoamericanos/);
+  assert.match(pride, /Durante más de 40 años afirmaron que no era posible/);
+  assert.match(pride, /Se olvidaron de toda la innovación que han extraído de nuestra tierra/);
+  assert.match(pride, /For more than 40 years, we were told it was impossible/);
+  assert.match(appShell, /<TamvLatinAmericanPride locale=\{locale\} \/>/);
+  assert.match(home, /<TamvLatinAmericanPride locale=\{locale\} \/>/);
+  assert.match(globals, /\.tamv-latin-pride-brand/);
+  assert.match(globals, /@media \(max-width: 600px\)/);
+});
