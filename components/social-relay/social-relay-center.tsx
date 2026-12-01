@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import { ArrowUpRight, Check, Clipboard, ExternalLink, FileText, ImagePlus, LoaderCircle, RefreshCw, Send, ShieldCheck } from "lucide-react";
-import { NETWORK_METADATA, SOCIAL_NETWORKS, type DeliveryStatus, type PublicationType, type SocialNetwork, type RelayContent } from "@/lib/social-relay";
+import { NETWORK_METADATA, SOCIAL_NETWORKS, type DeliveryStatus, type PublicationType, type SocialNetwork, type RelayContent } from "@/lib/social-relay-shared";
 
 type RelayVersion = { id: string; network: SocialNetwork; content: RelayContent; contentSha256: string; status: DeliveryStatus; externalUrl: string | null; failureReason: string | null; revision: number };
 type Publication = { id: string; title: string; body: string; type: PublicationType; sourceUrl: string | null; imageMime: string | null; imageSha256: string | null; revision: number; canonicalSha256: string; createdAt: string; updatedAt: string; versions: RelayVersion[] };
