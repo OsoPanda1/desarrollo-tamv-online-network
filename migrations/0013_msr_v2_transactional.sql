@@ -1,8 +1,6 @@
 -- TAMV MSR v2 transactional issuance.
 -- This migration is numbered after remote main's 0011 Social Relay and 0012
 -- Community Forum migrations. Apply only through the repository migration runner.
-BEGIN;
-
 CREATE TABLE IF NOT EXISTS public.msr_idempotency_keys (
   id text PRIMARY KEY DEFAULT gen_random_uuid()::text,
   tenant_id varchar(64) NOT NULL DEFAULT 'default',
@@ -75,4 +73,3 @@ CREATE INDEX IF NOT EXISTS idx_msr_outbox_pending
   ON public.msr_outbox (status, created_at, id)
   WHERE status IN ('pending', 'failed');
 
-COMMIT;
