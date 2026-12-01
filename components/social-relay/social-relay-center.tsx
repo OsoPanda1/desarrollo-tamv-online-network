@@ -197,13 +197,13 @@ export function SocialRelayCenter() {
                 <p className="social-relay-network-state">{networkState?.label ?? "Estado de conexión desconocido"}{networkState?.detail ? ` · ${networkState.detail}` : ""}</p>
                 {version.content.characterLimit !== null && <p className={`social-relay-char-count ${version.content.characterCount > version.content.characterLimit ? "over" : ""}`}>{version.content.characterCount} / {version.content.characterLimit} caracteres</p>}
                 {version.content.durationSeconds && <p className="social-relay-char-count">Duración estimada: {version.content.durationSeconds} s · guion, no vídeo renderizado</p>}
-                <pre className="social-relay-version-copy">{version.content.text}</pre>
+                {(network === "reddit" || network === "youtube") && <p className="social-relay-version-post-title">{version.content.title}</p>}<pre className="social-relay-version-copy">{version.content.text}</pre>
                 <details className="social-relay-integrity"><summary>Hash de la adaptación</summary><p className="social-relay-hash">{version.contentSha256}</p></details>
                 <div className="social-relay-version-actions">
                   <button type="button" onClick={() => void copyVersion(publication, version)}><Clipboard size={14} /> Copiar</button>
                   <a href={PLATFORM_URL[network]} target="_blank" rel="noopener noreferrer" onClick={() => void track(publication.id, network, "opened_platform")}>Publicar manualmente <ExternalLink size={13} /></a>
                   <button type="button" onClick={() => void recordEvidence(publication, version)}>Registrar evidencia</button>
-                  <button type="button" onClick={() => void recordManualOutcome(publication, version)}>Declarar resultado manual</button>
+                  <button type="button" onClick={() => void recordManualOutcome(publication, version)}>Marcar como publicado (declaración)</button>
                 </div>
                 {version.status === "user_reported_published" && <p className="social-relay-warning">Declaración manual guardada; TAMV no ha verificado la publicación en la red externa.</p>}
                 {version.externalUrl && version.status !== "published" && <p className="social-relay-warning">Referencia externa aportada por usuario, no verificada: <a href={version.externalUrl} target="_blank" rel="noopener noreferrer">{version.externalUrl}</a></p>}
