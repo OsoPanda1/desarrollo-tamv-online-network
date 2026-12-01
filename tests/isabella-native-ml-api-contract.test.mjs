@@ -12,6 +12,8 @@ const docs = await readFile(new URL("../docs/architecture/isabella-native-ml-run
 test("ML operations use separate fail-closed training, review and inference credentials", () => {
   assert.match(train, /ISABELLA_ML_TRAIN_TOKEN/);
   assert.match(approve, /ISABELLA_ML_REVIEW_TOKEN/);
+  assert.match(approve, /ISABELLA_ML_REVIEWER_ID/);
+  assert.doesNotMatch(approve, /reviewerId: z\\.string/);
   assert.match(predict, /ISABELLA_ML_INFERENCE_TOKEN/);
   assert.match(auth, /timingSafeEqual/);
   assert.match(auth, /expected\.length < 32/);
@@ -19,7 +21,7 @@ test("ML operations use separate fail-closed training, review and inference cred
 });
 
 test("model registry persists provenance, artifact hashes, status and review metadata", () => {
-  for (const field of ["territory_id", "dataset_hash", "model_hash", "model_artifact", "metrics", "reviewed_by", "review_rationale", "reviewed_at"]) {
+  for (const field of ["territory_id", "consent_ref", "dataset_hash", "model_hash", "model_artifact", "metrics", "reviewed_by", "review_rationale", "reviewed_at"]) {
     assert.ok(migration.includes(field), "missing registry field: " + field);
   }
   assert.match(migration, /PENDING_REVIEW/);
