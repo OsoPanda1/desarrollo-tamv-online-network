@@ -1,6 +1,6 @@
 import { isReceiptShape, verifyReceipt } from "@/lib/msr/v2/index.ts";
 import type { MsrKeyManifest } from "@/lib/msr/v2/crypto.ts";
-import type { MerkleProof, MsrCheckpoint } from "@/lib/msr/v2/index.ts";
+import type { MerkleProof, MsrCheckpoint, MsrReceipt } from "@/lib/msr/v2/index.ts";
 import { enforcePublicRateLimit } from "@/lib/rate-limit/server.ts";
 
 export const runtime = "nodejs";
@@ -119,7 +119,8 @@ export async function POST(request: Request): Promise<Response> {
   }
 
   const bundle = input as Record<string, unknown>;
-  if (!isReceiptShape(bundle.receipt)) {
+  const receiptInput: unknown = bundle.receipt;
+  if (!isReceiptShape(receiptInput)) {
     return problem(422, "RECEIPT_SCHEMA_INVALID", "El recibo no cumple el esquema mínimo MSR-RECEIPT-V2.");
   }
   if (
@@ -133,27 +134,29 @@ export async function POST(request: Request): Promise<Response> {
   }
 
   const manifest = bundle.keys as MsrKeyManifest;
-  const keyEntries = manifest.keys as unknown[];
-  if (!keyEntries.every((entry) =>
-    Boolean(entry) &&
-    typeof entry === "object" &&
-    !Array.isArray(entry) &&
-    typeof (entry as Record<string, unknown>).key_id === "string" &&
-    (entry as Record<string, unknown>).key_id.trim().length > 0 &&
-    typeof (entry as Record<string, unknown>).algorithm === "string" &&
-    (entry as Record<string, unknown>).algorithm.trim().length > 0 &&
-    typeof (entry as Record<string, unknown>).public_key === "string" &&
-    ["active", "revoked", "expired", "pending"].includes(String((entry as Record<string, unknown>).status))
-  )) {
+  const keyEntries = manifest.keys;
+  const keyEntriesValid = keyEntries.every((entry) => {
+    const keyId: unknown = entry.key_id;
+    const algorithm: unknown = entry.algorithm;
+    const publicKey: unknown = entry.public_key;
+    const status: unknown = entry.status;
+    return typeof keyId === "string" &&
+      keyId.trim().length > 0 &&
+      typeof algorithm === "string" &&
+      algorithm.trim().length > 0 &&
+      typeof publicKey === "string" &&
+      ["active", "revoked", "expired", "pending"].includes(String(status));
+  });
+  if (!keyEntriesValid) {
     return problem(422, "KEY_ENTRY_INVALID", "Una o más entradas del manifiesto no cumplen el esquema de clave.");
   }
-  const keyIds = keyEntries.map((entry) => (entry as Record<string, unknown>).key_id as string);
+  const keyIds = keyEntries.map((entry) => entry.key_id);
   if (new Set(keyIds).size !== keyIds.length) {
     return problem(422, "KEY_ID_DUPLICATE", "El manifiesto no puede repetir key_id.");
   }
 
-  const receipt = bundle.receipt as Record<string, unknown>;
-  const signatures = receipt.signature_set as unknown[];
+  const receipt: MsrReceipt = receiptInput;
+  const signatures: unknown[] = receipt.signature_set;
   if (!Array.isArray(signatures) || signatures.length > 256) {
     return problem(422, "SIGNATURE_SET_INVALID", "El recibo debe contener un máximo de 256 firmas.");
   }
@@ -194,7 +197,7 @@ export async function POST(request: Request): Promise<Response> {
   const expectedChainId = process.env.MSR_V2_EXPECTED_CHAIN_ID?.trim();
   let report: ReturnType<typeof verifyReceipt>;
   try {
-    report = verifyReceipt(bundle.receipt, {
+    report = verifyReceipt(receipt, {
       keys: manifest,
       now: new Date(),
       ...(bundle.proof && typeof bundle.proof === "object" && !Array.isArray(bundle.proof)
