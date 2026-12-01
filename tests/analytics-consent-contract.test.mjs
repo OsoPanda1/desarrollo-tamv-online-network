@@ -12,9 +12,14 @@ test("analytics and speed insights are gated by explicit consent", async () => {
     readFile(consentUrl, "utf8"),
     readFile(privacyUrl, "utf8"),
   ]);
-  assert.match(layout, /AnalyticsConsent/u);
+  assert.match(layout, /<AnalyticsConsent\\s*\\/>/u);
   assert.doesNotMatch(layout, /<Analytics\s*\/>|<SpeedInsights\s*\/>/u);
   assert.match(component, /consent === "accepted"/u);
+  assert.match(component, /requestedLocale === "en"/u);
+  assert.match(component, /firstActionRef\.current\?\.focus\(\)/u);
+  assert.match(component, /addEventListener\("storage"/u);
+  assert.match(component, /event\.oldValue === "accepted"/u);
+  assert.match(component, /window\.location\.reload\(\)/u);
   assert.match(component, /localStorage\.getItem\(CONSENT_KEY\)/u);
   assert.match(component, /choose\("rejected"\)/u);
   assert.match(component, /choose\("accepted"\)/u);
