@@ -15,6 +15,7 @@ const component = read("components/social-relay/social-relay-center.tsx");
 const nav = read("components/portal/portal-nav.tsx");
 const appShell = read("components/tamv-app-shell.tsx");
 const institutionalSite = read("components/tamv-institutional-site.tsx");
+const pride = read("components/shared/tamv-latin-american-pride.tsx");
 
 test("Social Relay persistence has canonical publications, immutable revisions, adapters and audit events", () => {
   assert.match(migration, /CREATE TABLE IF NOT EXISTS public\.social_relay_publications/);
@@ -74,6 +75,7 @@ test("Authenticated portal exposes composer, queue, repeater panel, integrity an
   assert.match(component, /social-relay-revision-history/);
   assert.match(component, /America\/Mexico_City/);
   assert.match(nav, /\/portal\/social-relay/);
-  assert.match(appShell, /Orgullosamente Latinoamericanos/);
-  assert.match(institutionalSite, /Orgullosamente Latinoamericanos/);
+  assert.match(appShell, /TamvLatinAmericanPride locale=\{locale\}/);
+  assert.match(institutionalSite, /TamvLatinAmericanPride locale=\{locale\}/);
+  assert.match(pride, /Orgullosamente Latinoamericanos/);
 });
