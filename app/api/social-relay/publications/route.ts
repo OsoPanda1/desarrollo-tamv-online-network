@@ -45,7 +45,6 @@ function getNetworkStates() {
 }
 
 export async function GET(request: Request) {
-  if (!isSameOriginRequest(request)) return apiError("Origen no autorizado.", 403);
   const session = await getRequestSession(request.headers);
   if (!session?.user) return apiError("Inicia sesión para consultar Social Relay.", 401);
   const result = await pool.query(
