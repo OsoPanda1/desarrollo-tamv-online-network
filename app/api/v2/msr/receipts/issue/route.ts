@@ -30,6 +30,14 @@ const NO_STORE = {
   "Content-Type": "application/json; charset=utf-8",
 };
 
+function hasPrototypeMutationKey(value: unknown): boolean {
+  if (!value || typeof value !== "object") return false;
+  if (Array.isArray(value)) return value.some(hasPrototypeMutationKey);
+  return Object.entries(value as Record<string, unknown>).some(
+    ([key, child]) => key === "__proto__" || hasPrototypeMutationKey(child),
+  );
+}
+
 function problem(status: number, code: string, detail: string) {
   return NextResponse.json(
     { type: "about:blank", title: code, status, detail, code },
@@ -89,6 +97,10 @@ export async function POST(request: Request): Promise<Response> {
       error instanceof RequestBodyError ? error.code.toUpperCase() : "INVALID_REQUEST_BODY",
       error instanceof RequestBodyError ? error.message : "La solicitud debe contener JSON válido.",
     );
+  }
+
+  if (hasPrototypeMutationKey(body)) {
+    return problem(400, "UNSAFE_OBJECT_KEY", "La solicitud contiene una clave de objeto no admitida.");
   }
 
   const parsed = inputSchema.safeParse(body);
