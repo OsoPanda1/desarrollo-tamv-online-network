@@ -126,9 +126,16 @@ export async function POST(request: Request): Promise<Response> {
     return problem(400, "PAYLOAD_NOT_CANONICALIZABLE", "El payload contiene valores que no pertenecen al modelo JSON admitido.");
   }
 
-  const privacyFindings = scanReceiptPrivacy(parsed.data.payload);
+  const privacyFindings = scanReceiptPrivacy({
+    idempotencyScope: parsed.data.idempotencyScope,
+    operation: parsed.data.operation,
+    policyId: parsed.data.policyId,
+    policyVersion: parsed.data.policyVersion,
+    policyDigest: parsed.data.policyDigest,
+    payload: parsed.data.payload,
+  });
   if (privacyFindings.length > 0) {
-    return problem(422, "PAYLOAD_PRIVACY_REVIEW_REQUIRED", "El payload parece contener datos personales o secretos; transmite únicamente los datos mínimos necesarios.");
+    return problem(422, "PAYLOAD_PRIVACY_REVIEW_REQUIRED", "La solicitud parece contener datos personales o secretos; transmite únicamente los datos mínimos necesarios.");
   }
 
   let signer: ReturnType<typeof signingConfig>;
