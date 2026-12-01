@@ -68,20 +68,21 @@ export function AnalyticsConsent() {
 
   useEffect(() => {
     let initialConsent: Consent = "unknown";
+    // Prefer the session fallback when present: it represents a choice made
+    // after localStorage writes were blocked, including a revocation.
+    try {
+      const sessionStored = window.sessionStorage.getItem(CONSENT_KEY);
+      if (sessionStored === "accepted" || sessionStored === "rejected") initialConsent = sessionStored;
+    } catch {
+      // Continue to local storage; if both are unavailable, consent stays unknown.
+    }
     try {
       const stored = window.localStorage.getItem(CONSENT_KEY);
-      if (stored === "accepted" || stored === "rejected") initialConsent = stored;
-      else {
-        const sessionStored = window.sessionStorage.getItem(CONSENT_KEY);
-        if (sessionStored === "accepted" || sessionStored === "rejected") initialConsent = sessionStored;
+      if (initialConsent === "unknown" && (stored === "accepted" || stored === "rejected")) {
+        initialConsent = stored;
       }
     } catch {
-      try {
-        const sessionStored = window.sessionStorage.getItem(CONSENT_KEY);
-        if (sessionStored === "accepted" || sessionStored === "rejected") initialConsent = sessionStored;
-      } catch {
-        // Fail closed: unreadable storage never enables measurement.
-      }
+      // Fail closed: unreadable storage never enables measurement.
     }
     const requestedLocale = new URLSearchParams(window.location.search).get("lang");
     setLocale(requestedLocale === "en" ? "en" : "es");
@@ -115,10 +116,8 @@ export function AnalyticsConsent() {
   function choose(next: "accepted" | "rejected") {
     const previous = consent;
     setConsent(next);
-    let persisted = false;
     try {
       window.localStorage.setItem(CONSENT_KEY, next);
-      persisted = true;
       try {
         window.sessionStorage.removeItem(CONSENT_KEY);
       } catch {
@@ -127,7 +126,6 @@ export function AnalyticsConsent() {
     } catch {
       try {
         window.sessionStorage.setItem(CONSENT_KEY, next);
-        persisted = true;
       } catch {
         // Without writable storage, the page remains fail-closed after navigation.
       }
@@ -138,9 +136,6 @@ export function AnalyticsConsent() {
       // If persistence is blocked, reload still unloads the tracker; the next page fails closed and asks again.
       window.location.reload();
       return;
-    }
-    if (!persisted && next === "rejected") {
-      // Without writable storage, no reload is needed unless an active tracker must be unloaded.
     }
     window.requestAnimationFrame(() => triggerRef.current?.focus());
   }
