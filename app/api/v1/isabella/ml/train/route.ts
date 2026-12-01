@@ -1,0 +1,68 @@
+import { z } from "zod";
+import { pool } from "@/lib/db";
+import { trainBinaryClassifier } from "@/lib/isabella/native-ml";
+import { authorizeMLRequest, mlJson, readMLJson } from "@/lib/isabella/ml-http";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+export const maxDuration = 30;
+
+const schema = z.object({
+  territoryId: z.string().min(3).max(128).regex(/^[a-zA-Z0-9][a-zA-Z0-9._:-]+$/),
+  datasetId: z.string().min(3).max(128).regex(/^[a-zA-Z0-9][a-zA-Z0-9._:-]+$/),
+  consentRef: z.string().min(3).max(256),
+  featureNames: z.array(z.string().min(1).max(128)).min(1).max(64),
+  X: z.array(z.array(z.number().finite()).min(1).max(64)).min(10).max(2_000),
+  y: z.array(z.union([z.literal(0), z.literal(1)])).min(10).max(2_000),
+  config: z.object({
+    epochs: z.number().int().min(1).max(2_000).optional(),
+    learningRate: z.number().positive().max(1).optional(),
+    l2: z.number().min(0).max(10).optional(),
+    threshold: z.number().positive().max(0.999999).optional(),
+  }).optional(),
+});
+
+export async function POST(request: Request) {
+  const auth = authorizeMLRequest(request, "ISABELLA_ML_TRAIN_TOKEN");
+  if (auth === "not_configured") return mlJson(503, { error: "ML_TRAINING_NOT_CONFIGURED" });
+  if (auth !== "ok") return mlJson(401, { error: "UNAUTHORIZED" });
+
+  const body = await readMLJson(request);
+  if (!body.ok) return mlJson(body.status, { error: body.code });
+  const parsed = schema.safeParse(body.value);
+  if (!parsed.success) return mlJson(400, { error: "ML_TRAINING_INPUT_INVALID", issues: parsed.error.issues.map((issue) => ({ path: issue.path, code: issue.code })) });
+  if (parsed.data.X.length !== parsed.data.y.length || parsed.data.X.some((row) => row.length !== parsed.data.featureNames.length)) {
+    return mlJson(400, { error: "ML_FEATURE_SCHEMA_MISMATCH" });
+  }
+  if (new Set(parsed.data.featureNames).size !== parsed.data.featureNames.length) return mlJson(400, { error: "ML_FEATURE_NAMES_DUPLICATE" });
+
+  try {
+    const result = trainBinaryClassifier({
+      ...parsed.data,
+      trainingAuthorized: true,
+    });
+    const inserted = await pool.query(
+      `INSERT INTO public.isabella_ml_models
+        (model_id, territory_id, dataset_id, dataset_hash, model_hash, algorithm, status, model_artifact, metrics, created_by)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8::jsonb, $9::jsonb, $10)
+       ON CONFLICT (model_id) DO NOTHING
+       RETURNING model_id`,
+      [result.model.modelId, result.model.territoryId, result.model.datasetId, result.datasetHash,
+        result.model.modelHash, result.model.algorithm, result.model.status, JSON.stringify(result.model),
+        JSON.stringify(result.validation), "ISABELLA_ML_TRAIN_TOKEN"],
+    );
+    if (inserted.rowCount !== 1) return mlJson(409, { error: "MODEL_ID_ALREADY_EXISTS", modelId: result.model.modelId });
+    return mlJson(201, {
+      modelId: result.model.modelId, modelHash: result.model.modelHash, datasetHash: result.datasetHash,
+      status: result.model.status, trainingRows: result.trainingRows, validationRows: result.validationRows,
+      metrics: result.validation, deploymentEligible: false, reason: result.reason,
+      consentReferenceRecorded: true, consentReferenceVerified: false,
+    });
+  } catch (error) {
+    if (error instanceof Error && "code" in error && typeof error.code === "string" &&
+        ["TRAINING_NOT_AUTHORIZED", "PROVENANCE_INVALID", "DATASET_ROWS_INVALID", "FEATURES_INVALID", "FEATURE_SCHEMA_MISMATCH", "LABELS_INVALID", "FEATURE_NAMES_INVALID", "DATASET_TOO_SMALL", "HYPERPARAMETERS_INVALID", "HOLDOUT_CLASS_BALANCE_INVALID"].includes(error.code)) {
+      return mlJson(422, { error: error.code });
+    }
+    return mlJson(503, { error: "ML_TRAINING_UNAVAILABLE" });
+  }
+}
