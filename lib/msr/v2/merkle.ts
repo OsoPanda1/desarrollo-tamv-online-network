@@ -185,6 +185,9 @@ export function verifyCheckpoint(
   const key = keys.keys.find((entry) => entry.key_id === checkpoint.key_id) ?? null;
   const eligibility = keyEligibility(key, options.now);
   if (eligibility !== "active") problems.push(`Clave del checkpoint ${eligibility}.`);
+  if (key && key.algorithm !== checkpoint.scheme) {
+    problems.push("El algoritmo declarado por la clave no coincide con el esquema del checkpoint.");
+  }
   if (key && checkpoint.scheme !== "Ed25519") {
     problems.push(`Esquema de checkpoint no implementado: ${checkpoint.scheme}.`);
   }
