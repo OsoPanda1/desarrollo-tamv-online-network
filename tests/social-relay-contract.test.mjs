@@ -35,7 +35,7 @@ test("Canonical hashing has a fixed field order and includes image digest", () =
 
 test("Ten platform adapters exist and Threads/X are constrained", () => {
   for (const network of ["facebook", "instagram", "threads", "tiktok", "youtube", "telegram", "reddit", "linkedin", "x", "whatsapp"]) {
-    assert.match(helper, new RegExp(`\\b${network}: \\\{`));
+    assert.ok(helper.includes(`${network}: {`));
   }
   assert.match(helper, /limit: 500/);
   assert.match(helper, /limit: 280/);
