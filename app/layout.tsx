@@ -1,8 +1,7 @@
-import { Analytics } from '@vercel/analytics/next'
-import { SpeedInsights } from '@vercel/speed-insights/next'
 import { Suspense } from 'react'
 import type { Metadata, Viewport } from 'next'
 import { DocumentLanguage } from '@/components/shared/document-language'
+import { AnalyticsConsent } from '@/components/privacy/analytics-consent'
 import { getSiteOrigin } from '@/lib/seo'
 import './globals.css'
 import './memberships.css'
@@ -56,8 +55,7 @@ export default function RootLayout({
       <body className="antialiased">
         <Suspense fallback={null}><DocumentLanguage /></Suspense>
         {children}
-        {process.env.NODE_ENV === 'production' && <Analytics />}
-        {process.env.NODE_ENV === 'production' && <SpeedInsights />}
+        <AnalyticsConsent />
       </body>
     </html>
   )
