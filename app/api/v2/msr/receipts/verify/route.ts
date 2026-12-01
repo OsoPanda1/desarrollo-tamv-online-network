@@ -134,12 +134,14 @@ export async function POST(request: Request): Promise<Response> {
   }
 
   const manifest = bundle.keys as MsrKeyManifest;
-  const keyEntries = manifest.keys;
+  const keyEntries: unknown[] = manifest.keys;
   const keyEntriesValid = keyEntries.every((entry) => {
-    const keyId: unknown = entry.key_id;
-    const algorithm: unknown = entry.algorithm;
-    const publicKey: unknown = entry.public_key;
-    const status: unknown = entry.status;
+    if (!entry || typeof entry !== "object" || Array.isArray(entry)) return false;
+    const key = entry as Record<string, unknown>;
+    const keyId = key.key_id;
+    const algorithm = key.algorithm;
+    const publicKey = key.public_key;
+    const status = key.status;
     return typeof keyId === "string" &&
       keyId.trim().length > 0 &&
       typeof algorithm === "string" &&
