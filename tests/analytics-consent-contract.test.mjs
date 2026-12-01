@@ -15,6 +15,7 @@ test("analytics and speed insights are gated by explicit consent", async () => {
   assert.match(layout, /<AnalyticsConsent\s*\/>/u);
   assert.doesNotMatch(layout, /<Analytics\s*\/>|<SpeedInsights\s*\/>/u);
   assert.match(component, /consent === "accepted"/u);
+  assert.match(component, /process\\.env\\.NODE_ENV === "production" && consent === "accepted" && \\(\\s*<>[\\s\\S]*?<Analytics\\s*\\/>[\\s\\S]*?<SpeedInsights\\s*\\/>[\\s\\S]*?\\)/u);
   assert.match(component, /requestedLocale === "en"/u);
   assert.match(component, /firstActionRef\.current\?\.focus\(\)/u);
   assert.match(component, /addEventListener\("storage"/u);
