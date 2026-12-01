@@ -9,6 +9,7 @@ const helper = read("lib/social-relay-shared.ts");
 const hashHelper = read("lib/social-relay.ts");
 const createRoute = read("app/api/social-relay/publications/route.ts");
 const revisionRoute = read("app/api/social-relay/publications/[id]/route.ts");
+const imageRoute = read("app/api/social-relay/publications/[id]/image/route.ts");
 const page = read("app/portal/social-relay/page.tsx");
 const component = read("components/social-relay/social-relay-center.tsx");
 const nav = read("components/portal/portal-nav.tsx");
@@ -23,7 +24,7 @@ test("Social Relay persistence has canonical publications, versioned adapters an
 });
 
 test("Canonical hashing has a fixed field order and image digest participates in integrity", () => {
-  assert.match(helper, /function canonicalizePublication/);
+  assert.match(hashHelper, /function canonicalizePublication/);
   assert.match(helper, /imageSha256: input\.imageSha256/);
   assert.match(hashHelper, /createHash\("sha256"\)/);
   assert.match(createRoute, /canonicalPublicationHash\(canonical\)/);
@@ -52,6 +53,9 @@ test("Manual outcome remains a user declaration and does not claim platform veri
   assert.match(revisionRoute, /user_reported_published/);
   assert.match(revisionRoute, /user_reported_not_platform_verified/);
   assert.match(revisionRoute, /verifiedByPlatform: false/);
+  assert.match(revisionRoute, /record-evidence/);
+  assert.match(imageRoute, /X-Content-Type-Options/);
+  assert.match(imageRoute, /WHERE id=\\$1 AND user_id=\\$2/);
   assert.doesNotMatch(createRoute, /fetch\(["']https:\/\/(?:graph\.facebook|api\.threads|api\.x)/);
 });
 
