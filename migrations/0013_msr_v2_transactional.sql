@@ -27,10 +27,6 @@ CREATE UNIQUE INDEX IF NOT EXISTS idx_msr_idempotency_strict_uniq
   ON public.msr_idempotency_keys
     (tenant_id, principal_id, idempotency_scope, idempotency_key);
 
-CREATE INDEX IF NOT EXISTS idx_msr_idempotency_lookup
-  ON public.msr_idempotency_keys
-    (tenant_id, principal_id, idempotency_scope, idempotency_key);
-
 CREATE TABLE IF NOT EXISTS public.msr_receipts (
   id varchar(128) PRIMARY KEY,
   tenant_id varchar(64) NOT NULL DEFAULT 'default',
