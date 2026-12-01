@@ -23,6 +23,9 @@ test("analytics and speed insights are gated by explicit consent", async () => {
   assert.match(component, /localStorage\.getItem\(CONSENT_KEY\)/u);
   assert.match(component, /choose\("rejected"\)/u);
   assert.match(component, /choose\("accepted"\)/u);
+  assert.match(component, /let initialConsent: Consent = "unknown"/u);
+  assert.match(component, /setConsent\(initialConsent\)/u);
+  assert.match(component, /setOpen\(initialConsent === "unknown"\)/u);
   assert.match(component, /Fail closed/u);
   assert.match(privacy, /tamv:analytics-consent:v1/u);
   assert.match(privacy, /revocar su decisión/u);
