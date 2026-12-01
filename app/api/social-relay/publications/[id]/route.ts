@@ -185,6 +185,12 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
       [title, text, input.type, sourceUrl, revision, canonicalSha256, id, session.user.id],
     );
     const generated = generateRelayContent({ title, body: text, type: input.type, sourceUrl });
+    await client.query(
+      `INSERT INTO public.social_relay_publication_revisions
+        (id, publication_id, revision, title, body, publication_type, source_url, image_sha256, canonical_sha256, created_by)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)`,
+      [randomUUID(), id, revision, title, text, input.type, sourceUrl, current.rows[0].imageSha256 ?? null, canonicalSha256, session.user.id],
+    );
     for (const network of SOCIAL_NETWORKS) {
       const content = generated[network];
       await client.query(
