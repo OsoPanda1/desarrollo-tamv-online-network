@@ -146,7 +146,7 @@ export function trainBinaryClassifier(input: NativeMLTrainingInput, config: Nati
   const datasetHash = sha256(stable({ territoryId: input.territoryId, datasetId: input.datasetId, featureNames: input.featureNames, X: input.X, y: input.y }));
   const validation = metrics(testLabels, testIndexes.map((i) => score({ means, scales, weights, bias }, input.X[i])), threshold);
   const base = {
-    schemaVersion: 1 as const, modelId: input.territoryId + ":binary-logistic:" + datasetHash.slice(0, 16),
+    schemaVersion: 1 as const, modelId: input.territoryId + ":binary-logistic:" + datasetHash.slice(0, 12) + ":" + sha256(stable({ epochs, learningRate, l2, threshold })).slice(0, 8),
     algorithm: "standardized-logistic-regression" as const, version: "1.0.0" as const, territoryId: input.territoryId,
     datasetId: input.datasetId, datasetHash, featureNames: [...input.featureNames], means, scales, weights, bias, threshold,
     training: { epochs, learningRate, l2, rows: trainX.length, features: width }, validation,
