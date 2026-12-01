@@ -42,12 +42,6 @@ export const msrIdempotencyKeys = pgTable(
       table.idempotencyScope,
       table.idempotencyKey,
     ),
-    index("idx_msr_idempotency_lookup").on(
-      table.tenantId,
-      table.principalId,
-      table.idempotencyScope,
-      table.idempotencyKey,
-    ),
   ],
 );
 
