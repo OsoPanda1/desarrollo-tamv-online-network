@@ -100,6 +100,10 @@ export function TamvInstitutionalSite({ locale = "es" }: { locale?: Locale }) {
           <div className="footer-support"><TamvDonationCTA locale={locale} variant="compact" label={english ? "Support TAMV" : "Apoyar TAMV"} /></div>
         </div>
         <TamvBuildFingerprint locale={locale} />
+        <div className="container footer-pride">
+          <strong>TAMV ONLINE NETWORK, Orgullosamente Latinoamericanos</strong>
+          <p>Durante más de 40 años afirmaron que no era posible. Se olvidaron de la innovación que han extraído de nuestra tierra.</p>
+        </div>
         <div className="container footer-bottom">
           <span>© {new Date().getFullYear()} TAMV Online Network</span>
           <span>{english ? "Independent initiative; no accreditation or third-party endorsement is implied." : "Iniciativa independiente; no implica acreditación ni respaldo de terceros."}</span>
