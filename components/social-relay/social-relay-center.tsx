@@ -110,6 +110,20 @@ export function SocialRelayCenter() {
     await load();
   }
 
+  async function recordEvidence(publication: Publication, version: RelayVersion) {
+    const externalUrl = window.prompt("URL pública de la evidencia (HTTPS):");
+    if (externalUrl === null) return;
+    const note = window.prompt("Nota opcional sobre la evidencia:") ?? "";
+    const response = await fetch("/api/social-relay/publications/" + publication.id, {
+      method: "PATCH", credentials: "same-origin", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "record-evidence", network: version.network, externalUrl, note }),
+    });
+    const payload = await response.json() as ApiResponse;
+    if (!response.ok) { setError(payload.error ?? "No se pudo registrar la evidencia."); return; }
+    setNotice("Evidencia registrada como referencia aportada por el usuario. No cambia el estado de publicación ni confirma la red externa.");
+    await load();
+  }
+
   function editPublication(publication: Publication) {
     setEditing(publication.id); setTitle(publication.title); setBody(publication.body); setType(publication.type); setSourceUrl(publication.sourceUrl ?? ""); setImage(null);
     document.getElementById("social-relay-composer")?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -177,10 +191,12 @@ export function SocialRelayCenter() {
                 <details className="social-relay-integrity"><summary>Hash de la adaptación</summary><p className="social-relay-hash">{version.contentSha256}</p></details>
                 <div className="social-relay-version-actions">
                   <button type="button" onClick={() => void copyVersion(publication, version)}><Clipboard size={14} /> Copiar</button>
-                  <a href={PLATFORM_URL[network]} target="_blank" rel="noopener noreferrer" onClick={() => void track(publication.id, network, "opened_platform")}>Abrir red <ExternalLink size={13} /></a>
-                  <button type="button" onClick={() => void recordManualOutcome(publication, version)}>Registrar resultado manual</button>
+                  <a href={PLATFORM_URL[network]} target="_blank" rel="noopener noreferrer" onClick={() => void track(publication.id, network, "opened_platform")}>Publicar manualmente <ExternalLink size={13} /></a>
+                  <button type="button" onClick={() => void recordEvidence(publication, version)}>Registrar evidencia</button>
+                  <button type="button" onClick={() => void recordManualOutcome(publication, version)}>Declarar resultado manual</button>
                 </div>
                 {version.status === "user_reported_published" && <p className="social-relay-warning">Declaración manual guardada; TAMV no ha verificado la publicación en la red externa.</p>}
+                {version.externalUrl && version.status !== "published" && <p className="social-relay-warning">Referencia externa aportada por usuario, no verificada: <a href={version.externalUrl} target="_blank" rel="noopener noreferrer">{version.externalUrl}</a></p>}
                 {version.status === "published" && <p className="social-relay-verified">Confirmación registrada: {version.externalUrl ?? "sin URL externa"}</p>}
               </div>;
             })}</div>}
