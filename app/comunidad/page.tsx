@@ -8,7 +8,7 @@ type CommunityCategory = { id: string; title: string; description: string; sourc
 
 export const metadata: Metadata = {
   title: "Comunidad tecnológica | TAMV Online Network",
-  description: "Directorio editorial de comunidades independientes de tecnología, hardware, programación, audio, IA y creación digital.",
+  description: "Directorio editorial de comunidades independientes y foro comunitario persistente de TAMV.",
 }
 
 const typeLabels: Record<string, string> = {
@@ -21,11 +21,7 @@ const typeLabels: Record<string, string> = {
 const groups = (communityDirectory.categories as CommunityCategory[]).map((category) => ({
   title: category.title,
   description: category.description,
-  items: category.sources.map((source) => ({
-    name: source.name,
-    url: source.url,
-    kind: typeLabels[source.type] ?? source.type,
-  })),
+  items: category.sources.map((source) => ({ name: source.name, url: source.url, kind: typeLabels[source.type] ?? source.type })),
 }))
 
 export default function CommunityPage() {
@@ -36,7 +32,8 @@ export default function CommunityPage() {
         <h1 className="mt-4 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">Una red para descubrir, aprender y construir.</h1>
         <p className="mt-5 max-w-2xl text-base leading-7 text-[#4e606e]">Un directorio editorial de comunidades y publicaciones independientes para conectar conversaciones tecnológicas con investigación, desarrollo y creación latinoamericana.</p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="/investigacion" className="rounded-full bg-[#17324a] px-5 py-3 text-sm font-semibold text-[#fffefa] transition hover:bg-[#284b63]">Explorar investigación</Link>
+          <Link href="/foro" className="rounded-full bg-[#17324a] px-5 py-3 text-sm font-semibold text-[#fffefa] transition hover:bg-[#284b63]">Entrar al foro comunitario</Link>
+          <Link href="/investigacion" className="rounded-full border border-[#c8c5bc] px-5 py-3 text-sm font-semibold text-[#17324a] transition hover:bg-[#eeece6]">Explorar investigación</Link>
           <Link href="/desarrolladores" className="rounded-full border border-[#c8c5bc] px-5 py-3 text-sm font-semibold text-[#17324a] transition hover:bg-[#eeece6]">Área de desarrolladores</Link>
         </div>
       </section>
@@ -45,42 +42,21 @@ export default function CommunityPage() {
         <p className="max-w-xl text-sm leading-6 text-muted-foreground">Los sitios enlazados son proyectos independientes. TAMV no declara afiliación ni avala automáticamente sus publicaciones o servicios.</p>
       </section>
       <div className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-        {groups.map((group) => (
-          <section key={group.title} className="rounded-2xl border border-border bg-card p-6 shadow-sm">
-            <h3 className="text-lg font-semibold">{group.title}</h3>
-            <p className="mt-2 min-h-12 text-sm leading-6 text-muted-foreground">{group.description}</p>
-            <ul className="mt-5 divide-y divide-border">
-              {group.items.map((item) => (
-                <li key={item.name} className="py-3 first:pt-0 last:pb-0">
-                  <a href={item.url} target="_blank" rel="noopener noreferrer" className="group flex items-start justify-between gap-3 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#875638]">
-                    <span><span className="block font-medium group-hover:text-[#176d66]">{item.name}</span><span className="mt-1 block text-xs text-muted-foreground">{item.kind}</span></span>
-                    <span aria-hidden="true" className="text-muted-foreground">↗</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
+        {groups.map((group) => <section key={group.title} className="rounded-2xl border border-border bg-card p-6 shadow-sm"><h3 className="text-lg font-semibold">{group.title}</h3><p className="mt-2 min-h-12 text-sm leading-6 text-muted-foreground">{group.description}</p><ul className="mt-5 divide-y divide-border">{group.items.map((item) => <li key={item.name} className="py-3 first:pt-0 last:pb-0"><a href={item.url} target="_blank" rel="noopener noreferrer" className="group flex items-start justify-between gap-3 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#875638]"><span><span className="block font-medium group-hover:text-[#176d66]">{item.name}</span><span className="mt-1 block text-xs text-muted-foreground">{item.kind}</span></span><span aria-hidden="true" className="text-muted-foreground">↗</span></a></li>)}</ul></section>)}
       </div>
       <section className="mt-10 rounded-2xl border border-border p-6 sm:p-8">
         <h2 className="text-xl font-semibold">¿Quieres contribuir a TAMV?</h2>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">Propón una comunidad, comparte un proyecto verificable o participa en investigación. Las propuestas deben incluir fuentes, permisos y una descripción clara de su estado de desarrollo.</p>
-        <div className="mt-5 flex flex-wrap gap-3">
-          <Link href="/portal/propuestas/nueva" className="rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground">Presentar propuesta</Link>
-          <Link href="/gobernanza" className="rounded-full border border-border px-5 py-3 text-sm font-medium">Consultar gobernanza</Link>
-        </div>
+        <div className="mt-5 flex flex-wrap gap-3"><Link href="/portal/propuestas/nueva" className="rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground">Presentar propuesta</Link><Link href="/gobernanza" className="rounded-full border border-border px-5 py-3 text-sm font-medium">Consultar gobernanza</Link><Link href="/foro" className="rounded-full border border-border px-5 py-3 text-sm font-medium">Conversar en el foro</Link></div>
       </section>
       <section className="mt-10 rounded-2xl border border-border p-6 sm:p-8">
         <h2 className="text-xl font-semibold">Entra por la puerta correcta</h2>
-        <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">Únete a la red por una puerta concreta — investigar en un proyecto, aportar ingeniería, dictaminar o colaborar desde el territorio — y crea tu cuenta TAMV para participar en el portal real, con moderación, revisión y apelación.</p>
-        <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground" lang="en">Join the network through a concrete door — research in a project, contribute engineering, arbitrate, or collaborate from the territory — and create your TAMV account to take part in the real portal, with moderation, review, and appeal.</p>
-        <div className="mt-5 flex flex-wrap gap-3">
-          <Link href="/unete" className="rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground">Únete a TAMV</Link>
-          <Link href="/cuenta" className="rounded-full border border-border px-5 py-3 text-sm font-medium">Crear mi cuenta</Link>
-        </div>
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">Únete a la red por una puerta concreta — investigar en un proyecto, aportar ingeniería, dictaminar o colaborar desde el territorio.</p>
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground" lang="en">Join the network through a concrete door — research in a project, contribute engineering, arbitrate, or collaborate from the territory.</p>
+        <div className="mt-5 flex flex-wrap gap-3"><Link href="/unete" className="rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground">Únete a TAMV</Link><Link href="/cuenta" className="rounded-full border border-border px-5 py-3 text-sm font-medium">Crear mi cuenta</Link><Link href="/foro" className="rounded-full border border-border px-5 py-3 text-sm font-medium">Foro comunitario</Link></div>
       </section>
       <p className="mt-8 text-xs leading-5 text-muted-foreground">Este directorio ofrece enlaces y descripciones editoriales originales. Las marcas y contenidos pertenecen a sus respectivos titulares. La presencia en el directorio no constituye una recomendación comercial ni autorización para copiar contenido.</p>
-    <TamvSectionMedia area="community" locale="es" />
-      </main>
+      <TamvSectionMedia area="community" locale="es" />
+    </main>
   )
 }

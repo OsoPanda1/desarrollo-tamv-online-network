@@ -16,6 +16,8 @@ export type NavigationGroup = {
 export const primaryNavigation: NavigationLink[] = [
   { href: "/proyectos", labelEs: "Proyectos", labelEn: "Projects" },
   { href: "/guia", labelEs: "Guía práctica", labelEn: "Practical guide" },
+  { href: "/comunidad", labelEs: "Comunidad", labelEn: "Community" },
+  { href: "/foro", labelEs: "Foro", labelEn: "Forum" },
   { href: "/origenes", labelEs: "Orígenes", labelEn: "Origins" },
   { href: "/atlas", labelEs: "Atlas", labelEn: "Atlas" },
 ]
@@ -34,20 +36,17 @@ export const discoveryNavigation: NavigationLink[] = [
 
 export const userNavigation: NavigationGroup[] = [
   {
-    id: "user-start",
-    labelEs: "Comenzar",
-    labelEn: "Get started",
+    id: "user-start", labelEs: "Comenzar", labelEn: "Get started",
     links: [
       { href: "/guia", labelEs: "Guía práctica", labelEn: "Practical guide" },
       { href: "/formacion", labelEs: "Formación", labelEn: "Learning" },
       { href: "/comunidad", labelEs: "Comunidad", labelEn: "Community" },
+      { href: "/foro", labelEs: "Foro comunitario", labelEn: "Community forum" },
       { href: "/membresias", labelEs: "Membresías", labelEn: "Memberships" },
     ],
   },
   {
-    id: "user-research",
-    labelEs: "Investigar y consultar",
-    labelEn: "Research and discover",
+    id: "user-research", labelEs: "Investigar y consultar", labelEn: "Research and discover",
     links: [
       { href: "/investigacion", labelEs: "Investigación", labelEn: "Research" },
       { href: "/investigacion/publicaciones", labelEs: "Publicaciones", labelEn: "Publications" },
@@ -57,9 +56,7 @@ export const userNavigation: NavigationGroup[] = [
     ],
   },
   {
-    id: "user-create",
-    labelEs: "Crear y publicar",
-    labelEn: "Create and publish",
+    id: "user-create", labelEs: "Crear y publicar", labelEn: "Create and publish",
     links: [
       { href: "/portal/propuestas/nueva", labelEs: "Nueva propuesta", labelEn: "New proposal" },
       { href: "/portal/propuestas", labelEs: "Mis propuestas", labelEn: "My proposals" },
@@ -68,14 +65,14 @@ export const userNavigation: NavigationGroup[] = [
     ],
   },
   {
-    id: "user-account",
-    labelEs: "Mi espacio",
-    labelEn: "My space",
+    id: "user-account", labelEs: "Mi espacio", labelEn: "My space",
     links: [
       { href: "/portal", labelEs: "Portal", labelEn: "Portal" },
       { href: "/portal/perfil", labelEs: "Identidad", labelEn: "Identity" },
       { href: "/portal/intereses", labelEs: "Intereses", labelEn: "Interests" },
       { href: "/cuenta", labelEs: "Cuenta", labelEn: "Account" },
+      { href: "/sign-up", labelEs: "Crear cuenta", labelEn: "Create account" },
+      { href: "/sign-in", labelEs: "Iniciar sesión", labelEn: "Sign in" },
       { href: "/apoyar", labelEs: "Apoyar", labelEn: "Support" },
     ],
   },
@@ -83,9 +80,7 @@ export const userNavigation: NavigationGroup[] = [
 
 export const organizationNavigation: NavigationGroup[] = [
   {
-    id: "organization-companies",
-    labelEs: "Empresas e inversión",
-    labelEn: "Companies and investment",
+    id: "organization-companies", labelEs: "Empresas e inversión", labelEn: "Companies and investment",
     links: [
       { href: "/institucionalizacion", labelEs: "Institucionalización", labelEn: "Institutional pathway" },
       { href: "/membresias", labelEs: "Membresías", labelEn: "Memberships" },
@@ -94,9 +89,7 @@ export const organizationNavigation: NavigationGroup[] = [
     ],
   },
   {
-    id: "organization-institutions",
-    labelEs: "Instituciones",
-    labelEn: "Institutions",
+    id: "organization-institutions", labelEs: "Instituciones", labelEn: "Institutions",
     links: [
       { href: "/quienes-somos", labelEs: "Identidad institucional", labelEn: "Institutional identity" },
       { href: "/gobernanza", labelEs: "Gobernanza", labelEn: "Governance" },
@@ -106,9 +99,7 @@ export const organizationNavigation: NavigationGroup[] = [
     ],
   },
   {
-    id: "organization-academies",
-    labelEs: "Academias e investigación",
-    labelEn: "Academies and research",
+    id: "organization-academies", labelEs: "Academias e investigación", labelEn: "Academies and research",
     links: [
       { href: "/investigacion", labelEs: "Agenda abierta", labelEn: "Open agenda" },
       { href: "/investigacion/publicaciones", labelEs: "Publicaciones", labelEn: "Publications" },
@@ -119,9 +110,7 @@ export const organizationNavigation: NavigationGroup[] = [
     ],
   },
   {
-    id: "organization-development",
-    labelEs: "Desarrollo e innovación",
-    labelEn: "Development and innovation",
+    id: "organization-development", labelEs: "Desarrollo e innovación", labelEn: "Development and innovation",
     links: [
       { href: "/desarrolladores", labelEs: "Desarrolladores", labelEn: "Developers" },
       { href: "/arquitectura", labelEs: "Arquitectura", labelEn: "Architecture" },

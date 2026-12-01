@@ -10,6 +10,7 @@ const links = [
   ["/portal/moderacion", "Moderación"],
   ["/portal/colaboracion", "Colaboración"],
   ["/portal/social-relay", "Social Relay"],
+  ["/foro", "Foro comunitario"],
 ] as const
 
 export function PortalNav({ active }: { active: string }) {
