@@ -1,0 +1,30 @@
+import { timingSafeEqual } from "node:crypto";
+
+export const ML_NO_STORE_HEADERS = { "Cache-Control": "no-store, max-age=0", "X-Content-Type-Options": "nosniff" };
+
+export function mlJson(status: number, body: Record<string, unknown>): Response {
+  return Response.json(body, { status, headers: ML_NO_STORE_HEADERS });
+}
+
+export function authorizeMLRequest(request: Request, envName: string): "ok" | "not_configured" | "unauthorized" {
+  const expected = process.env[envName];
+  if (!expected || expected.length < 32) return "not_configured";
+  const authorization = request.headers.get("authorization") ?? "";
+  const match = /^Bearer ([^\s]+)$/.exec(authorization);
+  if (!match) return "unauthorized";
+  const supplied = Buffer.from(match[1], "utf8");
+  const configured = Buffer.from(expected, "utf8");
+  if (supplied.length !== configured.length) return "unauthorized";
+  return timingSafeEqual(supplied, configured) ? "ok" : "unauthorized";
+}
+
+export async function readMLJson(request: Request, maxBytes = 2_000_000): Promise<{ ok: true; value: unknown } | { ok: false; status: number; code: string }> {
+  const type = request.headers.get("content-type")?.split(";", 1)[0]?.trim().toLowerCase();
+  if (type !== "application/json") return { ok: false, status: 415, code: "UNSUPPORTED_MEDIA_TYPE" };
+  const declared = Number(request.headers.get("content-length") ?? 0);
+  if (Number.isFinite(declared) && declared > maxBytes) return { ok: false, status: 413, code: "REQUEST_TOO_LARGE" };
+  let raw: string;
+  try { raw = await request.text(); } catch { return { ok: false, status: 400, code: "BODY_UNREADABLE" }; }
+  if (new TextEncoder().encode(raw).byteLength > maxBytes) return { ok: false, status: 413, code: "REQUEST_TOO_LARGE" };
+  try { return { ok: true, value: JSON.parse(raw) as unknown }; } catch { return { ok: false, status: 400, code: "INVALID_JSON" }; }
+}
