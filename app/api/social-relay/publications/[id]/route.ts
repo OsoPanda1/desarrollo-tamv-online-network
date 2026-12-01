@@ -53,6 +53,43 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
     } finally { client.release(); }
   }
 
+  if (input.action === "record-evidence") {
+    const network = input.network as SocialNetwork;
+    const externalUrl = typeof input.externalUrl === "string" ? input.externalUrl.trim() : "";
+    const note = typeof input.note === "string" ? input.note.trim().slice(0, 1000) : "";
+    if (!SOCIAL_NETWORKS.includes(network) || !externalUrl) return apiError("Red y URL de evidencia son obligatorias.", 400);
+    try { const parsed = new URL(externalUrl); if (parsed.protocol !== "https:" || parsed.username || parsed.password) throw new Error(); }
+    catch { return apiError("La evidencia debe ser una URL HTTPS válida.", 400); }
+    const client = await pool.connect();
+    try {
+      await client.query("BEGIN");
+      const owned = await client.query(
+        "SELECT id FROM public.social_relay_publications WHERE id=$1 AND user_id=$2 FOR UPDATE",
+        [id, session.user.id],
+      );
+      if (!owned.rowCount) { await client.query("ROLLBACK"); return apiError("Publicación no encontrada.", 404); }
+      const version = await client.query(
+        "SELECT id FROM public.social_relay_versions WHERE publication_id=$1 AND revision=(SELECT revision FROM public.social_relay_publications WHERE id=$1) AND network=$2",
+        [id, network],
+      );
+      if (!version.rowCount) { await client.query("ROLLBACK"); return apiError("Adaptación no encontrada.", 404); }
+      const versionId = version.rows[0].id as string;
+      await client.query(
+        "UPDATE public.social_relay_versions SET external_url=$1, updated_at=now() WHERE id=$2",
+        [externalUrl, versionId],
+      );
+      await client.query(
+        "INSERT INTO public.social_relay_events (id, publication_id, version_id, user_id, action, detail) VALUES ($1,$2,$3,$4,'evidence_added',$5::jsonb)",
+        [randomUUID(), id, versionId, session.user.id, JSON.stringify({ network, externalUrl, note, verification: "evidence_recorded_not_platform_verified" })],
+      );
+      await client.query("COMMIT");
+      return apiJson({ ok: true, statusUnchanged: true, evidenceRecorded: true, verifiedByPlatform: false });
+    } catch {
+      await client.query("ROLLBACK").catch(() => undefined);
+      return apiError("No se pudo registrar la evidencia.", 500);
+    } finally { client.release(); }
+  }
+
   if (input.action === "record-manual-outcome") {
     const network = input.network as SocialNetwork;
     const externalUrl = typeof input.externalUrl === "string" ? input.externalUrl.trim() : "";
