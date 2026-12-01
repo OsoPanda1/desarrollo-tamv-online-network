@@ -9,6 +9,7 @@ const links = [
   ["/portal/hcu", "Ejecuciones HCU"],
   ["/portal/moderacion", "Moderación"],
   ["/portal/colaboracion", "Colaboración"],
+  ["/portal/social-relay", "Social Relay"],
 ] as const
 
 export function PortalNav({ active }: { active: string }) {
