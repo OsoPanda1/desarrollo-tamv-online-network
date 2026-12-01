@@ -21,9 +21,10 @@ To provide authoritative verification, configure a server-owned, versioned trust
 
 ## Intentionally not included
 
-- No receipt issuance or server-side signing.
-- No database writes, ledger persistence, or latest-checkpoint endpoint.
+- This verification endpoint does not issue or sign receipts. A separate authenticated issuance endpoint exists at `POST /api/v2/msr/receipts/issue`; it signs submissions and transactionally stores a receipt, idempotency response, and outbox event.
+- This verification endpoint does not write MSR receipt, ledger, or checkpoint data. Shared rate-limit middleware may persist operational rate-limit counters when enabled.
+- No latest-checkpoint endpoint or durable checkpoint generation.
 - No witness quorum, RFC 3161 timestamp, ML-DSA/SLH-DSA, or distributed consensus.
 - No claim that a cryptographically intact receipt makes its underlying content true.
 
-Those capabilities require durable storage, transaction boundaries, a reviewed key-custody model, and integration tests before exposure.
+Authoritative verification and checkpoint claims require a server-owned trust registry, durable checkpoint generation, reviewed key custody, and integration tests before exposure.
