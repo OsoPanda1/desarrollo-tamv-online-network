@@ -8,6 +8,11 @@ test("MSR v2 verification endpoint is bounded and explicitly non-authoritative",
   const source = await readFile(routePath, "utf8");
   assert.match(source, /MAX_BODY_BYTES\s*=\s*256\s*\*\s*1024/u);
   assert.match(source, /isReceiptShape\(bundle\.receipt\)/u);
+  assert.match(source, /signatures\.length > 256/u);
+  assert.match(source, /key_id\.trim\(\)\.length > 0/u);
+  assert.match(source, /SIGNATURE_KEY_SCHEME_MISMATCH/u);
+  assert.match(source, /OPTIONAL_EVIDENCE_INVALID/u);
+  assert.match(source, /MSR_V2_EXPECTED_CHAIN_ID/u);
   assert.match(source, /verifyReceipt\(bundle\.receipt/u);
   assert.match(source, /caller_supplied_key_manifest/u);
   assert.match(source, /authoritative_identity_verified:\s*false/u);
