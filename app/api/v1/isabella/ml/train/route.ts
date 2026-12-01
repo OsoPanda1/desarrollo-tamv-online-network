@@ -44,13 +44,13 @@ export async function POST(request: Request) {
     }, config);
     const inserted = await pool.query(
       `INSERT INTO public.isabella_ml_models
-        (model_id, territory_id, dataset_id, dataset_hash, model_hash, algorithm, status, model_artifact, metrics, created_by)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8::jsonb, $9::jsonb, $10)
+        (model_id, territory_id, dataset_id, consent_ref, dataset_hash, model_hash, algorithm, status, model_artifact, metrics, created_by)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9::jsonb, $10::jsonb, $11)
        ON CONFLICT (model_id) DO NOTHING
        RETURNING model_id`,
-      [result.model.modelId, result.model.territoryId, result.model.datasetId, result.datasetHash,
+      [result.model.modelId, result.model.territoryId, result.model.datasetId, parsed.data.consentRef, result.datasetHash,
         result.model.modelHash, result.model.algorithm, result.model.status, JSON.stringify(result.model),
-        JSON.stringify(result.validation), "ISABELLA_ML_TRAIN_TOKEN"],
+        JSON.stringify(result.validation), "ml-training-service"],
     );
     if (inserted.rowCount !== 1) return mlJson(409, { error: "MODEL_ID_ALREADY_EXISTS", modelId: result.model.modelId });
     return mlJson(201, {
