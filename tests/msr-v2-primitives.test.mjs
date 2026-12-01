@@ -10,6 +10,8 @@ import {
   leafHash,
   merkleProof,
   merkleRoot,
+  signCheckpoint,
+  verifyCheckpoint,
   problemResponse,
   recomputeRoot,
   signMsrValue,
@@ -85,6 +87,27 @@ test("Merkle: toda hoja tiene prueba verificable y la alteración falla", () => 
   tampered.leaf = leaves[1];
   tampered.path[0] = { ...tampered.path[0], hash: `sha256:${"0".repeat(64)}` };
   assert.equal(verifyMerkleProof(tampered), false);
+});
+
+test("checkpoint rejects a manifest key whose declared algorithm differs from its signature scheme", () => {
+  const keys = keypair();
+  const checkpoint = signCheckpoint({
+    checkpoint_version: "MSR-CHECKPOINT-V2",
+    checkpoint_id: "checkpoint-test",
+    chain_id: "chain-test",
+    partition_id: "default",
+    sequence_from: 1,
+    sequence_to: 1,
+    merkle_root: "sha256:" + "a".repeat(64),
+    issued_at: new Date("2026-12-01T00:00:00.000Z").toISOString(),
+    key_id: "test-key",
+    scheme: "Ed25519",
+  }, keys.private);
+  const result = verifyCheckpoint(checkpoint, {
+    keys: [{ key_id: "test-key", algorithm: "ML-DSA-65", public_key: keys.public, status: "active" }],
+  }, { now: new Date("2026-12-01T00:01:00.000Z") });
+  assert.equal(result.ok, false);
+  assert.match(result.problems.join(" "), /algoritmo declarado/u);
 });
 
 test("Merkle: hoja y nodo usan separación de dominio distinta", () => {
