@@ -109,7 +109,7 @@ export async function POST(request: Request) {
   }
 
   const expectedChainId = process.env.MSR_V2_EXPECTED_CHAIN_ID?.trim();
-  let report;
+  let report: ReturnType<typeof verifyReceipt>;
   try {
     report = verifyReceipt(bundle.receipt, {
       keys: manifest,
