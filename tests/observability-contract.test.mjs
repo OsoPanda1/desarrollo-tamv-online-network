@@ -5,17 +5,15 @@ import test from "node:test";
 
 const read = (path) => readFileSync(resolve(process.cwd(), path), "utf8");
 
-test("root layout ships Vercel Analytics and Speed Insights only in production", () => {
+test("root layout mounts the explicit-consent observability gate", () => {
   const layout = read("app/layout.tsx");
+  const consent = read("components/privacy/analytics-consent.tsx");
 
-  assert.match(layout, /import\s*\{\s*Analytics\s*\}\s*from\s*'@vercel\/analytics\/next'/);
-  assert.match(
-    layout,
-    /import\s*\{\s*SpeedInsights\s*\}\s*from\s*'@vercel\/speed-insights\/next'/,
-  );
-  assert.equal((layout.match(/NODE_ENV === 'production'/g) ?? []).length, 2);
-  assert.match(layout, /<Analytics\s*\/>/);
-  assert.match(layout, /<SpeedInsights\s*\/>/);
+  assert.match(layout, /<AnalyticsConsent\s*\/>/);
+  assert.doesNotMatch(layout, /<Analytics\s*\/>|<SpeedInsights\s*\/>/);
+  assert.match(consent, /process\.env\.NODE_ENV === "production" && consent === "accepted"/);
+  assert.match(consent, /<Analytics\s*\/>/);
+  assert.match(consent, /<SpeedInsights\s*\/>/);
 });
 
 test("observability caches only the database snapshot for thirty seconds", () => {
