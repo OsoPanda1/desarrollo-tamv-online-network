@@ -1,0 +1,40 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import test from "node:test";
+
+const train = await readFile(new URL("../app/api/v1/isabella/ml/train/route.ts", import.meta.url), "utf8");
+const approve = await readFile(new URL("../app/api/v1/isabella/ml/models/[id]/approve/route.ts", import.meta.url), "utf8");
+const predict = await readFile(new URL("../app/api/v1/isabella/ml/predict/route.ts", import.meta.url), "utf8");
+const auth = await readFile(new URL("../lib/isabella/ml-http.ts", import.meta.url), "utf8");
+const migration = await readFile(new URL("../migrations/0014_isabella_native_ml_registry.sql", import.meta.url), "utf8");
+const docs = await readFile(new URL("../docs/architecture/isabella-native-ml-runtime.md", import.meta.url), "utf8");
+
+test("ML operations use separate fail-closed training, review and inference credentials", () => {
+  assert.match(train, /ISABELLA_ML_TRAIN_TOKEN/);
+  assert.match(approve, /ISABELLA_ML_REVIEW_TOKEN/);
+  assert.match(predict, /ISABELLA_ML_INFERENCE_TOKEN/);
+  assert.match(auth, /timingSafeEqual/);
+  assert.match(auth, /expected\.length < 32/);
+  assert.match(train, /consentReferenceVerified: false/);
+});
+
+test("model registry persists provenance, artifact hashes, status and review metadata", () => {
+  for (const field of ["territory_id", "dataset_hash", "model_hash", "model_artifact", "metrics", "reviewed_by", "review_rationale", "reviewed_at"]) {
+    assert.ok(migration.includes(field), "missing registry field: " + field);
+  }
+  assert.match(migration, /PENDING_REVIEW/);
+  assert.match(migration, /APPROVED/);
+});
+
+test("inference can load approved artifacts only and model review is transactional", () => {
+  assert.match(predict, /status = 'APPROVED'/);
+  assert.match(approve, /BEGIN/);
+  assert.match(approve, /FOR UPDATE/);
+  assert.match(approve, /COMMIT/);
+  assert.match(approve, /ROLLBACK/);
+});
+
+test("documentation discloses that consent references are not independently verified", () => {
+  assert.match(docs, /no se verifica contra un registro de consentimiento/i);
+  assert.match(docs, /No hay todavía política RLS/i);
+});
