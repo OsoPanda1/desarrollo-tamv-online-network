@@ -72,18 +72,59 @@ export async function POST(request: Request) {
     return problem(422, "KEY_MANIFEST_INVALID", "Se requiere un manifiesto de claves con un máximo de 256 entradas.");
   }
 
+  const manifest = bundle.keys as MsrKeyManifest;
+  const keyEntries = manifest.keys as unknown[];
+  if (
+    !keyEntries.every((entry) =>
+      Boolean(entry) &&
+      typeof entry === "object" &&
+      !Array.isArray(entry) &&
+      typeof (entry as Record<string, unknown>).key_id === "string" &&
+      typeof (entry as Record<string, unknown>).algorithm === "string" &&
+      typeof (entry as Record<string, unknown>).public_key === "string" &&
+      ["active", "revoked", "expired", "pending"].includes(String((entry as Record<string, unknown>).status))
+    )
+  ) {
+    return problem(422, "KEY_ENTRY_INVALID", "Una o más entradas del manifiesto no cumplen el esquema de clave.");
+  }
+  const keyIds = keyEntries.map((entry) => (entry as Record<string, unknown>).key_id as string);
+  if (new Set(keyIds).size !== keyIds.length) {
+    return problem(422, "KEY_ID_DUPLICATE", "El manifiesto no puede repetir key_id.");
+  }
+
+  const receipt = bundle.receipt as Record<string, unknown>;
+  const signatures = receipt.signature_set as unknown[];
+  if (
+    !signatures.every((entry) =>
+      Boolean(entry) &&
+      typeof entry === "object" &&
+      !Array.isArray(entry) &&
+      typeof (entry as Record<string, unknown>).scheme === "string" &&
+      typeof (entry as Record<string, unknown>).key_id === "string" &&
+      typeof (entry as Record<string, unknown>).context === "string" &&
+      typeof (entry as Record<string, unknown>).signature === "string"
+    )
+  ) {
+    return problem(422, "SIGNATURE_ENTRY_INVALID", "Una o más firmas no cumplen el esquema mínimo.");
+  }
+
   const expectedChainId = process.env.MSR_V2_EXPECTED_CHAIN_ID?.trim();
-  const report = verifyReceipt(bundle.receipt, {
-    keys: bundle.keys as MsrKeyManifest,
-    now: new Date(),
-    ...(bundle.proof && typeof bundle.proof === "object"
-      ? { proof: bundle.proof as MerkleProof }
-      : {}),
-    ...(bundle.checkpoint && typeof bundle.checkpoint === "object"
-      ? { checkpoint: bundle.checkpoint as MsrCheckpoint }
-      : {}),
-    ...(expectedChainId ? { acceptance: { expected_chain_id: expectedChainId } } : {}),
-  });
+  let report;
+  try {
+    report = verifyReceipt(bundle.receipt, {
+      keys: manifest,
+      now: new Date(),
+      ...(bundle.proof && typeof bundle.proof === "object" && !Array.isArray(bundle.proof)
+        ? { proof: bundle.proof as MerkleProof }
+        : {}),
+      ...(bundle.checkpoint && typeof bundle.checkpoint === "object" && !Array.isArray(bundle.checkpoint)
+        ? { checkpoint: bundle.checkpoint as MsrCheckpoint }
+        : {}),
+      ...(expectedChainId ? { acceptance: { expected_chain_id: expectedChainId } } : {}),
+    });
+  } catch {
+    return problem(422, "VERIFICATION_INPUT_INVALID", "La evidencia tiene una estructura que el verificador no puede procesar.");
+  }
 
   return Response.json(
     {
