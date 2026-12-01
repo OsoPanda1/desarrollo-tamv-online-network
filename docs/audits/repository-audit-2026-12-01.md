@@ -31,7 +31,7 @@ Implementado en esta rama:
 - Respuestas `no-store` y errores de entrada con códigos diferenciados.
 - Test contractual para los límites, validaciones y el límite de confianza.
 
-Aún no implementado: emisión de recibos desde un servicio confiable, endpoint de checkpoint más reciente, persistencia de cadena, almacenamiento de pruebas, claves confiables versionadas en servidor, API de checkpoints/recibos y pruebas de integración HTTP con PostgreSQL.
+Aún no implementado: endpoint de checkpoint más reciente, generación y almacenamiento durable de checkpoints, claves confiables versionadas en servidor, pruebas de integración HTTP con PostgreSQL y pruebas de concurrencia. La emisión autenticada de recibos y la persistencia transaccional de recibo + idempotencia + outbox sí están presentes en esta rama, pero siguen pendientes de validación ejecutada contra PostgreSQL.
 
 ### P1 — Analítica y consentimiento
 
@@ -41,7 +41,7 @@ Esto no borra datos que un proveedor ya haya recibido y no debe describirse como
 
 ### P1 — Idempotencia y atomicidad
 
-La idempotencia en memoria no protege contra múltiples procesos o instancias. La solución productiva requiere una restricción única en PostgreSQL sobre tenant, principal, scope y clave, además de una transacción que vincule la operación de negocio y la escritura del outbox. Un outbox aislado sin el escritor transaccional no ofrece atomicidad. Falta la integración de extremo a extremo.
+La idempotencia en memoria no protege contra múltiples procesos o instancias. En esta rama ya existe una restricción única en PostgreSQL sobre tenant, principal, scope y clave, y el endpoint de emisión vincula idempotencia, recibo y outbox en una transacción. La garantía aún requiere pruebas de integración y concurrencia ejecutadas contra PostgreSQL; también faltan inbox, dispatcher durable y recuperación de entregas.
 
 ### P1 — Convergencia de implementaciones MSR
 
