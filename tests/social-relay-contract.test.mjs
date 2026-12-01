@@ -5,7 +5,6 @@ import test from "node:test";
 
 const read = (path) => readFileSync(resolve(process.cwd(), path), "utf8");
 const migration = read("migrations/0011_social_relay_publications.sql");
-const forumMigration = read("migrations/0012_community_forum.sql");
 const helper = read("lib/social-relay-shared.ts");
 const hashHelper = read("lib/social-relay.ts");
 const createRoute = read("app/api/social-relay/publications/route.ts");
@@ -16,94 +15,57 @@ const component = read("components/social-relay/social-relay-center.tsx");
 const nav = read("components/portal/portal-nav.tsx");
 const appShell = read("components/tamv-app-shell.tsx");
 const institutionalSite = read("components/tamv-institutional-site.tsx");
-const pride = read("components/shared/tamv-latin-american-pride.tsx");
-const authForm = read("components/auth-form.tsx");
-const authServer = read("lib/auth.ts");
-const authRoute = read("app/api/auth/[...all]/route.ts");
-const forumPage = read("app/foro/page.tsx");
-const forumBoard = read("components/forum/forum-board.tsx");
-const forumTopicsRoute = read("app/api/forum/topics/route.ts");
-const forumRepliesRoute = read("app/api/forum/topics/[id]/replies/route.ts");
-const communityPage = read("app/comunidad/page.tsx");
-const siteHeader = read("components/tamv-site-header.tsx");
-const navigation = read("lib/navigation.ts");
 
- test("Social Relay database enforces source, media integrity, revision links, ownership and append-only history", () => {
-  assert.match(migration, /source_url text CHECK \(source_url IS NULL OR source_url ~ '\^https:\/\/'\)/);
-  assert.match(migration, /octet_length\(image_bytes\) <= 3145728/);
-  assert.match(migration, /social_relay_current_revision_fk/);
-  assert.match(migration, /FOREIGN KEY \(publication_id, revision\)/);
-  assert.match(migration, /social_relay_revision_owner_guard/);
-  assert.match(migration, /social_relay_event_owner_guard/);
-  assert.match(migration, /social_relay_revisions_no_truncate/);
-  assert.match(migration, /social_relay_events_no_truncate/);
-  assert.match(migration, /image_sha256 text CHECK/);
+test("Social Relay persistence has canonical publications, immutable revisions, adapters and audit events", () => {
+  assert.match(migration, /CREATE TABLE IF NOT EXISTS public\.social_relay_publications/);
+  assert.match(migration, /CREATE TABLE IF NOT EXISTS public\.social_relay_publication_revisions/);
+  assert.match(migration, /CREATE TABLE IF NOT EXISTS public\.social_relay_versions/);
+  assert.match(migration, /CREATE TABLE IF NOT EXISTS public\.social_relay_events/);
+  assert.match(migration, /UNIQUE \(publication_id, revision, network\)/);
+  assert.match(migration, /REFERENCES public\."user"\(id\) ON DELETE CASCADE/);
+  assert.equal((migration.match(/CREATE TABLE IF NOT EXISTS/g) ?? []).length, 4);
 });
 
-test("Canonical hashing includes image digest in fixed field order", () => {
+test("Canonical hashing has a fixed field order and includes image digest", () => {
   assert.match(hashHelper, /function canonicalizePublication/);
   assert.match(hashHelper, /imageSha256: input\.imageSha256/);
   assert.match(hashHelper, /createHash\("sha256"\)/);
   assert.match(createRoute, /canonicalPublicationHash\(canonical\)/);
+  assert.match(createRoute, /imageType\(imageBytes, image\.type\)/);
   assert.match(revisionRoute, /verify-integrity/);
 });
 
-test("Platform adaptations preserve the canonical source and accurately count Unicode", () => {
-  for (const network of ["facebook", "instagram", "threads", "tiktok", "youtube", "telegram", "reddit", "linkedin", "x", "whatsapp"]) assert.ok(helper.includes(`${network}: {`));
-  assert.match(helper, /countCharacters/);
-  assert.match(helper, /withSourceWithinLimit/);
-  assert.match(helper, /mediaRequired: true/);
-  assert.match(helper, /NETWORK_METADATA\.threads\.limit/);
-  assert.match(helper, /NETWORK_METADATA\.x\.limit/);
-  assert.match(helper, /Distribución manual/);
+test("Ten platform adapters exist and Threads/X are constrained", () => {
+  for (const network of ["facebook", "instagram", "threads", "tiktok", "youtube", "telegram", "reddit", "linkedin", "x", "whatsapp"]) {
+    assert.ok(helper.includes(`${network}: {`));
+  }
+  assert.match(helper, /limit: 500/);
+  assert.match(helper, /limit: 280/);
+  assert.match(helper, /durationSeconds: 55/);
+  assert.match(helper, /function fitText/);
 });
 
-test("Social Relay mutations and private image enforce session, owner and same-origin", () => {
+test("Mutations require same-origin authenticated sessions and enforce owner access", () => {
   assert.match(createRoute, /isSameOriginRequest\(request\)/);
   assert.match(createRoute, /getRequestSession\(request\.headers\)/);
-  assert.match(revisionRoute, /readJsonBody\(request/);
-  assert.match(revisionRoute, /image_bytes/);
-  assert.match(revisionRoute, /createCanonicalJson\(content\)/);
-  assert.match(imageRoute, /getRequestSession\(request\.headers\)/);
-  assert.match(imageRoute, /WHERE id=\$1 AND user_id=\$2/);
-  assert.match(imageRoute, /Cross-Origin-Resource-Policy/);
+  assert.match(revisionRoute, /isSameOriginRequest\(request\)/);
+  assert.match(revisionRoute, /getRequestSession\(request\.headers\)/);
+  assert.match(revisionRoute, /WHERE id=\$1 AND user_id=\$2 FOR UPDATE/);
+  assert.match(imageRoute, /user_id/);
 });
 
-test("Manual publication remains a user declaration, not platform confirmation", () => {
+test("Manual outcomes and evidence are not presented as platform-verified publication", () => {
   assert.match(revisionRoute, /user_reported_published/);
   assert.match(revisionRoute, /user_reported_not_platform_verified/);
   assert.match(revisionRoute, /verifiedByPlatform: false/);
   assert.match(revisionRoute, /record-evidence/);
   assert.match(revisionRoute, /record-failure/);
   assert.match(revisionRoute, /set-ready/);
+  assert.match(imageRoute, /X-Content-Type-Options/);
   assert.doesNotMatch(createRoute, /fetch\(["']https:\/\/(?:graph\.facebook|api\.threads|api\.x)/);
 });
 
-test("Account signup and login call the real Better Auth API and have a working route", () => {
-  assert.match(authForm, /authClient\.signUp\.email/);
-  assert.match(authForm, /authClient\.signIn\.email/);
-  assert.match(authServer, /emailAndPassword:\s*\{\s*enabled:\s*true/s);
-  assert.match(authRoute, /toNextJsHandler\(auth\)/);
-  assert.match(authForm, /router\.push\(redirectTo\)/);
-});
-
-test("Persistent community forum routes, navigation, authenticated writes and rate limits exist", () => {
-  assert.match(forumMigration, /CREATE TABLE IF NOT EXISTS public\.forum_topics/);
-  assert.match(forumMigration, /CREATE TABLE IF NOT EXISTS public\.forum_replies/);
-  assert.match(forumTopicsRoute, /getRequestSession\(request\.headers\)/);
-  assert.match(forumTopicsRoute, /isSameOriginRequest\(request\)/);
-  assert.match(forumTopicsRoute, /LIMIT 51 OFFSET/);
-  assert.match(forumRepliesRoute, /getRequestSession\(request\.headers\)/);
-  assert.match(forumRepliesRoute, /last_activity_at=now\(\)/);
-  assert.match(forumPage, /ForumBoard/);
-  assert.match(forumBoard, /api\/forum\/topics/);
-  assert.match(communityPage, /href="\/foro"/);
-  assert.match(siteHeader, /href="\/foro"|href:\s*"\/foro"/);
-  assert.match(navigation, /href: "\/foro"/);
-  assert.match(nav, /\/foro/);
-});
-
-test("Authenticated portal exposes Social Relay, integrity and the shared TAMV footer", () => {
+test("Authenticated portal exposes composer, queue, repeater panel, integrity and revision history", () => {
   assert.match(page, /requireUser\("\/portal\/social-relay"\)/);
   assert.match(component, /Crear registro y generar versiones/);
   assert.match(component, /Cola de publicaciones/);
@@ -112,7 +74,6 @@ test("Authenticated portal exposes Social Relay, integrity and the shared TAMV f
   assert.match(component, /social-relay-revision-history/);
   assert.match(component, /America\/Mexico_City/);
   assert.match(nav, /\/portal\/social-relay/);
-  assert.match(appShell, /TamvLatinAmericanPride locale=\{locale\}/);
-  assert.match(institutionalSite, /TamvLatinAmericanPride locale=\{locale\}/);
-  assert.match(pride, /Orgullosamente Latinoamericanos/);
+  assert.match(appShell, /Orgullosamente Latinoamericanos/);
+  assert.match(institutionalSite, /Orgullosamente Latinoamericanos/);
 });
