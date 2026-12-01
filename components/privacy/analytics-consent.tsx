@@ -87,7 +87,7 @@ export function AnalyticsConsent() {
         : "unknown";
       setConsent(next);
       setOpen(next === "unknown");
-      if (consent === "accepted" && next !== "accepted") {
+      if (event.oldValue === "accepted" && next !== "accepted") {
         // A full document navigation unloads any already-injected provider code.
         window.location.reload();
       }
@@ -115,11 +115,8 @@ export function AnalyticsConsent() {
     if (previous === "accepted" && next === "rejected") {
       // Vercel's injected tracker does not guarantee cleanup on component unmount.
       window.location.reload();
+      return;
     }
-  }
-
-  function closePreferences() {
-    setOpen(false);
     window.requestAnimationFrame(() => triggerRef.current?.focus());
   }
 
