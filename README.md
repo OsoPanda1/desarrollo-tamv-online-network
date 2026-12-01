@@ -30,7 +30,7 @@ Una plataforma Next.js bilingüe (ES/EN) con navegación por audiencias y un con
 - **Experiencia institucional:** portada, guía de inicio, investigación, atlas territorial, HCU, portal de propuestas, gobernanza, formación, membresías y hub de soberanía digital.
 - **Investigación y participación:** proyectos, publicaciones, perfiles opt-in, propuestas, consentimiento, evidencias, apelaciones y moderación con controles de servidor.
 - **Gobernanza ejecutable:** LATAMV 2.0, runtime de agentes gobernados, guardia de afirmaciones, ledger LGS y recibos internos.
-- **Evidencia verificable (MSR v2):** recibos firmados, verificador determinista sin red, gobernanza versionada y máquina de estados con evidencia por transición. Implementación local y probada; **no** es una red descentralizada ni producción.
+- **Evidencia verificable (MSR v2):** biblioteca de recibos firmados, verificador determinista, gobernanza versionada y máquina de estados. Esta rama añade endpoints HTTP de verificación, emisión autenticada y consulta de recibos con persistencia transaccional. La rama no está fusionada ni desplegada; la migración 0013 y las pruebas de integración siguen pendientes. **No** es una red descentralizada ni producción.
 - **Capa cognitiva local (ISA-API v.GENESIS):** ORION, SOPHIA, ARGUS, MNEMOS y LUMEN como módulos deterministas, sin LLM externo ni red.
 - **API pública y federación:** salud, investigación, HCU, exportaciones, ecosistema, procedencia, evidencia y metadatos, con contrato OpenAPI.
 
@@ -54,7 +54,7 @@ La presencia de una superficie no demuestra que sus proveedores, secretos, migra
 | Observabilidad web | Vercel Analytics y Speed Insights, sólo en producción |
 | Estilos | CSS por superficie, PostCSS y Tailwind 4 |
 
-El árbol contiene **50 archivos de página**, **74 archivos de ruta API**, **97 archivos de prueba Node**, **nueve migraciones SQL (0001–0009)** y el paquete Python `govcard_unified/`. Son conteos del repositorio, no endpoints expuestos sin autorización. La última ejecución local de `npm test` registró **668 pruebas aprobadas**. Ese resultado no es evidencia de producción. Las migraciones `0008` y `0009` están versionadas pero no aplicadas hasta pasar preflight y plan en un entorno autorizado.
+Los conteos de páginas, rutas, pruebas y migraciones deben generarse desde el commit auditado; no se mantienen aquí como cifras permanentes. La cifra histórica de 668 pruebas aprobadas corresponde a una ejecución local anterior y no demuestra que la suite actual pase. En esta rama existe la migración `0013_msr_v2_transactional.sql`; no debe aplicarse a producción antes de validar la suite, el plan de migración y la integración contra PostgreSQL de staging.
 
 ### Organización del código
 
@@ -117,7 +117,7 @@ Nodo de un solo operador con cadena de hashes SHA-256, reloj de Lamport, firmas 
 
 ### MSR v2 (`lib/msr/v2/`)
 
-Capa nueva de evidencia verificable, implementada y probada en local. La especificación completa con límites está en [`docs/architecture/msr-v2.md`](docs/architecture/msr-v2.md).
+Biblioteca de evidencia verificable. La especificación de la biblioteca está en [`docs/architecture/msr-v2.md`](docs/architecture/msr-v2.md). La rama `evolution/msr-production-hardening-2026-12-01` añade las rutas HTTP descritas en [`docs/architecture/msr-v2-transactional-api.md`](docs/architecture/msr-v2-transactional-api.md): `POST /api/v2/msr/receipts/verify`, `POST /api/v2/msr/receipts/issue` y `GET /api/v2/msr/receipts/:id`. Su estado es implementado en la rama, pero **no fusionado ni desplegado**. El endpoint de emisión exige claves de servidor y deja el recibo en `MANUAL_REVIEW`; el endpoint de verificación no certifica identidad institucional.
 
 | Capacidad | Archivo | Prueba |
 |---|---|---|
