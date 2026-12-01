@@ -12,6 +12,9 @@ test("MSR v2 verification endpoint is bounded and explicitly non-authoritative",
   assert.match(source, /caller_supplied_key_manifest/u);
   assert.match(source, /authoritative_identity_verified:\s*false/u);
   assert.match(source, /Cache-Control.*no-store/u);
+  assert.match(source, /enforcePublicRateLimit/u);
+  assert.match(source, /readLimitedBody/u);
+  assert.match(source, /INVALID_UTF8/u);
   assert.doesNotMatch(source, /bundle\.now|now:\s*new Date\(bundle/u);
 });
 
