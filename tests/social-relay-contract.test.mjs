@@ -72,4 +72,6 @@ test("Authenticated portal exposes composer, queue, repeater panel, integrity an
   assert.match(component, /social-relay-revision-history/);
   assert.match(component, /America\/Mexico_City/);
   assert.match(nav, /\/portal\/social-relay/);
+  assert.match(appShell, /Orgullosamente Latinoamericanos/);
+  assert.match(institutionalSite, /Orgullosamente Latinoamericanos/);
 });
