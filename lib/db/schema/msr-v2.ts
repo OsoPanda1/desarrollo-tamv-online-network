@@ -66,9 +66,9 @@ export const msrReceipts = pgTable(
     createdAt: timestamptz("created_at").notNull().defaultNow(),
   },
   (table) => [
-    index("idx_msr_receipts_tenant_op").on(table.tenantId, table.operation),
-    index("idx_msr_receipts_checkpoint").on(table.checkpointRoot),
-    index("idx_msr_receipts_state").on(table.evidenceState),
+    index("idx_msr_receipts_tenant_op").on(table.tenantId, table.operation, table.createdAt.desc()),
+    index("idx_msr_receipts_checkpoint").on(table.checkpointRoot).where(sql`${table.checkpointRoot} IS NOT NULL`),
+    index("idx_msr_receipts_state").on(table.evidenceState, table.createdAt.desc()),
   ],
 );
 
@@ -88,6 +88,8 @@ export const msrOutbox = pgTable(
   },
   (table) => [
     uniqueIndex("idx_msr_outbox_receipt_event_uniq").on(table.receiptId, table.eventType),
-    index("idx_msr_outbox_pending").on(table.status, table.createdAt),
+    index("idx_msr_outbox_pending")
+      .on(table.status, table.createdAt, table.id)
+      .where(sql`${table.status} IN ('pending', 'failed')`),
   ],
 );
