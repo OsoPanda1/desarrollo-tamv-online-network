@@ -33,7 +33,7 @@ CREATE TABLE IF NOT EXISTS public.msr_receipts (
   policy_id varchar(128) NOT NULL,
   policy_version varchar(32) NOT NULL,
   canonical_payload_hash varchar(64) NOT NULL CHECK (canonical_payload_hash ~ '^[a-f0-9]{64}$'),
-  checkpoint_root varchar(64),
+  checkpoint_root varchar(71),
   merkle_leaf_index bigint CHECK (merkle_leaf_index IS NULL OR merkle_leaf_index >= 0),
   evidence_state varchar(32) NOT NULL
     CHECK (evidence_state IN ('MANUAL_REVIEW', 'COMMITTED', 'FINALIZED', 'REJECTED')),
