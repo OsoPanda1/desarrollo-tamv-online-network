@@ -7,9 +7,10 @@ const consentUrl = new URL("../components/privacy/analytics-consent.tsx", import
 const privacyUrl = new URL("../app/privacidad/page.tsx", import.meta.url);
 
 test("analytics and speed insights are gated by explicit consent", async () => {
-  const [layout, component] = await Promise.all([
+  const [layout, component, privacy] = await Promise.all([
     readFile(layoutUrl, "utf8"),
     readFile(consentUrl, "utf8"),
+    readFile(privacyUrl, "utf8"),
   ]);
   assert.match(layout, /AnalyticsConsent/u);
   assert.doesNotMatch(layout, /<Analytics\s*\/>|<SpeedInsights\s*\/>/u);
@@ -17,5 +18,7 @@ test("analytics and speed insights are gated by explicit consent", async () => {
   assert.match(component, /localStorage\.getItem\(CONSENT_KEY\)/u);
   assert.match(component, /choose\("rejected"\)/u);
   assert.match(component, /choose\("accepted"\)/u);
-  assert.match(component, /Fail closed/u);\n  assert.match(privacy, /tamv:analytics-consent:v1/u);\n  assert.match(privacy, /revocar su decisión/u);
+  assert.match(component, /Fail closed/u);
+  assert.match(privacy, /tamv:analytics-consent:v1/u);
+  assert.match(privacy, /revocar su decisión/u);
 });
