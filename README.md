@@ -334,9 +334,9 @@ Antes de una liberación productiva debe verificarse, como mínimo:
 
 No se declara que el sistema esté al 100 % en producción, ni seguridad absoluta, no-repudio, cumplimiento normativo, PQC efectivo o certificación externa.
 
-## Validación local de esta revisión
+## Validación local histórica — no corresponde al head actual
 
-Ejecución local del **30 de noviembre de 2026**:
+Resultados registrados localmente el **30 de noviembre de 2026** sobre un commit anterior. No deben atribuirse a la rama `evolution/msr-production-hardening-2026-12-01` ni usarse como prueba de su estado actual:
 
 | Comprobación | Resultado |
 |---|---|
@@ -355,7 +355,7 @@ Ejecución local del **30 de noviembre de 2026**:
 | `pnpm isabella:corpus:check` | Corpus reproducible |
 | `pnpm msr:v2:vectors:check` | Vectores MSR v2 reproducibles |
 
-Estos resultados son locales sobre un commit concreto; no sustituyen CI, staging, producción ni verificación externa. **GitHub Actions no ejecuta jobs en este momento por un bloqueo de facturación de la cuenta; no hay evidencia remota verde.**
+Estos resultados son históricos y locales sobre un commit concreto; no sustituyen CI, staging, producción ni verificación externa. En el head actual de la rama de endurecimiento, los workflows de CI, CodeQL, secret scanning y evidencia de release aparecen como fallidos. La descarga de logs devuelve `BlobNotFound`, por lo que la causa técnica de cada fallo no está confirmada. Vercel también reportó el límite diario de más de 100 deployments; por tanto, no hay evidencia de build ni despliegue exitoso para este head.
 
 ### Marcador de preparación
 
