@@ -55,7 +55,7 @@ export default function RootLayout({
       <body className="antialiased">
         <Suspense fallback={null}><DocumentLanguage /></Suspense>
         {children}
-        <AnalyticsConsent />
+        {process.env.NODE_ENV === "production" && <AnalyticsConsent />}
       </body>
     </html>
   )
