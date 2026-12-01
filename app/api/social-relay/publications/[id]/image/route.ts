@@ -1,12 +1,10 @@
 import { pool } from "@/lib/db";
 import { getRequestSession } from "@/lib/auth-helpers";
-import { isSameOriginRequest } from "@/lib/http";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
 export async function GET(request: Request, context: { params: Promise<{ id: string }> }) {
-  if (!isSameOriginRequest(request)) return new Response("Forbidden", { status: 403 });
   const session = await getRequestSession(request.headers);
   if (!session?.user) return new Response("Unauthorized", { status: 401 });
   const { id } = await context.params;
