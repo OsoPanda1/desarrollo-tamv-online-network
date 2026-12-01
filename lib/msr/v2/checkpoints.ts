@@ -85,3 +85,46 @@ export function buildReceiptCheckpoint(inputs: CheckpointLeafInput[]): BuiltChec
     leaves,
   };
 }
+
+export interface MerkleProofStep {
+  side: "left" | "right";
+  hash: string;
+}
+
+/** Builds an inclusion proof from the exact ordered leaf list persisted with a checkpoint. */
+export function buildMerkleProof(leafHashes: string[], leafIndex: number): MerkleProofStep[] {
+  if (!Number.isInteger(leafIndex) || leafIndex < 0 || leafIndex >= leafHashes.length || leafHashes.length < 1) {
+    throw new Error("MERKLE_PROOF_INDEX_OUT_OF_RANGE");
+  }
+  if (leafHashes.some((hash) => !/^[a-f0-9]{64}$/.test(hash))) {
+    throw new Error("MERKLE_PROOF_INVALID_HASH");
+  }
+
+  const proof: MerkleProofStep[] = [];
+  let index = leafIndex;
+  let level = [...leafHashes];
+  while (level.length > 1) {
+    const isRight = index % 2 === 1;
+    const siblingIndex = isRight ? index - 1 : index + 1;
+    const sibling = level[siblingIndex] ?? level[index];
+    proof.push({ side: isRight ? "left" : "right", hash: sibling });
+
+    const next: string[] = [];
+    for (let cursor = 0; cursor < level.length; cursor += 2) {
+      next.push(hashPair(level[cursor], level[cursor + 1] ?? level[cursor]));
+    }
+    level = next;
+    index = Math.floor(index / 2);
+  }
+  return proof;
+}
+
+export function verifyMerkleProof(leafHash: string, proof: MerkleProofStep[], expectedRoot: string): boolean {
+  if (!/^[a-f0-9]{64}$/.test(leafHash) || !/^[a-f0-9]{64}$/.test(expectedRoot)) return false;
+  let current = leafHash;
+  for (const step of proof) {
+    if (!/^[a-f0-9]{64}$/.test(step.hash)) return false;
+    current = step.side === "left" ? hashPair(step.hash, current) : hashPair(current, step.hash);
+  }
+  return current === expectedRoot;
+}
