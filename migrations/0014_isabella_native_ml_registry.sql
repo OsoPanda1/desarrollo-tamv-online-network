@@ -4,6 +4,7 @@ CREATE TABLE IF NOT EXISTS public.isabella_ml_models (
   model_id varchar(180) PRIMARY KEY,
   territory_id varchar(128) NOT NULL,
   dataset_id varchar(128) NOT NULL,
+  consent_ref varchar(256) NOT NULL,
   dataset_hash varchar(64) NOT NULL CHECK (dataset_hash ~ '^[a-f0-9]{64}$'),
   model_hash varchar(64) NOT NULL CHECK (model_hash ~ '^[a-f0-9]{64}$'),
   algorithm varchar(64) NOT NULL CHECK (algorithm = 'standardized-logistic-regression'),
