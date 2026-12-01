@@ -44,6 +44,15 @@ test("issued receipts do not falsely claim policy authorization or Merkle inclus
   assert.match(route, /merkleLeafIndex: null/u);
 });
 
+test("MSR v2 receipt retrieval enforces owner scope and RFC 9457 errors", async () => {
+  const route = await source("app/api/v2/msr/receipts/[id]/route.ts");
+  assert.match(route, /principalId, session\.user\.id/u);
+  assert.match(route, /tenantId, "default"/u);
+  assert.match(route, /RECEIPT_NOT_FOUND/u);
+  assert.match(route, /application\/problem\+json/u);
+  assert.match(route, /RECEIPT_ID_INVALID/u);
+});
+
 test("MSR v2 database schema is registered in the shared Drizzle instance", async () => {
   const db = await source("lib/db/index.ts");
   const schema = await source("lib/db/schema/msr-v2.ts");
