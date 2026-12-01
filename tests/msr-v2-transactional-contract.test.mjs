@@ -15,6 +15,8 @@ test("MSR v2 transactional migration has strict idempotency and atomic outbox co
   assert.match(migration, /CREATE TABLE IF NOT EXISTS public\.msr_outbox/u);
   assert.match(migration, /UNIQUE \(receipt_id, event_type\)/u);
   assert.match(migration, /ON DELETE RESTRICT/u);
+  assert.match(migration, /checkpoint_root varchar\(71\)/u);
+  assert.doesNotMatch(migration, /^(BEGIN|COMMIT);/mu);
 });
 
 test("MSR v2 issue route binds identity to authenticated session, not caller headers", async () => {
@@ -25,14 +27,17 @@ test("MSR v2 issue route binds identity to authenticated session, not caller hea
   assert.doesNotMatch(route, /headers\.get\(["']x-tamv-(tenant|principal)-id/u);
 });
 
-test("MSR v2 issue route stores receipt and outbox in one database transaction", async () => {
+test("MSR v2 issue route places idempotency, receipt, and outbox writes inside one transaction callback", async () => {
   const route = await source("app/api/v2/msr/receipts/issue/route.ts");
-  assert.match(route, /db\.transaction\(async \(tx\)/u);
-  assert.match(route, /onConflictDoNothing\(\)\.returning/u);
-  assert.match(route, /tx\.insert\(msrReceipts\)/u);
-  assert.match(route, /tx\.insert\(msrOutbox\)/u);
-  assert.match(route, /tx\.update\(msrIdempotencyKeys\)/u);
-  assert.match(route, /MSR_IDEMPOTENCY_KEY_REUSED/u);
+  const start = route.indexOf("db.transaction(async (tx) => {");
+  const end = route.indexOf("\n    });", start);
+  assert.ok(start >= 0 && end > start, "transaction callback boundaries must exist");
+  const transaction = route.slice(start, end);
+  assert.match(transaction, /onConflictDoNothing\(\)\.returning/u);
+  assert.match(transaction, /tx\.insert\(msrReceipts\)/u);
+  assert.match(transaction, /tx\.insert\(msrOutbox\)/u);
+  assert.match(transaction, /tx\.update\(msrIdempotencyKeys\)/u);
+  assert.match(transaction, /MSR_IDEMPOTENCY_KEY_REUSED/u);
 });
 
 test("issued receipts do not falsely claim policy authorization or Merkle inclusion", async () => {
