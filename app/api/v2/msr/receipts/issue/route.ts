@@ -6,7 +6,7 @@ import { db } from "@/lib/db";
 import { msrIdempotencyKeys, msrOutbox, msrReceipts } from "@/lib/db/schema/msr-v2";
 import { isSameOriginRequest, readJsonBody, RequestBodyError } from "@/lib/http";
 import { canonicalJson, domainDigest, sha256Hex } from "@/lib/msr/v2/canonical.ts";
-import { scanReceiptPrivacy, sealReceipt, type ReceiptDraft } from "@/lib/msr/v2/receipts.ts";
+import { scanReceiptPrivacy, sealReceipt, type ReceiptDraft, type MsrReceipt } from "@/lib/msr/v2/receipts.ts";
 import { enforcePublicRateLimit } from "@/lib/rate-limit/server";
 import { and, eq } from "drizzle-orm";
 
@@ -155,7 +155,7 @@ export async function POST(request: Request): Promise<Response> {
     verification: { public_verification: false },
   };
 
-  let receipt;
+  let receipt: MsrReceipt;
   try {
     receipt = sealReceipt(draft, {
       key_id: signer.keyId,
