@@ -107,6 +107,19 @@ export function SocialRelayCenter() {
     } catch { setError("El navegador no permitió copiar. Selecciona el texto manualmente."); }
   }
 
+  async function updateManualState(publication: Publication, version: RelayVersion, action: "record-failure" | "set-ready") {
+    const reason = action === "record-failure" ? window.prompt("Describe el fallo real observado (máximo 1000 caracteres):") : "";
+    if (action === "record-failure" && !reason?.trim()) return;
+    const response = await fetch("/api/social-relay/publications/" + publication.id, {
+      method: "PATCH", credentials: "same-origin", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action, network: version.network, reason: reason ?? "" }),
+    });
+    const payload = await response.json() as ApiResponse;
+    if (!response.ok) { setError(payload.error ?? "No se pudo actualizar el estado."); return; }
+    setNotice(action === "record-failure" ? "Fallo manual registrado. No implica que la plataforma haya confirmado el resultado." : "El repetidor volvió a estado listo para revisión.");
+    await load();
+  }
+
   async function recordManualOutcome(publication: Publication, version: RelayVersion) {
     const externalUrl = window.prompt("Pega la URL pública de la publicación, si existe. Déjalo vacío si no tienes un enlace verificable:");
     if (externalUrl === null) return;
@@ -204,8 +217,9 @@ export function SocialRelayCenter() {
                   <a href={PLATFORM_URL[network]} target="_blank" rel="noopener noreferrer" onClick={() => void track(publication.id, network, "opened_platform")}>Publicar manualmente <ExternalLink size={13} /></a>
                   <button type="button" onClick={() => void recordEvidence(publication, version)}>Registrar evidencia</button>
                   <button type="button" onClick={() => void recordManualOutcome(publication, version)}>Marcar como publicado (declaración)</button>
+                  {version.status === "failed" ? <button type="button" onClick={() => void updateManualState(publication, version, "set-ready")}>Restablecer a listo</button> : <button type="button" onClick={() => void updateManualState(publication, version, "record-failure")}>Registrar fallo</button>}
                 </div>
-                {version.status === "user_reported_published" && <p className="social-relay-warning">Declaración manual guardada; TAMV no ha verificado la publicación en la red externa.</p>}
+                {version.status === "user_reported_published" && <p className="social-relay-warning">Declaración manual guardada; TAMV no ha verificado la publicación en la red externa.</p>}{version.status === "failed" && version.failureReason && <p className="social-relay-warning">Fallo registrado: {version.failureReason}</p>}
                 {version.externalUrl && version.status !== "published" && <p className="social-relay-warning">Referencia externa aportada por usuario, no verificada: <a href={version.externalUrl} target="_blank" rel="noopener noreferrer">{version.externalUrl}</a></p>}
                 {version.status === "published" && <p className="social-relay-verified">Confirmación registrada: {version.externalUrl ?? "sin URL externa"}</p>}
               </div>;
