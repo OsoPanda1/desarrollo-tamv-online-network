@@ -5,7 +5,7 @@ import { ArrowUpRight, Check, Clipboard, ExternalLink, FileText, ImagePlus, Load
 import { NETWORK_METADATA, SOCIAL_NETWORKS, type DeliveryStatus, type PublicationType, type SocialNetwork, type RelayContent } from "@/lib/social-relay-shared";
 
 type RelayVersion = { id: string; network: SocialNetwork; content: RelayContent; contentSha256: string; status: DeliveryStatus; externalUrl: string | null; failureReason: string | null; revision: number };
-type Publication = { id: string; title: string; body: string; type: PublicationType; sourceUrl: string | null; imageMime: string | null; imageSha256: string | null; revision: number; canonicalSha256: string; createdAt: string; updatedAt: string; versions: RelayVersion[] };
+type Publication = { id: string; title: string; body: string; type: PublicationType; sourceUrl: string | null; imageMime: string | null; imageSha256: string | null; revision: number; canonicalSha256: string; createdAt: string; updatedAt: string; versions: RelayVersion[]; revisions: { revision: number; title: string; canonicalSha256: string; createdAt: string }[] };
 type NetworkState = { state: "configured_unverified" | "pending_connection" | "account_missing"; label: string; detail: string };
 type ApiResponse = { publications?: Publication[]; networkStates?: Record<SocialNetwork, NetworkState>; error?: string; publication?: { id: string } };
 
@@ -78,6 +78,16 @@ export function SocialRelayCenter() {
       await load();
     } catch (cause) { setError(cause instanceof Error ? cause.message : "Error al guardar."); }
     finally { setSaving(false); }
+  }
+
+  async function verifyIntegrity(publication: Publication) {
+    const response = await fetch("/api/social-relay/publications/" + publication.id, {
+      method: "PATCH", credentials: "same-origin", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "verify-integrity" }),
+    });
+    const payload = await response.json() as { error?: string; valid?: boolean; computedHash?: string };
+    if (!response.ok) { setError(payload.error ?? "No se pudo verificar el hash."); return; }
+    setNotice(payload.valid ? "Integridad confirmada: el hash calculado coincide con el hash canónico guardado." : "ALERTA: el hash calculado no coincide con el registro guardado.");
   }
 
   async function track(publicationId: string, network: SocialNetwork, action: "copied" | "opened_platform") {
@@ -176,7 +186,7 @@ export function SocialRelayCenter() {
           <div className="social-relay-publication-list">{filtered.map((publication) => <article className="social-relay-publication" key={publication.id}>
             <div className="social-relay-publication-top"><div><span className="social-relay-chip">{TYPE_LABEL[publication.type]}</span><span className="social-relay-revision">Revisión {publication.revision}</span><h3>{publication.title}</h3><p>{new Date(publication.createdAt).toLocaleString("es-MX", { timeZone: "America/Mexico_City", dateStyle: "medium", timeStyle: "short" })} · Hora de Ciudad de México</p></div><button className="social-relay-icon-button" type="button" onClick={() => editPublication(publication)} aria-label="Editar y regenerar versiones">Editar</button></div>
             <p className="social-relay-body-preview">{publication.body}</p>{publication.imageMime && <img className="social-relay-publication-image" src={`/api/social-relay/publications/${publication.id}/image`} alt={`Imagen adjunta a ${publication.title}`} loading="lazy" />}
-            <details className="social-relay-integrity"><summary><ShieldCheck size={16} /> Registro e integridad SHA-256</summary><dl><dt>ID canónico</dt><dd>{publication.id}</dd><dt>Hash canónico</dt><dd>{publication.canonicalSha256}</dd><dt>Hash de imagen</dt><dd>{publication.imageSha256 ?? "Sin imagen"}</dd><dt>Enlace fuente</dt><dd>{publication.sourceUrl ?? "No proporcionado"}</dd></dl></details>
+            <details className="social-relay-integrity"><summary><ShieldCheck size={16} /> Registro e integridad SHA-256</summary><dl><dt>ID canónico</dt><dd>{publication.id}</dd><dt>Hash canónico</dt><dd>{publication.canonicalSha256}</dd><dt>Hash de imagen</dt><dd>{publication.imageSha256 ?? "Sin imagen"}</dd><dt>Enlace fuente</dt><dd>{publication.sourceUrl ?? "No proporcionado"}</dd><dt>Revisiones preservadas</dt><dd>{publication.revisions?.length ?? publication.revision}</dd></dl><button className="social-relay-verify-button" type="button" onClick={() => void verifyIntegrity(publication)}><ShieldCheck size={14} /> Verificar integridad</button>{publication.revisions?.length > 0 && <ol className="social-relay-revision-history">{publication.revisions.map((revision) => <li key={revision.revision}><strong>Rev. {revision.revision}</strong> · {revision.title}<small>{new Date(revision.createdAt).toLocaleString("es-MX", { timeZone: "America/Mexico_City" })} · SHA-256 {revision.canonicalSha256}</small></li>)}</ol>}</details>
             <div className="social-relay-version-heading"><h4>Repetidores · {publication.versions.length}/10 versiones</h4><button type="button" onClick={() => setExpanded(expanded === publication.id ? null : publication.id)}>{expanded === publication.id ? "Ocultar versiones" : "Ver versiones"} <ArrowUpRight size={14} /></button></div>
             {expanded === publication.id && <div className="social-relay-version-grid">{SOCIAL_NETWORKS.map((network) => {
               const version = publication.versions.find((item) => item.network === network);
