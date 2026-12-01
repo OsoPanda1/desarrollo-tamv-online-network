@@ -7,7 +7,7 @@
  */
 import type { DataClass, RiskLevel } from "../types.ts";
 
-export type DeepSeekModel = "deepseek-flash" | "deepseek-v4-pro";
+export type DeepSeekModel = "deepseek-flash" | "deepseek-v4-pro" | "deepseek-chat" | "deepseek-reasoner";
 export type DeepSeekReasoning = "off" | "low" | "medium" | "high";
 
 export interface DeepSeekConfig {
@@ -17,6 +17,7 @@ export interface DeepSeekConfig {
   timeoutMs: number;
   maxTokens: number;
   reasoning: DeepSeekReasoning;
+  allowedModels: readonly DeepSeekModel[];
 }
 
 export interface ModelConfigResult {
@@ -41,6 +42,7 @@ export interface ModelChatInput {
   riskLevel?: RiskLevel;
   purpose?: string;
   model?: DeepSeekModel;
+  signal?: AbortSignal;
 }
 
 export interface ModelUsage {
@@ -49,14 +51,26 @@ export interface ModelUsage {
   total_tokens: number;
 }
 
+export interface RedactionSummary {
+  categories: string[];
+  total_matches: number;
+  stripped_query_params_in_urls: number;
+}
+
 export interface ModelAudit {
   provider: "deepseek";
   model: DeepSeekModel;
+  reasoning: DeepSeekReasoning;
+  max_tokens: number;
+  purpose: string;
   request_digest: string;
   response_digest: string;
   input_chars: number;
+  sanitized_input_chars: number;
   context_items: number;
   redactions: string[];
+  redaction_summary: RedactionSummary;
+  has_reasoning_content: boolean;
   untrusted_context: boolean;
   timestamp: string;
 }
@@ -74,6 +88,7 @@ export type ModelErrorCode =
   | "INVALID_MODEL_REQUEST"
   | "GOVERNANCE_BLOCKED"
   | "HUMAN_APPROVAL_REQUIRED"
+  | "CONSENT_REQUIRED"
   | "SECRET_MATERIAL"
   | "MODEL_TIMEOUT"
   | "MODEL_AUTH_FAILED"
@@ -85,6 +100,7 @@ export type ModelChatResult =
   | {
       ok: true;
       content: string;
+      reasoningContent?: string;
       usage: ModelUsage;
       audit: ModelAudit;
       governance: ModelGovernance;
@@ -108,11 +124,13 @@ export interface DeepSeekCallInput {
   maxTokens: number;
   reasoning: DeepSeekReasoning;
   temperature?: number;
+  signal?: AbortSignal;
 }
 
 export interface DeepSeekCallResult {
   ok: boolean;
   content?: string;
+  reasoningContent?: string;
   usage?: ModelUsage;
   status?: number;
   code?: ModelErrorCode;
