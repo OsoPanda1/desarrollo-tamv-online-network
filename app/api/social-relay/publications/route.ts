@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { pool } from "@/lib/db";
 import { getRequestSession } from "@/lib/auth-helpers";
 import { apiError, apiJson, isSameOriginRequest } from "@/lib/http";
-import { canonicalPublicationHash, generateRelayContent, sha256, SOCIAL_NETWORKS, type PublicationType, type SocialNetwork } from "@/lib/social-relay";
+import { canonicalPublicationHash, generateRelayContent, sha256, SOCIAL_NETWORKS, type PublicationType } from "@/lib/social-relay";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
