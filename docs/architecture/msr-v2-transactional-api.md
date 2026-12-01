@@ -25,6 +25,12 @@ The endpoint signs a submission receipt, not an authorization decision. It sets 
 
 The receipt does not retain the submitted payload. It stores a digest and bounded metadata. The privacy scan is heuristic and must not be treated as a complete DLP control.
 
+## Retention and operational readiness
+
+No automated retention or deletion worker is implemented. Receipt rows and completed idempotency responses have no configured TTL cleanup in this change set; the `expires_at` column is not a deletion policy. Before applying migration 0013 outside a disposable test database, the operator must approve the retention period, subject-access/export/deletion handling, backup retention, and the treatment of pending outbox events. Do not infer deletion or erasure from the presence of an expiry column.
+
+The outbox dispatcher, delivery retry/recovery process, and idempotent downstream sink are also not implemented. Events remain pending until those components are added; this is durable enqueueing, not completed event delivery.
+
 ## Required server configuration
 
 Configure only in the server secret manager:
