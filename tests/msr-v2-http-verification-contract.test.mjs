@@ -1,0 +1,24 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+const routePath = new URL("../app/api/v2/msr/receipts/verify/route.ts", import.meta.url);
+
+test("MSR v2 verification endpoint is bounded and explicitly non-authoritative", async () => {
+  const source = await readFile(routePath, "utf8");
+  assert.match(source, /MAX_BODY_BYTES\s*=\s*256\s*\*\s*1024/u);
+  assert.match(source, /isReceiptShape\(bundle\.receipt\)/u);
+  assert.match(source, /verifyReceipt\(bundle\.receipt/u);
+  assert.match(source, /caller_supplied_key_manifest/u);
+  assert.match(source, /authoritative_identity_verified:\s*false/u);
+  assert.match(source, /Cache-Control.*no-store/u);
+  assert.doesNotMatch(source, /bundle\.now|now:\s*new Date\(bundle/u);
+});
+
+test("MSR v2 verification endpoint rejects non-JSON and malformed payloads", async () => {
+  const source = await readFile(routePath, "utf8");
+  assert.match(source, /UNSUPPORTED_MEDIA_TYPE/u);
+  assert.match(source, /INVALID_JSON/u);
+  assert.match(source, /RECEIPT_SCHEMA_INVALID/u);
+  assert.match(source, /KEY_MANIFEST_INVALID/u);
+});
