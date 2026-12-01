@@ -1,8 +1,8 @@
 {
   "schema": "tamv-deployment-verification/v1",
-  "generatedAt": "2026-12-01T01:54:04.498Z",
+  "generatedAt": "2026-12-01T02:41:55.701Z",
   "baseUrl": "https://desarrollo-tamv-online-network.vercel.app",
-  "expectedCommit": "4af6dbe45fe7fc9a8728a5d10b1a7fafeadc303d",
+  "expectedCommit": "502d7b2cc44745a2ae0fe48ce113120329a59709",
   "summary": {
     "total": 11,
     "passed": 11,
@@ -14,7 +14,7 @@
     {
       "name": "build-evidence",
       "ok": true,
-      "detail": "commit 4af6dbe45fe7fc9a8728a5d10b1a7fafeadc303d confirmado"
+      "detail": "commit 502d7b2cc44745a2ae0fe48ce113120329a59709 confirmado"
     },
     {
       "name": "liveness",

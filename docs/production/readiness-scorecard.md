@@ -62,7 +62,7 @@ Este marcador mide **lo que el repositorio puede probar de sí mismo**. No es un
 | D5 | Errores y alertas en producción | 3 | desconocido | Requiere un proveedor de errores/alertas configurado y probado; no consta en el repositorio. |
 | D6 | Smoke test sobre staging | 3 | desconocido | Script de humo presente; no hay evidencia de una ejecución sobre un staging identificado. |
 | D7 | Runbook de rollback | 2 | declarado | El gate de release exige destino de rollback y operador; no hay simulacro registrado. |
-| D8 | Despliegue de producción verificado | 2 | verificado | Smoke test HTTP registrado sobre https://desarrollo-tamv-online-network.vercel.app para el commit 4af6dbe el 2026-12-01T01:54:04.498Z (11/11 comprobaciones). Es una observación puntual y no se re-ejecuta en cada build. |
+| D8 | Despliegue de producción verificado | 2 | verificado | Smoke test HTTP registrado sobre https://desarrollo-tamv-online-network.vercel.app para el commit 502d7b2 el 2026-12-01T02:41:55.701Z (11/11 comprobaciones). Es una observación puntual y no se re-ejecuta en cada build. |
 | D9 | Proceso de incidentes | 2 | declarado | Condiciones de parada documentadas; contactos y guardias no constan. |
 | E1 | Licencias | 2 | verificado | Licencias de código, documentación y catálogo versionadas. |
 | E2 | Privacidad y condiciones | 2 | verificado | Páginas de privacidad y condiciones de membresía publicadas. |
