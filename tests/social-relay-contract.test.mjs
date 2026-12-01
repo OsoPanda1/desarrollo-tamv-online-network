@@ -53,7 +53,7 @@ test("Manual outcome remains a user declaration and does not claim platform veri
   assert.match(revisionRoute, /user_reported_published/);
   assert.match(revisionRoute, /user_reported_not_platform_verified/);
   assert.match(revisionRoute, /verifiedByPlatform: false/);
-  assert.match(revisionRoute, /record-evidence/);
+  assert.match(revisionRoute, /record-evidence/);\n  assert.match(revisionRoute, /verify-integrity/);\n  assert.match(revisionRoute, /social_relay_publication_revisions/);
   assert.match(imageRoute, /X-Content-Type-Options/);
   assert.match(imageRoute, /user_id/);
   assert.doesNotMatch(createRoute, /fetch\(["']https:\/\/(?:graph\.facebook|api\.threads|api\.x)/);
@@ -63,7 +63,7 @@ test("The authenticated portal exposes the composer, queue, network panel and na
   assert.match(page, /requireUser\("\/portal\/social-relay"\)/);
   assert.match(component, /Crear registro y generar versiones/);
   assert.match(component, /Cola de publicaciones/);
-  assert.match(component, /Panel de repetidores/);
+  assert.match(component, /Panel de repetidores/);\n  assert.match(component, /Verificar integridad/);\n  assert.match(component, /social-relay-revision-history/);
   assert.match(component, /America\/Mexico_City/);
   assert.match(nav, /\/portal\/social-relay/);
 });
