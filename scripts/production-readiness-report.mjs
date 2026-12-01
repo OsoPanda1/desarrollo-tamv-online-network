@@ -24,6 +24,8 @@ import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { readEvidence, validateEvidenceRecord } from "./verify-deployment.mjs";
+
 const root = fileURLToPath(new URL("..", import.meta.url));
 const reportPath = join(root, "docs", "production", "readiness-scorecard.md");
 
@@ -228,7 +230,19 @@ const items = [
   },
   {
     id: "D8", category: "D", weight: 2, label: "Despliegue de producción verificado",
-    check: () => U("Requiere URL, commit desplegado y smoke test sobre producción; no verificable aquí."),
+    check: () => {
+      const record = readEvidence();
+      if (!record) {
+        return U("No hay evidencia registrada de un despliegue verificado; ejecuta `pnpm deploy:verify:write`.");
+      }
+      const validation = validateEvidenceRecord(record);
+      if (!validation.ok) {
+        return D(`Evidencia de despliegue presente pero inválida: ${validation.problems.join(" ")}`);
+      }
+      return V(
+        `Smoke test HTTP registrado sobre ${record.baseUrl} para el commit ${record.expectedCommit.slice(0, 7)} el ${record.generatedAt} (${record.summary.passed}/${record.summary.total} comprobaciones). Es una observación puntual y no se re-ejecuta en cada build.`,
+      );
+    },
   },
   {
     id: "D9", category: "D", weight: 2, label: "Proceso de incidentes",

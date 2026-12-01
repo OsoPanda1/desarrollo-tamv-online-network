@@ -29,9 +29,7 @@ export async function derivePublicCounts(root = projectRoot) {
   return {
     schemaVersion: 1,
     pages: appFiles.filter((path) => path.endsWith("page.tsx")).length,
-    apiRoutes: appFiles.filter(
-      (path) => path.includes(`${join("app", "api")}`) && path.endsWith("route.ts"),
-    ).length,
+    apiRoutes: appFiles.filter((path) => path.endsWith("route.ts")).length,
     testFiles: testFiles.filter((path) => path.endsWith(".test.mjs")).length,
     migrations: migrationFiles.filter((path) => path.endsWith(".sql")).length,
     semantics: "Source inventory only. Runtime test totals and deployment status must be observed separately.",

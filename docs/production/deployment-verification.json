@@ -1,0 +1,72 @@
+{
+  "schema": "tamv-deployment-verification/v1",
+  "generatedAt": "2026-12-01T01:54:04.498Z",
+  "baseUrl": "https://desarrollo-tamv-online-network.vercel.app",
+  "expectedCommit": "4af6dbe45fe7fc9a8728a5d10b1a7fafeadc303d",
+  "summary": {
+    "total": 11,
+    "passed": 11,
+    "warnings": 1,
+    "failures": 0,
+    "ok": true
+  },
+  "checks": [
+    {
+      "name": "build-evidence",
+      "ok": true,
+      "detail": "commit 4af6dbe45fe7fc9a8728a5d10b1a7fafeadc303d confirmado"
+    },
+    {
+      "name": "liveness",
+      "ok": true,
+      "detail": "HTTP 200 status=ok"
+    },
+    {
+      "name": "readiness",
+      "ok": true,
+      "warning": true,
+      "detail": "HTTP 503 estado=not_ready (base de datos no configurada; no es un fallo si se ejecuta sin --require-ready)"
+    },
+    {
+      "name": "page /",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "page /gobernanza",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "page /arquitectura",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "page /arquitectura/cuantica",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "page /isabella",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "page /estandar",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "page /auditoria-creator",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "page /soberania-digital",
+      "ok": true,
+      "detail": "HTTP 200"
+    }
+  ],
+  "scope": "Observación puntual de respuestas HTTP y de la evidencia de build servida por el despliegue. No es una auditoría de seguridad, una prueba de penetración, una certificación ni una garantía de disponibilidad futura. No se re-ejecuta en cada build y puede quedar por detrás de HEAD."
+}

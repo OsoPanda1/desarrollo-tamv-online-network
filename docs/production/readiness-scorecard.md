@@ -8,14 +8,14 @@ Este marcador mide **lo que el repositorio puede probar de sí mismo**. No es un
 
 | Medida | Puntos | Porcentaje |
 |---|---:|---:|
-| Verificado en el repositorio | 63 / 100 | 63 % |
+| Verificado en el repositorio | 65 / 100 | 65 % |
 | Declarado, sin ejecución comprobable | 15 / 100 | 15 % |
-| Desconocido: requiere sistema vivo | 22 / 100 | 22 % |
+| Desconocido: requiere sistema vivo | 20 / 100 | 20 % |
 | Ausente | 0 / 100 | 0 % |
 
-- **Suelo defendible:** 63 %. Sólo cuenta controles presentes y conectados en el repositorio.
-- **Techo condicional:** 78 %. Se alcanzaría si cada elemento declarado se confirma con evidencia de ejecución.
-- **Estimación heurística:** 70,5 %. Cuenta lo declarado al 50 %; es una convención del proyecto, no una medición.
+- **Suelo defendible:** 65 %. Sólo cuenta controles presentes y conectados en el repositorio.
+- **Techo condicional:** 80 %. Se alcanzaría si cada elemento declarado se confirma con evidencia de ejecución.
+- **Estimación heurística:** 72,5 %. Cuenta lo declarado al 50 %; es una convención del proyecto, no una medición.
 
 ## Desglose por categoría
 
@@ -24,7 +24,7 @@ Este marcador mide **lo que el repositorio puede probar de sí mismo**. No es un
 | A. Ingeniería y entrega | 25 | 21 | 0 | 4 | 0 |
 | B. Seguridad | 25 | 14 | 9 | 2 | 0 |
 | C. Datos y gobernanza | 20 | 12 | 2 | 6 | 0 |
-| D. Operación y despliegue | 20 | 8 | 4 | 8 | 0 |
+| D. Operación y despliegue | 20 | 10 | 4 | 6 | 0 |
 | E. Cumplimiento y documentación | 10 | 8 | 0 | 2 | 0 |
 
 ## Detalle
@@ -62,7 +62,7 @@ Este marcador mide **lo que el repositorio puede probar de sí mismo**. No es un
 | D5 | Errores y alertas en producción | 3 | desconocido | Requiere un proveedor de errores/alertas configurado y probado; no consta en el repositorio. |
 | D6 | Smoke test sobre staging | 3 | desconocido | Script de humo presente; no hay evidencia de una ejecución sobre un staging identificado. |
 | D7 | Runbook de rollback | 2 | declarado | El gate de release exige destino de rollback y operador; no hay simulacro registrado. |
-| D8 | Despliegue de producción verificado | 2 | desconocido | Requiere URL, commit desplegado y smoke test sobre producción; no verificable aquí. |
+| D8 | Despliegue de producción verificado | 2 | verificado | Smoke test HTTP registrado sobre https://desarrollo-tamv-online-network.vercel.app para el commit 4af6dbe el 2026-12-01T01:54:04.498Z (11/11 comprobaciones). Es una observación puntual y no se re-ejecuta en cada build. |
 | D9 | Proceso de incidentes | 2 | declarado | Condiciones de parada documentadas; contactos y guardias no constan. |
 | E1 | Licencias | 2 | verificado | Licencias de código, documentación y catálogo versionadas. |
 | E2 | Privacidad y condiciones | 2 | verificado | Páginas de privacidad y condiciones de membresía publicadas. |

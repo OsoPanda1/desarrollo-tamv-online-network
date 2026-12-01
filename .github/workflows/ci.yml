@@ -59,6 +59,12 @@ jobs:
         run: pnpm audit:gaps --strict
       - name: Validate production readiness scorecard
         run: pnpm readiness:scorecard:check
+      - name: Validate environment template against code
+        run: pnpm env:check
+      - name: Validate recorded deployment evidence
+        run: pnpm deploy:verify:check
+      - name: Validate generated presentation
+        run: pnpm presentation:check
       - name: Audit institutional static site locales
         run: node WEBINSTITUCIONAL-TAMVONLINE/tools/i18n.mjs audit
       - name: Automated tests

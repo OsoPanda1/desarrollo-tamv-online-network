@@ -29,7 +29,13 @@
     "evolution:check": "node scripts/check-evolution-registry.mjs",
     "readiness:scorecard": "node scripts/production-readiness-report.mjs --write",
     "readiness:scorecard:check": "node scripts/production-readiness-report.mjs --check",
-    "readiness:scorecard:json": "node scripts/production-readiness-report.mjs --json"
+    "readiness:scorecard:json": "node scripts/production-readiness-report.mjs --json",
+    "deploy:verify": "node scripts/verify-deployment.mjs",
+    "deploy:verify:write": "node scripts/verify-deployment.mjs --write",
+    "deploy:verify:check": "node scripts/verify-deployment.mjs --check-evidence",
+    "env:check": "node scripts/check-env-example.mjs",
+    "presentation:build": "node --experimental-strip-types scripts/build-presentation.mjs",
+    "presentation:check": "node --experimental-strip-types scripts/build-presentation.mjs --check"
   },
   "dependencies": {
     "@ai-sdk/react": "^4.0.186",

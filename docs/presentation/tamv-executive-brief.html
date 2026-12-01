@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="generator" content="scripts/build-presentation.mjs">
+  <meta name="tamv:source" content="docs/production/readiness-scorecard.md, docs/production/deployment-verification.json, package.json, tests/">
+  <title>TAMV Online Network — informe ejecutivo verificable — guion ejecutivo</title>
+  <style>
+    :root { color-scheme: dark; --bg:#0b1020; --fg:#f4f6fb; --muted:#9aa6c0; --accent:#7ad1c3; --line:#243049; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
+    main { scroll-snap-type: y mandatory; height: 100vh; overflow-y: auto; }
+    .slide { scroll-snap-align: start; min-height: 100vh; padding: 8vh 8vw; display: flex; flex-direction: column; justify-content: center; border-bottom: 1px solid var(--line); }
+    .eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: .14em; font-size: .8rem; margin: 0 0 1.2rem; }
+    h2 { font-size: clamp(1.8rem, 4vw, 3.2rem); margin: 0 0 2rem; line-height: 1.15; }
+    ul { margin: 0; padding-left: 1.2rem; display: grid; gap: .9rem; max-width: 70ch; }
+    li { font-size: clamp(1rem, 1.6vw, 1.35rem); line-height: 1.5; }
+    .sources { color: var(--muted); font-size: .9rem; margin-top: 2.2rem; }
+    footer { padding: 2rem 8vw 3rem; color: var(--muted); font-size: .85rem; }
+    @media print { main { height: auto; overflow: visible; } .slide { min-height: auto; page-break-after: always; } }
+  </style>
+</head>
+<body>
+  <main>
+      <section class="slide" id="slide-1">
+        <p class="eyebrow">TAMV Online Network — informe ejecutivo verificable · 1/5</p>
+        <h2>TAMV Online Network — informe ejecutivo verificable</h2>
+        <ul>
+          <li>Audiencia: Consejo Latinoamericano de Ética, Tecnología e IA</li>
+          <li>7 hechos con fuente declarada.</li>
+        </ul>
+
+      </section>
+      <section class="slide" id="slide-2">
+        <p class="eyebrow">TAMV Online Network — informe ejecutivo verificable · 2/5</p>
+        <h2>Evidencia 1</h2>
+        <ul>
+          <li>Marcador de preparación: 65 % verificado, 80 % techo condicional y 20 % pendiente de sistemas vivos.</li>
+          <li>Despliegue verificado en https://desarrollo-tamv-online-network.vercel.app sobre el commit 4af6dbe.</li>
+          <li>11 de 11 comprobaciones HTTP aprobadas el 2026-12-01T01:54:04.498Z.</li>
+        </ul>
+        <p class="sources">Fuentes: docs/production/readiness-scorecard.md · docs/production/deployment-verification.json · docs/production/deployment-verification.json</p>
+      </section>
+      <section class="slide" id="slide-3">
+        <p class="eyebrow">TAMV Online Network — informe ejecutivo verificable · 3/5</p>
+        <h2>Evidencia 2</h2>
+        <ul>
+          <li>92 archivos de prueba automatizados en el repositorio.</li>
+          <li>Versión declarada del paquete: 1.0.0, con Node &gt;=22.</li>
+          <li>GitHub Actions no ejecuta trabajos por un bloqueo de facturación de la cuenta.</li>
+        </ul>
+        <p class="sources">Fuentes: tests/ · package.json · docs/production/readiness-scorecard.md</p>
+      </section>
+      <section class="slide" id="slide-4">
+        <p class="eyebrow">TAMV Online Network — informe ejecutivo verificable · 4/5</p>
+        <h2>Evidencia 3</h2>
+        <ul>
+          <li>No existe certificación externa vigente emitida por WEF, OSF, ISNI, ROR, Zenodo, DOAJ ni revisión por pares.</li>
+        </ul>
+        <p class="sources">Fuentes: docs/security/release-readiness.md</p>
+      </section>
+      <section class="slide" id="slide-5">
+        <p class="eyebrow">TAMV Online Network — informe ejecutivo verificable · 5/5</p>
+        <h2>Límites y siguiente verificación</h2>
+        <ul>
+          <li>Sin verificar: GitHub Actions no ejecuta trabajos por un bloqueo de facturación de la cuenta.</li>
+          <li>Sin verificar: No existe certificación externa vigente emitida por WEF, OSF, ISNI, ROR, Zenodo, DOAJ ni revisión por pares.</li>
+        </ul>
+
+      </section>
+  </main>
+  <footer>Generado desde artefactos del repositorio. No es una certificación, no valida producción y no sustituye la verificación en un entorno vivo.</footer>
+</body>
+</html>

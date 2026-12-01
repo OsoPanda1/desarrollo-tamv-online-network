@@ -61,7 +61,7 @@ Marca institucional: **TAMV ONLINE NETWORK** (sin renombrar).
 | Observabilidad web | Vercel Analytics y Speed Insights, sólo en producción |
 | Estilos | CSS por superficie, PostCSS y Tailwind 4 |
 
-La revisión contiene **50 archivos de página**, **73 archivos de ruta API**, **87 archivos de prueba Node**, **nueve archivos de migración SQL numerados (0001–0009)** y el paquete Python `govcard_unified/`. Estos conteos describen el árbol del repositorio, no el número de endpoints expuestos sin autorización. La ejecución local de `npm test` registró **599 pruebas correctas** en este árbol; ese resultado no se presenta como evidencia de producción. Las migraciones `0008` y `0009` están versionadas, pero no se consideran aplicadas hasta ejecutar el preflight y el plan correspondientes en un entorno autorizado.
+La revisión contiene **50 archivos de página**, **73 archivos de ruta API**, **92 archivos de prueba Node**, **nueve archivos de migración SQL numerados (0001–0009)** y el paquete Python `govcard_unified/`. Estos conteos describen el árbol del repositorio, no el número de endpoints expuestos sin autorización. La ejecución local de `npm test` registró **628 pruebas correctas** en este árbol; ese resultado no se presenta como evidencia de producción. Las migraciones `0008` y `0009` están versionadas, pero no se consideran aplicadas hasta ejecutar el preflight y el plan correspondientes en un entorno autorizado.
 
 ### Organización del código
 
@@ -360,7 +360,7 @@ Ejecución local realizada el **30 de noviembre de 2026**:
 
 | Comprobación | Resultado |
 |---|---|
-| `npm test` | **599 pruebas, 599 aprobadas, 0 fallos** |
+| `npm test` | **628 pruebas, 628 aprobadas, 0 fallos** |
 | `npm run typecheck` | Correcto |
 | `npm run build` | Correcto; huella de evidencia de build recalculada por el script del repositorio |
 | `npm run governance:audit-check` | 10 hallazgos con estado declarado |
@@ -369,7 +369,10 @@ Ejecución local realizada el **30 de noviembre de 2026**:
 | `npm run governance:ledger-check -- --self-test` | Verificador de ledger acepta el caso válido y rechaza el corrupto |
 | `python -B -m pytest -p no:cacheprovider -q` en `govcard_unified/` | 12 pruebas aprobadas |
 | `python -B demo_end_to_end.py` | `DENY`, `REQUIRE_APPROVAL`, ledger íntegro, `Claim permitido: False` |
-| `npm run readiness:scorecard:check` | Marcador determinista: 63 % verificado en repositorio, 78 % techo condicional |
+| `npm run readiness:scorecard:check` | Marcador determinista: 65 % verificado en repositorio, 80 % techo condicional |
+| `npm run env:check` | 0 variables usadas sin documentar; 0 documentadas sin uso |
+| `npm run deploy:verify:check` | Evidencia de despliegue válida: 11/11 comprobaciones sobre el commit desplegado |
+| `npm run presentation:check` | Guion ejecutivo determinista y sincronizado con los artefactos |
 
 El comportamiento intermitente observado en `tests/tamv-pass-verifier.test.mjs` y los dos desajustes de contrato documental corregidos durante esta revisión están registrados en [operational-unification.md](docs/governance/operational-unification.md). Estos resultados son locales sobre un commit concreto; no sustituyen CI, staging, producción, despliegue ni verificación externa.
 
@@ -378,6 +381,36 @@ El comportamiento intermitente observado en `tests/tamv-pass-verifier.test.mjs` 
 [`docs/production/readiness-scorecard.md`](docs/production/readiness-scorecard.md) publica un marcador reproducible sobre 100 puntos definidos por el proyecto y alineados con los gates de [`docs/security/release-readiness.md`](docs/security/release-readiness.md). Separa tres medidas: **verificado en el repositorio** (control presente y conectado), **declarado** (documentado o configurado sin ejecución comprobable) y **desconocido** (exige base de datos, staging, producción o un run remoto de CI). El marcador se regenera con `npm run readiness:scorecard` y CI falla si queda desactualizado.
 
 El porcentaje verificado no es una certificación ni una promesa de disponibilidad. Un 100 % exigiría, como mínimo, CI verde sobre el commit candidato, migraciones aplicadas con preflight limpio, restauración de backup probada, alertas probadas, smoke test en staging y en producción, y aprobaciones legales firmadas.
+
+### Verificación de despliegue
+
+[`scripts/verify-deployment.mjs`](scripts/verify-deployment.mjs) compara la evidencia de build servida por el despliegue con el commit esperado, comprueba liveness, readiness y ocho superficies públicas, y puede persistir el resultado en [`docs/production/deployment-verification.json`](docs/production/deployment-verification.json).
+
+```bash
+npm run deploy:verify        # comprobación en vivo contra la URL pública
+npm run deploy:verify:write  # sella la evidencia si todas las comprobaciones pasan
+npm run deploy:verify:check  # valida la evidencia versionada sin red
+```
+
+La evidencia es una observación puntual: declara URL, commit y fecha, y no se re-ejecuta en cada build. El marcador sólo la acepta si el registro valida su esquema, el commit es un SHA completo y no hay fallos.
+
+### Capa nativa de skills
+
+[`lib/skills/`](lib/skills/) implementa un registro determinista de capacidades con contratos de evidencia, riesgo y auditoría. El ejecutor aplica fail-closed: sin evidencia verificada no hay éxito, el riesgo alto exige revisión humana y cualquier credencial detectada en la salida bloquea el resultado.
+
+| Skill | Federación | Función |
+|---|---|---|
+| `governance.readiness-scorecard` | SOVEREIGNTY | Traduce el marcador a porcentajes verificados, techo y bloqueos |
+| `governance.evidence-gate` | ETHICS | Exige fuente verificada y localizable antes de aceptar una afirmación |
+| `security.secret-boundary` | SOVEREIGNTY | Detecta credenciales de alta confianza sin reexponer el valor |
+| `communication.presentation-outline` | EDUCATION | Convierte hechos con fuente en un guion que marca lo no verificado |
+
+La adopción se documenta en [`docs/production/adopted-capabilities.md`](docs/production/adopted-capabilities.md). No se copiaron binarios, paquetes ni registros de sesión de terceros.
+
+### Plantilla de entorno y presentación ejecutiva
+
+- `npm run env:check` contrasta `.env.example` con las variables que el código lee: falla si alguna queda indocumentada y, con `--strict`, si la plantilla acumula claves sin uso.
+- `npm run presentation:build` genera [`docs/presentation/tamv-executive-brief.html`](docs/presentation/tamv-executive-brief.html) y su versión Markdown desde el marcador y la evidencia de despliegue. `npm run presentation:check` falla si el guion queda desactualizado.
 
 ### Superficies documentadas cableadas en esta revisión
 
