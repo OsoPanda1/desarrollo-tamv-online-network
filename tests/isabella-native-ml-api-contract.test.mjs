@@ -13,7 +13,7 @@ test("ML operations use separate fail-closed training, review and inference cred
   assert.match(train, /ISABELLA_ML_TRAIN_TOKEN/);
   assert.match(approve, /ISABELLA_ML_REVIEW_TOKEN/);
   assert.match(approve, /ISABELLA_ML_REVIEWER_ID/);
-  assert.doesNotMatch(approve, /reviewerId: z\\.string/);
+  assert.doesNotMatch(approve, /reviewerId: z\.string/);
   assert.match(predict, /ISABELLA_ML_INFERENCE_TOKEN/);
   assert.match(auth, /timingSafeEqual/);
   assert.match(auth, /expected\.length < 32/);
