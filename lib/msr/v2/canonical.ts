@@ -49,7 +49,8 @@ function sortValue(value: unknown, path: string, seen: Set<object>): unknown {
     const entries = Object.entries(object as Record<string, unknown>).sort(([left], [right]) =>
       left < right ? -1 : left > right ? 1 : 0,
     );
-    const output: Record<string, unknown> = {};
+    // Null-prototype objects preserve an own `__proto__` key as JSON data.
+    const output = Object.create(null) as Record<string, unknown>;
     for (const [key, item] of entries) {
       if (item === undefined) fail(`${path}.${key}`, "undefined no es un valor JSON.");
       output[key] = sortValue(item, `${path}.${key}`, seen);
