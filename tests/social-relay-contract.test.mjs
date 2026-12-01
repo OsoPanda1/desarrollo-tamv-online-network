@@ -25,7 +25,7 @@ test("Social Relay persistence has canonical publications, versioned adapters an
 
 test("Canonical hashing has a fixed field order and image digest participates in integrity", () => {
   assert.match(hashHelper, /function canonicalizePublication/);
-  assert.match(helper, /imageSha256: input\.imageSha256/);
+  assert.match(hashHelper, /imageSha256: input\.imageSha256/);
   assert.match(hashHelper, /createHash\("sha256"\)/);
   assert.match(createRoute, /canonicalPublicationHash\(canonical\)/);
   assert.match(createRoute, /imageType\(imageBytes, image\.type\)/);
