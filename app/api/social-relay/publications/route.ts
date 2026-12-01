@@ -28,6 +28,22 @@ function validType(value: string): value is PublicationType {
   return ["evidence", "debate", "history", "announcement"].includes(value);
 }
 
+function getNetworkStates() {
+  const facebookConfigured = Boolean(process.env.TAMV_SOCIAL_FACEBOOK_PAGE_ID && process.env.TAMV_SOCIAL_FACEBOOK_PAGE_ACCESS_TOKEN);
+  return {
+    facebook: { state: facebookConfigured ? "configured_unverified" : "pending_connection", label: facebookConfigured ? "Credenciales presentes · API sin verificar" : "Pendiente de conexión", detail: facebookConfigured ? "Falta una comprobación real de permisos y publicación." : "Configura credenciales privadas y valida la API antes de publicar." },
+    instagram: { state: "pending_connection", label: "Pendiente de conectar", detail: "La cuenta y los permisos deben validarse." },
+    threads: { state: "pending_connection", label: "Pendiente de conectar", detail: "La cuenta y los permisos deben validarse." },
+    tiktok: { state: "account_missing", label: "Pendiente de crear cuenta", detail: "Crear y verificar la cuenta en la plataforma." },
+    youtube: { state: "account_missing", label: "Pendiente de crear canal", detail: "Crear y verificar el canal en la plataforma." },
+    telegram: { state: "account_missing", label: "Pendiente de crear canal", detail: "Crear el canal y configurar su integración." },
+    reddit: { state: "account_missing", label: "Pendiente de crear espacio", detail: "Crear cuenta y espacio antes de conectar." },
+    linkedin: { state: "account_missing", label: "Pendiente de crear página", detail: "Crear la página y autorizar la integración." },
+    x: { state: "account_missing", label: "Pendiente de crear cuenta", detail: "Crear la cuenta y validar acceso a la API." },
+    whatsapp: { state: "account_missing", label: "Pendiente de crear canal", detail: "Crear el canal; solo distribuir a suscriptores." },
+  };
+}
+
 export async function GET(request: Request) {
   if (!isSameOriginRequest(request)) return apiError("Origen no autorizado.", 403);
   const session = await getRequestSession(request.headers);
@@ -48,7 +64,7 @@ export async function GET(request: Request) {
       ORDER BY p.created_at DESC LIMIT 100`,
     [session.user.id],
   );
-  return apiJson({ publications: result.rows });
+  return apiJson({ publications: result.rows, networkStates: getNetworkStates() });
 }
 
 export async function POST(request: Request) {
@@ -89,8 +105,9 @@ export async function POST(request: Request) {
   const client = await pool.connect();
   try {
     await client.query("BEGIN");
+    await client.query(`SELECT id FROM public."user" WHERE id = $1 FOR UPDATE`, [session.user.id]);
     const rate = await client.query(
-      "SELECT count(*)::int AS total FROM public.social_relay_publications WHERE user_id = $1 AND created_at >= now() - interval '24 hours' FOR UPDATE",
+      "SELECT count(*)::int AS total FROM public.social_relay_publications WHERE user_id = $1 AND created_at >= now() - interval '24 hours'",
       [session.user.id],
     );
     if (Number(rate.rows[0]?.total ?? 0) >= 30) {
