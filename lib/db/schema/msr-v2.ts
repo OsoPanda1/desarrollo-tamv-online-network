@@ -55,7 +55,7 @@ export const msrReceipts = pgTable(
     policyId: varchar("policy_id", { length: 128 }).notNull(),
     policyVersion: varchar("policy_version", { length: 32 }).notNull(),
     canonicalPayloadHash: varchar("canonical_payload_hash", { length: 64 }).notNull(),
-    checkpointRoot: varchar("checkpoint_root", { length: 64 }),
+    checkpointRoot: varchar("checkpoint_root", { length: 71 }),
     merkleLeafIndex: bigint("merkle_leaf_index", { mode: "number" }),
     evidenceState: varchar("evidence_state", { length: 32 }).notNull(),
     signatureAlgorithm: varchar("signature_algorithm", { length: 32 }).notNull(),
