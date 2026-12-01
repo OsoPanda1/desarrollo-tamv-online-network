@@ -81,9 +81,12 @@ export async function POST(request: Request): Promise<Response> {
   try {
     body = await readJsonBody(request, 128 * 1024);
   } catch (error) {
+    const status = error instanceof RequestBodyError
+      ? error.code === "payload_too_large" ? 413 : error.code === "unsupported_media_type" ? 415 : 400
+      : 400;
     return problem(
-      error instanceof RequestBodyError && /large|size|limit/iu.test(error.message) ? 413 : 400,
-      "INVALID_REQUEST_BODY",
+      status,
+      error instanceof RequestBodyError ? error.code.toUpperCase() : "INVALID_REQUEST_BODY",
       error instanceof RequestBodyError ? error.message : "La solicitud debe contener JSON válido.",
     );
   }
