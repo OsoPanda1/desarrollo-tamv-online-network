@@ -108,6 +108,42 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
     } finally { client.release(); }
   }
 
+  if (input.action === "record-failure" || input.action === "set-ready") {
+    const network = input.network as SocialNetwork;
+    const reason = typeof input.reason === "string" ? input.reason.trim().slice(0, 1000) : "";
+    if (!SOCIAL_NETWORKS.includes(network)) return apiError("Red no válida.", 400);
+    if (input.action === "record-failure" && !reason) return apiError("Describe brevemente el fallo registrado.", 400);
+    const client = await pool.connect();
+    try {
+      await client.query("BEGIN");
+      const owned = await client.query(
+        "SELECT id FROM public.social_relay_publications WHERE id=$1 AND user_id=$2 FOR UPDATE",
+        [id, session.user.id],
+      );
+      if (!owned.rowCount) { await client.query("ROLLBACK"); return apiError("Publicación no encontrada.", 404); }
+      const version = await client.query(
+        "SELECT id FROM public.social_relay_versions WHERE publication_id=$1 AND revision=(SELECT revision FROM public.social_relay_publications WHERE id=$1) AND network=$2",
+        [id, network],
+      );
+      if (!version.rowCount) { await client.query("ROLLBACK"); return apiError("Adaptación no encontrada.", 404); }
+      const versionId = version.rows[0].id as string;
+      const status = input.action === "record-failure" ? "failed" : "ready";
+      await client.query(
+        "UPDATE public.social_relay_versions SET delivery_status=$1, failure_reason=$2, updated_at=now() WHERE id=$3",
+        [status, status === "failed" ? reason : null, versionId],
+      );
+      await client.query(
+        "INSERT INTO public.social_relay_events (id, publication_id, version_id, user_id, action, detail) VALUES ($1,$2,$3,$4,'status_changed',$5::jsonb)",
+        [randomUUID(), id, versionId, session.user.id, JSON.stringify({ network, status, reason: status === "failed" ? reason : null, source: "manual_operator" })],
+      );
+      await client.query("COMMIT");
+      return apiJson({ ok: true, status, verifiedByPlatform: false });
+    } catch {
+      await client.query("ROLLBACK").catch(() => undefined);
+      return apiError("No se pudo actualizar el estado del repetidor.", 500);
+    } finally { client.release(); }
+  }
+
   if (input.action === "record-manual-outcome") {
     const network = input.network as SocialNetwork;
     const externalUrl = typeof input.externalUrl === "string" ? input.externalUrl.trim() : "";
@@ -132,7 +168,7 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
       const versionId = version.rows[0].id as string;
       await client.query(
         `UPDATE public.social_relay_versions SET delivery_status='user_reported_published',
-           external_url=$1, updated_at=now() WHERE id=$2`,
+           external_url=COALESCE($1, external_url), updated_at=now() WHERE id=$2`,
         [externalUrl || null, versionId],
       );
       await client.query(
