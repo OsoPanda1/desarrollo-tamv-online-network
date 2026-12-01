@@ -6042,3 +6042,6 @@ body:has(.sovereign-hero) .sovereign-advanced-modules .sovereign-module-card a:h
   .social-relay-version-heading { align-items: start; flex-direction: column; }
   .social-relay-version-actions button, .social-relay-version-actions a { flex: 1 1 auto; justify-content: center; }
 }
+
+.social-relay-publication-image { display: block; width: auto; max-width: min(100%, 520px); max-height: 360px; margin: 14px 0; border: 1px solid var(--rule); object-fit: contain; background: #f4f1eb; }
+.social-relay-warning a { overflow-wrap: anywhere; color: #775b18; text-decoration: underline; }
