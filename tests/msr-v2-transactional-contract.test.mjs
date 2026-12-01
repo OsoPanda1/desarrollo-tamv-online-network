@@ -24,6 +24,8 @@ test("MSR v2 issue route binds identity to authenticated session, not caller hea
   assert.match(route, /auth\.api\.getSession\(\{ headers: request\.headers \}\)/u);
   assert.match(route, /principalId: session\.user\.id/u);
   assert.match(route, /tenantId: "default"/u);
+  assert.match(route, /hasPrototypeMutationKey\(body\)/u);
+  assert.match(route, /UNSAFE_OBJECT_KEY/u);
   assert.doesNotMatch(route, /headers\.get\(["']x-tamv-(tenant|principal)-id/u);
 });
 
