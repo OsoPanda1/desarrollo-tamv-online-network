@@ -59,6 +59,8 @@ test("Manual outcomes and evidence are not presented as platform-verified public
   assert.match(revisionRoute, /user_reported_not_platform_verified/);
   assert.match(revisionRoute, /verifiedByPlatform: false/);
   assert.match(revisionRoute, /record-evidence/);
+  assert.match(revisionRoute, /record-failure/);
+  assert.match(revisionRoute, /set-ready/);
   assert.match(imageRoute, /X-Content-Type-Options/);
   assert.doesNotMatch(createRoute, /fetch\(["']https:\/\/(?:graph\.facebook|api\.threads|api\.x)/);
 });
