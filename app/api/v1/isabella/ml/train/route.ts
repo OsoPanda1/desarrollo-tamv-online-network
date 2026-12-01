@@ -37,10 +37,11 @@ export async function POST(request: Request) {
   if (new Set(parsed.data.featureNames).size !== parsed.data.featureNames.length) return mlJson(400, { error: "ML_FEATURE_NAMES_DUPLICATE" });
 
   try {
+    const { config, ...trainingInput } = parsed.data;
     const result = trainBinaryClassifier({
-      ...parsed.data,
+      ...trainingInput,
       trainingAuthorized: true,
-    });
+    }, config);
     const inserted = await pool.query(
       `INSERT INTO public.isabella_ml_models
         (model_id, territory_id, dataset_id, dataset_hash, model_hash, algorithm, status, model_artifact, metrics, created_by)
