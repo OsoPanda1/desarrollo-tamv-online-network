@@ -39,3 +39,14 @@ test("checkpoint migration preserves auditable lifecycle and prevents invalid ro
   assert.match(migration, /anchor_tx_hash/);
   assert.match(migration, /jsonb_array_length\(receipt_ids\) = leaf_count/);
 });
+
+test("Merkle inclusion proof endpoint is authenticated and verifies proof against stored root", async () => {
+  const route = await source("app/api/v2/msr/checkpoints/[id]/proof/route.ts");
+  const helper = await source("lib/msr/v2/checkpoints.ts");
+  assert.match(route, /requireModeratorRequest/);
+  assert.match(route, /buildMerkleProof/);
+  assert.match(route, /verifyMerkleProof/);
+  assert.match(route, /CHECKPOINT_PROOF_INVALID/);
+  assert.match(helper, /export function buildMerkleProof/);
+  assert.match(helper, /export function verifyMerkleProof/);
+});
