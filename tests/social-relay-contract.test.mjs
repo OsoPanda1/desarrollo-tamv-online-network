@@ -5,7 +5,8 @@ import test from "node:test";
 
 const read = (path) => readFileSync(resolve(process.cwd(), path), "utf8");
 const migration = read("migrations/0011_social_relay_publications.sql");
-const helper = read("lib/social-relay.ts");
+const helper = read("lib/social-relay-shared.ts");
+const hashHelper = read("lib/social-relay.ts");
 const createRoute = read("app/api/social-relay/publications/route.ts");
 const revisionRoute = read("app/api/social-relay/publications/[id]/route.ts");
 const page = read("app/portal/social-relay/page.tsx");
@@ -24,7 +25,7 @@ test("Social Relay persistence has canonical publications, versioned adapters an
 test("Canonical hashing has a fixed field order and image digest participates in integrity", () => {
   assert.match(helper, /function canonicalizePublication/);
   assert.match(helper, /imageSha256: input\.imageSha256/);
-  assert.match(helper, /createHash\("sha256"\)/);
+  assert.match(hashHelper, /createHash\("sha256"\)/);
   assert.match(createRoute, /canonicalPublicationHash\(canonical\)/);
   assert.match(createRoute, /imageType\(imageBytes, image\.type\)/);
 });
