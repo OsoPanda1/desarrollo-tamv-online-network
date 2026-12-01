@@ -6,7 +6,6 @@ import { z } from "zod";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 const schema = z.object({
-  reviewerId: z.string().min(3).max(128),
   rationale: z.string().min(12).max(2_000),
 });
 
@@ -20,6 +19,8 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
   if (!body.ok) return mlJson(body.status, { error: body.code });
   const parsed = schema.safeParse(body.value);
   if (!parsed.success) return mlJson(400, { error: "ML_REVIEW_INPUT_INVALID" });
+  const reviewerId = process.env.ISABELLA_ML_REVIEWER_ID?.trim();
+  if (!reviewerId || reviewerId.length < 3) return mlJson(503, { error: "ML_REVIEWER_ID_NOT_CONFIGURED" });
 
   const client = await pool.connect();
   try {
@@ -33,21 +34,21 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
       return mlJson(404, { error: "PENDING_MODEL_NOT_FOUND" });
     }
     const candidate = current.rows[0].model_artifact as NativeMLModel;
-    const approved = approveNativeMLModel(candidate, parsed.data);
+    const approved = approveNativeMLModel(candidate, { reviewerId, rationale: parsed.data.rationale });
     const updated = await client.query(
       `UPDATE public.isabella_ml_models
        SET model_artifact = $2::jsonb, model_hash = $3, status = 'APPROVED',
            reviewed_by = $4, review_rationale = $5, reviewed_at = now()
        WHERE model_id = $1 AND status = 'PENDING_REVIEW'
        RETURNING model_id`,
-      [id, JSON.stringify(approved), approved.modelHash, parsed.data.reviewerId, parsed.data.rationale],
+      [id, JSON.stringify(approved), approved.modelHash, reviewerId, parsed.data.rationale],
     );
     if (updated.rowCount !== 1) {
       await client.query("ROLLBACK");
       return mlJson(409, { error: "MODEL_REVIEW_CONFLICT" });
     }
     await client.query("COMMIT");
-    return mlJson(200, { modelId: id, modelHash: approved.modelHash, status: "APPROVED", reviewerId: parsed.data.reviewerId, reviewedAt: approved.approval?.approvedAt });
+    return mlJson(200, { modelId: id, modelHash: approved.modelHash, status: "APPROVED", reviewerId, reviewedAt: approved.approval?.approvedAt });
   } catch {
     try { await client.query("ROLLBACK"); } catch { /* rollback best effort */ }
     return mlJson(503, { error: "ML_REVIEW_UNAVAILABLE" });
