@@ -1,0 +1,64 @@
+# MSR v2 transactional API — implementation status
+
+Date: 2026-12-01
+
+## Implemented in this change set
+
+- `POST /api/v2/msr/receipts/issue`: requires a Better Auth session and same-origin request; derives the principal from the authenticated session, never from caller-supplied identity headers; validates a bounded JSON request; canonicalizes the payload; rejects obvious personal-data/secret patterns; signs an `MSR-RECEIPT-V2` envelope with a server-only Ed25519 key; and stores the receipt, idempotency result, and outbox event in one PostgreSQL transaction.
+- `GET /api/v2/msr/receipts/:id`: returns only a receipt owned by the authenticated principal in the default tenant.
+- `POST /api/v2/msr/receipts/verify`: added in this change set; performs stateless cryptographic verification against the caller-supplied key manifest. It is not authoritative identity verification.
+- Migration `0013_msr_v2_transactional.sql`: adds idempotency, receipt, and outbox tables after the existing remote migrations `0011_social_relay_publications.sql` and `0012_community_forum.sql`.
+
+## Idempotency contract
+
+The database uniqueness boundary is:
+
+`UNIQUE (tenant_id, principal_id, idempotency_scope, idempotency_key)`
+
+The canonical request hash covers scope, operation, policy reference, and payload. Reusing the same idempotency key with a different request hash returns HTTP 409. A successful insert, receipt, outbox event, and cached response are committed together. If any insert/update fails, PostgreSQL rolls the transaction back. A retry after a completed request returns the stored response.
+
+The current endpoint intentionally fixes `tenant_id = default`. It does not trust `x-tamv-tenant-id` or `x-tamv-principal-id` headers. This is single-tenant behavior, not a complete tenant authorization model.
+
+## Trust and finality limitations
+
+The endpoint signs a submission receipt, not an authorization decision. It sets `state = MANUAL_REVIEW`, reports `policy_evaluated = false`, and includes no checkpoint or Merkle proof. The caller-supplied policy digest is recorded as a reference; the endpoint does not fetch, validate, or execute that policy. The receipt's `LOCAL_DURABLE` finality means the receipt is stored durably by this PostgreSQL transaction, not that it has been included in a Merkle checkpoint or witnessed by an independent node.
+
+The receipt does not retain the submitted payload. It stores a digest and bounded metadata. The privacy scan is heuristic and must not be treated as a complete DLP control.
+
+## Retention and operational readiness
+
+No automated retention or deletion worker is implemented. Receipt rows and completed idempotency responses have no configured TTL cleanup in this change set; the `expires_at` column is not a deletion policy. Before applying migration 0013 outside a disposable test database, the operator must approve the retention period, subject-access/export/deletion handling, backup retention, and the treatment of pending outbox events. Do not infer deletion or erasure from the presence of an expiry column.
+
+The outbox dispatcher, delivery retry/recovery process, and idempotent downstream sink are also not implemented. Events remain pending until those components are added; this is durable enqueueing, not completed event delivery.
+
+## Required server configuration
+
+Configure only in the server secret manager:
+
+- `MSR_V2_CHAIN_ID`: stable identifier for the MSR deployment/chain.
+- `MSR_V2_EXPECTED_CHAIN_ID`: optional server-side chain pin for the stateless verification endpoint; when empty, that endpoint does not enforce an expected chain ID.
+- `MSR_V2_SIGNING_KEY_ID`: identifier for the Ed25519 signing key.
+- `MSR_V2_SIGNING_PRIVATE_KEY`: Ed25519 private key in PEM PKCS#8 form; never expose it to the client or commit it.
+- `DATABASE_URL` and the existing shared rate-limit settings.
+
+The route returns HTTP 503 when signing configuration is absent or invalid. Do not generate a key on each serverless invocation; the configured key must remain stable across instances and rotations must be explicit.
+
+## Not implemented / not claimed
+
+- `GET /api/v2/msr/checkpoints/latest`: deliberately omitted until checkpoint creation, persistence, signing, and Merkle proof semantics are implemented. Returning a fabricated root would be misleading.
+- A trusted server-owned public-key registry or key-rotation/revocation endpoint.
+- A checkpoint builder, durable Merkle epochs, witness nodes, m-of-n witness quorum, RFC 3161 timestamping, ML-DSA/SLH-DSA, or distributed consensus.
+- Automatic CROWN/LATAMV policy evaluation or rollback of business operations. The issue endpoint is not yet coupled to those decision points.
+- A true 50-request PostgreSQL concurrency integration test. Static contract tests do not prove database race behavior; run integration tests against a disposable PostgreSQL instance before production.
+- Migration application or production deployment.
+
+## Release gates
+
+The current `lib/msr/v2/canonical.ts` explicitly describes its implementation as an RFC 8785 JCS subset and says formal conformance has not been established. Therefore, the receipt's `RFC8785-JCS` label must not be treated as formal standards certification until official vectors, edge cases (including invalid Unicode and non-plain objects), and cross-runtime reproducibility have been tested. This is a release gate for external academic or audit claims.
+
+1. Run the repository migration plan and preflight; verify migration 0013 is pending and compatible with the target schema.
+2. Apply only to a disposable/staging PostgreSQL database first.
+3. Run typecheck, all tests, production build, and the 50-request concurrent integration test against that database.
+4. Verify same-key/same-request replay, same-key/different-request conflict, rollback when outbox insertion fails, authenticated owner isolation, and key rotation.
+5. Publish a trusted public-key manifest and independently verify an emitted receipt before describing it as publicly verifiable.
+6. Implement checkpoints and a worker for outbox delivery before describing this as a Merkle ledger or federated blockchain.

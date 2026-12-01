@@ -32,10 +32,13 @@ export default function PrivacyPage() {
       <h2>4. Proveedores y seguridad</h2>
       <p>La aplicación utiliza infraestructura de despliegue, PostgreSQL, Better Auth y Stripe para funciones concretas. Cada proveedor puede procesar datos de conexión y servicio bajo sus condiciones. Las credenciales y secretos de integración se mantienen en variables de entorno del servidor y no se deben incorporar al repositorio.</p>
 
-      <h2>5. Conservación, derechos y contacto</h2>
+      <h2>5. Medición opcional del sitio</h2>
+      <p>Vercel Analytics y Speed Insights permanecen desactivados hasta que la persona usuaria seleccione explícitamente “Aceptar medición” en el panel de privacidad. Rechazar no limita las funciones principales de TAMV. La decisión se conserva en el navegador mediante la clave local <code>tamv:analytics-consent:v1</code>; no se usa para activar rastreo publicitario de terceros. La persona usuaria puede abrir “Privacidad y medición” en cualquier momento para cambiar o revocar su decisión. Al revocar, los componentes de medición dejan de montarse en la aplicación; los datos que ya se hayan transmitido al proveedor no pueden retirarse desde este control y quedan sujetos a las políticas de dicho proveedor.</p>
+
+      <h2>6. Conservación, derechos y contacto</h2>
       <p>El periodo exacto de conservación, la identidad legal del responsable, el domicilio, los canales formales para ejercer derechos, el procedimiento de corrección/eliminación y la política de incidentes deben completarse y aprobarse por la persona responsable de la operación. Hasta completar esa revisión, esta página es informativa y provisional y no debe sustituir un aviso legal definitivo.</p>
 
-      <h2>6. Estado de implementación</h2>
+      <h2>7. Estado de implementación</h2>
       <p>La activación live del checkout requiere que el operador confirme la versión y establezca la variable <code>TAMV_MEMBERSHIP_PRIVACY_APPROVED=true</code> solo después de revisar la política definitiva, la entidad responsable, la retención y las obligaciones aplicables. Esta variable no sustituye la revisión ni es una certificación automática de cumplimiento.</p>
       <p className="membership-back-link"><Link className="text-link" href="/membresias"><ArrowLeft aria-hidden="true" /> Volver a membresías</Link> · <Link className="text-link" href="/membresias/condiciones">Condiciones de membresía</Link></p>
     </div></section>
