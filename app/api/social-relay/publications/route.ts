@@ -55,7 +55,9 @@ export async function GET(request: Request) {
               'id', v.id, 'network', v.network, 'content', v.content,
               'contentSha256', v.content_sha256, 'status', v.delivery_status,
               'externalUrl', v.external_url, 'failureReason', v.failure_reason, 'revision', v.revision
-            ) ORDER BY v.network) FILTER (WHERE v.id IS NOT NULL), '[]'::jsonb) AS versions
+            ) ORDER BY v.network) FILTER (WHERE v.id IS NOT NULL), '[]'::jsonb) AS versions,
+            COALESCE((SELECT jsonb_agg(jsonb_build_object('revision', r.revision, 'title', r.title, 'canonicalSha256', r.canonical_sha256, 'createdAt', r.created_at) ORDER BY r.revision DESC)
+              FROM public.social_relay_publication_revisions r WHERE r.publication_id = p.id), '[]'::jsonb) AS revisions
        FROM public.social_relay_publications p
        LEFT JOIN public.social_relay_versions v ON v.publication_id = p.id AND v.revision = p.revision
       WHERE p.user_id = $1
@@ -118,6 +120,12 @@ export async function POST(request: Request) {
         (id, user_id, title, body, publication_type, source_url, image_bytes, image_mime, image_sha256, revision, canonical_sha256)
        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,1,$10)`,
       [id, session.user.id, title, body, typeValue, sourceUrl, imageBytes, imageMime, imageSha256, canonicalSha256],
+    );
+    await client.query(
+      `INSERT INTO public.social_relay_publication_revisions
+        (id, publication_id, revision, title, body, publication_type, source_url, image_sha256, canonical_sha256, created_by)
+       VALUES ($1,$2,1,$3,$4,$5,$6,$7,$8,$9)`,
+      [randomUUID(), id, title, body, typeValue, sourceUrl, imageSha256, canonicalSha256, session.user.id],
     );
     for (const network of SOCIAL_NETWORKS) {
       const content = generated[network];
