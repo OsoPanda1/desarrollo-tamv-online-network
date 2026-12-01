@@ -22,6 +22,24 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
   if (!body || typeof body !== "object") return apiError("Contenido no válido.", 400);
   const input = body as Record<string, unknown>;
 
+  if (input.action === "verify-integrity") {
+    const current = await pool.query(
+      "SELECT title, body, publication_type AS type, source_url AS \"sourceUrl\", image_sha256 AS \"imageSha256\", canonical_sha256 AS \"canonicalSha256\" FROM public.social_relay_publications WHERE id=$1 AND user_id=$2",
+      [id, session.user.id],
+    );
+    if (!current.rowCount) return apiError("Publicación no encontrada.", 404);
+    const row = current.rows[0];
+    const computed = canonicalPublicationHash({
+      schemaVersion: 1,
+      title: row.title,
+      body: row.body,
+      type: row.type,
+      sourceUrl: row.sourceUrl,
+      imageSha256: row.imageSha256,
+    });
+    return apiJson({ ok: true, valid: computed === row.canonicalSha256, storedHash: row.canonicalSha256, computedHash: computed });
+  }
+
   if (input.action === "track") {
     const network = input.network as SocialNetwork;
     const event = input.event;
