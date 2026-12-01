@@ -71,8 +71,17 @@ export function AnalyticsConsent() {
     try {
       const stored = window.localStorage.getItem(CONSENT_KEY);
       if (stored === "accepted" || stored === "rejected") initialConsent = stored;
+      else {
+        const sessionStored = window.sessionStorage.getItem(CONSENT_KEY);
+        if (sessionStored === "accepted" || sessionStored === "rejected") initialConsent = sessionStored;
+      }
     } catch {
-      // Fail closed: unreadable storage never enables measurement.
+      try {
+        const sessionStored = window.sessionStorage.getItem(CONSENT_KEY);
+        if (sessionStored === "accepted" || sessionStored === "rejected") initialConsent = sessionStored;
+      } catch {
+        // Fail closed: unreadable storage never enables measurement.
+      }
     }
     const requestedLocale = new URLSearchParams(window.location.search).get("lang");
     setLocale(requestedLocale === "en" ? "en" : "es");
@@ -106,16 +115,32 @@ export function AnalyticsConsent() {
   function choose(next: "accepted" | "rejected") {
     const previous = consent;
     setConsent(next);
+    let persisted = false;
     try {
       window.localStorage.setItem(CONSENT_KEY, next);
+      persisted = true;
+      try {
+        window.sessionStorage.removeItem(CONSENT_KEY);
+      } catch {
+        // A stale session fallback is harmless unless local storage becomes unreadable.
+      }
     } catch {
-      // The choice applies for this page lifetime; measurement remains gated by state.
+      try {
+        window.sessionStorage.setItem(CONSENT_KEY, next);
+        persisted = true;
+      } catch {
+        // Without writable storage, the page remains fail-closed after navigation.
+      }
     }
     setOpen(false);
     if (previous === "accepted" && next === "rejected") {
       // Vercel's injected tracker does not guarantee cleanup on component unmount.
+      // If persistence is blocked, reload still unloads the tracker; the next page fails closed and asks again.
       window.location.reload();
       return;
+    }
+    if (!persisted && next === "rejected") {
+      // Without writable storage, no reload is needed unless an active tracker must be unloaded.
     }
     window.requestAnimationFrame(() => triggerRef.current?.focus());
   }
