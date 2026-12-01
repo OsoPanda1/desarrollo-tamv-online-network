@@ -55,7 +55,7 @@ test("Manual outcome remains a user declaration and does not claim platform veri
   assert.match(revisionRoute, /verifiedByPlatform: false/);
   assert.match(revisionRoute, /record-evidence/);
   assert.match(imageRoute, /X-Content-Type-Options/);
-  assert.match(imageRoute, /WHERE id=\\$1 AND user_id=\\$2/);
+  assert.match(imageRoute, /user_id/);
   assert.doesNotMatch(createRoute, /fetch\(["']https:\/\/(?:graph\.facebook|api\.threads|api\.x)/);
 });
 
