@@ -6050,3 +6050,8 @@ body:has(.sovereign-hero) .sovereign-advanced-modules .sovereign-module-card a:h
 .social-relay-revision-history { margin: 8px 0; padding-left: 20px; }
 .social-relay-revision-history li { margin: 9px 0; color: var(--navy); font-size: 10px; overflow-wrap: anywhere; }
 .social-relay-revision-history small { display: block; margin-top: 3px; color: var(--muted-ink); font: 9px/1.6 var(--mono); overflow-wrap: anywhere; }
+
+.footer-pride { padding-block: 20px; border-top: 1px solid rgba(221,217,208,.8); }
+.footer-pride strong { display: block; color: var(--navy); font-size: 12px; letter-spacing: .025em; }
+.footer-pride p { max-width: 760px; margin: 6px 0 0; color: var(--muted-ink); font-size: 11px; line-height: 1.7; }
+.social-relay-version-post-title { margin: 8px 0; color: var(--navy); font-size: 12px; font-weight: 700; overflow-wrap: anywhere; }
