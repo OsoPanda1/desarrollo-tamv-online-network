@@ -1,0 +1,20 @@
+[Unit]
+Description=Nodo TAMV MSR
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=msr
+WorkingDirectory=/opt/tamv-msr
+# /etc/tamv-msr.env (chmod 600): MSR_PASSPHRASE=...
+EnvironmentFile=/etc/tamv-msr.env
+ExecStart=/opt/tamv-msr/.venv/bin/python -m msr serve --data /var/lib/tamv-msr
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/tamv-msr
+
+[Install]
+WantedBy=multi-user.target

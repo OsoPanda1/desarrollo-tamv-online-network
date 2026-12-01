@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Explorador MSR</title>
+<style>
+:root{--bg:#f3f4f1;--fg:#17201c;--mut:#5d6a64;--line:#d5dad5;--card:#fff;--acc:#0b6b4f;--bad:#a12d2d}
+@media(prefers-color-scheme:dark){:root{--bg:#101513;--fg:#e7ece8;--mut:#93a29a;--line:#29332e;--card:#171e1b;--acc:#5fd0a8;--bad:#ff8f8f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:24px 16px}h1{font-size:1.4rem;margin:0}h2{font-size:1rem;margin:28px 0 8px}
+.mono{font-family:ui-monospace,monospace;font-size:12px}.mut{color:var(--mut)}.bad{color:var(--bad);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px}.stat b{display:block;font-size:1.3rem;color:var(--acc)}
+.wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--mut);font-weight:500;font-size:12px}
+</style>
+<main>
+<h1>TAMV MSR · Explorador</h1>
+<div id="chain" class="mono mut">cargando…</div>
+<div class="stats" id="stats"></div>
+<h2>Células</h2><div class="wrap"><table id="cells"></table></div>
+<h2>Intenciones</h2><div class="wrap"><table id="intents"></table></div>
+<h2>Últimas entradas</h2><div class="wrap"><table id="entries"></table></div>
+<h2>Épocas selladas</h2><div class="wrap"><table id="anchors"></table></div>
+<p class="mut">Esta vista confía en el nodo. Para verificarlo usa <span class="mono">python -m msr audit</span> desde otro equipo.</p>
+</main>
+<script>
+const get=p=>fetch(p).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+const el=(t,text,cls)=>{const e=document.createElement(t);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
+function table(id,head,rows){const t=document.getElementById(id);t.replaceChildren();const h=el('tr');head.forEach(x=>h.append(el('th',x)));t.append(h);
+ rows.forEach(r=>{const tr=el('tr');r.forEach(c=>{const v=Array.isArray(c)?c:[c];tr.append(el('td',v[0],v[1]))});t.append(tr)});
+ if(!rows.length){const tr=el('tr');const td=el('td','Sin datos todavía','mut');td.colSpan=head.length;tr.append(td);t.append(tr)}}
+const short=h=>[h.slice(0,16)+'…','mono'];
+const when=s=>new Date(s*1000).toLocaleString('es-MX');
+async function refresh(){try{
+ const [info,s,cells,anchors]=await Promise.all([get('/v3/info'),get('/v3/explorer/stats'),get('/v3/msr/cells'),get('/v3/explorer/anchors')]);
+ document.getElementById('chain').textContent=info.network+' · génesis '+info.chain;
+ const box=document.getElementById('stats');box.replaceChildren();
+ [['Entradas',s.entries],['TC emitidos',s.supply_tc],['Células',s.cells],['Congeladas',s.frozen_cells],['Reparaciones',s.reparations],['Épocas',s.epochs]].forEach(([k,v])=>{const d=el('div',undefined,'stat');d.append(el('b',v),el('span',k,'mut'));box.append(d)});
+ table('cells',['Célula','Federación','Saldo TC','Reloj','Estado'],cells.map(c=>[c.cell_id,c.federation,c.balance,c.height,c.frozen?['Congelada','bad']:'Activa']));
+ const entries=await get('/v3/explorer/ledger?limit=30&after='+Math.max(0,info.seq-30));
+ table('entries',['#','Fecha','Tipo','Hash'],entries.reverse().map(e=>[e.seq,when(e.ts),e.tx.body.type,short(e.entry_hash)]));
+ const ids=[...new Set(entries.filter(e=>e.tx.body.type==='intent'||e.tx.body.type==='reparation').map(e=>e.tx.body.payload.intent_id))];
+ const intents=await Promise.all(ids.map(i=>get('/v3/msr/intents/'+encodeURIComponent(i))));
+ table('intents',['Intención','Origen','Creador','Total TC','Estado'],intents.map(i=>[i.intent_id,i.source,i.creator,i.total,i.status==='APPROVED'?'Aprobada':['No aprobada por TAMV · reparada','bad']]));
+ table('anchors',['Época','Fecha','Registros','Raíz maestra'],anchors.reverse().map(a=>[a.epoch,when(a.ts),a.sealed_records_count,[a.master_msr_root,'mono']]));
+}catch(e){document.getElementById('chain').textContent='No se pudo leer el nodo ('+e.message+')'}}
+refresh();setInterval(refresh,5000);
+</script></html>

@@ -1,0 +1,28 @@
+services:
+  msr:
+    build: .
+    restart: unless-stopped
+    environment:
+      MSR_PASSPHRASE: ${MSR_PASSPHRASE:?define MSR_PASSPHRASE en .env}
+      # Solo Caddy y localhost llegan al nodo: se acepta la IP que reenvía el proxy.
+      FORWARDED_ALLOW_IPS: "*"
+    volumes: ["msr-data:/data"]
+    ports: ["127.0.0.1:8787:8787"]
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+
+  # HTTPS público: docker compose --profile public up -d
+  caddy:
+    image: caddy:2
+    profiles: ["public"]
+    restart: unless-stopped
+    command: caddy reverse-proxy --from ${MSR_DOMAIN:-localhost} --to msr:8787
+    ports: ["80:80", "443:443"]
+    volumes: ["caddy-data:/data"]
+    depends_on: ["msr"]
+
+volumes:
+  msr-data:
+  caddy-data:
