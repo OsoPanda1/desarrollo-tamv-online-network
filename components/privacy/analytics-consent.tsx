@@ -169,7 +169,7 @@ export function AnalyticsConsent() {
           lang={locale}
           style={{
             position: "fixed",
-            right: "max(16px, env(safe-area-inset-right))",
+            left: "max(16px, env(safe-area-inset-left))",
             bottom: "max(16px, env(safe-area-inset-bottom))",
             zIndex: 999,
             minHeight: "38px",
