@@ -355,7 +355,7 @@ Resultados registrados localmente el **30 de noviembre de 2026** sobre un commit
 | `pnpm isabella:corpus:check` | Corpus reproducible |
 | `pnpm msr:v2:vectors:check` | Vectores MSR v2 reproducibles |
 
-Estos resultados son históricos y locales sobre un commit concreto; no sustituyen CI, staging, producción ni verificación externa. En el head actual de la rama de endurecimiento, los workflows de CI, CodeQL, secret scanning y evidencia de release aparecen como fallidos. La descarga de logs devuelve `BlobNotFound`, por lo que la causa técnica de cada fallo no está confirmada. Vercel también reportó el límite diario de más de 100 deployments; por tanto, no hay evidencia de build ni despliegue exitoso para este head.
+Estos resultados son históricos y locales sobre un commit concreto; no sustituyen CI, staging, producción ni verificación externa. Las últimas ejecuciones consultables para el head anterior `16fae861c274061a7a763aeeb2f67d6c83dc5c92` muestran CI, CodeQL, secret scanning y evidencia de release fallidos; la descarga de sus logs devuelve `BlobNotFound`, por lo que no se puede confirmar la causa técnica. Para el head más reciente, aún no hay una ejecución correspondiente visible en la consulta. Vercel reportó el límite diario de más de 100 deployments, así que no hay evidencia de build ni despliegue exitoso para el head actual.
 
 ### Marcador de preparación
 
