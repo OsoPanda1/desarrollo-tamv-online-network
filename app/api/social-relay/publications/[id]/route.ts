@@ -22,6 +22,37 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
   if (!body || typeof body !== "object") return apiError("Contenido no válido.", 400);
   const input = body as Record<string, unknown>;
 
+  if (input.action === "track") {
+    const network = input.network as SocialNetwork;
+    const event = input.event;
+    if (!SOCIAL_NETWORKS.includes(network) || (event !== "copied" && event !== "opened_platform")) {
+      return apiError("Evento de auditoría no válido.", 400);
+    }
+    const client = await pool.connect();
+    try {
+      await client.query("BEGIN");
+      const owned = await client.query(
+        "SELECT id FROM public.social_relay_publications WHERE id=$1 AND user_id=$2 FOR UPDATE",
+        [id, session.user.id],
+      );
+      if (!owned.rowCount) { await client.query("ROLLBACK"); return apiError("Publicación no encontrada.", 404); }
+      const version = await client.query(
+        "SELECT id FROM public.social_relay_versions WHERE publication_id=$1 AND revision=(SELECT revision FROM public.social_relay_publications WHERE id=$1) AND network=$2",
+        [id, network],
+      );
+      if (!version.rowCount) { await client.query("ROLLBACK"); return apiError("Adaptación no encontrada.", 404); }
+      await client.query(
+        "INSERT INTO public.social_relay_events (id, publication_id, version_id, user_id, action, detail) VALUES ($1,$2,$3,$4,$5,$6::jsonb)",
+        [randomUUID(), id, version.rows[0].id, session.user.id, event, JSON.stringify({ network, effect: event === "copied" ? "copied_to_clipboard" : "opened_platform_page" })],
+      );
+      await client.query("COMMIT");
+      return apiJson({ ok: true, tracked: event });
+    } catch {
+      await client.query("ROLLBACK").catch(() => undefined);
+      return apiError("No se pudo registrar el evento.", 500);
+    } finally { client.release(); }
+  }
+
   if (input.action === "record-manual-outcome") {
     const network = input.network as SocialNetwork;
     const externalUrl = typeof input.externalUrl === "string" ? input.externalUrl.trim() : "";
