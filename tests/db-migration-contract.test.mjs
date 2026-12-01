@@ -143,3 +143,17 @@ test("invalid migration filenames, duplicate files, and malformed hashes are rej
     /Invalid SHA-256/,
   );
 });
+
+test("duplicate numeric migration sequence numbers are rejected even when filenames differ", () => {
+  assert.throws(
+    () => createMigrationPlan({
+      migrations: [
+        { name: "0009_account_policy_consents.sql", sha256: "a".repeat(64), sql: "SELECT 1;" },
+        { name: "0009_ambiguous_write_recovery.sql", sha256: "b".repeat(64), sql: "SELECT 2;" },
+      ],
+      trackingTableExists: true,
+      databaseIdentity: identity,
+    }),
+    /Duplicate migration sequence number: 0009/,
+  );
+});

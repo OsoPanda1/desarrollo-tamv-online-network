@@ -5,7 +5,7 @@ import test from "node:test";
 
 const policy = readFileSync(resolve(process.cwd(), "lib/account-policy.ts"), "utf8");
 const schema = readFileSync(resolve(process.cwd(), "lib/db/schema.ts"), "utf8");
-const migration = readFileSync(resolve(process.cwd(), "migrations/0009_account_policy_consents.sql"), "utf8");
+const migration = readFileSync(resolve(process.cwd(), "migrations/0010_account_policy_consents.sql"), "utf8");
 const route = readFileSync(resolve(process.cwd(), "app/api/account/consent/route.ts"), "utf8");
 const form = readFileSync(resolve(process.cwd(), "components/auth-form.tsx"), "utf8");
 

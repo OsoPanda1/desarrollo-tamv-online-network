@@ -69,6 +69,7 @@ export function createMigrationPlan({
 
   const ordered = [...migrations].sort((a, b) => compareNames(a.name, b.name));
   const localByName = new Map();
+  const localBySequence = new Map();
   for (const migration of ordered) {
     if (!migration || typeof migration.name !== "string" || !MIGRATION_PATTERN.test(migration.name)) {
       throw new Error("Invalid migration filename in plan.");
@@ -79,6 +80,12 @@ export function createMigrationPlan({
     if (localByName.has(migration.name)) {
       throw new Error(`Duplicate migration filename: ${migration.name}`);
     }
+    const sequence = migration.name.slice(0, 4);
+    const previousMigration = localBySequence.get(sequence);
+    if (previousMigration) {
+      throw new Error(`Duplicate migration sequence number: ${sequence} (${previousMigration}, ${migration.name})`);
+    }
+    localBySequence.set(sequence, migration.name);
     localByName.set(migration.name, migration);
   }
 
