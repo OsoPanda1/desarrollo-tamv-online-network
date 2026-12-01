@@ -152,7 +152,7 @@ export async function POST(request: Request): Promise<Response> {
   if (!keyEntriesValid) {
     return problem(422, "KEY_ENTRY_INVALID", "Una o más entradas del manifiesto no cumplen el esquema de clave.");
   }
-  const keyIds = keyEntries.map((entry) => entry.key_id);
+  const keyIds = manifest.keys.map((entry) => entry.key_id);
   if (new Set(keyIds).size !== keyIds.length) {
     return problem(422, "KEY_ID_DUPLICATE", "El manifiesto no puede repetir key_id.");
   }
