@@ -1,0 +1,166 @@
+"use client";
+
+import Link from "next/link";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
+
+type Topic = {
+  id: string; title: string; body: string; category: "general" | "research" | "projects" | "community";
+  status: "open" | "locked"; createdAt: string; lastActivityAt: string; authorName: string; replyCount: number;
+};
+type Reply = { id: string; body: string; createdAt: string; authorName: string };
+type ListResponse = { topics?: Topic[]; nextOffset?: number | null; error?: string };
+type RepliesResponse = { replies?: Reply[]; error?: string };
+
+const labels = {
+  general: "General", research: "Investigación", projects: "Proyectos", community: "Comunidad",
+} as const;
+
+function readableDate(value: string) {
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? "Fecha no disponible" : date.toLocaleString("es-MX", { dateStyle: "medium", timeStyle: "short" });
+}
+
+export function ForumBoard() {
+  const [topics, setTopics] = useState<Topic[]>([]);
+  const [nextOffset, setNextOffset] = useState<number | null>(null);
+  const [title, setTitle] = useState("");
+  const [body, setBody] = useState("");
+  const [category, setCategory] = useState<Topic["category"]>("general");
+  const [replyDrafts, setReplyDrafts] = useState<Record<string, string>>({});
+  const [repliesByTopic, setRepliesByTopic] = useState<Record<string, Reply[]>>({});
+  const [expanded, setExpanded] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
+
+  const loadTopics = useCallback(async (offset = 0, append = false) => {
+    setLoading(true);
+    setError("");
+    try {
+      const response = await fetch(`/api/forum/topics?offset=${offset}`, { cache: "no-store" });
+      const payload = await response.json() as ListResponse;
+      if (!response.ok) throw new Error(payload.error ?? "No fue posible cargar el foro.");
+      const rows = payload.topics ?? [];
+      setTopics((current) => append ? [...current, ...rows] : rows);
+      setNextOffset(payload.nextOffset ?? null);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Error al cargar las conversaciones.");
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => { void loadTopics(); }, [loadTopics]);
+
+  async function loadReplies(topicId: string) {
+    setError("");
+    try {
+      const response = await fetch(`/api/forum/topics/${topicId}/replies`, { cache: "no-store" });
+      const payload = await response.json() as RepliesResponse;
+      if (!response.ok) throw new Error(payload.error ?? "No fue posible cargar las respuestas.");
+      setRepliesByTopic((current) => ({ ...current, [topicId]: payload.replies ?? [] }));
+      setExpanded(topicId);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Error al cargar respuestas.");
+    }
+  }
+
+  async function submitTopic(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setBusy(true); setError(""); setNotice("");
+    try {
+      const response = await fetch("/api/forum/topics", {
+        method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ title, body, category }),
+      });
+      const payload = await response.json() as { topic?: Topic; error?: string };
+      if (!response.ok) throw new Error(payload.error ?? "Inicia sesión para participar en el foro.");
+      setTitle(""); setBody(""); setCategory("general");
+      setNotice("Conversación publicada.");
+      await loadTopics();
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "No se pudo publicar la conversación.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function submitReply(event: FormEvent<HTMLFormElement>, topic: Topic) {
+    event.preventDefault();
+    const replyBody = (replyDrafts[topic.id] ?? "").trim();
+    if (!replyBody) return;
+    setBusy(true); setError(""); setNotice("");
+    try {
+      const response = await fetch(`/api/forum/topics/${topic.id}/replies`, {
+        method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ body: replyBody }),
+      });
+      const payload = await response.json() as { reply?: Reply; error?: string };
+      if (!response.ok) throw new Error(payload.error ?? "Inicia sesión para responder.");
+      setReplyDrafts((current) => ({ ...current, [topic.id]: "" }));
+      if (payload.reply) setRepliesByTopic((current) => ({ ...current, [topic.id]: [...(current[topic.id] ?? []), payload.reply!] }));
+      setTopics((current) => current.map((item) => item.id === topic.id ? { ...item, replyCount: item.replyCount + 1, lastActivityAt: new Date().toISOString() } : item));
+      setNotice("Respuesta publicada.");
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "No se pudo publicar la respuesta.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return <div className="mx-auto w-full max-w-6xl px-5 py-10 sm:px-8">
+    <header className="rounded-3xl border border-[#ddd9d0] bg-gradient-to-br from-[#fffefa] via-[#f7f6f2] to-[#eaf0f2] p-7 text-[#162a3c] sm:p-10">
+      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#875638]">TAMV · Comunidad y conversación</p>
+      <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">Foro comunitario</h1>
+      <p className="mt-4 max-w-3xl leading-7 text-[#4e606e]">Conversaciones persistentes sobre investigación, proyectos y comunidad. Leer es público; abrir conversaciones y responder requiere una cuenta. La participación no implica aceptación de propuestas ni validación editorial.</p>
+      <div className="mt-6 flex flex-wrap gap-3">
+        <Link className="rounded-full bg-[#17324a] px-5 py-3 text-sm font-semibold text-white" href="/sign-up?next=%2Fforo">Crear cuenta</Link>
+        <Link className="rounded-full border border-[#c8c5bc] px-5 py-3 text-sm font-semibold text-[#17324a]" href="/sign-in?next=%2Fforo">Iniciar sesión</Link>
+        <Link className="rounded-full border border-[#c8c5bc] px-5 py-3 text-sm font-semibold text-[#17324a]" href="/comunidad">Directorio comunitario</Link>
+      </div>
+    </header>
+
+    {error && <p className="mt-5 rounded-xl border border-red-300 bg-red-50 p-4 text-sm text-red-900" role="alert">{error}</p>}
+    {notice && <p className="mt-5 rounded-xl border border-green-300 bg-green-50 p-4 text-sm text-green-900" role="status">{notice}</p>}
+
+    <section className="mt-8 rounded-2xl border border-border bg-card p-5 sm:p-7" aria-labelledby="forum-compose-title">
+      <h2 id="forum-compose-title" className="text-2xl font-semibold">Abrir una conversación</h2>
+      <p className="mt-2 text-sm text-muted-foreground">Acción autenticada. No incluyas datos personales sensibles ni secretos.</p>
+      <form className="mt-5 grid gap-4" onSubmit={submitTopic}>
+        <label className="grid gap-2 text-sm font-medium">Título
+          <input className="rounded-lg border border-border bg-background px-3 py-2" value={title} onChange={(event) => setTitle(event.target.value)} minLength={5} maxLength={180} required />
+        </label>
+        <label className="grid gap-2 text-sm font-medium">Categoría
+          <select className="rounded-lg border border-border bg-background px-3 py-2" value={category} onChange={(event) => setCategory(event.target.value as Topic["category"])}>
+            {Object.entries(labels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+          </select>
+        </label>
+        <label className="grid gap-2 text-sm font-medium">Mensaje
+          <textarea className="min-h-32 rounded-lg border border-border bg-background px-3 py-2" value={body} onChange={(event) => setBody(event.target.value)} minLength={10} maxLength={6000} required />
+        </label>
+        <p className="text-xs text-muted-foreground">{body.length}/6000 · Máximo cinco conversaciones nuevas por cuenta cada hora.</p>
+        <button className="w-fit rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground disabled:opacity-60" type="submit" disabled={busy}>{busy ? "Guardando…" : "Publicar conversación"}</button>
+      </form>
+    </section>
+
+    <section className="mt-10" aria-labelledby="forum-topics-title">
+      <div className="flex flex-wrap items-end justify-between gap-3"><div><p className="text-sm font-medium text-[#875638]">Debate público</p><h2 id="forum-topics-title" className="text-3xl font-semibold">Conversaciones recientes</h2></div><button className="rounded-full border border-border px-4 py-2 text-sm" type="button" onClick={() => void loadTopics()}>Actualizar</button></div>
+      {loading && topics.length === 0 ? <p className="mt-5 text-sm text-muted-foreground">Cargando conversaciones…</p> : topics.length === 0 ? <p className="mt-5 rounded-xl border border-dashed border-border p-8 text-center text-muted-foreground">Todavía no hay conversaciones. Puedes abrir la primera arriba.</p> : <div className="mt-5 grid gap-4">
+        {topics.map((topic) => <article className="rounded-2xl border border-border bg-card p-5 sm:p-7" key={topic.id}>
+          <div className="flex flex-wrap items-center justify-between gap-3"><span className="rounded-full border border-border px-3 py-1 text-xs">{labels[topic.category]}</span><span className="text-xs text-muted-foreground">{topic.status === "open" ? "Abierta" : "Cerrada"}</span></div>
+          <h3 className="mt-4 text-xl font-semibold">{topic.title}</h3>
+          <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-muted-foreground">{topic.body}</p>
+          <p className="mt-4 text-xs text-muted-foreground">Por {topic.authorName} · {readableDate(topic.createdAt)} · {topic.replyCount} respuestas</p>
+          <button className="mt-4 rounded-full border border-border px-4 py-2 text-sm" type="button" onClick={() => expanded === topic.id ? setExpanded(null) : void loadReplies(topic.id)}>{expanded === topic.id ? "Ocultar respuestas" : "Ver / responder"}</button>
+          {expanded === topic.id && <div className="mt-5 border-t border-border pt-5">
+            {(repliesByTopic[topic.id] ?? []).map((reply) => <div className="border-b border-border py-3 last:border-0" key={reply.id}><p className="whitespace-pre-wrap text-sm">{reply.body}</p><p className="mt-2 text-xs text-muted-foreground">{reply.authorName} · {readableDate(reply.createdAt)}</p></div>)}
+            {topic.status === "open" ? <form className="mt-4 grid gap-3" onSubmit={(event) => void submitReply(event, topic)}><label className="grid gap-2 text-sm font-medium">Tu respuesta<textarea className="min-h-24 rounded-lg border border-border bg-background px-3 py-2" value={replyDrafts[topic.id] ?? ""} onChange={(event) => setReplyDrafts((current) => ({ ...current, [topic.id]: event.target.value }))} maxLength={4000} required /></label><p className="text-xs text-muted-foreground">Máximo veinte respuestas por cuenta cada hora.</p><button className="w-fit rounded-full bg-primary px-4 py-2 text-sm text-primary-foreground disabled:opacity-60" type="submit" disabled={busy}>Responder</button></form> : <p className="mt-4 text-sm text-muted-foreground">Esta conversación está cerrada.</p>}
+          </div>}
+        </article>)}
+      </div>}
+      {nextOffset !== null && <button className="mt-5 rounded-full border border-border px-5 py-3 text-sm" type="button" disabled={loading} onClick={() => void loadTopics(nextOffset, true)}>Cargar conversaciones anteriores</button>}
+    </section>
+    <p className="mt-8 text-xs leading-5 text-muted-foreground">El foro es una herramienta de conversación, no una certificación ni un canal de emergencias. Evita publicar información privada, datos de terceros sin permiso o credenciales.</p>
+  </div>;
+}
