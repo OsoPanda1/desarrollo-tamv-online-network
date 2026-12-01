@@ -6,7 +6,7 @@ Date: 2026-12-01
 
 - `POST /api/v2/msr/receipts/issue`: requires a Better Auth session and same-origin request; derives the principal from the authenticated session, never from caller-supplied identity headers; validates a bounded JSON request; canonicalizes the payload; rejects obvious personal-data/secret patterns; signs an `MSR-RECEIPT-V2` envelope with a server-only Ed25519 key; and stores the receipt, idempotency result, and outbox event in one PostgreSQL transaction.
 - `GET /api/v2/msr/receipts/:id`: returns only a receipt owned by the authenticated principal in the default tenant.
-- `POST /api/v2/msr/receipts/verify`: pre-existing in this PR; performs stateless cryptographic verification against the caller-supplied key manifest. It is not authoritative identity verification.
+- `POST /api/v2/msr/receipts/verify`: added in this change set; performs stateless cryptographic verification against the caller-supplied key manifest. It is not authoritative identity verification.
 - Migration `0013_msr_v2_transactional.sql`: adds idempotency, receipt, and outbox tables after the existing remote migrations `0011_social_relay_publications.sql` and `0012_community_forum.sql`.
 
 ## Idempotency contract
