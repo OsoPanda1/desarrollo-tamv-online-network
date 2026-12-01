@@ -21,4 +21,8 @@ test("MSR v2 verification endpoint rejects non-JSON and malformed payloads", asy
   assert.match(source, /INVALID_JSON/u);
   assert.match(source, /RECEIPT_SCHEMA_INVALID/u);
   assert.match(source, /KEY_MANIFEST_INVALID/u);
+  assert.match(source, /KEY_ENTRY_INVALID/u);
+  assert.match(source, /KEY_ID_DUPLICATE/u);
+  assert.match(source, /SIGNATURE_ENTRY_INVALID/u);
+  assert.match(source, /VERIFICATION_INPUT_INVALID/u);
 });
