@@ -79,7 +79,6 @@ export function resolveAuthBaseURL(env: AuthEnvironment): string | null {
  * default; the request guard still rejects the deployment.
  */
 export function createAuthRuntimeConfig(env: AuthEnvironment = process.env): AuthRuntimeConfig {
-  const production = isProductionEnvironment(env);
   const configuredSecret = typeof env.BETTER_AUTH_SECRET === "string"
     ? env.BETTER_AUTH_SECRET.trim()
     : "";

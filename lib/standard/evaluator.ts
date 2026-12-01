@@ -335,7 +335,6 @@ function classificationChecks(decl: Declaration): Check[] {
     }),
   )
 
-  const claimsOpen = subject.claims.openSource || subject.claims.openScience || subject.claims.openHardware
   let opennessStatus: CheckStatus = "not_applicable"
   let opennessDetailEs = "No se declara apertura (código, ciencia o hardware)."
   let opennessDetailEn = "No openness claim is declared (source, science or hardware)."

@@ -10,7 +10,6 @@ import {
   ExternalLink,
   FileCode2,
   Fingerprint,
-  Globe2,
   Layers,
   LockKeyhole,
   Network,

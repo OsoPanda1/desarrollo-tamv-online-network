@@ -23,6 +23,14 @@ export function HcuSimulator({ atoms, loggedIn, locale = "es", shockAtomId, onSh
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
 
+  // Keep the first scenario shock aligned with the atom selected on the graph.
+  useEffect(() => {
+    setShocks((current) => {
+      if (!shockAtomId || current.length === 0 || current[0].atomId === shockAtomId) return current
+      return [{ ...current[0], atomId: shockAtomId }, ...current.slice(1)]
+    })
+  }, [shockAtomId])
+
   async function run(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
     setResult(null)
@@ -49,6 +57,7 @@ export function HcuSimulator({ atoms, loggedIn, locale = "es", shockAtomId, onSh
   }
 
   function updateShock(index: number, key: keyof ShockDraft, value: string) {
+    if (key === "atomId" && index === 0) onShockAtomChange(value)
     setShocks((current) => current.map((shock, position) => position === index
       ? { ...shock, [key]: key === "atomId" ? value : Number(value) }
       : shock))

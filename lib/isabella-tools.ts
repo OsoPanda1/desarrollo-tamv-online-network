@@ -23,10 +23,6 @@ function excerpt(value: string | null | undefined, maxLength = 280) {
   return compact.length > maxLength ? `${compact.slice(0, maxLength - 1)}…` : compact
 }
 
-function normalize(value: string) {
-  return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase()
-}
-
 export const isabellaTools = {
   searchPublicTAMVMaterials: tool({
     description: "Read-only lexical search over TAMV public project records, open research topics, and voluntarily published research proposals. Use for questions about specific current records. Returns source links and project-declared maturity; it does not browse the web or access private records.",

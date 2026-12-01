@@ -4,7 +4,7 @@ import { ArrowDown, ArrowUpRight, BookOpen, Heart, Sparkles } from "lucide-react
 import { TamvAppShell } from "@/components/tamv-app-shell"
 import { TamvSectionMedia } from "@/components/tamv-section-media"
 import { LanguageSwitch } from "@/components/shared/language-switch"
-import { localizedPath, resolveLocale, type Locale } from "@/lib/i18n"
+import { localizedPath, resolveLocale } from "@/lib/i18n"
 
 type SearchParams = Promise<{ lang?: string }>
 

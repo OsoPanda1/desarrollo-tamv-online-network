@@ -58,13 +58,6 @@ function text(row: Record<string, unknown>, key: string): string {
   return value;
 }
 
-function optionalText(row: Record<string, unknown>, key: string): string | null {
-  const value = row[key];
-  if (value === null || value === undefined) return null;
-  if (typeof value !== "string" || value.length === 0) throw new TypeError(`invalid ${key}`);
-  return value;
-}
-
 function timestamp(row: Record<string, unknown>, key: string): string {
   const value = row[key];
   const date = value instanceof Date ? value : typeof value === "string" ? new Date(value) : null;

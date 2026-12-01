@@ -145,10 +145,13 @@ export function AuditSheetGenerator({ locale }: { locale: Locale }) {
     ]
   }, [isDeny, policy])
 
+  useEffect(() => {
+    setMeta(newRecordMeta(locale))
+  }, [locale])
+
   // Ephemeral demonstration Ed25519 keypair, generated once per session.
   useEffect(() => {
     let cancelled = false
-    setMeta(newRecordMeta(locale))
     if (!window.crypto?.subtle || typeof crypto.subtle.generateKey !== "function") {
       setEdAvailable(false)
       return
@@ -168,7 +171,6 @@ export function AuditSheetGenerator({ locale }: { locale: Locale }) {
     return () => {
       cancelled = true
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   // Recompute SHA-512 digest and Ed25519 signature on every change.

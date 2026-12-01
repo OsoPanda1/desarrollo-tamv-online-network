@@ -57,6 +57,8 @@ jobs:
         run: pnpm governance:ledger-check --self-test
       - name: Validate repository links, assets and API classification
         run: pnpm audit:gaps --strict
+      - name: Validate production readiness scorecard
+        run: pnpm readiness:scorecard:check
       - name: Audit institutional static site locales
         run: node WEBINSTITUCIONAL-TAMVONLINE/tools/i18n.mjs audit
       - name: Automated tests

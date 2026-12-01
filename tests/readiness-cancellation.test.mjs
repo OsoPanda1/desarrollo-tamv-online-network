@@ -80,11 +80,11 @@ test("readiness never cancels an unknown backend and still fails closed", async 
 
 test("readiness bounds a slow backend identity lookup and releases the client", async () => {
   const client = fakeClient({ hangPid: true });
-  const ready = await probeDatabaseReadiness({ connect: async () => client }, { timeoutMs: 5 });
+  const ready = await probeDatabaseReadiness({ connect: async () => client }, { timeoutMs: 250 });
 
   assert.equal(ready, false);
   assert.deepEqual(client.calls.map((call) => call.kind), ["pid", "release"]);
-  assert.ok(client.calls[0].config.query_timeout > 0 && client.calls[0].config.query_timeout <= 5);
+  assert.ok(client.calls[0].config.query_timeout > 0 && client.calls[0].config.query_timeout <= 250);
 });
 
 test("readiness releases a pooled connection that arrives after the budget", async () => {

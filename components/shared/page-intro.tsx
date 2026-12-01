@@ -18,7 +18,7 @@ export function PageIntro({
   actions?: React.ReactNode
 }) {
   return (
-    <header className="page-intro">
+    <header className="page-intro" lang={locale}>
       <div className="container page-intro-inner">
         <p className="eyebrow">{number ? `${number} / ` : ""}{eyebrow}</p>
         <h1>{title}{accent && <> <em>{accent}</em></>}</h1>

@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "packageManager": "pnpm@12.16.1",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "node scripts/write-build-evidence.mjs --clear && next build && node scripts/write-build-evidence.mjs",
@@ -23,7 +26,10 @@
     "governance:ledger-check": "node scripts/ledger-integrity-check.mjs",
     "security:secrets": "node scripts/check-secret-boundary.mjs",
     "audit:gaps": "node scripts/audit-repository-gaps.mjs",
-    "evolution:check": "node scripts/check-evolution-registry.mjs"
+    "evolution:check": "node scripts/check-evolution-registry.mjs",
+    "readiness:scorecard": "node scripts/production-readiness-report.mjs --write",
+    "readiness:scorecard:check": "node scripts/production-readiness-report.mjs --check",
+    "readiness:scorecard:json": "node scripts/production-readiness-report.mjs --json"
   },
   "dependencies": {
     "@ai-sdk/react": "^4.0.186",
@@ -35,7 +41,6 @@
     "better-auth": "^1.7.28",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "cn": "^0.5.2",
     "drizzle-orm": "^0.45.4",
     "jose": "6.2.18",
     "lucide-react": "^1.79.0",

@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto"
 import { desc, eq } from "drizzle-orm"
 import { db } from "@/lib/db"
-import { collaborationGrants, collaborationProjects, collaborators, user } from "@/lib/db/schema"
+import { collaborationGrants, collaborators, user } from "@/lib/db/schema"
 import { canAdministerProject, getProjectOrNull, requireCollaboratorRequest } from "@/lib/collaboration/access"
 import { isCurrentCla } from "@/lib/collaboration/cla"
 import { permissionLevelForRole } from "@/lib/collaboration/policy"

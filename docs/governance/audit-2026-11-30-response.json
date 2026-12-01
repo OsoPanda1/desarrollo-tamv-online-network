@@ -53,7 +53,7 @@
       "severity": "high",
       "title": "CI y build acreditados para el candidato completo",
       "status": "partially_implemented",
-      "disposition": "CI ejecuta instalación congelada, pruebas, typecheck, build, auditoría de dependencias, comprobación de la respuesta de auditoría, frontera de secretos, brechas de repositorio, integridad del ledger y auditoría i18n del sitio estático; las actions están fijadas por SHA en los workflows sensibles. Se añadió caché persistente de .next/cache y un job de pruebas Python para govcard_unified. La acreditación local de esta ronda se registra con typecheck, 598 pruebas y build ejecutados en el árbol actual.",
+      "disposition": "CI ejecuta instalación congelada, pruebas, typecheck, build, auditoría de dependencias, comprobación de la respuesta de auditoría, frontera de secretos, brechas de repositorio, marcador de preparación, integridad del ledger y auditoría i18n del sitio estático; las actions están fijadas por SHA en los workflows sensibles. Se añadió caché persistente de .next/cache y un job de pruebas Python para govcard_unified. La acreditación local de esta ronda se registra con typecheck, 599 pruebas y build ejecutados en el árbol actual.",
       "evidence_paths": [
         ".github/workflows/ci.yml",
         ".github/workflows/license-compliance.yml",

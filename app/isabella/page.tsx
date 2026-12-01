@@ -1,5 +1,4 @@
 import type { Metadata } from "next"
-import { Fragment } from "react"
 import Link from "next/link"
 import { ArrowUpRight, ShieldAlert } from "lucide-react"
 import { TamvAppShell } from "@/components/tamv-app-shell"

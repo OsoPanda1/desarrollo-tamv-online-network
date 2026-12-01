@@ -1,6 +1,5 @@
 "use client"
 
-import { ClipboardCheck, FileSearch, GitPullRequest, ShieldAlert } from "lucide-react"
 import type { Locale } from "@/lib/i18n"
 
 const gates = [

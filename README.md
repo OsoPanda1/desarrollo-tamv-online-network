@@ -61,7 +61,7 @@ Marca institucional: **TAMV ONLINE NETWORK** (sin renombrar).
 | Observabilidad web | Vercel Analytics y Speed Insights, sólo en producción |
 | Estilos | CSS por superficie, PostCSS y Tailwind 4 |
 
-La revisión contiene **50 archivos de página**, **73 archivos de ruta API**, **86 archivos de prueba Node**, **nueve archivos de migración SQL numerados (0001–0009)** y el paquete Python `govcard_unified/`. Estos conteos describen el árbol del repositorio, no el número de endpoints expuestos sin autorización. La ejecución local de `npm test` registró **598 pruebas correctas** en este árbol; ese resultado no se presenta como evidencia de producción. Las migraciones `0008` y `0009` están versionadas, pero no se consideran aplicadas hasta ejecutar el preflight y el plan correspondientes en un entorno autorizado.
+La revisión contiene **50 archivos de página**, **73 archivos de ruta API**, **87 archivos de prueba Node**, **nueve archivos de migración SQL numerados (0001–0009)** y el paquete Python `govcard_unified/`. Estos conteos describen el árbol del repositorio, no el número de endpoints expuestos sin autorización. La ejecución local de `npm test` registró **599 pruebas correctas** en este árbol; ese resultado no se presenta como evidencia de producción. Las migraciones `0008` y `0009` están versionadas, pero no se consideran aplicadas hasta ejecutar el preflight y el plan correspondientes en un entorno autorizado.
 
 ### Organización del código
 
@@ -360,7 +360,7 @@ Ejecución local realizada el **30 de noviembre de 2026**:
 
 | Comprobación | Resultado |
 |---|---|
-| `npm test` | **598 pruebas, 598 aprobadas, 0 fallos** |
+| `npm test` | **599 pruebas, 599 aprobadas, 0 fallos** |
 | `npm run typecheck` | Correcto |
 | `npm run build` | Correcto; huella de evidencia de build recalculada por el script del repositorio |
 | `npm run governance:audit-check` | 10 hallazgos con estado declarado |
@@ -369,8 +369,15 @@ Ejecución local realizada el **30 de noviembre de 2026**:
 | `npm run governance:ledger-check -- --self-test` | Verificador de ledger acepta el caso válido y rechaza el corrupto |
 | `python -B -m pytest -p no:cacheprovider -q` en `govcard_unified/` | 12 pruebas aprobadas |
 | `python -B demo_end_to_end.py` | `DENY`, `REQUIRE_APPROVAL`, ledger íntegro, `Claim permitido: False` |
+| `npm run readiness:scorecard:check` | Marcador determinista: 63 % verificado en repositorio, 78 % techo condicional |
 
 El comportamiento intermitente observado en `tests/tamv-pass-verifier.test.mjs` y los dos desajustes de contrato documental corregidos durante esta revisión están registrados en [operational-unification.md](docs/governance/operational-unification.md). Estos resultados son locales sobre un commit concreto; no sustituyen CI, staging, producción, despliegue ni verificación externa.
+
+### Marcador de preparación para producción
+
+[`docs/production/readiness-scorecard.md`](docs/production/readiness-scorecard.md) publica un marcador reproducible sobre 100 puntos definidos por el proyecto y alineados con los gates de [`docs/security/release-readiness.md`](docs/security/release-readiness.md). Separa tres medidas: **verificado en el repositorio** (control presente y conectado), **declarado** (documentado o configurado sin ejecución comprobable) y **desconocido** (exige base de datos, staging, producción o un run remoto de CI). El marcador se regenera con `npm run readiness:scorecard` y CI falla si queda desactualizado.
+
+El porcentaje verificado no es una certificación ni una promesa de disponibilidad. Un 100 % exigiría, como mínimo, CI verde sobre el commit candidato, migraciones aplicadas con preflight limpio, restauración de backup probada, alertas probadas, smoke test en staging y en producción, y aprobaciones legales firmadas.
 
 ### Superficies documentadas cableadas en esta revisión
 

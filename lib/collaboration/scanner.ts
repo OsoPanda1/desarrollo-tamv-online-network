@@ -71,11 +71,6 @@ interface FindingCollector {
   hasBlocker: boolean;
 }
 
-interface UrlInspectionContext {
-  allowedDomains: Set<string>;
-  addBlocker: (code: string, messageEs: string, line: number | null) => void;
-}
-
 const NETWORK_CALLEES = new Set([
   "fetch",
   "globalThis.fetch",

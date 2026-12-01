@@ -127,7 +127,7 @@ export function TamvLearningLab({ locale = "es" }: { locale?: Locale }) {
               <h4>{level === "basic" ? (english ? "First actions" : "Primeras acciones") : level === "intermediate" ? (english ? "Workflow" : "Flujo de trabajo") : (english ? "Workflow and verification" : "Flujo y verificación")}</h4>
               {method === "checklist" ? (
                 <ul className="tamv-learning-checklist">
-                  {shownSteps.map((step, index) => <li key={step}><label><input type="checkbox" checked={checked.includes(step)} onChange={(event) => setChecked((current) => event.target.checked ? [...current, step] : current.filter((item) => item !== step))} /><span>{step}</span></label></li>)}
+                  {shownSteps.map((step) => <li key={step}><label><input type="checkbox" checked={checked.includes(step)} onChange={(event) => setChecked((current) => event.target.checked ? [...current, step] : current.filter((item) => item !== step))} /><span>{step}</span></label></li>)}
                 </ul>
               ) : (
                 <ol className="tamv-learning-steps">{shownSteps.map((step, index) => <li key={step}><span>{String(index + 1).padStart(2, "0")}</span><p>{step}</p></li>)}</ol>
