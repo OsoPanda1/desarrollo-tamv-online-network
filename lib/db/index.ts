@@ -2,6 +2,7 @@ import { drizzle } from "drizzle-orm/node-postgres"
 import { Pool } from "pg"
 import { getPoolMax } from "./pool-config"
 import * as schema from "./schema"
+import * as msrV2Schema from "./schema/msr-v2"
 
 const globalForPool = globalThis as typeof globalThis & { tamvPool?: Pool }
 
@@ -16,4 +17,4 @@ export const pool =
 
 if (process.env.NODE_ENV !== "production") globalForPool.tamvPool = pool
 
-export const db = drizzle(pool, { schema })
+export const db = drizzle(pool, { schema: { ...schema, ...msrV2Schema } })
