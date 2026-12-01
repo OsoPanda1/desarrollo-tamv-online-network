@@ -13,6 +13,8 @@ const imageRoute = read("app/api/social-relay/publications/[id]/image/route.ts")
 const page = read("app/portal/social-relay/page.tsx");
 const component = read("components/social-relay/social-relay-center.tsx");
 const nav = read("components/portal/portal-nav.tsx");
+const appShell = read("components/tamv-app-shell.tsx");
+const institutionalSite = read("components/tamv-institutional-site.tsx");
 
 test("Social Relay persistence has canonical publications, immutable revisions, adapters and audit events", () => {
   assert.match(migration, /CREATE TABLE IF NOT EXISTS public\.social_relay_publications/);
