@@ -2,6 +2,7 @@ import { pool } from "@/lib/db";
 import { approveNativeMLModel, type NativeMLModel } from "@/lib/isabella/native-ml";
 import { authorizeMLRequest, mlJson, readMLJson } from "@/lib/isabella/ml-http";
 import { z } from "zod";
+import type { PoolClient } from "pg";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -22,8 +23,9 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
   const reviewerId = process.env.ISABELLA_ML_REVIEWER_ID?.trim();
   if (!reviewerId || reviewerId.length < 3) return mlJson(503, { error: "ML_REVIEWER_ID_NOT_CONFIGURED" });
 
-  const client = await pool.connect();
+  let client: PoolClient | undefined;
   try {
+    client = await pool.connect();
     await client.query("BEGIN");
     const current = await client.query(
       "SELECT model_artifact FROM public.isabella_ml_models WHERE model_id = $1 AND status = 'PENDING_REVIEW' FOR UPDATE",
@@ -50,9 +52,9 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
     await client.query("COMMIT");
     return mlJson(200, { modelId: id, modelHash: approved.modelHash, status: "APPROVED", reviewerId, reviewedAt: approved.approval?.approvedAt });
   } catch {
-    try { await client.query("ROLLBACK"); } catch { /* rollback best effort */ }
+    try { if (client) await client.query("ROLLBACK"); } catch { /* rollback best effort */ }
     return mlJson(503, { error: "ML_REVIEW_UNAVAILABLE" });
   } finally {
-    client.release();
+    client?.release();
   }
 }
