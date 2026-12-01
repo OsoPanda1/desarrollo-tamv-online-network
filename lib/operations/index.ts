@@ -1,0 +1,28 @@
+export {
+  MEMORY_KINDS,
+  MEMORY_SENSITIVITIES,
+  MEMORY_STATUSES,
+  OPERATIONAL_MEMORY_PATH,
+  OPERATIONAL_MEMORY_SCHEMA_VERSION,
+  loadOperationalMemory,
+  memoryDigest,
+  memoryTerms,
+  normalizeMemoryText,
+  searchOperationalMemory,
+  summarizeOperationalMemory,
+  validateMemoryRecord,
+  validateOperationalMemory,
+} from "./memory.ts";
+export type {
+  LoadedOperationalMemory,
+  MemoryKind,
+  MemorySearchOptions,
+  MemorySensitivity,
+  MemorySource,
+  MemoryStatus,
+  OperationalMemoryHit,
+  OperationalMemoryRecord,
+  OperationalMemoryRegistry,
+  OperationalMemorySearchResult,
+  OperationalMemorySummary,
+} from "./memory.ts";

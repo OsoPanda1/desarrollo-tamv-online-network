@@ -2,19 +2,30 @@
  * ISA-API: capa HTTP interna de Isabella.
  *
  * Se monta en `/api/v1/isabella/*`. Es fail-closed: sin token configurado
- * responde 503; sin autorización 401; sin corpus 503. No llama a proveedores
- * externos de modelos.
+ * responde 503; sin autorización 401; sin corpus 503. El modo por defecto es
+ * local y determinista. El modelo externo es opcional, se configura aparte y
+ * pasa por LUMEN, redacción de secretos y auditoría antes de salir.
  */
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { authorizeEvolutionApi } from "../governance/evolution-api-auth.ts";
+import {
+  MEMORY_KINDS,
+  MEMORY_STATUSES,
+  loadOperationalMemory,
+  searchOperationalMemory,
+  summarizeOperationalMemory,
+} from "../operations/memory.ts";
+import type { MemoryKind, MemoryStatus } from "../operations/memory.ts";
 import { buildMemoryEntry, MemoryStore, verifyMemoryEntry } from "./mnemos.ts";
 import { findArtifact, searchCorpus } from "./orion.ts";
 import { synthesize } from "./sophia.ts";
 import { simulate, validateArgusInput } from "./argus.ts";
 import { evaluateAction, routeIntent } from "./lumen.ts";
 import { aesthetic, antifragile, meshPlan, planWorkflow, resonance, timeUp } from "./kernel.ts";
+import { chatWithDeepSeek, loadDeepSeekConfig } from "./model/index.ts";
+import type { ModelChatInput, ModelRuntime } from "./model/index.ts";
 import type {
   ArgusInput,
   Corpus,
@@ -37,6 +48,8 @@ export interface IsabellaApiOptions {
   corpus?: Corpus;
   memory?: MemoryStore;
   now?: () => Date;
+  /** Runtime inyectable para pruebas; en producción se carga desde el entorno. */
+  model?: ModelRuntime;
 }
 
 let cachedCorpus: Corpus | null = null;
@@ -94,6 +107,13 @@ async function readBody(request: Request): Promise<{ ok: true; value: unknown } 
 
 const TRUST_LEVELS = new Set<TrustLevel>(["primary", "secondary", "tertiary"]);
 
+function parseEnumFilter<T extends string>(value: unknown, allowed: readonly T[]): T[] | null | undefined {
+  if (value === undefined) return undefined;
+  if (!Array.isArray(value) || value.length === 0 || value.length > allowed.length) return null;
+  if (!value.every((item) => typeof item === "string" && (allowed as readonly string[]).includes(item))) return null;
+  return [...new Set(value as T[])];
+}
+
 function parseSources(value: unknown): ResearchSource[] | null {
   if (!Array.isArray(value) || value.length === 0 || value.length > 50) return null;
   const sources: ResearchSource[] = [];
@@ -149,16 +169,20 @@ export function isabellaManifest() {
   return {
     name: "ISA-API",
     version: "v.GENESIS",
-    modelDependency: "none",
+    modelDependency: "optional",
     skills: [
       { id: "skill.orion", name: "ORION", purpose: "Arqueología cognitiva sobre el corpus local." },
       { id: "skill.sophia", name: "SOPHIA", purpose: "Síntesis extractiva con citas y vacíos." },
       { id: "skill.argus", name: "ARGUS", purpose: "Simulación heurística de impacto y riesgo." },
       { id: "skill.mnemos", name: "MNEMOS", purpose: "Memoria canónica con evidencia y hash." },
       { id: "skill.lumen", name: "LUMEN", purpose: "Gobernanza constitucional fail-closed." },
+      { id: "skill.deepseek", name: "DeepSeek", purpose: "Modelo externo opcional, gobernado y sin herramientas." },
     ],
     endpoints: [
       "GET manifest",
+      "POST model/chat",
+      "GET operations/manifest",
+      "POST operations/search",
       "POST orion/search",
       "GET orion/artifact/:id",
       "POST sophia/research",
@@ -176,7 +200,9 @@ export function isabellaManifest() {
       "POST kernel/mesh",
     ],
     limits: [
-      "Determinista y local: no usa modelos generativos ni red.",
+      "El modo por defecto es determinista y local: no usa red ni modelos generativos.",
+      "model/chat requiere DEEPSEEK_API_KEY o un runtime inyectado; sin credencial responde 503.",
+      "operations/search devuelve memoria versionada con su estado; no es una sonda en vivo.",
       "No sustituye revisión humana ni certificación externa.",
       "La memoria en proceso no es durable; la durabilidad pertenece a MSR/BookPI.",
     ],
@@ -195,15 +221,163 @@ export async function handleIsabellaRequest(
       auth.reason === "not_configured" ? "ISABELLA_API_NOT_CONFIGURED" : "UNAUTHORIZED");
   }
 
-  const corpus = options.corpus ?? loadCorpus();
-  if (!corpus) return error(503, "CORPUS_MISSING", "Ejecuta pnpm isabella:corpus para generar el corpus local.");
-  const memory = options.memory ?? new MemoryStore();
   const now = options.now ?? (() => new Date());
   const traceId = crypto.randomUUID();
   const method = request.method.toUpperCase();
   const route = path.join("/");
 
   try {
+    if (method === "POST" && route === "model/chat") {
+      const configured =
+        options.model ??
+        (() => {
+          const loaded = loadDeepSeekConfig(env);
+          return loaded.ok && loaded.config ? { config: loaded.config } : null;
+        })();
+      if (!configured) {
+        return error(
+          503,
+          "MODEL_NOT_CONFIGURED",
+          "Configura DEEPSEEK_API_KEY para habilitar el modelo externo de Isabella.",
+        );
+      }
+      const body = await readBody(request);
+      if (!body.ok) return body.response;
+      if (!isRecord(body.value) || typeof body.value.message !== "string") {
+        return error(422, "INVALID_MODEL_REQUEST");
+      }
+      const input: ModelChatInput = {
+        message: body.value.message,
+        context: Array.isArray(body.value.context)
+          ? (body.value.context as ModelChatInput["context"])
+          : undefined,
+        dataClasses: Array.isArray(body.value.data_classes)
+          ? (body.value.data_classes as ModelChatInput["dataClasses"])
+          : undefined,
+        consentGranted: body.value.consent_granted === true,
+        humanApproved: body.value.human_approved === true,
+        riskLevel:
+          typeof body.value.risk_level === "string"
+            ? (body.value.risk_level as ModelChatInput["riskLevel"])
+            : undefined,
+        purpose: typeof body.value.purpose === "string" ? body.value.purpose : undefined,
+        model:
+          typeof body.value.model === "string"
+            ? (body.value.model as ModelChatInput["model"])
+            : undefined,
+      };
+      const result = await chatWithDeepSeek(input, configured);
+      if (!result.ok) {
+        return json(result.status, {
+          success: false,
+          error: result.code,
+          ...(result.detail ? { detail: result.detail } : {}),
+          ...(result.governance ? { governance: result.governance } : {}),
+        });
+      }
+      return json(200, {
+        success: true,
+        traceId,
+        data: {
+          provider: "deepseek",
+          model: result.audit.model,
+          content: result.content,
+          usage: result.usage,
+          audit: result.audit,
+          governance: result.governance,
+          limits: [
+            "El contenido generado es una sugerencia no verificada; no sustituye revisión humana.",
+            "El endpoint no ejecuta herramientas, no navega y no persiste la conversación.",
+            "El proveedor externo recibe sólo el mensaje y el contexto redactados.",
+          ],
+        },
+      });
+    }
+
+    if (method === "GET" && route === "operations/manifest") {
+      const loaded = loadOperationalMemory();
+      if (!loaded) {
+        return error(503, "OPERATIONS_MEMORY_MISSING", "Falta data/operations/memory.json.");
+      }
+      if (loaded.problems.length > 0) {
+        return error(503, "OPERATIONS_MEMORY_INVALID", "La memoria operativa no pasa su propia puerta.");
+      }
+      return json(200, {
+        success: true,
+        traceId,
+        data: {
+          schema_version: loaded.registry.schema_version,
+          digest: loaded.digest,
+          kinds: MEMORY_KINDS,
+          statuses: MEMORY_STATUSES,
+          summary: summarizeOperationalMemory(loaded.registry),
+          limits: [
+            "Registros versionados con procedencia; no es una sonda en vivo.",
+            "declared y unknown no equivalen a configuración actual verificada.",
+            "La búsqueda exige el token interno y no expone secretos ni datos personales.",
+          ],
+        },
+      });
+    }
+
+    if (method === "POST" && route === "operations/search") {
+      const loaded = loadOperationalMemory();
+      if (!loaded) {
+        return error(503, "OPERATIONS_MEMORY_MISSING", "Falta data/operations/memory.json.");
+      }
+      if (loaded.problems.length > 0) {
+        return error(503, "OPERATIONS_MEMORY_INVALID", "La memoria operativa no pasa su propia puerta.");
+      }
+      const body = await readBody(request);
+      if (!body.ok) return body.response;
+      if (!isRecord(body.value) || typeof body.value.query !== "string") {
+        return error(422, "INVALID_QUERY");
+      }
+      const query = body.value.query.trim();
+      if (query.length < 2 || query.length > 200) return error(422, "INVALID_QUERY");
+
+      const kinds = parseEnumFilter<MemoryKind>(body.value.kinds, MEMORY_KINDS);
+      if (kinds === null) return error(422, "INVALID_KIND_FILTER");
+      const statuses = parseEnumFilter<MemoryStatus>(body.value.statuses, MEMORY_STATUSES);
+      if (statuses === null) return error(422, "INVALID_STATUS_FILTER");
+
+      let limit = 5;
+      if (body.value.limit !== undefined) {
+        const raw = body.value.limit;
+        if (typeof raw !== "number" || !Number.isInteger(raw) || raw < 1 || raw > 20) {
+          return error(422, "INVALID_LIMIT");
+        }
+        limit = raw;
+      }
+
+      const found = searchOperationalMemory(loaded.registry, query, { kinds, statuses, limit });
+      return json(200, {
+        success: true,
+        traceId,
+        data: {
+          query: found.query,
+          digest: loaded.digest,
+          terms: found.terms,
+          unmatched_terms: found.unmatched_terms,
+          total: found.total,
+          results: found.results.map((hit) => ({
+            record: hit.record,
+            score: hit.score,
+            matched_terms: hit.matched_terms,
+          })),
+          limits: [
+            "Resultados de memoria curada, no de un sistema en vivo.",
+            "Cada registro conserva estado, procedencia y fecha de revisión.",
+            "Los términos no cubiertos se declaran; no se rellenan con invención.",
+          ],
+        },
+      });
+    }
+
+    const corpus = options.corpus ?? loadCorpus();
+    if (!corpus) return error(503, "CORPUS_MISSING", "Ejecuta pnpm isabella:corpus para generar el corpus local.");
+    const memory = options.memory ?? new MemoryStore();
+
     if (method === "GET" && route === "manifest") {
       return json(200, { success: true, traceId, data: isabellaManifest() });
     }
