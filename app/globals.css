@@ -5930,3 +5930,36 @@ body:has(.sovereign-hero) .sovereign-advanced-modules .sovereign-module-card a:h
 .hcu-filter-chip {
   color: #55636d;
 }
+
+
+/* TAMV Latin American origin statement — shared across both public site shells. */
+.tamv-latin-pride {
+  width: min(100% - 2rem, 1180px);
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 42px) 0;
+  border-top: 1px solid rgba(23, 108, 104, .28);
+  text-align: center;
+}
+.tamv-latin-pride-brand {
+  margin: 0;
+  color: #123e4a;
+  font-size: clamp(1rem, 2.2vw, 1.28rem);
+  font-weight: 850;
+  letter-spacing: .015em;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+.tamv-latin-pride-message {
+  max-width: 850px;
+  margin: 10px auto 0;
+  color: #354f5b;
+  font-size: clamp(.9rem, 1.6vw, 1.04rem);
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+@media (max-width: 600px) {
+  .tamv-latin-pride { width: min(100% - 2.5rem, 1180px); padding-block: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tamv-latin-pride { scroll-behavior: auto; }
+}
