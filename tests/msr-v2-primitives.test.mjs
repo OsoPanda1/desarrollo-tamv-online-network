@@ -33,6 +33,8 @@ test("canonicalJson ordena claves y conserva el orden de arreglos", () => {
   );
   assert.equal(canonicalJson({ z: "á", a: "ñ" }), '{"a":"ñ","z":"á"}');
   assert.equal(canonicalJson([{ b: 1, a: 2 }]), '[{"a":2,"b":1}]');
+  const protoPayload = JSON.parse('{"__proto__":{"admin":true},"a":1}');
+  assert.equal(canonicalJson(protoPayload), '{"__proto__":{"admin":true},"a":1}');
 });
 
 test("canonicalJson rechaza valores que no son JSON", () => {
