@@ -35,7 +35,7 @@ test("el registro por defecto es determinista y no admite identificadores duplic
   const registry = createDefaultRegistry();
   assert.equal(registry.size(), DEFAULT_SKILL_IDS.length);
   assert.deepEqual(registry.list().map((skill) => skill.id), [...DEFAULT_SKILL_IDS]);
-  assert.deepEqual(registry.byFederation("ETHICS").map((skill) => skill.id), ["governance.evidence-gate"]);
+  assert.deepEqual(registry.byFederation("ETHICS").map((skill) => skill.id), ["governance.evidence-gate", "skill.lumen"]);
   assert.throws(() => registry.register(readinessSkill), /Skill duplicada/);
 });
 

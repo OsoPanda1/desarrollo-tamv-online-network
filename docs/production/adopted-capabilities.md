@@ -94,3 +94,68 @@ aprobaciones legales.
   clases de secreto ni datos personales.
 - La presentación generada es un guion verificable, no una pieza de diseño
   final ni una certificación de lo que contiene.
+
+## Ampliación: Isabella, MSR piloto y MSR v2
+
+La revisión posterior de los adjuntos de Isabella y MSR añadió capacidades
+nuevas. Ninguna sube el marcador de preparación: son implementación y prueba
+local, no despliegue, staging, auditoría ni certificación.
+
+### ISA-API v.GENESIS
+
+Se implementó una capa determinista y local, sin modelos generativos ni red:
+
+| Capacidad | Archivo | Prueba |
+|---|---|---|
+| ORION — recuperación sobre corpus versionado | `lib/isabella/orion.ts` | `tests/msr-v2-*`, corpus reproducible |
+| SOPHIA — síntesis extractiva con citas y vacíos | `lib/isabella/sophia.ts` | cubierto por typecheck y skills |
+| ARGUS — simulación heurística de riesgo | `lib/isabella/argus.ts` | cubierto por typecheck y skills |
+| MNEMOS — memoria canónica con hash | `lib/isabella/mnemos.ts` | cubierto por typecheck y skills |
+| LUMEN — gobernanza fail-closed | `lib/isabella/lumen.ts` | cubierto por typecheck y skills |
+| API interna `/api/v1/isabella/*` | `lib/isabella/api.ts` | requiere `TAMV_INTERNAL_API_TOKEN` |
+| Corpus reproducible | `scripts/build-isabella-corpus.mjs` | `pnpm isabella:corpus:check` |
+| Skills nativas | `lib/skills/packs/isabella.ts` | `tests/skills-runtime.test.mjs` |
+
+Límites: la memoria de MNEMOS es efímera; la API no se ha probado con tráfico
+real; la síntesis es extractiva y no sustituye revisión humana; el corpus sólo
+indexa documentos versionados.
+
+### MSR piloto (`lib/msr/ledger.ts`)
+
+Nodo de un solo operador con cadena de hashes SHA-256, reloj de Lamport, firmas
+Ed25519, Quantum-Split, reglas de guardia, reparación 2-de-3 y BookPI con
+épocas Merkle. Expone `/v3/*` y métricas Prometheus mediante
+`scripts/msr-node.mjs`.
+
+Límites: no es una red descentralizada, no implementa ML-DSA ni ZK-STARK, no
+tiene auditoría externa y no debe custodiar valor real.
+
+### MSR v2 (`lib/msr/v2/`)
+
+Capa nueva de evidencia verificable:
+
+| Capacidad | Archivo | Prueba |
+|---|---|---|
+| Canonicalización y separación de dominio | `lib/msr/v2/canonical.ts` | `tests/msr-v2-primitives.test.mjs` |
+| Firmas Ed25519 y conjuntos de firmas | `lib/msr/v2/crypto.ts` | `tests/msr-v2-primitives.test.mjs` |
+| Merkle y checkpoints firmados | `lib/msr/v2/merkle.ts` | `tests/msr-v2-primitives.test.mjs` |
+| Recibos `MSR-RECEIPT-V2` | `lib/msr/v2/receipts.ts` | `tests/msr-v2-receipts.test.mjs` |
+| Verificador determinista | `lib/msr/v2/verifier.ts` | `tests/msr-v2-receipts.test.mjs` |
+| Gobernanza ejecutable | `lib/msr/v2/policy.ts` | `tests/msr-v2-governance.test.mjs` |
+| Máquina de estados | `lib/msr/v2/state.ts` | `tests/msr-v2-governance.test.mjs` |
+| Idempotencia single-process | `lib/msr/v2/idempotency.ts` | `tests/msr-v2-governance.test.mjs` |
+| Errores RFC 9457 | `lib/msr/v2/errors.ts` | `tests/msr-v2-primitives.test.mjs` |
+| Vectores reproducibles | `docs/specs/msr-v2-test-vectors/` | `tests/msr-v2-vectors.test.mjs` |
+| Verificador CLI | `scripts/msr-v2-verify.mjs` | `pnpm msr:v2:verify` |
+
+Límites: no hay endpoints `/api/v2/msr/*`, ni persistencia transaccional con
+restricción `UNIQUE`, ni outbox/inbox, ni testigos independientes, ni anclaje
+RFC 3161, ni ML-DSA/SLH-DSA, ni consenso. La especificación completa está en
+[`docs/architecture/msr-v2.md`](../architecture/msr-v2.md).
+
+### Decisión sobre madurez
+
+El marcador de 100 puntos no se recalcula por añadir código no desplegado. Los
+puntos de CI, base de datos, staging, alertas, gestor de secretos y aprobaciones
+legales siguen abiertos. La afirmación correcta es: **hay más capacidad
+implementada y probada localmente; no hay más producción verificada**.

@@ -2,46 +2,39 @@
 
 **Tecnología Avanzada Mexicana Versátil · Territorio Autónomo de Memoria Viva**
 
-TAMV Online Network es una iniciativa mexicana independiente para tecnología, investigación, memoria territorial, gobernanza digital y sistemas de evidencia. Este repositorio contiene la aplicación web institucional, sus contratos API, pruebas, migraciones y documentación técnica.
+TAMV Online Network es una iniciativa mexicana independiente de tecnología, investigación, memoria territorial, gobernanza digital y sistemas de evidencia. Este repositorio contiene la aplicación web institucional, sus contratos API, la capa de gobernanza y evidencia, pruebas, migraciones y documentación técnica.
 
 - **Repositorio:** [OsoPanda1/desarrollo-tamv-online-network](https://github.com/OsoPanda1/desarrollo-tamv-online-network)
 - **Vista de referencia:** [desarrollo-tamv-online-network.vercel.app](https://desarrollo-tamv-online-network.vercel.app/)
 - **Rama principal:** `main`
-- **Licencia de software:** Apache-2.0 en LICENSE, según [LICENSE](LICENSE) y con el alcance descrito en [LICENSES.md](LICENSES.md).
+- **Licencia del código:** Apache-2.0 en [LICENSE](LICENSE), con el alcance descrito en [LICENSES.md](LICENSES.md).
 
-> Este README describe el código y la documentación de una revisión concreta. No constituye una certificación de seguridad, una declaración de cumplimiento legal, una acreditación externa ni una garantía de que el despliegue visible corresponda al commit local más reciente.
+> Este README describe el código de una revisión concreta. No es una certificación de seguridad, una declaración de cumplimiento legal, una acreditación externa ni una garantía de que el despliegue visible corresponda al último commit.
 
-## Estado actual
+## Cómo leer este repositorio
 
-El repositorio implementa una plataforma Next.js bilingüe con navegación por audiencias, guía de inicio, investigación, atlas territorial, portal de propuestas, gobernanza, formación, membresías y un hub soberano de protección digital y gobernanza de IA. Esta revisión añade una capa nativa de gobernanza en TypeScript y congela dos snapshots públicos de Hugging Face bajo una sola superficie API.
+Cada afirmación sobre el proyecto debe ubicarse en uno de estos estados. No se mezclan:
 
-La distinción de estados es obligatoria:
-
-1. **Declarado:** información editorial, metadatos o intención del proyecto.
-2. **Implementado:** código o configuración presentes en el repositorio.
+1. **Declarado:** intención editorial, metadatos o documentación.
+2. **Implementado:** código o configuración presentes en el árbol.
 3. **Probado:** comportamiento respaldado por una ejecución reproducible.
 4. **Desplegado:** versión disponible en un entorno identificado.
-5. **Verificado externamente:** resultado emitido o confirmado por un tercero identificable.
+5. **Verificado externamente:** resultado emitido o confirmado por un tercero.
 
-Una ruta, un catálogo, un hash, un DOI, un ORCID o una puntuación interna no prueban por sí solos producción, integración remota, revisión por pares, titularidad o certificación.
+Una ruta, un catálogo, un hash, un DOI o una puntuación interna no prueban por sí solos producción, integración remota, revisión por pares, titularidad ni certificación. Cuando falta evidencia, el estado correcto es **desconocido** o **ausente**, no "pendiente de confirmar" ni "casi listo".
 
-## Capacidades principales
+## Qué es hoy
 
-- **Experiencia institucional ES/EN:** navegación superior, navegación izquierda para personas y derecha para organizaciones, academias e instituciones, ambas plegables.
-- **Guía y onboarding:** tutorial por pasos conectado con rutas reales de investigación, publicación, formación, apoyo y participación.
-- **Living Atlas y HCU:** visualización territorial, grafo público, simulador y alternativas de lectura. Las posiciones y métricas son codificaciones descriptivas, no pruebas de causalidad.
-- **Investigación y portal:** proyectos, publicaciones, perfiles opt-in, propuestas, consentimiento, evidencias, apelaciones y moderación con controles de servidor.
-- **Gobernanza y evidencia:** evaluador LATAMV, capa de unificación nativa, estándar de integridad, verificadores TPVA y CEV con límites explícitos.
-- **Soberanía digital e IA:** marco público `TAMV-SD-AI`, bibliografía consultable y protocolo de solicitud de auditoría externa.
-- **Arquitectura y preparación post-cuántica:** evaluación pública estática `TAMV-ARQ-PQC` con niveles de verificación, consolidación modular, ruta PQC y bloqueos P0 explícitos; no certifica FIPS, NIST ni capacidades cuánticas.
-- **Gobernanza de agentes:** runtime nativo con contratos de capacidad, kill switch, presupuesto, credenciales por referencia, redacción, aprobaciones y gate previo al efecto; `govcard_unified/` permanece como arnés Python aislado.
-- **Formación y comunidad:** módulos de aprendizaje, progreso para usuarios autenticados y superficies de participación.
-- **Membresías y apoyo:** contratos de checkout, webhook, portal y estado de suscripción; el apoyo institucional se documenta por separado y el billing está deshabilitado por defecto, sin pagos simulados.
-- **API pública y federación:** salud, investigación, HCU, exportaciones, ecosistema, procedencia, evidencia y metadatos públicos con contratos documentados.
+Una plataforma Next.js bilingüe (ES/EN) con navegación por audiencias y un conjunto de capas nativas en TypeScript:
 
-La presencia de una superficie no demuestra que todos sus proveedores, secretos, migraciones o permisos estén configurados en un entorno productivo.
+- **Experiencia institucional:** portada, guía de inicio, investigación, atlas territorial, HCU, portal de propuestas, gobernanza, formación, membresías y hub de soberanía digital.
+- **Investigación y participación:** proyectos, publicaciones, perfiles opt-in, propuestas, consentimiento, evidencias, apelaciones y moderación con controles de servidor.
+- **Gobernanza ejecutable:** LATAMV 2.0, runtime de agentes gobernados, guardia de afirmaciones, ledger LGS y recibos internos.
+- **Evidencia verificable (MSR v2):** recibos firmados, verificador determinista sin red, gobernanza versionada y máquina de estados con evidencia por transición. Implementación local y probada; **no** es una red descentralizada ni producción.
+- **Capa cognitiva local (ISA-API v.GENESIS):** ORION, SOPHIA, ARGUS, MNEMOS y LUMEN como módulos deterministas, sin LLM externo ni red.
+- **API pública y federación:** salud, investigación, HCU, exportaciones, ecosistema, procedencia, evidencia y metadatos, con contrato OpenAPI.
 
-Marca institucional: **TAMV ONLINE NETWORK** (sin renombrar).
+La presencia de una superficie no demuestra que sus proveedores, secretos, migraciones o permisos estén configurados en un entorno productivo. Marca institucional: **TAMV ONLINE NETWORK**.
 
 ## Arquitectura y stack
 
@@ -55,25 +48,27 @@ Marca institucional: **TAMV ONLINE NETWORK** (sin renombrar).
 | Autenticación | Better Auth, email/password y sesiones |
 | Validación | Zod y validación de límites en el servidor |
 | IA | AI SDK 7 y `@ai-sdk/react` |
-| Criptografía | `jose`, `node:crypto` y utilidades de evidencia del proyecto |
+| Criptografía | `jose`, `node:crypto` y utilidades propias de evidencia |
 | API | Route Handlers de Next.js y contrato OpenAPI |
-| Pruebas | `node:test` con ejecución directa de TypeScript y `pytest` en el arnés Python |
+| Pruebas | `node:test` con TypeScript directo y `pytest` en el arnés Python |
 | Observabilidad web | Vercel Analytics y Speed Insights, sólo en producción |
 | Estilos | CSS por superficie, PostCSS y Tailwind 4 |
 
-La revisión contiene **50 archivos de página**, **73 archivos de ruta API**, **92 archivos de prueba Node**, **nueve archivos de migración SQL numerados (0001–0009)** y el paquete Python `govcard_unified/`. Estos conteos describen el árbol del repositorio, no el número de endpoints expuestos sin autorización. La ejecución local de `npm test` registró **628 pruebas correctas** en este árbol; ese resultado no se presenta como evidencia de producción. Las migraciones `0008` y `0009` están versionadas, pero no se consideran aplicadas hasta ejecutar el preflight y el plan correspondientes en un entorno autorizado.
+El árbol contiene **50 archivos de página**, **74 archivos de ruta API**, **97 archivos de prueba Node**, **nueve migraciones SQL (0001–0009)** y el paquete Python `govcard_unified/`. Son conteos del repositorio, no endpoints expuestos sin autorización. La última ejecución local de `npm test` registró **668 pruebas aprobadas**. Ese resultado no es evidencia de producción. Las migraciones `0008` y `0009` están versionadas pero no aplicadas hasta pasar preflight y plan en un entorno autorizado.
 
 ### Organización del código
 
 - `app/`: páginas, layouts, metadatos, sitemap y Route Handlers.
-- `components/`: shell institucional, navegación, visualizaciones y componentes de investigación.
-- `lib/`: acceso a datos, autorización, gobernanza, evidencia, i18n, SEO y utilidades HTTP.
-- `lib/governance/`: LATAMV, unificación operativa, guardia de afirmaciones y adaptadores de registro.
-- `lib/huggingface/`: validadores de los snapshots públicos comiteados.
-- `govcard_unified/`: paquete Python de referencia, separado del runtime Next.js.
-- `migrations/`: cambios de esquema numerados; se aplican mediante el flujo del proyecto.
-- `public/`: recursos públicos, OpenAPI, bibliografía fuente y evidencia de build.
-- `scripts/`: generación determinista, migraciones, preflight y evidencia.
+- `components/`: shell institucional, navegación, visualizaciones e investigación.
+- `lib/governance/`: LATAMV, unificación operativa, runtime de agentes y guardia de afirmaciones.
+- `lib/isabella/`: ISA-API determinista (ORION, SOPHIA, ARGUS, MNEMOS, LUMEN).
+- `lib/msr/`: nodo MSR piloto y capa MSR v2 en `lib/msr/v2/`.
+- `lib/skills/`: registro y ejecutor de skills nativas.
+- `lib/evidence/` y `lib/proofs/`: recibos CEV y TPVA.
+- `govcard_unified/`: arnés Python de referencia, separado del runtime Next.js.
+- `migrations/`: esquema numerado.
+- `public/`: recursos, OpenAPI, bibliografía y evidencia de build.
+- `scripts/`: generación determinista, migraciones, preflight y verificación.
 - `tests/`: contratos, seguridad, gobernanza, navegación y regresiones.
 - `docs/`: arquitectura, operaciones, investigación, seguridad, legal y hoja de ruta.
 
@@ -85,7 +80,7 @@ La revisión contiene **50 archivos de página**, **73 archivos de ruta API**, *
 | Identidad y territorio | `/quienes-somos`, `/origenes`, `/logros`, `/utamv`, `/isabella` |
 | Investigación | `/investigacion`, `/investigacion/publicaciones`, `/investigadores`, `/fuentes`, `/proyectos` |
 | Gobernanza | `/gobernanza`, `/soberania-digital`, `/estandar`, `/auditoria-creator` |
-| Ecosistema técnico | `/arquitectura`, `/arquitectura/cuantica`, `/ecosistema`, `/desarrolladores`, `/desarrolladores/independiente` |
+| Ecosistema técnico | `/arquitectura`, `/arquitectura/cuantica`, `/ecosistema`, `/desarrolladores` |
 | Formación y participación | `/formacion`, `/comunidad`, `/membresias`, `/apoyar`, `/unete` |
 | Portal y cuenta | `/portal`, `/portal/perfil`, `/portal/propuestas`, `/cuenta`, `/sign-in`, `/sign-up` |
 | Institucional | `/institucionalizacion`, `/excelencia`, `/privacidad`, `/membresias/condiciones` |
@@ -94,42 +89,74 @@ Las rutas protegidas requieren sesión y autorización. Una URL accesible o un e
 
 ## HCU y visualización territorial
 
-El Observatorio HCU utiliza un grafo público respaldado por PostgreSQL y ofrece visualización interactiva, simulador y lectura alternativa. El archivo `graph.js` del sitio institucional estático es documental y no se sincroniza automáticamente con el grafo de la aplicación.
+El Observatorio HCU usa un grafo público respaldado por PostgreSQL y ofrece visualización interactiva, simulador y lectura alternativa. El `graph.js` del sitio estático es documental y no se sincroniza automáticamente con la aplicación. Las posiciones y métricas son codificaciones descriptivas: no son predicciones causales ni validación científica independiente. Especificación: [HCU Observatory v2](docs/architecture/hcu-observatory-v2.md).
 
-Las métricas y posiciones visuales son codificaciones descriptivas: no constituyen predicciones causales ni validación científica independiente. Especificación: [HCU Observatory v2](docs/architecture/hcu-observatory-v2.md).
+## Isabella — ISA-API v.GENESIS
 
-## Sistema visual tecnológico y recursos de investigación
+[`lib/isabella/`](lib/isabella/) implementa una capa cognitiva **local y determinista**. No llama a proveedores de modelos, no usa red y no guarda memoria durable.
 
-La portada y la galería principal priorizan investigación, ciencia abierta, gobernanza de IA, seguridad Zero Trust, integridad criptográfica, procedencia del conocimiento y supervisión humana. Los diagramas originales están en [`public/visuals/`](public/visuals/) y usan recursos locales.
+| Módulo | Función | Archivo |
+|---|---|---|
+| ORION | Recuperación sobre corpus versionado con citas y vacíos declarados | `lib/isabella/orion.ts` |
+| SOPHIA | Síntesis extractiva que separa hechos, interpretaciones y especulación | `lib/isabella/sophia.ts` |
+| ARGUS | Simulación heurística de impacto, no predicción | `lib/isabella/argus.ts` |
+| MNEMOS | Memoria canónica con hash; efímera en proceso | `lib/isabella/mnemos.ts` |
+| LUMEN | Gobernanza fail-closed sobre datos, riesgo y consentimiento | `lib/isabella/lumen.ts` |
 
-Los SVG son **diagramas conceptuales**, no capturas de producción, certificaciones, mediciones científicas ni resultados de auditoría. El territorio y la identidad de Real del Monte permanecen en las secciones de Orígenes, RDM Digital y Atlas territorial.
+- API interna en `app/api/v1/isabella/[...path]/route.ts`; exige `TAMV_INTERNAL_API_TOKEN`.
+- Corpus reproducible en `data/isabella/corpus.json` (12 documentos) generado con `pnpm isabella:corpus`; `pnpm isabella:corpus:check` falla si queda desactualizado.
+- Skills expuestas por `lib/skills/packs/isabella.ts` y cubiertas por `tests/isabella-skills.test.mjs`.
 
-- [Auditoría del sistema visual tecnológico](docs/audit/2026-11-28-research-first-visual-system.md)
-- [Observatorio HCU](app/hcu/page.tsx)
-- [Galería visual temática](components/tamv-visual-systems.tsx)
+Límites: la síntesis es extractiva y no sustituye revisión humana; MNEMOS no es duradero; la API no se ha ejercitado con tráfico real; el corpus sólo indexa documentos versionados.
+
+## MSR — recibos verificables y gobernanza ejecutable
+
+### Nodo piloto (`lib/msr/`)
+
+Nodo de un solo operador con cadena de hashes SHA-256, reloj de Lamport, firmas Ed25519, Quantum-Split, reglas de guardia, reparación 2-de-3 y BookPI con épocas Merkle. Expone `/v3/*` y métricas Prometheus mediante `pnpm msr:node`. No es una red descentralizada, no implementa ML-DSA ni ZK-STARK, no tiene auditoría externa y no debe custodiar valor real.
+
+### MSR v2 (`lib/msr/v2/`)
+
+Capa nueva de evidencia verificable, implementada y probada en local. La especificación completa con límites está en [`docs/architecture/msr-v2.md`](docs/architecture/msr-v2.md).
+
+| Capacidad | Archivo | Prueba |
+|---|---|---|
+| Canonicalización JCS y separación de dominio | `lib/msr/v2/canonical.ts` | `tests/msr-v2-primitives.test.mjs` |
+| Firmas Ed25519 y conjuntos de firmas | `lib/msr/v2/crypto.ts` | `tests/msr-v2-primitives.test.mjs` |
+| Merkle y checkpoints firmados | `lib/msr/v2/merkle.ts` | `tests/msr-v2-primitives.test.mjs` |
+| Recibos `MSR-RECEIPT-V2` | `lib/msr/v2/receipts.ts` | `tests/msr-v2-receipts.test.mjs` |
+| Verificador determinista sin red | `lib/msr/v2/verifier.ts` | `tests/msr-v2-receipts.test.mjs` |
+| Políticas versionadas y firmadas | `lib/msr/v2/policy.ts` | `tests/msr-v2-governance.test.mjs` |
+| Máquina de estados con evidencia | `lib/msr/v2/state.ts` | `tests/msr-v2-governance.test.mjs` |
+| Idempotencia single-process | `lib/msr/v2/idempotency.ts` | `tests/msr-v2-governance.test.mjs` |
+| Errores RFC 9457 | `lib/msr/v2/errors.ts` | `tests/msr-v2-primitives.test.mjs` |
+| Vectores reproducibles | `docs/specs/msr-v2-test-vectors/` | `tests/msr-v2-vectors.test.mjs` |
+
+```bash
+pnpm msr:v2:vectors        # regenera los vectores
+pnpm msr:v2:vectors:check  # falla si un vector cambió sin regenerarse
+pnpm msr:v2:verify docs/specs/msr-v2-test-vectors/valid.json
+```
+
+Un recibo declara operación, política, checkpoint, estado y finalidad, y permite que un tercero verifique digest, firmas y prueba Merkle sin consultar la base de datos. Las claves de los vectores se derivan de semillas públicas y son sólo de prueba.
+
+**Lo que MSR v2 no es todavía:** no hay endpoints `/api/v2/msr/*`, ni persistencia transaccional con restricción `UNIQUE`, ni outbox/inbox durable, ni testigos independientes con firma, ni anclaje RFC 3161, ni ML-DSA/SLH-DSA, ni consenso distribuido. La idempotencia actual es de un solo proceso; la garantía institucional exige `UNIQUE (tenant_id, principal_id, idempotency_scope, idempotency_key)` en base de datos. Sin esa restricción, dos procesos pueden crear dos operaciones válidas a la vez.
 
 ## Soberanía digital y gobernanza de IA
 
-La ruta [`/soberania-digital`](app/soberania-digital/page.tsx) unifica el marco **TAMV-SD-AI v1.0**, declarado como **borrador público**, no como ley, reglamento, certificación o declaración de cumplimiento.
+La ruta [`/soberania-digital`](app/soberania-digital/page.tsx) unifica el marco **TAMV-SD-AI v1.0**, declarado como **borrador público**, no como ley, reglamento ni certificación.
 
-Contenido implementado:
-
-- Ocho principios soberanos y cinco capas de análisis.
-- Ciclo operativo: gobernar, mapear, medir y gestionar.
-- Ocho métodos, ocho controles de gobernanza de IA y seis compromisos decoloniales.
-- Nueve pasos de protocolo de auditoría y ocho reglas de acceso.
-- Referencias normativas, glosario, limitaciones y mapa de implementación.
-- Bibliografía bilingüe con búsqueda, filtros, ordenación y paginación local.
+Incluye ocho principios soberanos, cinco capas de análisis, ciclo operativo (gobernar, mapear, medir y gestionar), ocho métodos, ocho controles de gobernanza de IA, seis compromisos decoloniales, nueve pasos de auditoría, glosario, limitaciones y bibliografía bilingüe con búsqueda y paginación local.
 
 ### Bibliografía y procedencia
 
-La fuente pública es [`public/research/soberania-digital/search-papers.bib`](public/research/soberania-digital/search-papers.bib):
+Fuente pública: [`public/research/soberania-digital/search-papers.bib`](public/research/soberania-digital/search-papers.bib).
 
-- **364 registros BibTeX** y **100646 bytes**.
+- **364 registros BibTeX** y **100 646 bytes**.
 - **SHA-256:** `366fdc0e2ac88fdd5766965d0ee031378919fa7d26170b5b50aaad5003d23eed`.
-- Cobertura declarada: 2014–2026; 352 registros con DOI; 212 de 2024–2026.
+- Cobertura declarada 2014–2026; 352 registros con DOI; 212 de 2024–2026.
 
-El generador [`scripts/build-sovereignty-bibliography.mjs`](scripts/build-sovereignty-bibliography.mjs) conserva la fuente exacta, rechaza duplicados y proyecta únicamente URL HTTPS sin credenciales. Los temas son inferencia editorial a partir de títulos y mapeos curados; no son palabras clave de autores ni validación científica.
+El generador conserva la fuente exacta, rechaza duplicados y proyecta sólo URL HTTPS sin credenciales. Los temas son inferencia editorial, no palabras clave de autores ni validación científica.
 
 ```bash
 node scripts/build-sovereignty-bibliography.mjs --check
@@ -137,78 +164,61 @@ node scripts/build-sovereignty-bibliography.mjs --check
 
 ### Auditoría externa: límite operativo
 
-El hub incluye un generador local de solicitud o aviso de auditoría externa. Crea un borrador en memoria, permite copiarlo o descargarlo y abre un correo con **sólo el asunto**. No envía datos, no abre casos, no asigna auditores, no concede permisos ni persiste el formulario.
-
-**No existen actualmente un rol de auditor externo, gestión de casos, concesión de acceso, anexos confidenciales, portal de auditor ni cierre auditado.**
+El hub genera un borrador local de solicitud de auditoría. Permite copiarlo o descargarlo y abre un correo con **sólo el asunto**. No envía datos, no abre casos, no asigna auditores, no concede permisos ni persiste el formulario. **No existen hoy rol de auditor externo, gestión de casos, acceso a anexos ni cierre auditado.**
 
 ## Gobernanza, procedencia y evidencia
 
-El documento único de estado es [Unificación operacional de gobernanza, evidencia y descubrimiento público](docs/governance/operational-unification.md). Separa especificación, código, prueba y superficie visible, y evita presentar un estado de evidencia interna como verificación de tercero. El [cuaderno de gobernanza para agentes de IA](docs/governance/agent-governance-notebook.md) se conserva como referencia editorial consolidada: nombres, cifras y capacidades de herramientas de terceros no se presentan como adoptadas ni verificadas por TAMV.
+El documento de estado es [Unificación operacional de gobernanza, evidencia y descubrimiento público](docs/governance/operational-unification.md). Separa especificación, código, prueba y superficie visible.
 
 ### Unificación nativa
 
 `lib/governance/` contiene la capa TypeScript del runtime:
 
-- `unified-card.ts`: tarjeta validada y acotada, con `rule_id` único y posturas `prototype`, `production` y `enterprise`.
-- `unified-policy.ts`: compone LATAMV 2.0 con reglas de la tarjeta. LATAMV es el suelo **default-deny**; una regla de la tarjeta nunca convierte un `DENY` en `ALLOW`.
-- `claim-guard.ts`: bloquea afirmaciones prematuras de verificación, certificación o cumplimiento mientras haya evidencia pendiente.
-- `decision-log.ts`: reutiliza la cadena LGS existente; `REQUIRE_APPROVAL` se registra como `denied` con `pendingApproval: true`.
-- `decision-receipt.ts`: recibo interno `tamv-governance-decision/v1`, con hash SHA-256 canónico y `signature: "not-integrated"`.
-- `unified.ts`: orquestador en memoria que evalúa antes del efecto, encola aprobaciones y verifica integridad sin ejecutar acciones.
+- `unified-card.ts`: tarjeta validada y acotada con `rule_id` único y posturas `prototype`, `production`, `enterprise`.
+- `unified-policy.ts`: compone LATAMV 2.0 con reglas de la tarjeta. LATAMV es el suelo **default-deny**.
+- `claim-guard.ts`: bloquea afirmaciones prematuras de verificación, certificación o cumplimiento.
+- `decision-log.ts`: reutiliza la cadena LGS; `REQUIRE_APPROVAL` se registra como `denied` con `pendingApproval: true`.
+- `decision-receipt.ts`: recibo interno con hash SHA-256 canónico y `signature: "not-integrated"`.
+- `unified.ts`: orquestador en memoria que evalúa antes del efecto.
 
 Esta capa no firma, no persiste, no llama a red, no crea `/api/v1/proofs`, no concede autorización productiva y no implementa PQC.
 
 ### Runtime de agentes gobernados
 
-`lib/governance/agent-runtime/` convierte los patrones del cuaderno en controles nativos, sin añadir dependencias ni productos de terceros:
+`lib/governance/agent-runtime/` implementa controles nativos:
 
-- `capability-contract.ts`: contratos estrictos `tamv-agent-capability/v1` con herramientas y rutas permitidas, límites de llamadas y costo, disparadores de aprobación y referencias de credenciales.
-- `intent-router.ts`: router determinista local con seis intenciones permitidas; lo demás queda `unclassified` y se deniega. No usa LLM, red ni persistencia.
-- `kill-switch.ts`: parada explícita que empieza detenida por defecto; `resume()` es un cambio en memoria del llamador, no autorización productiva.
-- `credential-broker.ts`: resuelve referencias sólo si el llamador inyecta un proveedor; el material se entrega únicamente al efecto y nunca se serializa en ledger, recibo ni checkpoint.
-- `budget-meter.ts`: reserva llamadas y costo estimado por ejecución; no factura, no paga y no consulta proveedores.
-- `redaction.ts`: redacción heurística y acotada de correos, tokens, cabeceras de autorización y secretos en query strings; no es DLP certificado.
-- `governed-tool-runner.ts`: gatea antes del efecto, reutiliza LATAMV y LGS, registra cada invocación, genera un checkpoint Merkle y sólo ejecuta un efecto inyectado cuando el veredicto final es `ALLOW`.
+- `capability-contract.ts`: contratos estrictos con herramientas, rutas, límites y referencias de credenciales.
+- `intent-router.ts`: router determinista local; lo no clasificado se deniega.
+- `kill-switch.ts`: parada explícita que empieza detenida.
+- `credential-broker.ts`: resuelve referencias sólo con proveedor inyectado; nunca serializa el material.
+- `budget-meter.ts`: reserva llamadas y costo estimado; no factura ni paga.
+- `redaction.ts`: redacción heurística; no es DLP certificado.
+- `governed-tool-runner.ts`: gatea antes del efecto, reutiliza LATAMV y LGS y ejecuta sólo con veredicto `ALLOW`.
 
-El gate no puede convertir un `DENY` de LATAMV en `ALLOW`: las transformaciones de runtime sólo pueden degradar la decisión. Un `REQUIRE_APPROVAL` se encola sin ejecutarse. No hay herramientas, conectores ni efectos incorporados; el runtime no trae red, shell, lectura de `process.env`, firmas ni persistencia. Las pruebas en `tests/agent-governance-runtime.test.mjs` cubren estos límites.
+El gate nunca convierte un `DENY` en `ALLOW`. No hay herramientas, conectores ni efectos incorporados; el runtime no trae red, shell, lectura de `process.env`, firmas ni persistencia. Pruebas: `tests/agent-governance-runtime.test.mjs`.
 
 ### LATAMV 2.0
 
-[`lib/governance/latamv-v2.ts`](lib/governance/latamv-v2.ts) implementa un evaluador local determinista documentado en [`docs/governance/latamv-v2-specification.md`](docs/governance/latamv-v2-specification.md).
+[`lib/governance/latamv-v2.ts`](lib/governance/latamv-v2.ts) es un evaluador local determinista documentado en [`docs/governance/latamv-v2-specification.md`](docs/governance/latamv-v2-specification.md). Límites: `requiredApprovals()` calcula cantidades pero no verifica identidades ni firmas; `signatureMetadata` es declarativo; `verifyRuntimeProvenance()` no está integrado. No se presentan como implementados ZK, quórum criptográfico, auto-sanación, pasaporte soberano ni cumplimiento legal.
 
-Sus límites son explícitos:
+### TPVA, CEV y estándar de integridad
 
-- `requiredApprovals()` calcula cantidades; no verifica identidades ni firmas.
-- `signatureMetadata` es metadato declarativo, no prueba criptográfica.
-- `verifyRuntimeProvenance()` no está integrado.
-- No se presentan como implementados ZK, quórum criptográfico real, auto-sanación, pasaporte soberano, negociación jurisdiccional ejecutable ni cumplimiento legal.
-
-### TPVA — TAMV Proof & Verification Atlas
-
-La Fase 1 incluye contrato de recibo, esquema JSON, canonicalización determinista, hash SHA-256, validación estricta, verificador offline fail-closed, vectores y pruebas.
-
-- [Contrato TPVA v1](docs/specs/tpva-receipt-v1.md)
-- [Esquema JSON](docs/specs/tpva-receipt-v1.schema.json)
-- [Blueprint](docs/security-review/TPVA_MASTER_BLUEPRINT.md)
-
-Los estados `VERIFIED`, `WITH NOTES`, `FAILED`, `UNVERIFIED` y `REVOKED` son estados de evidencia interna, no sellos externos. Las fases de empaquetado, KMS/HSM, persistencia append-only, API pública, UI pública y federación siguen sujetas a su propia evidencia de implementación.
-
-### CEV y estándar de integridad
-
-CEV v1 verifica forma e integridad de un sobre portable en `POST /api/v1/evidence/receipts/verify`; no firma, no descarga URLs, no persiste y no es intercambiable con TPVA. La ruta `/estandar` y sus endpoints exponen el estándar TAMV y su evaluador. Una evaluación automatizada no sustituye revisión jurídica, auditoría independiente ni autorización humana.
+- **TPVA Fase 1:** contrato de recibo, esquema JSON, canonicalización, SHA-256, validación y verificador offline fail-closed. [Contrato](docs/specs/tpva-receipt-v1.md), [esquema](docs/specs/tpva-receipt-v1.schema.json), [blueprint](docs/security-review/TPVA_MASTER_BLUEPRINT.md). Los estados `VERIFIED`, `WITH NOTES`, `FAILED`, `UNVERIFIED` y `REVOKED` son de evidencia interna, no sellos externos.
+- **CEV v1:** verifica forma e integridad de un sobre portable en `POST /api/v1/evidence/receipts/verify`; no firma, no descarga URLs ni persiste.
+- **Estándar:** `/estandar` y sus endpoints exponen el estándar TAMV y su evaluador. Una evaluación automatizada no sustituye revisión jurídica ni auditoría independiente.
 
 ### `govcard_unified`
 
-[`govcard_unified/`](govcard_unified/) es una librería Python sin dependencias de runtime y sin conexión al build de Next.js. Evalúa antes del efecto, mantiene un ledger SHA-256 encadenado, emite recibos offline, aplica `ClaimGuard` y exporta Markdown, JSON y SARIF. No es un servicio, no llama red, no descarga pesos, no ejecuta inferencia, no usa Ed25519, KMS/HSM ni PQC y no emite certificaciones. Es un arnés de referencia, no una implementación de los esquemas TPVA ni LATAMV 2.0.
+[`govcard_unified/`](govcard_unified/) es una librería Python sin dependencias de runtime y sin conexión al build de Next.js. Evalúa antes del efecto, mantiene un ledger SHA-256 encadenado, emite recibos offline, aplica `ClaimGuard` y exporta Markdown, JSON y SARIF. No es un servicio, no llama red, no ejecuta inferencia, no usa Ed25519, KMS/HSM ni PQC y no emite certificaciones.
 
 ## API pública y federación
 
-El contrato machine-readable está en [`public/openapi.yaml`](public/openapi.yaml) y la guía en [`docs/api/public-api-quickstart.md`](docs/api/public-api-quickstart.md).
+Contrato machine-readable: [`public/openapi.yaml`](public/openapi.yaml). Guía: [`docs/api/public-api-quickstart.md`](docs/api/public-api-quickstart.md).
 
 | Método y ruta | Alcance |
 |---|---|
 | `GET /api/health` | Liveness, independiente de PostgreSQL |
-| `GET /api/health/ready` | Readiness con PostgreSQL; responde 503 si la dependencia no está disponible |
+| `GET /api/health/ready` | Readiness con PostgreSQL; 503 si falta la dependencia |
 | `GET /api/v1/research/topics` | Catálogo público de temas |
 | `GET /api/v1/research/projects` | Proyectos públicos |
 | `GET /api/v1/researchers` | Perfiles opt-in |
@@ -216,42 +226,34 @@ El contrato machine-readable está en [`public/openapi.yaml`](public/openapi.yam
 | `GET /api/v1/exports/research` | Exportaciones JSON-LD/CSV |
 | `GET /api/v1/ecosystem` | Catálogo de sistemas |
 | `GET /api/v1/ecosystem/metadata` | Metadatos públicos de GitHub con dominio fijo |
-| `GET /api/v1/huggingface` | Snapshots locales de metadatos públicos; sin llamadas al Hub en runtime |
+| `GET /api/v1/huggingface` | Snapshots locales; sin llamadas al Hub en runtime |
 | `POST /api/v1/provenance/validate` | Validación de envelope; no prueba autoría |
 | `POST /api/v1/evidence/receipts/verify` | Verificación stateless de forma e integridad CEV |
-| `POST /api/v1/research/federated` | Puente institucional, deshabilitado sin URL HTTPS configurada |
+| `POST /api/v1/research/federated` | Puente institucional, deshabilitado sin URL HTTPS |
 
-Los estados del catálogo separan `catalogued`, `contracted`, `adapter_implemented` y `verified`. Un sistema catalogado no debe describirse como integrado o verificado sin evidencia reciente.
-
-Las rutas de autenticación, billing, LGS, moderación, asistentes y administración tienen controles y requisitos de configuración independientes.
+Los estados del catálogo separan `catalogued`, `contracted`, `adapter_implemented` y `verified`. Un sistema catalogado no es un sistema integrado o verificado.
 
 ### Snapshots de Hugging Face
 
-El snapshot general se genera con `pnpm hf:snapshot` y se valida en `lib/huggingface/public-snapshot.ts`. El catálogo de gobernanza se genera con `pnpm hf:governance-snapshot`, se valida en `lib/huggingface/governance-datasets-snapshot.ts` y se sirve bajo `governance_datasets` en la misma ruta pública.
-
-El catálogo congela las páginas `p=3` a `p=7` de `sort=trending&search=governance`: **30 + 30 + 3 + 0 + 0 = 63 identificadores únicos**. La interfaz informó 153 resultados totales. Hay 62 repositorios públicos y uno etiquetado `gated-manual` del que no se descargó contenido.
-
-Ninguno de los snapshots guarda tokens, repositorios privados, descripciones, filas de datasets, pesos, embeddings ni resultados de inferencia. El endpoint lee archivos locales; un listado público no demuestra evaluación, adopción, licencia para un uso concreto ni revisión externa. Detalles en [docs/evidence/README.md](docs/evidence/README.md).
+El snapshot general se genera con `pnpm hf:snapshot`; el catálogo de gobernanza con `pnpm hf:governance-snapshot`. Ambos se sirven bajo la misma ruta y se validan localmente. El catálogo congela las páginas `p=3` a `p=7` de `sort=trending&search=governance`: **63 identificadores únicos** (30 + 30 + 3 + 0 + 0), con 62 repositorios públicos y uno `gated-manual` sin contenido descargado. No guardan tokens, repositorios privados, descripciones, filas, pesos ni embeddings. Un listado público no demuestra evaluación, adopción ni revisión externa. Detalles en [docs/evidence/README.md](docs/evidence/README.md).
 
 ## Base de datos y operaciones
 
-- PostgreSQL es la persistencia principal documentada y Drizzle ORM administra el acceso desde el código.
-- `PG_POOL_MAX` admite enteros de 1 a 20; el valor por defecto es 3.
+- PostgreSQL es la persistencia documentada; Drizzle ORM administra el acceso.
+- `PG_POOL_MAX` admite enteros de 1 a 20; por defecto 3.
 - `pnpm db:preflight` es de sólo lectura.
-- `pnpm db:migrate:plan` genera un plan de sólo lectura; `pnpm db:migrate:apply --plan-digest DIGEST_DEL_PLAN` aplica las migraciones pendientes con las comprobaciones del runner.
-- La migración `0004_public_rate_limits.sql` debe existir en el entorno correcto; si el almacén de rate limits no está disponible, el limitador responde 503 de forma fail-closed.
-- La migración `0005_lgs_audit_events.sql` y el resto del esquema deben verificarse en staging antes de producción.
-
-No ejecutes migraciones contra producción como parte de una validación local. No compartas cadenas de conexión, tokens, dumps ni datos personales en issues o PR.
+- `pnpm db:migrate:plan` genera un plan de sólo lectura; `pnpm db:migrate:apply --plan-digest DIGEST` aplica lo pendiente con las comprobaciones del runner.
+- Si el almacén de rate limits no está disponible, el limitador responde 503 fail-closed.
+- No ejecutes migraciones contra producción como validación local. No compartas cadenas de conexión, tokens ni datos personales.
 
 ## Desarrollo local
 
 ### Requisitos
 
 - Node.js compatible con Next.js 16.4.6 y el lockfile.
-- pnpm 12.16.1, conforme a `packageManager`.
-- PostgreSQL de desarrollo o pruebas para comprobar rutas que requieren persistencia.
-- Python ≥ 3.10 sólo para el arnés `govcard_unified/`.
+- pnpm 12.16.1.
+- PostgreSQL de desarrollo para rutas que requieren persistencia.
+- Python ≥ 3.10 sólo para `govcard_unified/`.
 
 ### Instalación y comandos
 
@@ -267,11 +269,13 @@ Comandos adicionales:
 
 ```bash
 pnpm db:preflight
-pnpm db:migrate
 pnpm db:migrate:plan
 pnpm standard:check
 pnpm hf:snapshot
 pnpm hf:governance-snapshot
+pnpm isabella:corpus:check
+pnpm msr:v2:vectors:check
+pnpm env:check
 node scripts/build-sovereignty-bibliography.mjs --check
 ```
 
@@ -283,248 +287,202 @@ python -m pytest -v
 python demo_end_to_end.py
 ```
 
-El build ejecuta esta secuencia:
-
-```bash
-node scripts/write-build-evidence.mjs --clear && next build && node scripts/write-build-evidence.mjs
-```
-
-[`public/build-evidence.json`](public/build-evidence.json) contiene un SHA-512 calculado sobre los bytes exactos de `BUILD_ID` y los manifiestos seleccionados de Next.js. No es un digest del despliegue completo, una firma digital, un timestamp confiable ni evidencia de que CI haya pasado.
+El build ejecuta `write-build-evidence.mjs --clear && next build && write-build-evidence.mjs`. [`public/build-evidence.json`](public/build-evidence.json) contiene un SHA-512 sobre los bytes de `BUILD_ID` y manifiestos seleccionados. No es un digest del despliegue completo ni una firma.
 
 ### Variables de entorno
 
-Copia [`.env.example`](.env.example) a `.env.local` y sustituye los placeholders sólo en tu entorno local. Nunca subas archivos `.env` reales.
+Copia [`.env.example`](.env.example) a `.env.local` y sustituye los placeholders sólo en local. Nunca subas archivos `.env` reales.
 
-Configuración mínima para una revisión local con base de datos y autenticación:
+Mínimo para una revisión con base de datos y autenticación:
 
-- `DATABASE_URL`
-- `PG_POOL_MAX`
-- `BETTER_AUTH_URL`
-- `BETTER_AUTH_SECRET`
-- `APP_URL`
+- `DATABASE_URL`, `PG_POOL_MAX`
+- `BETTER_AUTH_URL`, `BETTER_AUTH_SECRET`, `APP_URL`
 - `TAMV_RATE_LIMIT_ENABLED` y `TAMV_RATE_LIMIT_SALT` cuando el limitador esté habilitado
 
-Configuraciones opcionales y deshabilitadas por defecto:
+Opcionales y deshabilitadas por defecto: TAMV Pass, Stripe y webhook de membresías, URL de donación, puente de investigación institucional, acceso de fundador y especificación privada LGS. `pnpm env:check` contrasta la plantilla con las variables que el código lee y falla si alguna queda indocumentada.
 
-- TAMV Pass y claves de identidad.
-- Stripe, webhook, impuestos y aprobaciones legales de membresía.
-- URL de donación.
-- Puente de investigación institucional.
-- Acceso de fundador y especificación privada LGS.
-
-En producción, `BETTER_AUTH_URL` y `BETTER_AUTH_SECRET` deben configurarse en el gestor de secretos. Una advertencia local no debe interpretarse como autenticación productiva validada.
+En producción, `BETTER_AUTH_URL` y `BETTER_AUTH_SECRET` deben vivir en un gestor de secretos. Una advertencia local no es autenticación productiva validada.
 
 ## Colaboración gobernada
 
-El marco de contribuciones externas está implementado en código y documentado en [`docs/collaboration/README.md`](docs/collaboration/README.md). Incluye identidad interna, CLA versionado, concesiones por rutas y vigencia, revisiones independientes, escaneo heurístico, webhook GitHub y evidencia de migración y promoción.
+El marco está implementado y documentado en [`docs/collaboration/README.md`](docs/collaboration/README.md): identidad interna, CLA versionado, concesiones por rutas y vigencia, revisiones independientes, escaneo heurístico, webhook GitHub y evidencia de migración y promoción.
 
-**Estado real:** `migrations/0008_collaboration_governance.sql` está creada pero **no aplicada**. Los nueve proyectos sólo se siembran al ejecutarla: Isabella Terminus V6 queda en `pilot` y los otros ocho en `paused`. El webhook debe instalarse y configurarse fuera del repositorio; no está instalado. No hay evidencia de aceptaciones CLA autenticadas de personas reales.
-
-Las APIs de migración y promoción sólo registran evidencia; no ejecutan SQL ni despliegues. `did:tamv:collab` es un identificador interno, no un método DID registrado ante W3C. La hash-chain LGS aporta evidencia de integridad dentro de la secuencia consultada, no prueba autoría, verdad, firma externa ni anclaje externo.
+**Estado real:** `migrations/0008_collaboration_governance.sql` existe pero **no está aplicada**. Los nueve proyectos sólo se siembran al ejecutarla. El webhook debe instalarse fuera del repositorio y no está instalado. No hay aceptaciones CLA autenticadas de personas reales. Las APIs de migración y promoción sólo registran evidencia; no ejecutan SQL ni despliegues. `did:tamv:collab` es un identificador interno, no un método DID registrado. La hash-chain LGS aporta integridad dentro de la secuencia consultada, no autoría ni anclaje externo.
 
 ## Seguridad y preparación para producción
 
 Los controles se organizan en tres planos:
 
-1. **Datos y criptografía:** TLS, hashes, minimización, rotación y recuperación según el entorno.
+1. **Datos y criptografía:** TLS, hashes, minimización, rotación y recuperación según entorno.
 2. **Aplicación e identidad:** autorización deny-by-default, validación server-side, sesiones, límites de cuerpo, same-origin, rate limits y redirecciones seguras.
-3. **Gobernanza y operación:** consentimiento, retención, moderación, apelaciones, aprobaciones y gestión de incidentes.
+3. **Gobernanza y operación:** consentimiento, retención, moderación, apelaciones, aprobaciones e incidentes.
 
-Documentos principales:
+Documentos principales: [Triple hardening](docs/security/triple-hardening.md), [controles](docs/security/triple-hardening-controls.md), [release readiness](docs/security/release-readiness.md), [runbook de rate limits](docs/OPERATIONS-0004-PUBLIC-RATE-LIMITS.md), [runbook de membresías](docs/production/membership-billing-runbook.md) y [matriz de cierre modular](docs/roadmap/module-completion-matrix-2026-11.md).
 
-- [Triple hardening](docs/security/triple-hardening.md)
-- [Controles de triple hardening](docs/security/triple-hardening-controls.md)
-- [Release readiness](docs/security/release-readiness.md)
-- [Runbook de rate limits](docs/OPERATIONS-0004-PUBLIC-RATE-LIMITS.md)
-- [Runbook de membresías](docs/production/membership-billing-runbook.md)
-- [Matriz de cierre modular](docs/roadmap/module-completion-matrix-2026-11.md)
+Antes de una liberación productiva debe verificarse, como mínimo:
 
-Antes de una liberación productiva se debe verificar, como mínimo:
-
-- Secretos y orígenes canónicos configurados fuera del repositorio.
-- Instalación congelada, pruebas, typecheck, build, auditoría de dependencias, CodeQL y secret scan asociados al SHA candidato.
+- Secretos y orígenes canónicos fuera del repositorio.
+- Instalación congelada, pruebas, typecheck, build, auditoría de dependencias, CodeQL y secret scan sobre el SHA candidato.
 - Migraciones y rate limits demostrados en staging.
 - Backup y restauración ensayados.
-- Autorización, aislamiento de datos, privacidad, consentimiento, retirada y apelación probados con sesiones de prueba.
+- Autorización, aislamiento, privacidad, consentimiento, retirada y apelación probados con sesiones de prueba.
 - Billing en sandbox, conciliación e idempotencia verificadas antes de cobrar.
 - Smoke tests de liveness/readiness y flujos críticos en el despliegue candidato.
 - Observabilidad sin secretos ni datos personales innecesarios.
-- Revisión jurídica de privacidad, términos, marca, afiliaciones y cadena de titularidad.
+- Revisión jurídica de privacidad, términos, marca y titularidad.
 - Estado real del despliegue y métricas observadas; no declarar métricas sin tráfico medido.
 
-No se declara que el sistema esté al 100 % en producción, que tenga seguridad absoluta, no-repudio, cumplimiento normativo, PQC efectivo o certificación externa.
+No se declara que el sistema esté al 100 % en producción, ni seguridad absoluta, no-repudio, cumplimiento normativo, PQC efectivo o certificación externa.
 
 ## Validación local de esta revisión
 
-Ejecución local realizada el **30 de noviembre de 2026**:
+Ejecución local del **30 de noviembre de 2026**:
 
 | Comprobación | Resultado |
 |---|---|
-| `npm test` | **628 pruebas, 628 aprobadas, 0 fallos** |
+| `npm test` | **668 pruebas, 668 aprobadas, 0 fallos** |
 | `npm run typecheck` | Correcto |
-| `npm run build` | Correcto; huella de evidencia de build recalculada por el script del repositorio |
+| `npm run build` | Correcto; evidencia de build recalculada |
 | `npm run governance:audit-check` | 10 hallazgos con estado declarado |
 | `npm run audit:gaps -- --strict` | Sin brechas de enlaces, assets ni rutas GET sin clasificar |
 | `npm run security:secrets` | Sin credenciales de alta confianza en archivos versionados |
-| `npm run governance:ledger-check -- --self-test` | Verificador de ledger acepta el caso válido y rechaza el corrupto |
+| `npm run governance:ledger-check -- --self-test` | Acepta el caso válido y rechaza el corrupto |
 | `python -B -m pytest -p no:cacheprovider -q` en `govcard_unified/` | 12 pruebas aprobadas |
-| `python -B demo_end_to_end.py` | `DENY`, `REQUIRE_APPROVAL`, ledger íntegro, `Claim permitido: False` |
-| `npm run readiness:scorecard:check` | Marcador determinista: 65 % verificado en repositorio, 80 % techo condicional |
+| `npm run readiness:scorecard:check` | 65 % verificado en repositorio, 80 % techo condicional |
 | `npm run env:check` | 0 variables usadas sin documentar; 0 documentadas sin uso |
-| `npm run deploy:verify:check` | Evidencia de despliegue válida: 11/11 comprobaciones sobre el commit desplegado |
-| `npm run presentation:check` | Guion ejecutivo determinista y sincronizado con los artefactos |
+| `npm run deploy:verify:check` | Evidencia válida: 11/11 comprobaciones sobre el commit desplegado |
+| `npm run presentation:check` | Guion ejecutivo sincronizado con los artefactos |
+| `pnpm isabella:corpus:check` | Corpus reproducible |
+| `pnpm msr:v2:vectors:check` | Vectores MSR v2 reproducibles |
 
-El comportamiento intermitente observado en `tests/tamv-pass-verifier.test.mjs` y los dos desajustes de contrato documental corregidos durante esta revisión están registrados en [operational-unification.md](docs/governance/operational-unification.md). Estos resultados son locales sobre un commit concreto; no sustituyen CI, staging, producción, despliegue ni verificación externa.
+Estos resultados son locales sobre un commit concreto; no sustituyen CI, staging, producción ni verificación externa. **GitHub Actions no ejecuta jobs en este momento por un bloqueo de facturación de la cuenta; no hay evidencia remota verde.**
 
-### Marcador de preparación para producción
+### Marcador de preparación
 
-[`docs/production/readiness-scorecard.md`](docs/production/readiness-scorecard.md) publica un marcador reproducible sobre 100 puntos definidos por el proyecto y alineados con los gates de [`docs/security/release-readiness.md`](docs/security/release-readiness.md). Separa tres medidas: **verificado en el repositorio** (control presente y conectado), **declarado** (documentado o configurado sin ejecución comprobable) y **desconocido** (exige base de datos, staging, producción o un run remoto de CI). El marcador se regenera con `npm run readiness:scorecard` y CI falla si queda desactualizado.
+[`docs/production/readiness-scorecard.md`](docs/production/readiness-scorecard.md) publica un marcador reproducible sobre 100 puntos alineados con los gates de [`docs/security/release-readiness.md`](docs/security/release-readiness.md). Separa **verificado en repositorio**, **declarado** y **desconocido**. Se regenera con `pnpm readiness:scorecard` y CI falla si queda desactualizado.
 
-El porcentaje verificado no es una certificación ni una promesa de disponibilidad. Un 100 % exigiría, como mínimo, CI verde sobre el commit candidato, migraciones aplicadas con preflight limpio, restauración de backup probada, alertas probadas, smoke test en staging y en producción, y aprobaciones legales firmadas.
+El porcentaje verificado no es una certificación ni una promesa de disponibilidad. Un 100 % exigiría CI verde, migraciones aplicadas con preflight limpio, restauración probada, alertas probadas, smoke tests en staging y producción, y aprobaciones legales firmadas.
 
 ### Verificación de despliegue
 
-[`scripts/verify-deployment.mjs`](scripts/verify-deployment.mjs) compara la evidencia de build servida por el despliegue con el commit esperado, comprueba liveness, readiness y ocho superficies públicas, y puede persistir el resultado en [`docs/production/deployment-verification.json`](docs/production/deployment-verification.json).
+[`scripts/verify-deployment.mjs`](scripts/verify-deployment.mjs) compara la evidencia de build servida con el commit esperado, comprueba liveness, readiness y ocho superficies públicas, y puede persistir el resultado.
 
 ```bash
-npm run deploy:verify        # comprobación en vivo contra la URL pública
-npm run deploy:verify:write  # sella la evidencia si todas las comprobaciones pasan
-npm run deploy:verify:check  # valida la evidencia versionada sin red
+pnpm deploy:verify        # comprobación en vivo
+pnpm deploy:verify:write  # sella la evidencia si todo pasa
+pnpm deploy:verify:check  # valida la evidencia versionada sin red
 ```
 
-La evidencia es una observación puntual: declara URL, commit y fecha, y no se re-ejecuta en cada build. El marcador sólo la acepta si el registro valida su esquema, el commit es un SHA completo y no hay fallos.
+La evidencia es una observación puntual: declara URL, commit y fecha, y no se re-ejecuta en cada build.
 
 ### Capa nativa de skills
 
-[`lib/skills/`](lib/skills/) implementa un registro determinista de capacidades con contratos de evidencia, riesgo y auditoría. El ejecutor aplica fail-closed: sin evidencia verificada no hay éxito, el riesgo alto exige revisión humana y cualquier credencial detectada en la salida bloquea el resultado.
+[`lib/skills/`](lib/skills/) implementa un registro determinista con contratos de evidencia, riesgo y auditoría. El ejecutor es fail-closed: sin evidencia verificada no hay éxito, el riesgo alto exige revisión humana y cualquier credencial detectada bloquea el resultado.
 
 | Skill | Federación | Función |
 |---|---|---|
-| `governance.readiness-scorecard` | SOVEREIGNTY | Traduce el marcador a porcentajes verificados, techo y bloqueos |
-| `governance.evidence-gate` | ETHICS | Exige fuente verificada y localizable antes de aceptar una afirmación |
-| `security.secret-boundary` | SOVEREIGNTY | Detecta credenciales de alta confianza sin reexponer el valor |
-| `communication.presentation-outline` | EDUCATION | Convierte hechos con fuente en un guion que marca lo no verificado |
+| `governance.readiness-scorecard` | SOVEREIGNTY | Traduce el marcador a porcentajes verificados y bloqueos |
+| `governance.evidence-gate` | ETHICS | Exige fuente verificada y localizable |
+| `security.secret-boundary` | SOVEREIGNTY | Detecta credenciales sin reexponer el valor |
+| `communication.presentation-outline` | EDUCATION | Convierte hechos con fuente en un guion |
+| `skill.orion`, `skill.sophia`, `skill.argus`, `skill.mnemos`, `skill.lumen` | SOVEREIGNTY / ETHICS | Capa ISA-API local |
 
 La adopción se documenta en [`docs/production/adopted-capabilities.md`](docs/production/adopted-capabilities.md). No se copiaron binarios, paquetes ni registros de sesión de terceros.
 
-### Plantilla de entorno y presentación ejecutiva
+### Superficies cableadas en esta revisión
 
-- `npm run env:check` contrasta `.env.example` con las variables que el código lee: falla si alguna queda indocumentada y, con `--strict`, si la plantilla acumula claves sin uso.
-- `npm run presentation:build` genera [`docs/presentation/tamv-executive-brief.html`](docs/presentation/tamv-executive-brief.html) y su versión Markdown desde el marcador y la evidencia de despliegue. `npm run presentation:check` falla si el guion queda desactualizado.
+- `GET /api/v1/governance/provenance` devuelve siempre `verified: false` y `status: "not-integrated"`: no hay firma, anclaje, sello de tiempo de confianza ni PQC.
+- `GET /api/v1/hcu/seed` expone conteos, digest y limitaciones del catálogo semilla; no aplica la hipótesis a la base de datos.
+- `POST /api/v1/tamv-pass/verify` valida un bearer contra un JWKS público configurado en servidor, sin red; no es certificación externa.
+- `pnpm evidence:pack` genera un manifiesto local TPVA con digests y estados `not_available`; no firma ni sube artefactos.
+- El vínculo OAuth de GitHub usa PKCE S256; el verificador viaja en cookie HttpOnly ligada a `state_hash`.
+- `public/openapi.yaml` cubre los GET públicos y una prueba rechaza cualquier ruta GET sin clasificar.
+- `GET /api/v1/governance/operations/{id}` y `.../by-idempotency-key/{key}` son lectores internos que exigen `TAMV_EVOLUTION_API_TOKEN` y `DATABASE_URL`.
+- `lib/governance/ambiguous-write.ts` y `migrations/0009_ambiguous_write_recovery.sql` definen digest canónico, replay, máquina de estados y ledger append-only; sus pruebas son de referencia, sin base viva.
 
-### Superficies documentadas cableadas en esta revisión
-
-- `verifyRuntimeProvenance()` está implementado en `lib/governance/runtime-provenance.ts` y servido por `GET /api/v1/governance/provenance`. Devuelve siempre `verified: false` y `status: "not-integrated"`: no hay firma, anclaje externo, sello de tiempo de confianza, PQC efectivo ni certificación.
-- El catálogo semilla HCU de `data/seed/hcu-graph.json` tiene un lector estricto en `lib/hcu/seed-catalog.ts` y un resumen público en `GET /api/v1/hcu/seed`. Sólo expone conteos, digest y limitaciones; no aplica la hipótesis a la base de datos ni la presenta como medición.
-- TAMV Pass tiene un consumidor offline en `POST /api/v1/tamv-pass/verify`: valida un bearer contra un JWKS público configurado en el servidor, sin red. La audiencia y el emisor son configuración del servidor, nunca parámetros de la petición. No constituye certificación externa ni autorización de producción.
-- `pnpm evidence:pack` genera un manifiesto local de TPVA con digests de archivos verificados y estados `not_available`; no firma, no usa KMS/HSM, no sube artefactos y no declara `VERIFIED`.
-- El vínculo OAuth de GitHub usa PKCE S256. El verificador viaja únicamente en una cookie HttpOnly y se enlaza al `state` en la columna existente `state_hash`, sin cambios de esquema.
-- `public/openapi.yaml` cubre los GET públicos implementados y una prueba rechaza cualquier ruta GET sin clasificar como pública o privada.
-- `pnpm counts:derive` deriva el inventario de código fuente; no sustituye la ejecución de pruebas ni la evidencia de despliegue.
-- El contrato de escritura ambigua (`lib/governance/ambiguous-write.ts`, `migrations/0009_ambiguous_write_recovery.sql`) define digest canónico, clasificación de replay, máquina de estados y ledger append-only. Sus pruebas R1/R2 son de referencia: no hay verificación end-to-end contra una base viva ni un servicio desplegado.
-- `GET /api/v1/governance/operations/{id}` y `GET /api/v1/governance/operations/by-idempotency-key/{key}` son lectores internos de sólo lectura. Exigen `Authorization: Bearer $TAMV_EVOLUTION_API_TOKEN` y `DATABASE_URL`; responden 503 si falta configuración, se excede el presupuesto o el registro no valida. No crean, transicionan ni reintentan operaciones.
-- `pnpm security:secrets`, `pnpm audit:gaps` y `pnpm governance:ledger-check` son comprobaciones fail-closed de frontera de secretos, enlaces/assets/rutas y consistencia del ledger; sus resultados locales no sustituyen staging ni producción.
-- `pnpm db:preflight:0008` es un perfil opt-in que verifica, en modo de sólo lectura, las once tablas y las columnas críticas creadas por `0008` después de aplicarla. El preflight previo sigue sin exigirla para no bloquear su aplicación inicial.
-
-La verificación visual e interactiva en navegador —incluidos teclado, reduced-motion, 320 px, filtros, copia, descarga y mailto— sigue pendiente cuando el viewport nativo no está disponible.
+La verificación visual e interactiva en navegador —teclado, reduced-motion, 320 px, filtros, copia, descarga y mailto— sigue pendiente cuando el viewport nativo no está disponible.
 
 ## Membresías y pagos
-
-### Formación y apoyo
 
 - Plan individual documentado: **MXN 229/mes por usuario**.
 - Plan business documentado: **MXN 699/mes por organización**.
 - Formación: cinco módulos prácticos con progreso para usuarios autenticados.
-- El plan business está ligado al usuario contratante y al nombre de organización; no se declaran seats, invitaciones ni transferencia de acceso a empleados como implementados.
-- `/apoyar` muestra un estado transparente cuando no hay proveedor configurado; no simula pagos ni solicita datos bancarios.
-- Los enlaces de AI Lounge son referencias de descubrimiento, no prueba de pase, patrocinio, afiliación o autorización.
-- ROR es una meta institucional futura; un identificador ROR no equivale a constitución legal ni verificación criptográfica.
+- El plan business está ligado al usuario contratante y al nombre de organización; no se declaran seats ni transferencia de acceso.
+- `/apoyar` muestra un estado transparente cuando no hay proveedor; no simula pagos ni solicita datos bancarios. El apoyo institucional se documenta por separado del billing.
+- ROR es una meta institucional futura; un ROR no equivale a constitución legal ni verificación criptográfica.
 
 Antes de activar cobros, revisa el [runbook de membresías](docs/production/membership-billing-runbook.md).
 
-## Pruebas visuales y Meticulous
+## Pruebas visuales
 
-La integración con Meticulous está preparada como complemento para reproducción de sesiones y regresiones visuales/DOM. No sustituye tests, typecheck, seguridad ni validación de despliegue.
-
-- [Guía de integración](docs/qa/METICULOUS-INTEGRATION.md)
-- [Workflow manual](.github/workflows/meticulous-agent-swarm.yml)
-
-No se afirma que Meticulous esté conectado, que el recorder esté instalado o que exista una ejecución satisfactoria.
+La integración con Meticulous está preparada como complemento para regresiones visuales/DOM. No sustituye tests, typecheck, seguridad ni validación de despliegue. Guía: [`docs/qa/METICULOUS-INTEGRATION.md`](docs/qa/METICULOUS-INTEGRATION.md). No se afirma que esté conectado ni que exista una ejecución satisfactoria.
 
 ## Licenciamiento híbrido y derechos
 
-La propuesta distingue capas que no se aplican automáticamente al mismo activo:
-
 | Capa | Instrumento | Estado |
 |---|---|---|
-| Software original público | Apache-2.0 | `LICENSE` existe; el alcance por activo requiere revisión |
-| Documentación narrativa original en `docs/**` y Markdown de proyecto | CC BY 4.0 | No cubre código, datasets, imágenes ni material de terceros |
-| Datasets públicos seleccionados | ODbL 1.0 | Reservada para datasets revisados y autorizados |
-| Activos privados enumerados | Borrador de licencia privada TAMV | No aprobado ni firmado |
-| Marca y afiliación | Política y autorizaciones separadas | Borrador pendiente de verificación |
-| Datos personales | Avisos y contratos de tratamiento | No los resuelve una licencia de software |
+| Software original público | Apache-2.0 | `LICENSE` existe; alcance por activo requiere revisión |
+| Documentación narrativa original | CC BY 4.0 | No cubre código, datasets, imágenes ni material de terceros |
+| Datasets públicos seleccionados | ODbL 1.0 | Reservada para datasets revisados |
+| Activos privados enumerados | Borrador de licencia privada | No aprobado ni firmado |
+| Marca y afiliación | Política separada | Borrador pendiente de verificación |
+| Datos personales | Avisos y contratos | No los resuelve una licencia de software |
 
-Referencias:
+Referencias: [mapa de licencias](LICENSES/README.md), [estado de licenciamiento](docs/governance/licensing-status.md), [plan](docs/legal/LICENSING-IMPLEMENTATION-PLAN.md) y [registro de activos](docs/legal/asset-register.csv).
 
-- [Mapa de licencias](LICENSES/README.md)
-- [Estado de licenciamiento](docs/governance/licensing-status.md)
-- [Plan de implementación](docs/legal/LICENSING-IMPLEMENTATION-PLAN.md)
-- [Registro de activos](docs/legal/asset-register.csv)
+El registro inicial está `UNREVIEWED` y no prueba titularidad. La licencia privada no revoca derechos ya concedidos bajo Apache-2.0. CC BY no debe usarse para software. ODbL no autoriza por sí sola divulgar datos personales. El CLA `TAMV-CLA-1.0.0` ofrece código bajo Apache-2.0 y documentación narrativa bajo CC BY 4.0; los datasets requieren revisión específica. No hay evidencia para afirmar AGPL en el core ni aceptaciones CLA autenticadas.
 
-El registro inicial está marcado `UNREVIEWED` y no prueba titularidad. La licencia privada no puede revocar retroactivamente derechos concedidos válidamente bajo Apache-2.0. CC BY no debe usarse para software. ODbL no autoriza por sí sola divulgar datos personales.
-
-El CLA de colaboración `TAMV-CLA-1.0.0` ofrece el código original bajo Apache-2.0 y la documentación narrativa original bajo CC BY 4.0. Los datasets requieren una revisión de licencia específica; no se presupone ODbL. No existe evidencia para afirmar AGPL en el core ni aceptaciones CLA autenticadas de personas reales.
-
-**Revisión profesional pendiente:** la política final, la cadena de titularidad, los contratos de contribución, la protección de datos, las condiciones de membresía y los derechos de marca requieren asesoría jurídica cualificada en México antes de adoptarse como vinculantes.
+**Revisión profesional pendiente:** política final, cadena de titularidad, contratos de contribución, protección de datos, condiciones de membresía y derechos de marca requieren asesoría jurídica cualificada en México antes de adoptarse como vinculantes.
 
 ## Limitaciones conocidas
 
-- La validación CI, el despliegue productivo y las operaciones externas no se dan por verificados por este README.
+- La validación CI, el despliegue productivo y las operaciones externas no se dan por verificados.
+- GitHub Actions está bloqueado por facturación; no hay evidencia remota verde.
 - La configuración productiva de Better Auth, secretos, cookies y orígenes requiere evidencia del entorno.
 - Migraciones, backup/restauración, rate limits y billing requieren staging y configuración autorizados.
-- Los conectores académicos e institucionales conservan estados separados de catálogo, contrato, adaptador y verificación.
-- HCU y Atlas no constituyen modelos causales validados ni un gemelo territorial productivo.
-- TPVA Fase 1 no equivale a certificación externa; sus fases posteriores tienen estados independientes.
-- La unificación nativa no emite firmas, no resuelve aprobaciones humanas y no crea un flujo de auditor externo.
-- Los listados públicos de Hugging Face son descubrimiento: no evalúan, adoptan, licencian ni verifican repositorios.
-- Los patrones del cuaderno se implementan como módulos nativos propios, no como productos externos adoptados; las cifras y capacidades de terceros siguen siendo referencias atribuidas a esa fuente, sin integración, prueba en producción ni verificación externa.
-- No se declaran seats empresariales, comunidad multiusuario persistente, memoria durable de IA ni agentes en producción sin evidencia específica.
+- HCU y Atlas no son modelos causales validados ni un gemelo territorial productivo.
+- TPVA Fase 1 no equivale a certificación externa.
+- MSR v2 no tiene endpoints HTTP, persistencia transaccional, outbox/inbox, testigos independientes, anclaje RFC 3161, PQC ni consenso.
+- `lib/isabella/` es determinista y local; MNEMOS no es durable y la API no se ha probado con tráfico real.
+- Los listados de Hugging Face son descubrimiento: no evalúan, adoptan ni licencian repositorios.
+- Los patrones de terceros se implementan como módulos propios, no como productos adoptados.
+- No se declaran seats empresariales, comunidad multiusuario persistente, memoria durable de IA ni agentes en producción.
 - Las métricas de rendimiento y uso no se declaran sin observación real.
 - La revisión visual e interactiva completa sigue pendiente.
-- Las referencias privadas a Isabella, Horizon y activos no públicos se reportan como **referencia privada omitida** y no se incorporan a este repositorio.
+- Las referencias privadas a Isabella, Horizon y activos no públicos se omiten de este repositorio.
 
-La hoja de ruta y las dependencias de cierre están en [`docs/roadmap/module-completion-matrix-2026-11.md`](docs/roadmap/module-completion-matrix-2026-11.md).
+Hoja de ruta y dependencias de cierre: [`docs/roadmap/module-completion-matrix-2026-11.md`](docs/roadmap/module-completion-matrix-2026-11.md).
 
 ## Seguridad de secretos y activos visuales
 
-La auditoría de límites de secretos del 28 de noviembre de 2026 documenta el estado de evidencia y los controles de código observados. La lectura de variables de Vercel no estuvo disponible durante esa revisión; por ello no se afirma ni una filtración confirmada ni ausencia de filtraciones.
+La auditoría de límites de secretos del 28 de noviembre de 2026 documenta evidencia y controles observados. La lectura de variables de Vercel no estuvo disponible; no se afirma ni una filtración confirmada ni ausencia de filtraciones.
 
 - [Auditoría de límites de secretos y activos](docs/audit/2026-11-28-secret-boundary-and-assets-audit.md)
-- [Workflow de escaneo histórico de secretos](.github/workflows/secret-scan.yml)
-- [Inventario y procedencia de imágenes del hub](docs/audit/hub-images-mapping.md)
+- [Workflow de escaneo histórico](.github/workflows/secret-scan.yml)
+- [Inventario de imágenes del hub](docs/audit/hub-images-mapping.md)
 
 ![Diagrama accesible de límites de confianza: navegador público, rutas de servidor, gestor de secretos y servicios externos. Es un esquema conceptual, no evidencia de la configuración desplegada.](public/security/tamv-secret-boundaries.svg)
 
-**Regla operativa:** no guardar valores reales en Git, `NEXT_PUBLIC_*`, documentación, capturas o logs. Si una credencial pudo exponerse, rotarla en el proveedor propietario, revocar la anterior, actualizar consumidores y revisar actividad antes de cerrar el incidente.
+**Regla operativa:** no guardar valores reales en Git, `NEXT_PUBLIC_*`, documentación, capturas ni logs. Si una credencial pudo exponerse, rótala en el proveedor, revoca la anterior, actualiza consumidores y revisa actividad.
 
 ## Contribuir
 
 Consulta [`CONTRIBUTING.md`](CONTRIBUTING.md) antes de abrir un pull request.
 
-- Explica el problema, reproducción y criterio de aceptación.
-- Añade pruebas relevantes y reporta sólo resultados ejecutados.
+- Explica problema, reproducción y criterio de aceptación.
+- Añade pruebas y reporta sólo resultados ejecutados.
 - Documenta cambios de API, migraciones, variables de entorno y riesgos.
 - Identifica origen, licencia y versión de materiales externos.
-- No subas secretos, credenciales, datos personales ni activos sin autorización de publicación.
-- No afirmes certificación, afiliación, titularidad o cumplimiento sin evidencia verificable.
-- Mantén alineadas las versiones en español e inglés cuando ambas existan.
+- No subas secretos, credenciales, datos personales ni activos sin autorización.
+- No afirmes certificación, afiliación, titularidad ni cumplimiento sin evidencia.
+- Mantén alineadas las versiones ES/EN cuando ambas existan.
 
 ## Investigación, contacto y seguridad
 
-Conserva URL canónica, identificador, fecha de consulta, versión inspeccionada, licencia y estado de revisión para cada fuente. Distingue títulos localizados de textos completos efectivamente revisados.
+Conserva URL canónica, identificador, fecha de consulta, versión inspeccionada, licencia y estado de revisión para cada fuente. Distingue títulos localizados de textos completos revisados.
 
-No publiques vulnerabilidades explotables, tokens, datos personales ni registros privados en issues públicos. Usa el mecanismo privado de reporte de vulnerabilidades de GitHub si está habilitado, o un canal institucional verificado. No asumas que un reporte fue recibido sin confirmación explícita.
+No publiques vulnerabilidades explotables, tokens, datos personales ni registros privados en issues públicos. Usa el reporte privado de GitHub si está habilitado o un canal institucional verificado. No asumas que un reporte fue recibido sin confirmación explícita.
 
-Las descripciones, estados de madurez, integraciones, licencias y métricas deben interpretarse respecto del commit, el entorno y la evidencia concreta. Este README no sustituye contratos, licencias completas, avisos de privacidad, documentación de terceros ni una auditoría independiente.
+Las descripciones, estados, integraciones, licencias y métricas deben interpretarse respecto del commit, el entorno y la evidencia concreta. Este README no sustituye contratos, licencias completas, avisos de privacidad ni una auditoría independiente.
 
-**Proyecto impulsado con colaboración de tecnología latinoamericana TAMV ONLINE NETWORK Orgullosamente Realmontenses.**
+**Proyecto impulsado con colaboración de tecnología latinoamericana TAMV ONLINE NETWORK. Orgullosamente Realmontenses.**

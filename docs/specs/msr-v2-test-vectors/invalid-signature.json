@@ -1,0 +1,143 @@
+{
+  "schema": "tamv.msr.v2.test_vector.v1",
+  "generated_by": "scripts/msr-v2-vectors.mjs",
+  "notice": "Claves de prueba derivadas de semillas públicas. No usar fuera de tests. Los vectores prueban el verificador, no la verdad del contenido ni un despliegue real.",
+  "now": "2026-11-30T12:00:00.000Z",
+  "acceptance": {
+    "expected_chain_id": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  },
+  "keys": {
+    "keys": [
+      {
+        "key_id": "test-issuer-1",
+        "algorithm": "Ed25519",
+        "public_key": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAiojj3XQJ8ZX9UtstPLpdcspnCb8dlBIb83SIAbQPb1w=\n-----END PUBLIC KEY-----\n",
+        "status": "active"
+      },
+      {
+        "key_id": "test-checkpoint-1",
+        "algorithm": "Ed25519",
+        "public_key": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAgTl3Dqh9F19Wo1Rmw0x+zMuNipG07jeiXfYPW4/Js5Q=\n-----END PUBLIC KEY-----\n",
+        "status": "active"
+      },
+      {
+        "key_id": "test-policy-1",
+        "algorithm": "Ed25519",
+        "public_key": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA7UkoxijRwsbq6QM4kFmVYSlZJzpcY/k2NsFGFKyHN9E=\n-----END PUBLIC KEY-----\n",
+        "status": "active"
+      }
+    ]
+  },
+  "receipt": {
+    "receipt_version": "MSR-RECEIPT-V2",
+    "receipt_id": "receipt-test-1",
+    "operation_id": "op-1",
+    "tenant_reference": "tenant-opaque-test",
+    "principal_reference": "principal-opaque-test",
+    "operation_type": "REGISTER_RECORD",
+    "request_digest": "sha256:bb681c3a3bd1069f14c4bca6e74ccd9465b49a589b0c0c1d2d79b1498f4278b8",
+    "canonicalization": "RFC8785-JCS",
+    "domain_separator": "TAMV-MSR-V2",
+    "policy": {
+      "policy_id": "MSR-POLICY-TEST-VECTORS",
+      "policy_version": "2.0.0",
+      "policy_digest": "sha256:9b2360cb3d8c53f724a57852fe66ab2261af4897bb750bbf4b2c7f20d689f19f"
+    },
+    "state": "FINALIZED",
+    "finality_level": "FINALIZED",
+    "chain_id": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "event_root": "sha256:0ea93f0b379c76c75426827bdd3c755de204c8ebebc3be8892f0cde8207f1566",
+    "checkpoint": {
+      "checkpoint_id": "cp-test-1",
+      "partition_id": "partition-test",
+      "sequence_from": 1,
+      "sequence_to": 3,
+      "merkle_root": "sha256:0ea93f0b379c76c75426827bdd3c755de204c8ebebc3be8892f0cde8207f1566",
+      "issued_at": "2026-11-30T11:59:30.000Z"
+    },
+    "issued_at": "2026-11-30T12:00:00.000Z",
+    "expires_at": null,
+    "verification": {
+      "public_verification": true,
+      "proof_url": "/api/v2/msr/proofs/evt-1",
+      "checkpoint_url": "/api/v2/msr/checkpoints/cp-test-1",
+      "receipt_digest": "sha256:020cc421f5fe47f0fee8c9e39c2be0ad6d21ae520e754ac4bf762a9c8703a649"
+    },
+    "signature_set": [
+      {
+        "scheme": "Ed25519",
+        "key_id": "test-issuer-1",
+        "context": "RECEIPT_SIGNATURE",
+        "signature": "AAAA"
+      }
+    ]
+  },
+  "proof": {
+    "leaf": {
+      "event_id": "evt-1",
+      "operation_id": "op-1",
+      "sequence": 1,
+      "request_digest": "sha256:bb681c3a3bd1069f14c4bca6e74ccd9465b49a589b0c0c1d2d79b1498f4278b8"
+    },
+    "path": [
+      {
+        "position": "right",
+        "hash": "sha256:28aecc58f8cff50aa1b39901240c5dab13b9d98c4cacf983090f61a1a20cd91c"
+      },
+      {
+        "position": "right",
+        "hash": "sha256:43f27d38555fa94e00e31c7392daab0155cd75e16c84ebb95ddd059fea19dfc8"
+      }
+    ],
+    "root": "sha256:0ea93f0b379c76c75426827bdd3c755de204c8ebebc3be8892f0cde8207f1566"
+  },
+  "checkpoint": {
+    "checkpoint_version": "MSR-CHECKPOINT-V2",
+    "checkpoint_id": "cp-test-1",
+    "chain_id": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "partition_id": "partition-test",
+    "sequence_from": 1,
+    "sequence_to": 3,
+    "merkle_root": "sha256:0ea93f0b379c76c75426827bdd3c755de204c8ebebc3be8892f0cde8207f1566",
+    "issued_at": "2026-11-30T11:59:30.000Z",
+    "key_id": "test-checkpoint-1",
+    "scheme": "Ed25519",
+    "signature": "5CG8JTFcgqWf2BPmqUSum-rTTkODNsUGYSxFeNUMKlfI003ks72mKd15fcB_ZDcTHVm7ATx7jKNtjuPYYQnWAw"
+  },
+  "policy": {
+    "policy_id": "MSR-POLICY-TEST-VECTORS",
+    "version": "2.0.0",
+    "status": "ACTIVE",
+    "effective_at": "2026-01-01T00:00:00.000Z",
+    "expires_at": null,
+    "decision_class": "D0",
+    "scope": {
+      "tenants": [
+        "*"
+      ],
+      "operation_types": [
+        "*"
+      ]
+    },
+    "requires": {
+      "required_finality": "FINALIZED",
+      "max_checkpoint_age_seconds": 3600
+    },
+    "default_action": "ALLOW",
+    "rules": [],
+    "canonicalization": "RFC8785-JCS",
+    "content_digest": "sha256:9b2360cb3d8c53f724a57852fe66ab2261af4897bb750bbf4b2c7f20d689f19f",
+    "signature_set": [
+      {
+        "scheme": "Ed25519",
+        "key_id": "test-policy-1",
+        "context": "POLICY_SIGNATURE",
+        "signature": "HyADbXIBMJ1yxAjrG55eL9cbNZiziYiBeE7tmTAnl3nu66IvRkamA0ZmjCz1XBQ3Yd5rs9-SUHSq6WJxkLmAAg"
+      }
+    ]
+  },
+  "expected_result": "INVALID",
+  "expected_failures": [
+    "SIGNATURE_SET_INVALID"
+  ]
+}

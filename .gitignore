@@ -17,6 +17,9 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
+# MSR pilot data (never commit ledger snapshots or private keys)
+/data/msr/
+
 # env files: local and generated secrets are ignored; the safe template is tracked
 .env*
 !.env.example

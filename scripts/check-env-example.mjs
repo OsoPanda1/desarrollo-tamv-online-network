@@ -65,6 +65,7 @@ export function extractEnvUsage(text) {
   const keys = new Set();
   for (const match of text.matchAll(/process\.env\.([A-Z][A-Z0-9_]*)/gu)) keys.add(match[1]);
   for (const match of text.matchAll(/process\.env\[\s*["'`]([A-Z][A-Z0-9_]*)["'`]\s*\]/gu)) keys.add(match[1]);
+  for (const match of text.matchAll(/\benv\.([A-Z][A-Z0-9_]*)/gu)) keys.add(match[1]);
   return [...keys];
 }
 

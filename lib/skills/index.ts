@@ -10,6 +10,7 @@ import { readinessSkill } from "./packs/readiness.ts";
 import { evidenceGateSkill } from "./packs/evidence.ts";
 import { secretBoundarySkill } from "./packs/secret-boundary.ts";
 import { presentationOutlineSkill } from "./packs/presentation.ts";
+import { argusSkill, lumenSkill, mnemosSkill, orionSkill, sophiaSkill } from "./packs/isabella.ts";
 
 export * from "./contracts.ts";
 export { SkillRegistry, runSkill, runFederation } from "./registry.ts";
@@ -30,12 +31,25 @@ export { secretBoundarySkill } from "./packs/secret-boundary.ts";
 export type { SecretBoundaryInput, SecretBoundaryOutput } from "./packs/secret-boundary.ts";
 export { presentationOutlineSkill, buildDeck } from "./packs/presentation.ts";
 export type { DeckFact, DeckInput, DeckOutput, DeckSlide } from "./packs/presentation.ts";
+export {
+  orionSkill,
+  sophiaSkill,
+  argusSkill,
+  mnemosSkill,
+  lumenSkill,
+} from "./packs/isabella.ts";
+export type { OrionSkillInput, LumenSkillInput } from "./packs/isabella.ts";
 
 export const DEFAULT_SKILL_IDS = [
   "communication.presentation-outline",
   "governance.evidence-gate",
   "governance.readiness-scorecard",
   "security.secret-boundary",
+  "skill.argus",
+  "skill.lumen",
+  "skill.mnemos",
+  "skill.orion",
+  "skill.sophia",
 ] as const;
 
 export function createDefaultRegistry(): SkillRegistry {
@@ -43,5 +57,10 @@ export function createDefaultRegistry(): SkillRegistry {
     .register(readinessSkill)
     .register(evidenceGateSkill)
     .register(secretBoundarySkill)
-    .register(presentationOutlineSkill);
+    .register(presentationOutlineSkill)
+    .register(orionSkill)
+    .register(sophiaSkill)
+    .register(argusSkill)
+    .register(mnemosSkill)
+    .register(lumenSkill);
 }

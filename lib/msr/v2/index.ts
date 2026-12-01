@@ -1,0 +1,156 @@
+/**
+ * MSR v2: evidencia verificable y gobernanza ejecutable.
+ *
+ * Estado honesto del módulo:
+ *  - Implementado y probado: canonicalización, Merkle con separación de
+ *    dominio, checkpoints firmados, recibos, verificador determinista, motor
+ *    de políticas, máquina de estados e idempotencia en un proceso.
+ *  - No implementado aquí: persistencia transaccional con restricción UNIQUE,
+ *    outbox/inbox, testigos reales, anclaje externo, ML-DSA/SLH-DSA,
+ *    consenso distribuido y verificación de firmas de testigos.
+ */
+export {
+  MSR_CANONICALIZATION,
+  MSR_DOMAIN,
+  CanonicalizationError,
+  canonicalJson,
+  domainDigest,
+  isDigest,
+  sha256Hex,
+  signableBytes,
+} from "./canonical.ts";
+export {
+  DECLARED_UNSUPPORTED_SCHEMES,
+  SUPPORTED_SIGNATURE_SCHEMES,
+  findKey,
+  isSupportedScheme,
+  keyEligibility,
+  signMsrValue,
+  signWithKey,
+  verifyMsrValue,
+  verifySignatureSet,
+  verifyWithKey,
+} from "./crypto.ts";
+export type {
+  KeyEligibility,
+  KeyStatus,
+  MsrKeyEntry,
+  MsrKeyManifest,
+  MsrSignature,
+  SignatureAcceptance,
+  SignatureCheck,
+  SignatureSetResult,
+} from "./crypto.ts";
+export {
+  CHECKPOINT_PURPOSE,
+  CHECKPOINT_VERSION,
+  checkpointBody,
+  leafHash,
+  merkleProof,
+  merkleRoot,
+  recomputeRoot,
+  signCheckpoint,
+  verifyCheckpoint,
+  verifyMerkleProof,
+} from "./merkle.ts";
+export type {
+  CheckpointVerification,
+  MerkleProof,
+  MerkleStep,
+  MsrCheckpoint,
+} from "./merkle.ts";
+export {
+  ACTION_RANK,
+  POLICY_PURPOSE,
+  POLICY_SCHEMA,
+  canonicalPolicy,
+  evaluateCondition,
+  evaluatePolicy,
+  getField,
+  policyBody,
+  policyContentDigest,
+  sealPolicy,
+} from "./policy.ts";
+export type {
+  Condition,
+  ConditionOperator,
+  DecisionClass,
+  EvaluatePolicyOptions,
+  MsrPolicy,
+  MsrPolicyRequirements,
+  MsrPolicyScope,
+  MsrRule,
+  PolicyAction,
+  PolicyDocument,
+  PolicyEvaluation,
+  PolicyStatus,
+} from "./policy.ts";
+export {
+  FINALITY_LEVELS,
+  RECEIPT_DIGEST_PURPOSE,
+  RECEIPT_PURPOSE,
+  RECEIPT_VERSION,
+  canonicalReceipt,
+  compactJson,
+  isReceiptShape,
+  receiptContentDigest,
+  receiptDigestBody,
+  receiptSignable,
+  scanReceiptPrivacy,
+  sealReceipt,
+} from "./receipts.ts";
+export type {
+  MsrReceipt,
+  ReceiptAcceptance,
+  ReceiptAnchor,
+  ReceiptCheckpointRef,
+  ReceiptDraft,
+  ReceiptPolicyRef,
+  ReceiptState,
+  ReceiptVerification,
+  ReceiptWitness,
+} from "./receipts.ts";
+export { VERIFIER_VERSION, finalityRank, verifyReceipt } from "./verifier.ts";
+export type {
+  ReceiptVerificationReport,
+  VerificationCheck,
+  VerificationResult,
+  VerifyReceiptOptions,
+} from "./verifier.ts";
+export {
+  OPERATION_STATES,
+  TERMINAL_STATES,
+  TRANSITIONS,
+  canTransition,
+  createOperation,
+  finalityForState,
+  transitionOperation,
+  verifyOperationEvents,
+} from "./state.ts";
+export type {
+  CreateOperationInput,
+  FinalityLevel,
+  OperationEvent,
+  OperationRecord,
+  OperationState,
+  TransitionContext,
+} from "./state.ts";
+export {
+  IdempotencyRegistry,
+  MemoryIdempotencyStore,
+  assertIdempotent,
+  compositeIdempotencyKey,
+} from "./idempotency.ts";
+export type {
+  IdempotencyEntry,
+  IdempotencyInput,
+  IdempotencyOutcome,
+  IdempotencyStore,
+} from "./idempotency.ts";
+export {
+  PROBLEM_BASE,
+  MsrProblem,
+  problemResponse,
+  toProblemDetails,
+} from "./errors.ts";
+export type { MsrErrorCode, ProblemDetails } from "./errors.ts";
