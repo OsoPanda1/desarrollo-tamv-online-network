@@ -29,14 +29,15 @@ export interface BuiltCheckpoint {
 function hashDomain(domain: string, value: unknown): string {
   return createHash("sha256")
     .update(domain, "utf8")
-    .update("\\0", "utf8")
+    .update(String.fromCharCode(0), "utf8")
     .update(canonicalJson(value), "utf8")
     .digest("hex");
 }
 
 function hashPair(left: string, right: string): string {
   return createHash("sha256")
-    .update("TAMV-MSR-MERKLE-NODE-V1\\0", "utf8")
+    .update("TAMV-MSR-MERKLE-NODE-V1", "utf8")
+    .update(String.fromCharCode(0), "utf8")
     .update(Buffer.from(left, "hex"))
     .update(Buffer.from(right, "hex"))
     .digest("hex");
