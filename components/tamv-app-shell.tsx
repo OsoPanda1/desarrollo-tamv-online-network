@@ -4,6 +4,7 @@ import { TamvNavigationChrome } from "@/components/tamv-navigation-chrome"
 import { localizedPath, type Locale } from "@/lib/i18n"
 import { TamvDonationCTA } from "@/components/shared/tamv-donation-cta"
 import { PageVisualLayer } from "@/components/visuals/visual-layer"
+import { TamvLatinAmericanPride } from "@/components/shared/tamv-latin-american-pride"
 
 export function TamvAppShell({ children, locale = "es" }: { children: React.ReactNode; locale?: Locale }) {
   const english = locale === "en"
@@ -37,10 +38,7 @@ export function TamvAppShell({ children, locale = "es" }: { children: React.Reac
             <Link href={localizedPath("/ecosistema", locale)}>{english ? "Ecosystem metadata" : "Metadatos del ecosistema"}</Link>
           </nav>
         </div>
-        <div className="container footer-pride">
-          <strong>TAMV ONLINE NETWORK, Orgullosamente Latinoamericanos</strong>
-          <p>Durante más de 40 años afirmaron que no era posible. Se olvidaron de la innovación que han extraído de nuestra tierra.</p>
-        </div>
+        <TamvLatinAmericanPride locale={locale} />
         <div className="container footer-bottom">
           <span>© {new Date().getFullYear()} TAMV Online Network</span>
           <span>{english ? "Editorial statuses do not imply peer review, accreditation, or funding." : "Los estados editoriales no equivalen a revisión por pares, acreditación ni financiación."}</span>
