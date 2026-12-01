@@ -139,7 +139,9 @@ export async function POST(request: Request): Promise<Response> {
     typeof entry === "object" &&
     !Array.isArray(entry) &&
     typeof (entry as Record<string, unknown>).key_id === "string" &&
+    (entry as Record<string, unknown>).key_id.trim().length > 0 &&
     typeof (entry as Record<string, unknown>).algorithm === "string" &&
+    (entry as Record<string, unknown>).algorithm.trim().length > 0 &&
     typeof (entry as Record<string, unknown>).public_key === "string" &&
     ["active", "revoked", "expired", "pending"].includes(String((entry as Record<string, unknown>).status))
   )) {
@@ -152,6 +154,9 @@ export async function POST(request: Request): Promise<Response> {
 
   const receipt = bundle.receipt as Record<string, unknown>;
   const signatures = receipt.signature_set as unknown[];
+  if (!Array.isArray(signatures) || signatures.length > 256) {
+    return problem(422, "SIGNATURE_SET_INVALID", "El recibo debe contener un máximo de 256 firmas.");
+  }
   if (!signatures.every((entry) =>
     Boolean(entry) &&
     typeof entry === "object" &&
@@ -162,6 +167,28 @@ export async function POST(request: Request): Promise<Response> {
     typeof (entry as Record<string, unknown>).signature === "string"
   )) {
     return problem(422, "SIGNATURE_ENTRY_INVALID", "Una o más firmas no cumplen el esquema mínimo.");
+  }
+
+  const manifestById = new Map(keyEntries.map((entry) => {
+    const key = entry as Record<string, unknown>;
+    return [key.key_id as string, key];
+  }));
+  const signatureSchemeMismatch = signatures.some((entry) => {
+    const signature = entry as Record<string, unknown>;
+    const key = manifestById.get(signature.key_id as string);
+    return !key || key.algorithm !== signature.scheme;
+  });
+  if (signatureSchemeMismatch) {
+    return problem(422, "SIGNATURE_KEY_SCHEME_MISMATCH", "Cada firma debe corresponder a una clave del manifiesto con el mismo algoritmo declarado.");
+  }
+
+  for (const evidenceName of ["proof", "checkpoint"] as const) {
+    if (Object.hasOwn(bundle, evidenceName)) {
+      const evidence = bundle[evidenceName];
+      if (!evidence || typeof evidence !== "object" || Array.isArray(evidence)) {
+        return problem(422, "OPTIONAL_EVIDENCE_INVALID", `El campo ${evidenceName} debe ser un objeto cuando se proporciona.`);
+      }
+    }
   }
 
   const expectedChainId = process.env.MSR_V2_EXPECTED_CHAIN_ID?.trim();
