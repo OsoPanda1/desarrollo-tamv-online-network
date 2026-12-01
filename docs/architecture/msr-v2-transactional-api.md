@@ -30,6 +30,7 @@ The receipt does not retain the submitted payload. It stores a digest and bounde
 Configure only in the server secret manager:
 
 - `MSR_V2_CHAIN_ID`: stable identifier for the MSR deployment/chain.
+- `MSR_V2_EXPECTED_CHAIN_ID`: optional server-side chain pin for the stateless verification endpoint; when empty, that endpoint does not enforce an expected chain ID.
 - `MSR_V2_SIGNING_KEY_ID`: identifier for the Ed25519 signing key.
 - `MSR_V2_SIGNING_PRIVATE_KEY`: Ed25519 private key in PEM PKCS#8 form; never expose it to the client or commit it.
 - `DATABASE_URL` and the existing shared rate-limit settings.
