@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
-import { ArrowUpRight, Check, Clipboard, ExternalLink, FileText, ImagePlus, LoaderCircle, RefreshCw, Send, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, Clipboard, ExternalLink, FileText, ImagePlus, LoaderCircle, RefreshCw, Send, ShieldCheck } from "lucide-react";
 import { NETWORK_METADATA, SOCIAL_NETWORKS, type DeliveryStatus, type PublicationType, type SocialNetwork, type RelayContent } from "@/lib/social-relay-shared";
 
 type RelayVersion = { id: string; network: SocialNetwork; content: RelayContent; contentSha256: string; status: DeliveryStatus; externalUrl: string | null; failureReason: string | null; revision: number };
