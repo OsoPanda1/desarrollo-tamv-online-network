@@ -209,13 +209,15 @@ export async function POST(request: Request): Promise<Response> {
     return problem(422, "VERIFICATION_INPUT_INVALID", "La evidencia tiene una estructura que el verificador no puede procesar.");
   }
 
+  const cryptographicallyValid = report.result === "VALID" || report.result === "VALID_WITH_WARNINGS";
   return Response.json(
     {
+      valid: cryptographicallyValid,
       verification: report,
       trust_model: "caller_supplied_key_manifest",
       authoritative_identity_verified: false,
       note: "La integridad criptográfica no demuestra la veracidad del contenido ni la identidad legal del emisor.",
     },
-    { status: 200, headers: NO_STORE_HEADERS },
+    { status: cryptographicallyValid ? 200 : 422, headers: NO_STORE_HEADERS },
   );
 }
