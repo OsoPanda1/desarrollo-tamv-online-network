@@ -92,7 +92,7 @@ const MAX_TAGS = 10;
 const MAX_SEARCH_RESULTS = 20;
 
 const ID_PATTERN = /^ops:[a-z][a-z0-9-]{2,40}:[a-z0-9][a-z0-9-]{2,60}$/u;
-const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/u;
+const DATE_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/u;
 const TAG_PATTERN = /^[a-z0-9][a-z0-9-]{1,30}$/u;
 const REPO_REFERENCE = /^(?:docs|lib|app|scripts|tests|data|migrations|public|\.github)\/[^\s]+$/u;
 const ROOT_FILE = /^(?:README\.md|AGENTS\.md|package\.json|tsconfig\.json|\.env\.example)$/u;
@@ -109,10 +109,19 @@ function nonEmptyString(value: unknown): value is string {
   return typeof value === "string" && value.trim().length > 0;
 }
 
-function validIsoDate(value: string): boolean {
-  if (!DATE_PATTERN.test(value)) return false;
-  const parsed = Date.parse(`${value}T00:00:00.000Z`);
-  return Number.isFinite(parsed);
+export function validIsoDate(value: string): boolean {
+  const match = DATE_PATTERN.exec(value);
+  if (!match) return false;
+  const year = Number.parseInt(match[1], 10);
+  const month = Number.parseInt(match[2], 10);
+  const day = Number.parseInt(match[3], 10);
+  if (month < 1 || month > 12 || day < 1 || day > 31) return false;
+  const date = new Date(Date.UTC(year, month - 1, day));
+  return (
+    date.getUTCFullYear() === year &&
+    date.getUTCMonth() === month - 1 &&
+    date.getUTCDate() === day
+  );
 }
 
 function sensitiveProblem(value: string): string | null {
@@ -170,7 +179,7 @@ export function validateMemoryRecord(value: unknown, index = 0): string[] {
     problems.push(`${prefix}.owner_action debe ser booleano`);
   }
   if (!nonEmptyString(value.last_reviewed) || !validIsoDate(value.last_reviewed)) {
-    problems.push(`${prefix}.last_reviewed debe ser una fecha YYYY-MM-DD`);
+    problems.push(`${prefix}.last_reviewed debe ser una fecha calendario válida YYYY-MM-DD`);
   }
 
   if (!isRecord(value.source)) {
@@ -183,7 +192,13 @@ export function validateMemoryRecord(value: unknown, index = 0): string[] {
       problems.push(`${prefix}.source.ref no es válido`);
     }
     if (!nonEmptyString(value.source.captured_at) || !validIsoDate(value.source.captured_at)) {
-      problems.push(`${prefix}.source.captured_at debe ser una fecha YYYY-MM-DD`);
+      problems.push(`${prefix}.source.captured_at debe ser una fecha calendario válida YYYY-MM-DD`);
+    } else if (
+      nonEmptyString(value.last_reviewed) &&
+      validIsoDate(value.last_reviewed) &&
+      value.last_reviewed < value.source.captured_at
+    ) {
+      problems.push(`${prefix}.last_reviewed no puede ser anterior a source.captured_at`);
     }
   }
 
@@ -194,6 +209,9 @@ export function validateMemoryRecord(value: unknown, index = 0): string[] {
     for (const [position, item] of evidence.entries()) {
       if (!nonEmptyString(item) || !validEvidence(item)) {
         problems.push(`${prefix}.evidence[${position}] debe ser una ruta del repositorio, un commit o una URL HTTPS sin credenciales`);
+      } else {
+        const problem = sensitiveProblem(item);
+        if (problem) problems.push(`${prefix}.evidence[${position}] ${problem}`);
       }
     }
     if (value.status === "verified" && !evidence.some((item) => typeof item === "string" && evidenceCountsAsVerification(item))) {
@@ -212,6 +230,8 @@ export function validateMemoryRecord(value: unknown, index = 0): string[] {
       } else if (seen.has(item)) {
         problems.push(`${prefix}.tags[${position}] está duplicada`);
       } else {
+        const problem = sensitiveProblem(item);
+        if (problem) problems.push(`${prefix}.tags[${position}] ${problem}`);
         seen.add(item);
       }
     }

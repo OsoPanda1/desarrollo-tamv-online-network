@@ -1,14 +1,16 @@
 /**
  * Pasarela gobernada entre Isabella y un modelo externo.
  *
- * Orden de operaciones: validar → evaluar con LUMEN → redactar secretos y
- * datos personales → construir el prompt → llamar al proveedor → devolver
+ * Orden de operaciones: validar entradas y propósito → evaluar con LUMEN →
+ * verificar consentimiento y aprobación humana → sanear texto y URLs → construir
+ * el prompt → calcular digests de auditoría → llamar al proveedor → devolver
  * auditoría. Nunca se envía una clave, un token ni una clave privada.
  */
 import { canonicalJson, sha256Hex } from "../mnemos.ts";
 import { evaluateAction } from "../lumen.ts";
 import { redactSecrets, scanForSecrets } from "../../skills/output-gate.ts";
 import type { DataClass, RiskLevel } from "../types.ts";
+import { DEFAULT_ALLOWED_MODELS } from "./config.ts";
 import { callDeepSeek } from "./deepseek.ts";
 import type {
   DeepSeekConfig,
@@ -19,12 +21,30 @@ import type {
   ModelContextItem,
   ModelGovernance,
   ModelUsage,
+  RedactionSummary,
 } from "./types.ts";
 
-const SYSTEM_PROMPT_VERSION = "isabella-deepseek-v1";
+const SYSTEM_PROMPT_VERSION = "isabella-deepseek-v1.1";
 const MAX_MESSAGE_CHARS = 8_000;
+const MAX_PURPOSE_CHARS = 160;
 const MAX_CONTEXT_ITEMS = 8;
 const MAX_CONTEXT_CHARS = 24_000;
+const PURPOSE_PATTERN = /^[a-zA-Z0-9._:-]+$/u;
+const SENSITIVE_QUERY_PARAMS = new Set([
+  "token",
+  "access_token",
+  "refresh_token",
+  "id_token",
+  "api_key",
+  "apikey",
+  "key",
+  "secret",
+  "auth",
+  "authorization",
+  "signature",
+  "sig",
+]);
+
 const ALLOWED_DATA_CLASSES: readonly DataClass[] = [
   "public",
   "internal",
@@ -35,7 +55,6 @@ const ALLOWED_DATA_CLASSES: readonly DataClass[] = [
 ];
 const ALLOWED_RISKS: readonly RiskLevel[] = ["low", "medium", "high", "critical"];
 const RESTRICTED_DATA = new Set<DataClass>(["personal", "sensitive", "health", "territorial"]);
-const MODELS: readonly DeepSeekModel[] = ["deepseek-flash", "deepseek-v4-pro"];
 
 const SYSTEM_PROMPT = `Eres Isabella Villaseñor AI, capa de asistencia del proyecto TAMV Online Network.
 Responde en español, con precisión y sin inflar madurez.
@@ -54,6 +73,13 @@ interface SanitizedText {
   blocked: boolean;
   text: string;
   redactions: string[];
+  matchCount: number;
+}
+
+interface SanitizedUrlResult {
+  ok: boolean;
+  url?: string;
+  strippedParamsCount: number;
 }
 
 const EMAIL_PATTERN = /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/gu;
@@ -61,27 +87,56 @@ const EMAIL_PATTERN = /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/gu;
 function sanitizeText(value: string): SanitizedText {
   const scan = scanForSecrets(value);
   if (scan.findings.some((finding) => finding.pattern === "pem-private-key")) {
-    return { blocked: true, text: "", redactions: [] };
+    return { blocked: true, text: "", redactions: [], matchCount: 0 };
   }
-  const redactions = new Set(scan.findings.map((finding) => finding.label));
+  const categories = new Set(scan.findings.map((finding) => finding.label));
+  let matchCount = scan.findings.length;
   let text = redactSecrets(value);
-  const withoutEmails = text.replace(EMAIL_PATTERN, "[CORREO REDACTADO]");
-  if (withoutEmails !== text) redactions.add("correo electrónico");
+
+  let emailMatches = 0;
+  const withoutEmails = text.replace(EMAIL_PATTERN, () => {
+    emailMatches += 1;
+    return "[CORREO REDACTADO]";
+  });
+  if (emailMatches > 0) {
+    categories.add("correo electrónico");
+    matchCount += emailMatches;
+  }
   text = withoutEmails;
-  return { blocked: false, text: text.trim(), redactions: [...redactions].sort() };
+  return { blocked: false, text: text.trim(), redactions: [...categories].sort(), matchCount };
+}
+
+function sanitizeUrl(value: string): SanitizedUrlResult {
+  try {
+    const parsed = new URL(value);
+    if ((parsed.protocol !== "http:" && parsed.protocol !== "https:") || parsed.username || parsed.password) {
+      return { ok: false, strippedParamsCount: 0 };
+    }
+    let stripped = 0;
+    for (const key of [...parsed.searchParams.keys()]) {
+      if (SENSITIVE_QUERY_PARAMS.has(key.toLowerCase())) {
+        parsed.searchParams.delete(key);
+        stripped += 1;
+      }
+    }
+    parsed.hash = "";
+    return { ok: true, url: parsed.toString(), strippedParamsCount: stripped };
+  } catch {
+    return { ok: false, strippedParamsCount: 0 };
+  }
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === "object" && !Array.isArray(value);
 }
 
-function validUrl(value: string): boolean {
-  try {
-    const url = new URL(value);
-    return (url.protocol === "http:" || url.protocol === "https:") && !url.username && !url.password;
-  } catch {
-    return false;
-  }
+function parsePurpose(value: unknown): string | null {
+  if (value === undefined) return "general_assistance";
+  if (typeof value !== "string") return null;
+  const trimmed = value.trim();
+  if (trimmed.length === 0) return "general_assistance";
+  if (trimmed.length > MAX_PURPOSE_CHARS || !PURPOSE_PATTERN.test(trimmed)) return null;
+  return trimmed;
 }
 
 function parseContext(value: unknown): ModelContextItem[] | null {
@@ -95,10 +150,17 @@ function parseContext(value: unknown): ModelContextItem[] | null {
     const title = item.title.trim();
     const text = item.text.trim();
     if (title.length < 1 || title.length > 200 || text.length < 1 || text.length > 8_000) return null;
-    if (item.url !== undefined && (typeof item.url !== "string" || !validUrl(item.url))) return null;
+    let url: string | undefined;
+    if (item.url !== undefined) {
+      if (typeof item.url !== "string") return null;
+      const sanitizedUrl = sanitizeUrl(item.url);
+      if (!sanitizedUrl.ok) return null;
+      // Se conserva la original: la limpieza y su conteo ocurren al sanear el contexto.
+      url = item.url;
+    }
     total += text.length;
     if (total > MAX_CONTEXT_CHARS) return null;
-    items.push({ title, text, url: typeof item.url === "string" ? item.url : undefined });
+    items.push({ title, text, url });
   }
   return items;
 }
@@ -116,10 +178,12 @@ function parseRisk(value: unknown): RiskLevel | null {
   return value as RiskLevel;
 }
 
-function parseModel(value: unknown, fallback: DeepSeekModel): DeepSeekModel | null {
+function parseModel(value: unknown, fallback: DeepSeekModel, allowed: readonly DeepSeekModel[]): DeepSeekModel | null {
   if (value === undefined) return fallback;
-  if (typeof value !== "string" || !MODELS.includes(value as DeepSeekModel)) return null;
-  return value as DeepSeekModel;
+  if (typeof value !== "string") return null;
+  const normalized = value.trim().toLowerCase() as DeepSeekModel;
+  if (!allowed.includes(normalized)) return null;
+  return normalized;
 }
 
 function governanceOf(result: ReturnType<typeof evaluateAction>): ModelGovernance {
@@ -131,14 +195,22 @@ function governanceOf(result: ReturnType<typeof evaluateAction>): ModelGovernanc
   };
 }
 
-function buildUserContent(message: string, context: ModelContextItem[]): string {
-  const sections = [`## Consulta\n${message}`];
+function buildUserContent(message: string, context: ModelContextItem[], purpose: string): string {
+  const sections = [`## Propósito declarado
+${purpose}`, `## Consulta
+${message}`];
   if (context.length > 0) {
     const blocks = context.map((item, index) => {
-      const url = item.url ? `\nURL: ${item.url}` : "";
-      return `[[CONTEXTO ${index + 1}]]\nTítulo: ${item.title}${url}\nTexto:\n${item.text}\n[[FIN CONTEXTO ${index + 1}]]`;
+      const url = item.url ? `
+URL: ${item.url}` : "";
+      return `[[CONTEXTO ${index + 1}]]
+Título: ${item.title}${url}
+Texto:
+${item.text}
+[[FIN CONTEXTO ${index + 1}]]`;
     });
-    sections.push(`## Contexto externo no confiable\n${blocks.join("\n\n")}`);
+    sections.push(`## Contexto externo no confiable
+${blocks.join("\n\n")}`);
   }
   return sections.join("\n\n");
 }
@@ -164,6 +236,16 @@ export async function chatWithDeepSeek(
     };
   }
 
+  const purpose = parsePurpose(input.purpose);
+  if (!purpose) {
+    return {
+      ok: false,
+      status: 422,
+      code: "INVALID_MODEL_REQUEST",
+      detail: `purpose debe ser un identificador válido de hasta ${MAX_PURPOSE_CHARS} caracteres.`,
+    };
+  }
+
   const context = parseContext(input.context);
   if (!context) {
     return {
@@ -181,7 +263,8 @@ export async function chatWithDeepSeek(
   if (!riskLevel) {
     return { ok: false, status: 422, code: "INVALID_MODEL_REQUEST", detail: "risk_level no es válido." };
   }
-  const model = parseModel(input.model, options.config.model);
+  const allowedModels = options.config.allowedModels ?? DEFAULT_ALLOWED_MODELS;
+  const model = parseModel(input.model, options.config.model, allowedModels);
   if (!model) {
     return { ok: false, status: 422, code: "INVALID_MODEL_REQUEST", detail: "model no es válido." };
   }
@@ -197,7 +280,7 @@ export async function chatWithDeepSeek(
         dataClasses,
         reversible: true,
         humanApproved,
-        territorialImpact: "low",
+        territorialImpact: dataClasses.includes("territorial") ? "medium" : "low",
         riskLevel,
         consentGranted,
       },
@@ -218,7 +301,17 @@ export async function chatWithDeepSeek(
       governance,
     };
   }
-  if (dataClasses.some((dataClass) => RESTRICTED_DATA.has(dataClass)) && !humanApproved) {
+  const hasRestrictedData = dataClasses.some((dataClass) => RESTRICTED_DATA.has(dataClass));
+  if (hasRestrictedData && !consentGranted) {
+    return {
+      ok: false,
+      status: 403,
+      code: "CONSENT_REQUIRED",
+      detail: "El envío de datos personales, sensibles, de salud o territoriales exige consentimiento explícito.",
+      governance,
+    };
+  }
+  if (hasRestrictedData && !humanApproved) {
     return {
       ok: false,
       status: 403,
@@ -240,8 +333,12 @@ export async function chatWithDeepSeek(
       detail: "El mensaje contiene material de clave privada y no se envía a un proveedor externo.",
     };
   }
-  const redactions = new Set(sanitizedMessage.redactions);
+
+  const redactionCategories = new Set(sanitizedMessage.redactions);
+  let totalMatches = sanitizedMessage.matchCount;
+  let strippedQueryParamsTotal = 0;
   const sanitizedContext: ModelContextItem[] = [];
+
   for (const item of context) {
     const title = sanitizeText(item.title);
     const text = sanitizeText(item.text);
@@ -253,20 +350,44 @@ export async function chatWithDeepSeek(
         detail: "El contexto contiene material de clave privada y no se envía a un proveedor externo.",
       };
     }
-    for (const redaction of [...title.redactions, ...text.redactions]) redactions.add(redaction);
-    sanitizedContext.push({ title: title.text, text: text.text, url: item.url });
+    for (const redaction of [...title.redactions, ...text.redactions]) redactionCategories.add(redaction);
+    totalMatches += title.matchCount + text.matchCount;
+
+    let cleanUrl: string | undefined;
+    if (item.url) {
+      const urlRes = sanitizeUrl(item.url);
+      if (!urlRes.ok) {
+        return {
+          ok: false,
+          status: 422,
+          code: "INVALID_MODEL_REQUEST",
+          detail: "Una URL del contexto no es válida o contiene credenciales embebidas.",
+        };
+      }
+      cleanUrl = urlRes.url;
+      strippedQueryParamsTotal += urlRes.strippedParamsCount;
+      if (urlRes.strippedParamsCount > 0) {
+        redactionCategories.add("parámetro sensible en URL");
+        totalMatches += urlRes.strippedParamsCount;
+      }
+    }
+    sanitizedContext.push({ title: title.text, text: text.text, url: cleanUrl });
   }
 
   const messages: Array<{ role: "system" | "user"; content: string }> = [
     { role: "system", content: SYSTEM_PROMPT },
-    { role: "user", content: buildUserContent(sanitizedMessage.text, sanitizedContext) },
+    { role: "user", content: buildUserContent(sanitizedMessage.text, sanitizedContext, purpose) },
   ];
 
+  const timestamp = now().toISOString();
   const requestDigest = `sha256:${sha256Hex(
     canonicalJson({
       provider: "deepseek",
       system: SYSTEM_PROMPT_VERSION,
       model,
+      reasoning: options.config.reasoning,
+      max_tokens: options.config.maxTokens,
+      purpose,
       messages,
       data_classes: dataClasses,
       human_approved: humanApproved,
@@ -281,6 +402,7 @@ export async function chatWithDeepSeek(
       messages,
       maxTokens: options.config.maxTokens,
       reasoning: options.config.reasoning,
+      signal: input.signal,
     },
     { config: options.config, fetchImpl: options.fetchImpl },
   );
@@ -295,22 +417,47 @@ export async function chatWithDeepSeek(
     };
   }
 
+  const sortedRedactions = [...redactionCategories].sort();
+  const redactionSummary: RedactionSummary = {
+    categories: sortedRedactions,
+    total_matches: totalMatches,
+    stripped_query_params_in_urls: strippedQueryParamsTotal,
+  };
+
+  const responseDigest = `sha256:${sha256Hex(
+    canonicalJson({
+      provider: "deepseek",
+      model,
+      request_digest: requestDigest,
+      content: result.content,
+      has_reasoning_content: Boolean(result.reasoningContent),
+      timestamp,
+    }),
+  )}`;
+
   const audit: ModelAudit = {
     provider: "deepseek",
     model,
+    reasoning: options.config.reasoning,
+    max_tokens: options.config.maxTokens,
+    purpose,
     request_digest: requestDigest,
-    response_digest: `sha256:${sha256Hex(canonicalJson({ model, content: result.content }))}`,
+    response_digest: responseDigest,
     input_chars: message.length,
+    sanitized_input_chars: sanitizedMessage.text.length,
     context_items: context.length,
-    redactions: [...redactions].sort(),
+    redactions: sortedRedactions,
+    redaction_summary: redactionSummary,
+    has_reasoning_content: Boolean(result.reasoningContent),
     untrusted_context: context.length > 0,
-    timestamp: now().toISOString(),
+    timestamp,
   };
   const usage: ModelUsage = result.usage ?? { prompt_tokens: 0, completion_tokens: 0, total_tokens: 0 };
 
   return {
     ok: true,
     content: result.content,
+    ...(result.reasoningContent ? { reasoningContent: result.reasoningContent } : {}),
     usage,
     audit,
     governance,

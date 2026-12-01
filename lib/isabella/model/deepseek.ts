@@ -2,8 +2,9 @@
  * Cliente mínimo del API compatible con OpenAI de DeepSeek.
  *
  * No usa SDK, no reintenta, no transmite herramientas ni persiste la
- * conversación. Una llamada equivale a una petición HTTP con tiempo límite.
- * El cuerpo de error del proveedor no se propaga para no filtrar detalles.
+ * conversación. Una llamada equivale a una petición HTTP con tiempo límite y
+ * soporte de cancelación externa. El cuerpo de error del proveedor no se propaga
+ * para no filtrar detalles.
  */
 import type {
   DeepSeekCallInput,
@@ -18,15 +19,19 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 
 function parseUsage(value: unknown): ModelUsage {
   const usage = isRecord(value) ? value : {};
-  const number = (item: unknown) => (typeof item === "number" && Number.isFinite(item) ? item : 0);
+  const nonNegInt = (item: unknown) =>
+    typeof item === "number" && Number.isFinite(item) && item >= 0 ? Math.trunc(item) : 0;
+  const prompt = nonNegInt(usage.prompt_tokens);
+  const completion = nonNegInt(usage.completion_tokens);
+  const reportedTotal = nonNegInt(usage.total_tokens);
   return {
-    prompt_tokens: number(usage.prompt_tokens),
-    completion_tokens: number(usage.completion_tokens),
-    total_tokens: number(usage.total_tokens),
+    prompt_tokens: prompt,
+    completion_tokens: completion,
+    total_tokens: reportedTotal >= prompt + completion ? reportedTotal : prompt + completion,
   };
 }
 
-function statusCode(status: number): ModelErrorCode {
+function mapHttpStatusToErrorCode(status: number): ModelErrorCode {
   if (status === 401 || status === 403) return "MODEL_AUTH_FAILED";
   if (status === 429) return "MODEL_RATE_LIMITED";
   return "MODEL_UPSTREAM_ERROR";
@@ -50,7 +55,24 @@ export async function callDeepSeek(
 ): Promise<DeepSeekCallResult> {
   const fetchImpl = options.fetchImpl ?? fetch;
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), options.config.timeoutMs);
+  const externalSignal = input.signal;
+  let timedOut = false;
+
+  const onExternalAbort = () => {
+    controller.abort(externalSignal?.reason ?? new DOMException("Aborted", "AbortError"));
+  };
+  if (externalSignal) {
+    if (externalSignal.aborted) {
+      controller.abort(externalSignal.reason ?? new DOMException("Aborted", "AbortError"));
+    } else {
+      externalSignal.addEventListener("abort", onExternalAbort, { once: true });
+    }
+  }
+
+  const timer = setTimeout(() => {
+    timedOut = true;
+    controller.abort(new DOMException("Request timed out", "AbortError"));
+  }, options.config.timeoutMs);
 
   const payload: Record<string, unknown> = {
     model: input.model,
@@ -79,7 +101,7 @@ export async function callDeepSeek(
       return {
         ok: false,
         status: response.status,
-        code: statusCode(response.status),
+        code: mapHttpStatusToErrorCode(response.status),
         detail: `El proveedor respondió HTTP ${response.status}.`,
       };
     }
@@ -123,19 +145,33 @@ export async function callDeepSeek(
       };
     }
 
+    const reasoningContent =
+      typeof choice.message.reasoning_content === "string" && choice.message.reasoning_content.trim().length > 0
+        ? choice.message.reasoning_content.trim()
+        : undefined;
+
     return {
       ok: true,
       content,
+      reasoningContent,
       usage: parseUsage(parsed.usage),
       status: response.status,
     };
   } catch (cause) {
     if (isAbortError(cause)) {
+      if (timedOut) {
+        return {
+          ok: false,
+          status: 504,
+          code: "MODEL_TIMEOUT",
+          detail: "El proveedor no respondió dentro del tiempo límite.",
+        };
+      }
       return {
         ok: false,
-        status: 504,
-        code: "MODEL_TIMEOUT",
-        detail: "El proveedor no respondió dentro del tiempo límite.",
+        status: 499,
+        code: "MODEL_UPSTREAM_ERROR",
+        detail: "La petición al proveedor fue cancelada antes de completarse.",
       };
     }
     return {
@@ -146,5 +182,8 @@ export async function callDeepSeek(
     };
   } finally {
     clearTimeout(timer);
+    if (externalSignal) {
+      externalSignal.removeEventListener("abort", onExternalAbort);
+    }
   }
 }
