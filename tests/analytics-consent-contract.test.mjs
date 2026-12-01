@@ -12,7 +12,7 @@ test("analytics and speed insights are gated by explicit consent", async () => {
     readFile(consentUrl, "utf8"),
     readFile(privacyUrl, "utf8"),
   ]);
-  assert.match(layout, /<AnalyticsConsent\\s*\\/>/u);
+  assert.match(layout, /<AnalyticsConsent\s*\/>/u);
   assert.doesNotMatch(layout, /<Analytics\s*\/>|<SpeedInsights\s*\/>/u);
   assert.match(component, /consent === "accepted"/u);
   assert.match(component, /requestedLocale === "en"/u);
