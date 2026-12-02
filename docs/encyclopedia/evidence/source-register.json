@@ -214,6 +214,13 @@
       "kind": "reconciliation provenance and backup manifest",
       "reviewed": true,
       "limitation": "Records source heads and artifact provenance; not a binary backup of the full repository or a release attestation."
+    },
+    {
+      "id": "S-031",
+      "path": "docs/encyclopedia/evidence/repository-tree-manifest-reconciliation-2026-12-02.json",
+      "kind": "Git tree snapshot of the integration branch parent commit",
+      "reviewed": true,
+      "limitation": "Snapshot is explicitly pre-manifest; the manifest file itself is excluded from the captured tree to avoid self-reference."
     }
   ],
   "externalReferences": [
