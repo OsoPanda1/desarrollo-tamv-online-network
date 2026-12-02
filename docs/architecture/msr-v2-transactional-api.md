@@ -8,7 +8,7 @@ Date: 2026-12-01
 - `GET /api/v2/msr/receipts/:id`: returns only a receipt owned by the authenticated principal in the default tenant.
 - `POST /api/v2/msr/receipts/verify`: added in this change set; performs stateless cryptographic verification against the caller-supplied key manifest. It is not authoritative identity verification.
 - Migration `0013_msr_v2_transactional.sql`: adds idempotency, receipt, and outbox tables after migrations `0011` and `0012`.
-- Migration `0014_msr_gasless_checkpoints.sql`: adds local checkpoint batches, proof metadata, and fields for a possible later external anchor; the schema does not itself submit or verify an on-chain transaction.
+- Migration `0015_msr_gasless_checkpoints.sql`: adds local checkpoint batches, proof metadata, and fields for a possible later external anchor; the schema does not itself submit or verify an on-chain transaction.
 - `POST/GET /api/v2/msr/checkpoints`: prepares local checkpoints and lists checkpoint batches for moderators.
 - `GET /api/v2/msr/checkpoints/:id/proof`: validates the persisted receipt digest, stored leaf metadata, proof orientation, tree width, and local Merkle root.
 
