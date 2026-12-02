@@ -55,7 +55,7 @@ export async function GET(
   }
   if (!session?.user) return problem(401, "AUTH_REQUIRED", "Inicia sesión para consultar pruebas MSR.");
 
-  const moderator = await requireModeratorRequest(request.headers).catch(() => null);
+  const moderator = await requireModeratorRequest(request.headers, session).catch(() => null);
   if (!moderator) return problem(403, "MODERATOR_REQUIRED", "Se requiere rol de moderación.");
 
   const { id } = await context.params;
