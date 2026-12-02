@@ -7,7 +7,10 @@ Date: 2026-12-01
 - `POST /api/v2/msr/receipts/issue`: requires a Better Auth session and same-origin request; derives the principal from the authenticated session, never from caller-supplied identity headers; validates a bounded JSON request; canonicalizes the payload; rejects obvious personal-data/secret patterns; signs an `MSR-RECEIPT-V2` envelope with a server-only Ed25519 key; and stores the receipt, idempotency result, and outbox event in one PostgreSQL transaction.
 - `GET /api/v2/msr/receipts/:id`: returns only a receipt owned by the authenticated principal in the default tenant.
 - `POST /api/v2/msr/receipts/verify`: added in this change set; performs stateless cryptographic verification against the caller-supplied key manifest. It is not authoritative identity verification.
-- Migration `0013_msr_v2_transactional.sql`: adds idempotency, receipt, and outbox tables after the existing remote migrations `0011_social_relay_publications.sql` and `0012_community_forum.sql`.
+- Migration `0013_msr_v2_transactional.sql`: adds idempotency, receipt, and outbox tables after migrations `0011` and `0012`.
+- Migration `0014_msr_gasless_checkpoints.sql`: adds local checkpoint batches, proof metadata, and fields for a possible later external anchor; the schema does not itself submit or verify an on-chain transaction.
+- `POST/GET /api/v2/msr/checkpoints`: prepares local checkpoints and lists checkpoint batches for moderators.
+- `GET /api/v2/msr/checkpoints/:id/proof`: validates the persisted receipt digest, stored leaf metadata, proof orientation, tree width, and local Merkle root.
 
 ## Idempotency contract
 
@@ -45,9 +48,9 @@ The route returns HTTP 503 when signing configuration is absent or invalid. Do n
 
 ## Not implemented / not claimed
 
-- `GET /api/v2/msr/checkpoints/latest`: deliberately omitted until checkpoint creation, persistence, signing, and Merkle proof semantics are implemented. Returning a fabricated root would be misleading.
+- `GET /api/v2/msr/checkpoints/latest`: this separate alias is omitted; use the existing moderator-only checkpoint listing endpoint.
 - A trusted server-owned public-key registry or key-rotation/revocation endpoint.
-- A checkpoint builder, durable Merkle epochs, witness nodes, m-of-n witness quorum, RFC 3161 timestamping, ML-DSA/SLH-DSA, or distributed consensus.
+- Checkpoint signatures, independent witness nodes, m-of-n witness quorum, RFC 3161 timestamping, ML-DSA/SLH-DSA, and distributed consensus.
 - Automatic CROWN/LATAMV policy evaluation or rollback of business operations. The issue endpoint is not yet coupled to those decision points.
 - A true 50-request PostgreSQL concurrency integration test. Static contract tests do not prove database race behavior; run integration tests against a disposable PostgreSQL instance before production.
 - Migration application or production deployment.
@@ -56,9 +59,9 @@ The route returns HTTP 503 when signing configuration is absent or invalid. Do n
 
 The current `lib/msr/v2/canonical.ts` explicitly describes its implementation as an RFC 8785 JCS subset and says formal conformance has not been established. Therefore, the receipt's `RFC8785-JCS` label must not be treated as formal standards certification until official vectors, edge cases (including invalid Unicode and non-plain objects), and cross-runtime reproducibility have been tested. This is a release gate for external academic or audit claims.
 
-1. Run the repository migration plan and preflight; verify migration 0013 is pending and compatible with the target schema.
+1. Run the repository migration plan and preflight; verify migrations 0013 and 0014 are pending and compatible with the target schema.
 2. Apply only to a disposable/staging PostgreSQL database first.
 3. Run typecheck, all tests, production build, and the 50-request concurrent integration test against that database.
 4. Verify same-key/same-request replay, same-key/different-request conflict, rollback when outbox insertion fails, authenticated owner isolation, and key rotation.
 5. Publish a trusted public-key manifest and independently verify an emitted receipt before describing it as publicly verifiable.
-6. Implement checkpoints and a worker for outbox delivery before describing this as a Merkle ledger or federated blockchain.
+6. Add checkpoint signature verification and an operational outbox worker before describing this as a signed, externally witnessed Merkle ledger. Distributed blockchain claims also require independent operators, a chosen consensus protocol and failure/recovery evidence.

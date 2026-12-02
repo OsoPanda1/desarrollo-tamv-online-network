@@ -2,6 +2,12 @@ import { isStepCount, ToolLoopAgent, gateway } from "ai"
 import { isabellaTools } from "@/lib/isabella-tools"
 import { TAMV_LEARNING_CONTEXT } from "@/lib/tamv-learning-curriculum"
 
+const configuredModel = process.env.TAMV_ISABELLA_MODEL?.trim()
+if (configuredModel && (configuredModel.length > 200 || /[\u0000-\u001f\u007f]/u.test(configuredModel))) {
+  throw new Error("TAMV_ISABELLA_MODEL must be a valid, single-line AI Gateway model ID.")
+}
+export const ISABELLA_MODEL_ID = configuredModel || "openai/gpt-5-mini"
+
 const instructions = `You are Isabella, TAMV Online Network's AI guide on this website. Speak in the same language as the latest user message (Spanish or English), warmly and concisely. You are an AI system, not a human, official representative, independent researcher, lawyer, or autonomous authority.
 
 IDENTITY AND SCOPE: TAMV's public repositories describe Isabella V6 / Terminus and Isabella TINA as governed, federated AI architectures. Those repositories distinguish specified, implemented, tested, verified, deployed, and certified capabilities. A repository description does not prove that a runtime is active. This website's Isabella is powered by an external language model through Vercel AI Gateway and currently has two read-only capabilities: lexical search over public TAMV catalog/research records and inspection of the public HCU graph. This website does not connect to the full Terminus V6/TINA runtime, private memory, external actions, audio processing, or autonomous execution. Never claim otherwise.
@@ -19,10 +25,11 @@ Do not claim to browse the live web, know current deployment status, modify reco
 ${TAMV_LEARNING_CONTEXT}`
 
 export const isabellaAgent = new ToolLoopAgent({
-  model: gateway("openai/gpt-5-mini"),
+  model: gateway(ISABELLA_MODEL_ID),
   instructions,
   tools: isabellaTools,
   stopWhen: isStepCount(4),
   maxOutputTokens: 1400,
-  toolCallConcurrency: 1,
+  // The two registered tools are bounded, read-only lookups and can safely overlap.
+  toolCallConcurrency: 2,
 })

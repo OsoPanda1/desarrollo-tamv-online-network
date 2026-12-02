@@ -10,10 +10,16 @@ test("checkpoint preparation is authenticated, same-origin, role-gated and rate-
   assert.match(route, /isSameOriginRequest/);
   assert.match(route, /requireModeratorRequest/);
   assert.match(route, /enforcePublicRateLimit/);
+  assert.match(route, /CHECKPOINT_DATABASE_UNAVAILABLE/);
+  assert.match(route, /AUTHZ_UNAVAILABLE/);
+  assert.match(route, /requireModeratorRequest\(request\.headers, session\)/);
   assert.match(route, /FOR UPDATE SKIP LOCKED/);
   assert.match(route, /BEGIN/);
   assert.match(route, /COMMIT/);
   assert.match(route, /ROLLBACK/);
+  assert.match(route, /jsonb_to_recordset/);
+  assert.match(route, /updatedReceipts\.rowCount !== checkpoint\.leafCount/);
+  assert.doesNotMatch(route, /for\s*\(const leaf of checkpoint\.leaves\)/);
 });
 
 test("checkpoint preparation never claims or sends an on-chain transaction", async () => {
@@ -27,7 +33,8 @@ test("Merkle checkpoint uses domain-separated SHA-256 and bounded deterministic 
   const helper = await source("lib/msr/v2/checkpoints.ts");
   assert.match(helper, /TAMV-MSR-MERKLE-LEAF-V1/);
   assert.match(helper, /TAMV-MSR-MERKLE-NODE-V1/);
-  assert.match(helper, /inputs\.length > 500/);
+  assert.match(helper, /CHECKPOINT_MAX_LEAVES = 500/);
+  assert.match(helper, /inputs\.length > CHECKPOINT_MAX_LEAVES/);
   assert.match(helper, /receiptDigest/);
   assert.match(helper, /right = level\[index \+ 1\] \?\? left/);
 });
@@ -45,8 +52,12 @@ test("Merkle inclusion proof endpoint is authenticated and verifies proof agains
   const helper = await source("lib/msr/v2/checkpoints.ts");
   assert.match(route, /requireModeratorRequest/);
   assert.match(route, /buildMerkleProof/);
-  assert.match(route, /verifyMerkleProof/);
+  assert.match(route, /verifyReceiptInclusionProof/);
   assert.match(route, /CHECKPOINT_PROOF_INVALID/);
+  assert.match(route, /verifyReceiptInclusionProof/);
+  assert.match(route, /CHECKPOINT_RECEIPT_DIGEST_MISMATCH/);
+  assert.match(route, /storedReceiptDigest/);
+  assert.match(route, /requireModeratorRequest\(request\.headers, session\)/);
   assert.match(helper, /export function buildMerkleProof/);
   assert.match(helper, /export function verifyMerkleProof/);
 });

@@ -63,7 +63,13 @@ export async function POST(request: Request): Promise<Response> {
   const parsed = prepareSchema.safeParse(body);
   if (!parsed.success) return problem(400, "VALIDATION_FAILED", "batchSize debe ser un entero entre 1 y 500.");
 
-  const client = await pool.connect();
+  let client: Awaited<ReturnType<typeof pool.connect>>;
+  try {
+    client = await pool.connect();
+  } catch {
+    return problem(503, "CHECKPOINT_DATABASE_UNAVAILABLE", "No fue posible obtener una conexión a PostgreSQL.");
+  }
+
   try {
     await client.query("BEGIN");
     await client.query("SET LOCAL statement_timeout = '15000ms'");
@@ -99,10 +105,11 @@ export async function POST(request: Request): Promise<Response> {
     const checkpointId = `MSR-CP-V1-${randomUUID()}`;
     const receiptIds = checkpoint.leaves.map((leaf) => leaf.receiptId);
 
-    await client.query(
-      `INSERT INTO public.msr_checkpoint_batches
-       (id, tenant_id, merkle_root, hash_algorithm, tree_version, leaf_count, receipt_ids, leaves, status, created_by)
-       VALUES ($1, $2, $3, $4, $5, $6, $7::jsonb, $8::jsonb, 'PREPARED', $9)`,
+    const insertedCheckpoint = await client.query<{ created_at: Date | string }>(
+      "INSERT INTO public.msr_checkpoint_batches\n" +
+      "       (id, tenant_id, merkle_root, hash_algorithm, tree_version, leaf_count, receipt_ids, leaves, status, created_by)\n" +
+      "       VALUES ($1, $2, $3, $4, $5, $6, $7::jsonb, $8::jsonb, 'PREPARED', $9)\n" +
+      "       RETURNING created_at",
       [
         checkpointId,
         "default",
@@ -115,15 +122,38 @@ export async function POST(request: Request): Promise<Response> {
         moderator.user.id,
       ],
     );
+    const databaseCreatedAt = insertedCheckpoint.rows[0]?.created_at;
+    if (!databaseCreatedAt) throw new Error("CHECKPOINT_CREATED_AT_MISSING");
+    const createdAt = new Date(
+      databaseCreatedAt instanceof Date ? databaseCreatedAt.getTime() : databaseCreatedAt,
+    ).toISOString();
 
-    for (const leaf of checkpoint.leaves) {
-      const updated = await client.query(
-        `UPDATE public.msr_receipts
-         SET checkpoint_root = $1, merkle_leaf_index = $2
-         WHERE id = $3 AND tenant_id = $4 AND checkpoint_root IS NULL`,
-        [`sha256:${checkpoint.root}`, leaf.index, leaf.receiptId, "default"],
-      );
-      if (updated.rowCount !== 1) throw new Error("CHECKPOINT_RECEIPT_CONCURRENCY_CONFLICT");
+    // One set-based update replaces up to 500 sequential database round trips.
+    const updatedReceipts = await client.query(
+      "WITH requested AS (\n" +
+      "  SELECT receipt_id, leaf_index\n" +
+      "  FROM jsonb_to_recordset($1::jsonb) AS item(receipt_id text, leaf_index integer)\n" +
+      "), updated AS (\n" +
+      "  UPDATE public.msr_receipts AS receipt\n" +
+      "  SET checkpoint_root = $2, merkle_leaf_index = requested.leaf_index\n" +
+      "  FROM requested\n" +
+      "  WHERE receipt.id = requested.receipt_id\n" +
+      "    AND receipt.tenant_id = $3\n" +
+      "    AND receipt.checkpoint_root IS NULL\n" +
+      "  RETURNING receipt.id\n" +
+      ")\n" +
+      "SELECT id FROM updated",
+      [
+        JSON.stringify(checkpoint.leaves.map((leaf) => ({
+          receipt_id: leaf.receiptId,
+          leaf_index: leaf.index,
+        }))),
+        "sha256:" + checkpoint.root,
+        "default",
+      ],
+    );
+    if (updatedReceipts.rowCount !== checkpoint.leafCount) {
+      throw new Error("CHECKPOINT_RECEIPT_CONCURRENCY_CONFLICT");
     }
 
     await client.query("COMMIT");
@@ -139,7 +169,7 @@ export async function POST(request: Request): Promise<Response> {
         leafCount: checkpoint.leafCount,
         receiptIds,
         leaves: checkpoint.leaves,
-        createdAt: new Date().toISOString(),
+        createdAt,
         anchorStatus: "NOT_ANCHORED",
       },
       gasUsed: "0",
@@ -166,7 +196,12 @@ export async function GET(request: Request): Promise<Response> {
   }
   if (!session?.user) return problem(401, "AUTH_REQUIRED", "Inicia sesión para consultar checkpoints.");
 
-  const moderator = await requireModeratorRequest(request.headers).catch(() => null);
+  let moderator: Awaited<ReturnType<typeof requireModeratorRequest>>;
+  try {
+    moderator = await requireModeratorRequest(request.headers, session);
+  } catch {
+    return problem(503, "AUTHZ_UNAVAILABLE", "No fue posible comprobar el rol de moderación.");
+  }
   if (!moderator) return problem(403, "MODERATOR_REQUIRED", "Se requiere rol de moderación.");
 
   try {

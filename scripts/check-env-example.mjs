@@ -37,7 +37,11 @@ const PLATFORM_KEYS = new Set([
 ]);
 
 /** Claves documentadas que consume una dependencia, no este árbol de código. */
-const LIBRARY_KEYS = new Set(["BETTER_AUTH_SECRET"]);
+const LIBRARY_KEYS = new Set([
+  "BETTER_AUTH_SECRET",
+  // Vercel AI SDK Gateway reads this key internally; the app must not duplicate or log it.
+  "AI_GATEWAY_API_KEY",
+]);
 
 export function parseExampleKeys(text) {
   const keys = [];
