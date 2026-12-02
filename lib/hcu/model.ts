@@ -234,7 +234,7 @@ export function simulateHcu(
       "El indicador 0–100 es tensión relativa simulada sobre activaciones acotadas entre −1 y 1; no es probabilidad, medición observada ni pronóstico causal.",
       "baseline / conservative / collaborative usan factores de ganancia 1 / 0.75 / 1.1; el decaimiento base y la amplificación de riesgo son parámetros compartidos con variación muestreada. No equivalen numéricamente a los tripletes históricos A/B/C del hub (γ, δ, α).",
       "modelProfile federations-v1 usa el modelo sintético canónico de siete federaciones; public-graph-v1 usa el grafo público disponible y el modelo privado del usuario.",
-      "Cada corrida usa la misma semilla y perturba peso ±25 %, rezago ±1 año, ganancia ±15 % y persistencia ±10 %; P10–P90 describe sensibilidad interna, no un intervalo de confianza poblacional.",
+      "Cada corrida usa la misma semilla y perturba peso ±25 %, rezago ±1 año, ganancia ±15 %, decaimiento ±10 % y amplificación de riesgo ±20 %; P10–P90 describe sensibilidad interna, no un intervalo de confianza poblacional.",
       "Una cuarentena impide que el nodo transmita por hiperaristas o por el promedio de su dominio, pero no impide que reciba efectos.",
       "La incertidumbre y coherencia usan evidencia declarada. Los valores y fuentes del grafo no equivalen a validación externa.",
     ],
