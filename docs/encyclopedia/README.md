@@ -1,8 +1,8 @@
 # Enciclopedia de Conocimiento Nativo de TAMV Online Network
 
-**Versión editorial:** 0.2.0  
+**Versión editorial:** 0.3.0  
 **Corte de fuentes internas inicial:** commit `d600e3a77b233ac705329af850d347f31dd46fdf`  
-**Actualización de investigación externa:** 1 de diciembre de 2026  
+**Actualización de investigación y reconciliación:** 1 de diciembre de 2026  
 **Estado:** borrador curado y trazable; requiere revisión editorial y validación automatizada antes de declararse publicación canónica.
 
 ## Propósito
