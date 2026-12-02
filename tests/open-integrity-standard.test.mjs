@@ -298,3 +298,11 @@ test("the evaluator is the only path used by both API and CLI helpers", async ()
   const viaHelper = await evaluate(example);
   assert.equal(direct.digest, viaHelper.digest);
 });
+
+test("published standard declaration remains byte-identical to its source example", () => {
+  assert.equal(
+    read("public/standards/example-declaration.json"),
+    read("examples/standard-declaration.json"),
+    "The public static example must be regenerated from the canonical source when it changes.",
+  );
+});
