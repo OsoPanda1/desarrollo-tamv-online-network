@@ -63,6 +63,17 @@ test("ORCID: el redirect URI exige HTTPS fuera de loopback", () => {
   assert.equal(result.reason, "invalid_config");
 });
 
+test("ORCID: una URL de autorización o con query no se acepta como redirect", () => {
+  for (const redirect of [
+    "https://orcid.org/oauth/authorize?client_id=APP-0123456789ABCDEF&response_type=token",
+    "https://example.test/api/v1/orcid/oauth/callback?code=stale",
+  ]) {
+    const result = loadOrcidConfig({ ...validEnv, ORCID_REDIRECT_URI: redirect });
+    assert.equal(result.ok, false);
+    assert.equal(result.reason, "invalid_config");
+  }
+});
+
 test("ORCID: loopback HTTP solo se acepta con opción explícita", () => {
   const env = {
     ...validEnv,
@@ -81,6 +92,7 @@ test("ORCID: una configuración válida fija URLs y alcance", () => {
   assert.equal(result.config.redirectUri, REDIRECT_URI);
   assert.equal(result.config.authorizeUrl, "https://orcid.org/oauth/authorize");
   assert.equal(result.config.tokenUrl, "https://orcid.org/oauth/token");
+  assert.equal(result.config.revokeUrl, "https://orcid.org/oauth/revoke");
   assert.equal(result.config.publicApiBaseUrl, "https://pub.orcid.org/v3.0");
   assert.equal(result.config.memberApiBaseUrl, "https://api.orcid.org/v3.0");
   assert.deepEqual(result.config.scopes, ["/authenticate"]);

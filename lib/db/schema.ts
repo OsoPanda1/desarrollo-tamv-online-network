@@ -601,3 +601,36 @@ export const collaborationOauthStates = pgTable("collaboration_oauth_states", {
 }, (table) => [
   index("collaboration_oauth_states_expiry_idx").on(table.expiresAt),
 ])
+
+export const orcidOauthStates = pgTable("orcid_oauth_states", {
+  stateHash: text("state_hash").primaryKey(),
+  userId: text("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
+  expiresAt: timestamptz("expires_at").notNull(),
+  createdAt: timestamptz("created_at").notNull().defaultNow(),
+}, (table) => [
+  index("orcid_oauth_states_expiry_idx").on(table.expiresAt),
+])
+
+export const orcidConnections = pgTable("orcid_connections", {
+  id: text("id").primaryKey(),
+  userId: text("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
+  orcid: text("orcid").notNull(),
+  status: text("status").$type<"active" | "revoked">().notNull().default("active"),
+  tokenType: text("token_type").notNull().default("bearer"),
+  scope: text("scope").notNull(),
+  accessTokenCiphertext: text("access_token_ciphertext"),
+  refreshTokenCiphertext: text("refresh_token_ciphertext"),
+  accessTokenExpiresAt: timestamptz("access_token_expires_at"),
+  encryptionKeyVersion: integer("encryption_key_version").notNull().default(1),
+  linkedAt: timestamptz("linked_at").notNull().defaultNow(),
+  lastVerifiedAt: timestamptz("last_verified_at"),
+  revokedAt: timestamptz("revoked_at"),
+  revocationReason: text("revocation_reason"),
+  createdAt: timestamptz("created_at").notNull().defaultNow(),
+  updatedAt: timestamptz("updated_at").notNull().defaultNow(),
+}, (table) => [
+  uniqueIndex("orcid_connections_active_user_uq").on(table.userId).where(sql`${table.status} = 'active'`),
+  uniqueIndex("orcid_connections_active_orcid_uq").on(table.orcid).where(sql`${table.status} = 'active'`),
+  index("orcid_connections_user_created_idx").on(table.userId, table.createdAt),
+  index("orcid_connections_status_idx").on(table.status),
+])

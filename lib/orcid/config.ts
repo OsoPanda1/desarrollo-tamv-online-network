@@ -19,6 +19,7 @@ export interface OrcidOAuthConfig {
   readonly redirectUri: string;
   readonly authorizeUrl: string;
   readonly tokenUrl: string;
+  readonly revokeUrl: string;
   readonly publicApiBaseUrl: string;
   readonly memberApiBaseUrl: string;
   readonly scopes: readonly string[];
@@ -37,9 +38,11 @@ type Env = Readonly<Record<string, string | undefined>>;
 
 const AUTHORIZE_URL = "https://orcid.org/oauth/authorize";
 const TOKEN_URL = "https://orcid.org/oauth/token";
+const REVOKE_URL = "https://orcid.org/oauth/revoke";
 const PUBLIC_API_BASE_URL = "https://pub.orcid.org/v3.0";
 const MEMBER_API_BASE_URL = "https://api.orcid.org/v3.0";
 const DEFAULT_SCOPES = ["/authenticate"] as const;
+const OAUTH_ENDPOINT_PATHS = new Set(["/oauth/authorize", "/oauth/token", "/oauth/revoke"]);
 const CLIENT_ID_PATTERN = /^APP-[A-Z0-9]{16}$/u;
 const SECRET_MIN_LENGTH = 20;
 const SECRET_MAX_LENGTH = 256;
@@ -56,6 +59,10 @@ function normalizeRedirectUri(raw: string, allowLoopback: boolean): string | nul
     return null;
   }
   if (url.username || url.password || url.hash) return null;
+  // A redirect URI is an exact callback, not an authorization request. Reject
+  // query strings and the OAuth endpoints themselves to catch pasted
+  // authorization URLs before they reach the token exchange.
+  if (url.search || OAUTH_ENDPOINT_PATHS.has(url.pathname)) return null;
   if (url.protocol === "https:") return url.toString();
   if (!allowLoopback || url.protocol !== "http:") return null;
   if (url.hostname !== "localhost" && url.hostname !== "127.0.0.1" && url.hostname !== "[::1]") return null;
@@ -112,8 +119,8 @@ export function loadOrcidConfig(
       ok: false,
       reason: "invalid_config",
       detail: allowLoopback
-        ? "ORCID_REDIRECT_URI debe ser una URL absoluta HTTPS, o HTTP solo en loopback."
-        : "ORCID_REDIRECT_URI debe ser una URL absoluta HTTPS sin credenciales ni fragmento.",
+        ? "ORCID_REDIRECT_URI debe ser una URL absoluta HTTPS, o HTTP solo en loopback, sin query, credenciales ni fragmento."
+        : "ORCID_REDIRECT_URI debe ser una URL absoluta HTTPS sin query, credenciales, fragmento ni ruta de autorización.",
     };
   }
 
@@ -125,6 +132,7 @@ export function loadOrcidConfig(
       redirectUri,
       authorizeUrl: AUTHORIZE_URL,
       tokenUrl: TOKEN_URL,
+      revokeUrl: REVOKE_URL,
       publicApiBaseUrl: PUBLIC_API_BASE_URL,
       memberApiBaseUrl: MEMBER_API_BASE_URL,
       scopes: DEFAULT_SCOPES,
