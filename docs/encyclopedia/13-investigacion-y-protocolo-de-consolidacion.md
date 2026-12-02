@@ -194,3 +194,34 @@ La revisión automatizada es un filtro estructural: algunos registros válidos p
 **Acción propuesta:** generar un reporte por clave BibTeX con campos faltantes, tipo de entrada, DOI y URL; clasificar las incidencias en (a) registro incompleto, (b) campo válido bajo otro tipo de entrada, (c) metadato que puede recuperarse del registrador/editor y (d) caso ambiguo que requiere revisión humana. Después validar lotes de referencias contra DOI/Crossref/DataCite/editoriales y guardar la fecha y resultado de cada cotejo.
 
 La revisión de lógica editorial del capítulo encontró una observación menor sobre un párrafo corto; no se detectó una contradicción lógica sustantiva en la comprobación realizada. La revisión de lógica no sustituye revisión por pares ni edición humana.
+
+
+## 11. Síntesis de la investigación profunda ya disponible en Undermind
+
+Además de la búsqueda nueva iniciada para esta consolidación, el espacio de investigación de TAMV ya contenía búsquedas profundas completadas el 23 y 26 de noviembre de 2026. Se consultaron sus resúmenes y metadatos; sus síntesis disponibles se basan principalmente en abstracts y metadatos, no en lectura integral de todos los textos completos.
+
+### 11.1 Ciencia abierta y repositorios de confianza
+
+- **FAIR** orienta la encontrabilidad, accesibilidad, interoperabilidad y reutilización; no implica apertura universal ni veracidad automática. Wilkinson et al. (2016), *Scientific Data*, DOI: https://doi.org/10.1038/sdata.2016.18.
+- **CARE** añade beneficio colectivo, autoridad para controlar, responsabilidad y ética a la conversación sobre datos comunitarios e indígenas; complementa FAIR en lugar de ser reemplazado por él. Carroll et al. (2020), *Data Science Journal*, DOI: https://doi.org/10.5334/dsj-2020-043.
+- **TRUST** formula principios para repositorios digitales confiables. Lin et al. (2020), *Scientific Data*, DOI: https://doi.org/10.1038/s41597-020-0486-7.
+- **RO-Crate** propone empaquetar datos y artefactos de investigación con metadatos estructurados. Soiland-Reyes et al. (2021), DOI: https://doi.org/10.3233/DS-210053.
+- **FAIR para software de investigación** extiende las prácticas FAIR a software; Barker et al. (2022), *Scientific Data*, DOI: https://doi.org/10.1038/s41597-022-01710-x.
+- **Evaluación FAIR** tiene problemas de divergencia entre herramientas y métricas; debe publicarse el criterio, la versión y el resultado, no solo una puntuación. Candela et al. (2024), *Data Science Journal*, DOI: https://doi.org/10.5334/dsj-2024-033.
+
+### 11.2 Soberanía digital y gobernanza comunitaria latinoamericana
+
+- Guerra González, Suárez Estrada y Cerratto Pargman (2022) analizan iniciativas de colectivos sociales latinoamericanos en torno a soberanía digital. *Chasqui*, DOI: https://doi.org/10.16921/chasqui.v1i149.4628.
+- Kasparian (2024) estudia desafíos de empoderamiento social en la implementación de CoopCycle en Argentina. *International Review of Applied Economics*, DOI: https://doi.org/10.1080/02692171.2024.2433443.
+- Grohmann (2023) examina tecnologías de propiedad de trabajadores “desde abajo”. *Communication, Culture & Critique*, DOI: https://doi.org/10.1093/ccc/tcad036.
+- Mano (2024) aborda cooperativismo de plataformas y federaciones de cooperativas en un contexto Norte-Sur. *Liinc em Revista*, DOI: https://doi.org/10.18617/liinc.v20i2.7294.
+- Parks, Srinivasan y Aragón (2021) analizan “network sovereignty” en comunidades rurales de bajos ingresos en México y Tanzania. *Information, Communication & Society*, DOI: https://doi.org/10.1080/1369118X.2021.1928264.
+- Foletto y Santini (2026) estudian redes de economía solidaria digital y cultura libre en Argentina y Brasil. *Internet Policy Review*, DOI: https://doi.org/10.14763/2026.1.2061.
+
+Esta literatura aporta marcos y casos comparativos, no evidencia de que TAMV ya opere como cooperativa, tenga autoridad comunitaria vinculante o haya demostrado impacto escalable. Las recomendaciones transferibles son concretas: publicar una matriz de autoridad, mecanismos de apelación, reglas de decisión revisables, indicadores de participación efectiva y financiación del mantenimiento; probarlos con participantes y documentar resultados.
+
+### 11.3 Cómo usar la evidencia sin sobregeneralizar
+
+Las revisiones de Undermind identifican respaldo fuerte para principios y métodos de metadatos, procedencia y gestión de riesgos; respaldo moderado y dependiente del contexto para casos de gobernanza comunitaria; y ausencia de evidencia externa suficiente para validar por sí sola las afirmaciones particulares de TAMV. Los resultados se derivan de búsquedas y resúmenes disponibles: no deben presentarse como una revisión sistemática formal de esta enciclopedia, ni como evaluación independiente del software.
+
+La nueva búsqueda profunda de consolidación permanece en estado asíncrono. Cuando termine, se deberán cotejar los trabajos relevantes a texto completo y añadir únicamente referencias con metadatos y pertinencia confirmados.
