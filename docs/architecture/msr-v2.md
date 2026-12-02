@@ -24,6 +24,8 @@ mantiene como dirección; aquí sólo se declara lo que tiene código y prueba.
 | Idempotencia en un proceso | `lib/msr/v2/idempotency.ts` | `tests/msr-v2-governance.test.mjs` | Implementado y probado (single-process) |
 | Errores RFC 9457 | `lib/msr/v2/errors.ts` | `tests/msr-v2-primitives.test.mjs` | Implementado y probado |
 | Vectores reproducibles | `docs/specs/msr-v2-test-vectors/` | `tests/msr-v2-vectors.test.mjs` | Implementado y probado |
+| Emisión HTTP con idempotencia y outbox transaccional | `app/api/v2/msr/receipts/issue/route.ts`, migración 0013 | `tests/msr-v2-transactional-contract.test.mjs` | Código presente; integración PostgreSQL pendiente |
+| Checkpoints Merkle locales y pruebas de inclusión | `lib/msr/v2/checkpoints.ts`, `app/api/v2/msr/checkpoints/` | `tests/msr-gasless-checkpoints.test.mjs` | Código y pruebas añadidos; ejecución CI pendiente |
 | Verificador CLI | `scripts/msr-v2-verify.mjs` | `pnpm msr:v2:verify` | Implementado |
 
 Comandos:
