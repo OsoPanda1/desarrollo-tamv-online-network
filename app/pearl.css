@@ -2879,3 +2879,265 @@ body:has(.tamv-origins-page) .isabella-launcher > svg {
   .hcu-map-preview img { transition: none; }
   .hcu-map-preview:hover img, .hcu-map-preview:focus-visible img { transform: none; }
 }
+
+
+/* =========================================================================
+   HCU / IMMERSIVE OBSERVATORY — visual refinement layer
+   -------------------------------------------------------------------------
+   A premium instrument surface: stronger hierarchy, deeper spatial stage,
+   legible telemetry, tactile controls and accessible motion behavior.
+   This layer changes presentation only; it does not imply new model validity.
+   ========================================================================= */
+.hcu-3d-shell {
+  overflow: clip;
+  border: 1px solid rgba(35, 89, 105, .28);
+  border-radius: 18px;
+  background: linear-gradient(145deg, #ffffff 0%, #f4f8f8 100%);
+  box-shadow: 0 28px 72px rgba(15, 43, 58, .13), 0 4px 14px rgba(15, 43, 58, .05), inset 0 1px 0 rgba(255,255,255,.95);
+}
+.hcu-3d-header {
+  position: relative;
+  padding: clamp(20px, 3vw, 30px) clamp(18px, 3vw, 32px);
+  border-bottom-color: rgba(29, 74, 89, .13);
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(19, 133, 125, .08), transparent 46%),
+    linear-gradient(110deg, #fff 0%, #f5f9f9 72%, #edf4f4 100%);
+}
+.hcu-3d-header::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  content: "";
+  background: linear-gradient(180deg, #c59a58, #168c83 58%, #6bbbc2);
+}
+.hcu-3d-eyebrow {
+  color: #126d69;
+  font-size: 10px;
+  letter-spacing: .19em;
+}
+.hcu-3d-header h3 {
+  color: #112f42;
+  font-size: clamp(27px, 3.2vw, 39px);
+  letter-spacing: -.045em;
+}
+.hcu-3d-header p:not(.hcu-3d-eyebrow) {
+  max-width: 62ch;
+  color: #526b78;
+  font-size: 12px;
+}
+.hcu-3d-readout {
+  min-width: 190px;
+  padding: 11px 14px;
+  border-color: rgba(28, 89, 99, .18);
+  border-radius: 12px;
+  background: rgba(255,255,255,.82);
+  box-shadow: 0 8px 22px rgba(14, 52, 67, .06);
+}
+.hcu-3d-readout b { font-size: 9px; color: #234d5c; }
+.hcu-3d-readout small { margin-top: 2px; color: #657b85; font-size: 10px; }
+.hcu-3d-stage {
+  height: clamp(540px, 72vh, 820px);
+  min-height: 470px;
+  background: #020914;
+  box-shadow: inset 0 0 90px rgba(3, 18, 31, .48);
+}
+.hcu-3d-stage::after {
+  border: 1px solid rgba(143, 216, 225, .12);
+  background:
+    linear-gradient(180deg, rgba(3, 11, 22, .02), transparent 35%, rgba(3, 11, 22, .12)),
+    radial-gradient(ellipse at 50% 48%, transparent 35%, rgba(1, 6, 14, .2) 100%);
+}
+.hcu-3d-corner {
+  min-width: 168px;
+  padding: 14px 16px;
+  border-color: rgba(126, 206, 215, .28);
+  border-radius: 10px;
+  background: linear-gradient(145deg, rgba(5, 23, 39, .88), rgba(4, 13, 26, .76));
+  box-shadow: 0 18px 42px rgba(0,0,0,.23), inset 0 1px 0 rgba(255,255,255,.06);
+}
+.hcu-3d-corner > span { color: #91c8ce; font-size: 9px; letter-spacing: .16em; }
+.hcu-3d-corner > strong { color: #f2f8fa; font-size: 16px; }
+.hcu-3d-corner > strong i { color: #a7bec9; font-size: 9px; }
+.hcu-3d-corner small { max-width: 25ch; color: #a8c0ca; font-size: 10px; line-height: 1.5; }
+.hcu-3d-selection-chip {
+  padding: 10px 15px;
+  border: 1px solid rgba(111, 224, 211, .28);
+  border-radius: 999px;
+  background: rgba(3, 20, 33, .84);
+  color: #dff8f5;
+  box-shadow: 0 10px 26px rgba(0,0,0,.18);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.hcu-3d-legend {
+  gap: 9px 14px;
+  padding: 10px 13px;
+  border: 1px solid rgba(137, 194, 208, .16);
+  border-radius: 10px;
+  background: rgba(3, 17, 30, .78);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.hcu-3d-legend span { color: #d0e1e8; font-size: 10px; }
+.hcu-3d-instructions {
+  padding: 8px 12px;
+  border: 1px solid rgba(137, 194, 208, .14);
+  border-radius: 8px;
+  background: rgba(3, 17, 30, .72);
+  color: #c2d8e0;
+  font-size: 10px;
+}
+.hcu-3d-control-deck {
+  gap: 12px;
+  padding: 16px clamp(14px, 2.5vw, 26px);
+  border-top-color: rgba(28, 75, 91, .13);
+  border-bottom-color: rgba(28, 75, 91, .13);
+  background: linear-gradient(125deg, #fff 0%, #f3f8f8 100%);
+}
+.hcu-3d-layer-controls { padding-bottom: 12px; border-bottom-color: rgba(28, 75, 91, .12); }
+.hcu-3d-control-deck button {
+  min-height: 38px;
+  padding: 8px 13px;
+  border-color: #d0dfe2;
+  border-radius: 8px;
+  color: #345563;
+  font-size: 11px;
+  box-shadow: 0 2px 5px rgba(13, 49, 64, .035);
+}
+.hcu-3d-control-deck button:hover {
+  border-color: #5a9e9f;
+  background: #eff9f8;
+  color: #103f4b;
+  transform: translateY(-1px);
+}
+.hcu-3d-control-deck button.is-active,
+.hcu-3d-control-deck button[aria-pressed="true"] {
+  border-color: #174f5b;
+  background: linear-gradient(135deg, #164451, #0b293b);
+  color: #f0fbfc;
+  box-shadow: 0 5px 12px rgba(10, 48, 62, .16), inset 0 1px 0 rgba(255,255,255,.1);
+}
+.hcu-3d-control-deck button:focus-visible,
+.hcu-3d-canvas:focus-visible {
+  outline: 3px solid #168c83;
+  outline-offset: 3px;
+}
+.hcu-3d-caveat {
+  padding: 13px 20px;
+  background: #f4f8f7;
+  color: #3f5865;
+  font-size: 11px;
+  line-height: 1.7;
+}
+.hcu-3d-shell.is-immersive {
+  border-color: rgba(21, 100, 111, .42);
+  box-shadow: 0 32px 90px rgba(6, 27, 41, .2), 0 0 0 1px rgba(21, 100, 111, .06);
+}
+.hcu-3d-shell.is-immersive .hcu-3d-stage { height: min(82vh, 980px); min-height: 560px; }
+.hcu-3d-shell.is-immersive .hcu-3d-header {
+  background: linear-gradient(110deg, #071b2b, #0c2b3b 65%, #102f3c);
+  border-color: rgba(119, 203, 207, .2);
+}
+.hcu-3d-shell.is-immersive .hcu-3d-header::before { background: linear-gradient(180deg, #e1bd7c, #54d2c2); }
+.hcu-3d-shell.is-immersive .hcu-3d-eyebrow { color: #8be0d7; }
+.hcu-3d-shell.is-immersive .hcu-3d-header h3 { color: #f1fbfc; }
+.hcu-3d-shell.is-immersive .hcu-3d-header p:not(.hcu-3d-eyebrow) { color: #b5cbd5; }
+.hcu-3d-shell.is-immersive .hcu-3d-control-deck {
+  background: linear-gradient(125deg, #071b2b, #0d2a39);
+  border-color: rgba(119, 203, 207, .18);
+}
+.hcu-3d-shell.is-immersive .hcu-3d-layer-controls { border-bottom-color: rgba(119, 203, 207, .18); }
+.hcu-3d-shell.is-immersive .hcu-3d-control-deck button {
+  border-color: rgba(145, 199, 208, .28);
+  background: rgba(255,255,255,.055);
+  color: #c9e0e6;
+}
+.hcu-3d-shell.is-immersive .hcu-3d-control-deck button.is-active,
+.hcu-3d-shell.is-immersive .hcu-3d-control-deck button[aria-pressed="true"] {
+  border-color: #69d5c9;
+  background: linear-gradient(135deg, #176c70, #104451);
+  color: #fff;
+}
+.hcu-3d-shell.is-immersive .hcu-3d-caveat { background: #0a2231; color: #bfd3dc; }
+.hcu-launch-section {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 84% 42%, rgba(14, 129, 121, .09), transparent 35%),
+    linear-gradient(135deg, #fdfcf9 0%, #f2f6f4 58%, #eaf1ef 100%);
+}
+.hcu-launch-section::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  opacity: .24;
+  background-image: linear-gradient(rgba(17, 78, 91, .12) 1px, transparent 1px), linear-gradient(90deg, rgba(17, 78, 91, .12) 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: linear-gradient(90deg, transparent, #000 70%);
+}
+.hcu-map-preview {
+  display: block;
+  overflow: hidden;
+  border: 1px solid rgba(32, 86, 99, .35);
+  border-radius: 16px;
+  background: #061624;
+  box-shadow: 0 24px 54px rgba(12, 39, 54, .19), 0 4px 12px rgba(12, 39, 54, .08);
+  transform: translateZ(0);
+}
+.hcu-map-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 700ms cubic-bezier(.2,.7,.2,1), filter 500ms ease;
+}
+.hcu-map-preview:hover img { transform: scale(1.035); filter: saturate(1.13) contrast(1.04); }
+.hcu-map-preview:focus-visible { outline: 3px solid #0c6a5f; outline-offset: 5px; }
+.hcu-map-preview-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 16px;
+  border-top: 1px solid rgba(130, 209, 212, .22);
+  background: linear-gradient(100deg, #071b2b, #103746);
+  color: #edf9fa;
+  font: 700 10px/1.4 var(--mono);
+  letter-spacing: .09em;
+}
+.hcu-map-preview-label svg { width: 16px; height: 16px; flex: none; color: #8ce1d7; }
+.hcu-launch-button {
+  min-height: 48px;
+  border-radius: 9px;
+  box-shadow: 0 10px 24px rgba(13, 68, 76, .15);
+}
+.hcu-launch-action > p { max-width: 54ch; line-height: 1.7; }
+@media (max-width: 760px) {
+  .hcu-3d-shell { border-radius: 12px; }
+  .hcu-3d-header { gap: 14px; padding: 20px 17px; }
+  .hcu-3d-header h3 { font-size: clamp(25px, 7vw, 32px); }
+  .hcu-3d-header p:not(.hcu-3d-eyebrow) { font-size: 11px; }
+  .hcu-3d-readout { min-width: 0; width: 100%; }
+  .hcu-3d-stage { height: 68vh; min-height: 430px; max-height: 680px; }
+  .hcu-3d-corner { min-width: 0; max-width: 46%; padding: 9px 10px; gap: 4px; }
+  .hcu-3d-corner--tl { top: 10px; left: 10px; }
+  .hcu-3d-corner--tr { top: 10px; right: 10px; }
+  .hcu-3d-corner > span { font-size: 7px; }
+  .hcu-3d-corner > strong { font-size: 12px; }
+  .hcu-3d-corner > strong i { font-size: 7px; }
+  .hcu-3d-corner small { font-size: 8px; }
+  .hcu-3d-legend { right: 10px; bottom: 52px; left: 10px; gap: 6px 10px; }
+  .hcu-3d-legend span { font-size: 9px; }
+  .hcu-3d-instructions { right: 10px; bottom: 10px; left: 10px; font-size: 9px; }
+  .hcu-3d-selection-chip { right: 10px; bottom: 106px; left: 10px; text-align: center; }
+  .hcu-3d-control-deck { padding: 12px; }
+  .hcu-3d-control-deck button { min-height: 40px; font-size: 10px; }
+  .hcu-3d-shell.is-immersive .hcu-3d-stage { height: 76vh; min-height: 480px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hcu-map-preview img,
+  .hcu-launch-button,
+  .hcu-3d-control-deck button { transition: none !important; }
+  .hcu-map-preview:hover img { transform: none; }
+}
