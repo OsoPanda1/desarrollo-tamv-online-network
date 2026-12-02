@@ -1,4 +1,4 @@
-# 13. Éxodo Brutal — Manifiesto de TAMV Online Network para Latinoamérica
+# 14. Éxodo Brutal — Manifiesto de TAMV Online Network para Latinoamérica
 
 **Tipo de fuente:** manifiesto autoral y testimonio programático.  
 **Corte editorial de incorporación:** 2026-12-01.  
@@ -7,7 +7,7 @@
 **SHA-256 del archivo fuente recibido:** 1c66ffb9f8aeffc3f13d8158ab7fc721275e83ad614d1933ade6d37b6712005b.  
 **Alcance:** incorporación documental del texto facilitado para la Enciclopedia de Conocimiento Nativo de TAMV Online Network.
 
-## 13.1 Por qué se conserva este manifiesto
+## 14.1 Por qué se conserva este manifiesto
 
 Este texto registra una dimensión humana, cultural y política de TAMV Online Network que no queda descrita por los diagramas de arquitectura, los contratos de API, las migraciones ni los inventarios de componentes: la convicción de que las personas creadoras de Latinoamérica deben poder construir tecnología, conocimiento e infraestructura sin que su lugar de origen se convierta en una barrera de legitimidad.
 
@@ -15,7 +15,7 @@ El manifiesto no es una especificación de software ni una prueba de que las cap
 
 La voz en primera persona y sus referencias a la cultura, las raíces y el territorio forman parte de la fuente. La enciclopedia no las reduce a una síntesis corporativa ni les atribuye una firma personal que el cuerpo recibido no contiene.
 
-## 13.2 Criterio de edición y conservación
+## 14.2 Criterio de edición y conservación
 
 Se conserva a continuación el cuerpo del manifiesto, incluidas su organización argumental, sus énfasis y la versión breve para redes. La jerarquía de encabezados se ajusta al nivel de este capítulo para permitir su navegación dentro de la enciclopedia; no se reescribe la tesis central.
 
@@ -324,7 +324,7 @@ Sino porque decidimos dejar de esperar.
 
 ---
 
-## 13.3 Registro de cautelas y verificación pendiente
+## 14.3 Registro de cautelas y verificación pendiente
 
 La inclusión del manifiesto preserva lo que su fuente expresa. No convierte automáticamente sus afirmaciones empíricas en datos certificados.
 
@@ -342,12 +342,12 @@ El indicador del Banco Mundial debe leerse desde la definición de la serie, su 
 
 Estas cautelas no rebajan el valor histórico del texto: preservan la diferencia entre **testimonio**, **interpretación**, **dato citado** y **dato verificado**.
 
-## 13.4 Uso dentro de la Enciclopedia de Conocimiento Nativo
+## 14.4 Uso dentro de la Enciclopedia de Conocimiento Nativo
 
 Este capítulo debe consultarse junto con:
 
-- [00. Prefacio y metodología](00-prefacio-y-metodologia.md), para la jerarquía de fuentes.
-- [05. Matriz de trazabilidad y evidencia](05-matriz-trazabilidad-evidencia.md), para distinguir declaraciones de artefactos verificables.
-- [09. Auditoría de la fuente V3 y registro de afirmaciones](09-auditoria-fuente-v3-y-registro-afirmaciones.md), para la procedencia de la enciclopedia técnica V3.
-- [11. Doctrina de verificación operativa](11-doctrina-verificacion-operativa.md), para no promover declaraciones a estados probados o desplegados sin evidencia.
-- [10. Taxonomía heptafederada dual](10-taxonomia-heptafederada-y-matriz-correspondencia.md), para el marco terminológico y arquitectónico.
+- [00. Prefacio y metodología](00-prefacio-metodologia.md), para la jerarquía de fuentes.
+- [05. Matriz de trazabilidad y evidencia](09-matriz-trazabilidad.md), para distinguir declaraciones de artefactos verificables.
+- [09. Auditoría de la fuente V3 y registro de afirmaciones](13-investigacion-y-protocolo-de-consolidacion.md), para la procedencia de la enciclopedia técnica V3.
+- [11. Doctrina de verificación operativa](05-gobernanza-identidad-seguridad.md), para no promover declaraciones a estados probados o desplegados sin evidencia.
+- [10. Taxonomía heptafederada dual](02-federaciones-y-modelos-historicos.md), para el marco terminológico y arquitectónico.

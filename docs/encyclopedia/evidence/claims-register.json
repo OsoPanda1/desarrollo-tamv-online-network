@@ -1,0 +1,364 @@
+{
+  "schemaVersion": "1.0",
+  "title": "TAMV claim evidence register",
+  "sourceCommit": "d600e3a77b233ac705329af850d347f31dd46fdf",
+  "claimCount": 35,
+  "claims": [
+    {
+      "id": "C-001",
+      "claim": "El portado usa siete áreas de referencia",
+      "sourceIds": [
+        "S-002"
+      ],
+      "status": "declared",
+      "limitation": "No demuestra siete redes operativas.",
+      "sourceCommit": "d600e3a77b233ac705329af850d347f31dd46fdf"
+    },
+    {
+      "id": "C-002",
+      "claim": "El informe transcribe seis mapas históricos diferentes",
+      "sourceIds": [
+        "S-002"
+      ],
+      "status": "declared",
+      "limitation": "Originales Drive no re-leídos en este corte.",
+      "sourceCommit": "d600e3a77b233ac705329af850d347f31dd46fdf"
+    },
+    {
+      "id": "C-003",
+      "claim": "HCU seed: seis dominios, 26 átomos, ocho hiperaristas",
+      "sourceIds": [
+        "S-003"
+      ],
+      "status": "seed_observed",
+      "limitation": "Valores hipotéticos; seed no aplicada según la fuente.",
+      "sourceCommit": "d600e3a77b233ac705329af850d347f31dd46fdf"
+    },
+    {
+      "id": "C-004",
+      "claim": "Mapeo siete áreas a seis dominios HCU no está aprobado",
+      "sourceIds": [
+        "S-002",
+        "S-003"
+      ],
+      "status": "open",
+      "limitation": "Requiere ADR/schema versionado.",
+      "sourceCommit": "d600e3a77b233ac705329af850d347f31dd46fdf"
+    },
+    {
+      "id": "C-005",
+      "claim": "El contrato enumera ocho repositorios separados",
+      "sourceIds": [
+        "S-004"
+      ],
+      "status": "specified",
+      "limitation": "Integración de todos los runtimes no verificada.",
+      "sourceCommit": "d600e3a77b233ac705329af850d347f31dd46fdf"
+    },
+    {
+      "id": "C-006",
+      "claim": "Catálogo/metadatos no prueba salud de runtime remoto",
+      "sourceIds": [
+        "S-004"
+      ],
+      "status": "specified",
+      "limitation": "Requiere test por entorno.",
+      "sourceCommit": "d600e3a77b233ac705329af850d347f31dd46fdf"
+    },
+    {
+      "id": "C-007",
+      "claim": "Better Auth/PostgreSQL y Auth0/OIDC/Supabase son dominios distintos",
+      "sourceIds": [
+        "S-005"
+      ],
+      "status": "specified",
+      "limitation": "SSO end-to-end no consta.",
+      "sourceCommit": "d600e3a77b233ac705329af850d347f31dd46fdf"
+    },
+    {
+      "id": "C-008",
+      "claim": "Bridge federado requiere destino configurable",
+      "sourceIds": [
+        "S-005"
+      ],
+      "status": "specified",
+      "limitation": "Preview/smoke test pendiente.",
+      "sourceCommit": "d600e3a77b233ac705329af850d347f31dd46fdf"
+    },
+    {
+      "id": "C-009",
+      "claim": "LATAMV v2 documenta evaluador local determinista DEFAULT=DENY",
+      "sourceIds": [
+        "S-006"
+      ],
+      "status": "specified",
+      "limitation": "No acredita quórum distribuido.",
+      "sourceCommit": "d600e3a77b233ac705329af850d347f31dd46fdf"
+    },
+    {
+      "id": "C-010",
+      "claim": "CROWN no está probado como guardrail obligatorio de todas las rutas",
+      "sourceIds": [
+        "S-006",
+        "S-013"
+      ],
+      "status": "open",
+      "limitation": "Verificar llamada y tests por ruta.",
+      "sourceCommit": "d600e3a77b233ac705329af850d347f31dd46fdf"
+    },
+    {
+      "id": "C-011",
+      "claim": "TAMV Pass está documentado con primera fase desactivada por defecto",
+      "sourceIds": [
+        "S-007"
+      ],
+      "status": "specified",
+      "limitation": "No es SSO universal.",
+      "sourceCommit": "d600e3a77b233ac705329af850d347f31dd46fdf"
+    },
+    {
+      "id": "C-012",
+      "claim": "Runtime ML nativo descrito es tabular, no un generador de conversación",
+      "sourceIds": [
+        "S-008"
+      ],
+      "status": "specified",
+      "limitation": "Consentimiento/aislamiento requieren revisión.",
+      "sourceCommit": "d600e3a77b233ac705329af850d347f31dd46fdf"
+    },
+    {
+      "id": "C-013",
+      "claim": "Terminus V6 se autodescribe como draft pendiente de revisión humana",
+      "sourceIds": [
+        "S-023"
+      ],
+      "status": "declared_by_project",
+      "limitation": "No prueba integración ni despliegue.",
+      "sourceCommit": "d600e3a77b233ac705329af850d347f31dd46fdf"
+    },
+    {
+      "id": "C-014",
+      "claim": "MSR v2 tiene componentes parciales de recibos, política y Merkle",
+      "sourceIds": [
+        "S-009"
+      ],
+      "status": "partial",
+      "limitation": "CI e integración PostgreSQL no reproducidos.",
+      "sourceCommit": "d600e3a77b233ac705329af850d347f31dd46fdf"
+    },
+    {
+      "id": "C-015",
+      "claim": "PREPARED en checkpoint MSR no implica anclaje externo",
+      "sourceIds": [
+        "S-009"
+      ],
+      "status": "specified",
+      "limitation": "Testigos/consenso externos no constan.",
+      "sourceCommit": "d600e3a77b233ac705329af850d347f31dd46fdf"
+    },
+    {
+      "id": "C-016",
+      "claim": "Canonicalización MSR declara un subconjunto de RFC 8785",
+      "sourceIds": [
+        "S-009",
+        "R-001"
+      ],
+      "status": "declared_limit",
+      "limitation": "No afirmar conformidad formal.",
+      "sourceCommit": "d600e3a77b233ac705329af850d347f31dd46fdf"
+    },
+    {
+      "id": "C-017",
+      "claim": "CEV comprueba forma/integridad, no autoría o verdad",
+      "sourceIds": [
+        "S-010"
+      ],
+      "status": "specified",
+      "limitation": "Fases y persistencia tienen ambigüedad editorial.",
+      "sourceCommit": "d600e3a77b233ac705329af850d347f31dd46fdf"
+    },
+    {
+      "id": "C-018",
+      "claim": "TPVA define verificador offline; no emite recibo productivo por sí solo",
+      "sourceIds": [
+        "S-011"
+      ],
+      "status": "specified",
+      "limitation": "Tests deben ligarse a SHA/ejecución.",
+      "sourceCommit": "d600e3a77b233ac705329af850d347f31dd46fdf"
+    },
+    {
+      "id": "C-019",
+      "claim": "La secuencia Git de migraciones es única en 0001–0015",
+      "sourceIds": [
+        "S-016"
+      ],
+      "status": "static",
+      "limitation": "No prueba aplicación a una DB.",
+      "sourceCommit": "d600e3a77b233ac705329af850d347f31dd46fdf"
+    },
+    {
+      "id": "C-020",
+      "claim": "Bibliografía local contiene 364 registros",
+      "sourceIds": [
+        "S-019",
+        "S-020"
+      ],
+      "status": "metadata_count",
+      "limitation": "No equivale a revisión sistemática.",
+      "sourceCommit": "d600e3a77b233ac705329af850d347f31dd46fdf"
+    },
+    {
+      "id": "C-021",
+      "claim": "Temas del corpus son inferencia editorial",
+      "sourceIds": [
+        "S-020"
+      ],
+      "status": "declared_limit",
+      "limitation": "No son keywords de autor.",
+      "sourceCommit": "d600e3a77b233ac705329af850d347f31dd46fdf"
+    },
+    {
+      "id": "C-022",
+      "claim": "DOI 10.5281/zenodo.19436662 tiene atribución contradictoria",
+      "sourceIds": [
+        "S-021"
+      ],
+      "status": "conflict",
+      "limitation": "Verificar registro original y versión.",
+      "sourceCommit": "d600e3a77b233ac705329af850d347f31dd46fdf"
+    },
+    {
+      "id": "C-023",
+      "claim": "El ROR local es un draft, no una emisión confirmada",
+      "sourceIds": [
+        "S-022"
+      ],
+      "status": "draft",
+      "limitation": "Comprobar directamente en ROR.",
+      "sourceCommit": "d600e3a77b233ac705329af850d347f31dd46fdf"
+    },
+    {
+      "id": "C-024",
+      "claim": "CITATION.cff contiene autor y ORCID del repositorio",
+      "sourceIds": [
+        "S-017"
+      ],
+      "status": "metadata",
+      "limitation": "No prueba afiliación legal ni titularidad de todo activo.",
+      "sourceCommit": "d600e3a77b233ac705329af850d347f31dd46fdf"
+    },
+    {
+      "id": "C-025",
+      "claim": "Licencias varían por repo y activo",
+      "sourceIds": [
+        "S-018"
+      ],
+      "status": "documented",
+      "limitation": "Revisión legal detallada pendiente.",
+      "sourceCommit": "d600e3a77b233ac705329af850d347f31dd46fdf"
+    },
+    {
+      "id": "C-026",
+      "claim": "Scripts/workflows presentes no demuestran que hayan corrido",
+      "sourceIds": [
+        "S-012",
+        "S-015"
+      ],
+      "status": "configuration_only",
+      "limitation": "Registrar resultados por SHA.",
+      "sourceCommit": "d600e3a77b233ac705329af850d347f31dd46fdf"
+    },
+    {
+      "id": "C-027",
+      "claim": "Workflows previos fallaron sin logs/steps accesibles",
+      "sourceIds": [
+        "S-006"
+      ],
+      "status": "historical_observation",
+      "limitation": "Causa indeterminada; reconsultar estado actual.",
+      "sourceCommit": "d600e3a77b233ac705329af850d347f31dd46fdf"
+    },
+    {
+      "id": "C-028",
+      "claim": "Vercel no mostró un proyecto de núcleo enlazado en el team consultado",
+      "sourceIds": [
+        "S-012"
+      ],
+      "status": "connector_observation",
+      "limitation": "No generalizar a otros scopes.",
+      "sourceCommit": "d600e3a77b233ac705329af850d347f31dd46fdf"
+    },
+    {
+      "id": "C-029",
+      "claim": "No consta auditoría externa integral de todo el ecosistema",
+      "sourceIds": [
+        "S-012"
+      ],
+      "status": "not_in_sources",
+      "limitation": "Se requiere auditoría independiente acotada.",
+      "sourceCommit": "d600e3a77b233ac705329af850d347f31dd46fdf"
+    },
+    {
+      "id": "C-030",
+      "claim": "No consta sincronización automática con LITLE",
+      "sourceIds": [
+        "S-004",
+        "S-026"
+      ],
+      "status": "not_in_sources",
+      "limitation": "Contrato, licencia, provenance y tests pendientes.",
+      "sourceCommit": "d600e3a77b233ac705329af850d347f31dd46fdf"
+    },
+    {
+      "id": "C-031",
+      "claim": "El fragmento ORCID aportado por el titular declara 33 obras, pero no contiene la exportación completa.",
+      "sourceIds": [
+        "S-027"
+      ],
+      "status": "primary_source_snapshot",
+      "limitation": "No equivale a una exportación autenticada ni a verificación obra por obra.",
+      "sourceCommit": "ce5bfb96a18fd9edeb900d58af654a728e0d96e8"
+    },
+    {
+      "id": "C-032",
+      "claim": "Las páginas públicas de TAMV y el perfil GitHub documentan declaraciones publicadas y presencia pública, no validación independiente de capacidades.",
+      "sourceIds": [
+        "S-028"
+      ],
+      "status": "public_source_observed",
+      "limitation": "Cada capacidad debe vincularse a código, prueba, release o evaluación externa específica.",
+      "sourceCommit": "ce5bfb96a18fd9edeb900d58af654a728e0d96e8"
+    },
+    {
+      "id": "C-033",
+      "claim": "La navegación editorial de reconciliación separa investigación (capítulo 13), manifiesto (capítulo 14) y protocolo de versiones/respaldo (capítulo 15).",
+      "sourceIds": [
+        "S-029"
+      ],
+      "status": "editorial_change",
+      "limitation": "La integridad de enlaces y pruebas debe verificarse contra el SHA final de integración.",
+      "sourceCommit": "ce5bfb96a18fd9edeb900d58af654a728e0d96e8"
+    },
+    {
+      "id": "C-034",
+      "claim": "El manifiesto de respaldo documenta las ramas/commits de origen y la procedencia de los snapshots preservados.",
+      "sourceIds": [
+        "S-030"
+      ],
+      "status": "provenance_manifest_added",
+      "limitation": "No equivale a una copia binaria independiente del repositorio ni a una atestación de release.",
+      "sourceCommit": "ce5bfb96a18fd9edeb900d58af654a728e0d96e8"
+    },
+    {
+      "id": "C-035",
+      "claim": "El manifiesto de árbol de integración registra rutas, blobs y tamaños del commit fuente identificado en sus metadatos.",
+      "sourceIds": [
+        "S-031"
+      ],
+      "status": "git_tree_snapshot",
+      "limitation": "Snapshot reproducible del commit fuente indicado; no es un hash criptográfico del contenido completo ni incluye el propio archivo manifiesto.",
+      "sourceCommit": "23071c2524d08cedc050eab7ee7aab03ed5496fc"
+    }
+  ]
+}

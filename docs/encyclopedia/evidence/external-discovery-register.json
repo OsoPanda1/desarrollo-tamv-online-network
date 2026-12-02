@@ -1,0 +1,544 @@
+{
+  "schemaVersion": "1.0",
+  "title": "TAMV encyclopedia external discovery register",
+  "cutoffDate": "2026-12-01",
+  "researchMode": "exploratory; search results are discovery, not exhaustive verification",
+  "attributionRule": "A platform page supports the existence of a public statement, not the truth of the statement or independent validation of implementation.",
+  "sources": [
+    {
+      "id": "EXT-001",
+      "kind": "author profile",
+      "platform": "AI Lounge",
+      "url": "https://ai.lounge.ai/%40tamvonline",
+      "status": "located",
+      "supports": "Public profile and author-declared TAMV projects/posts",
+      "limitations": [
+        "Self-published profile and project descriptions; not independent technical validation"
+      ]
+    },
+    {
+      "id": "EXT-002",
+      "kind": "author post",
+      "platform": "AI Lounge",
+      "url": "https://ai.lounge.ai/p/tamv-online-network-building-a-bridge-for-latin-american-nov-20-2026",
+      "status": "located",
+      "supports": "Author's stated purpose, origin and community vision",
+      "limitations": [
+        "Does not quantify impact or validate operational claims"
+      ]
+    },
+    {
+      "id": "EXT-003",
+      "kind": "professional profile",
+      "platform": "LinkedIn",
+      "url": "https://mx.linkedin.com/in/teamanubismodelos",
+      "status": "located",
+      "supports": "Public professional profile under Edwin Oswaldo Castillo Trejo",
+      "limitations": [
+        "Self-reported; no legal identity or credential validation"
+      ]
+    },
+    {
+      "id": "EXT-004",
+      "kind": "professional profile",
+      "platform": "LinkedIn",
+      "url": "https://mx.linkedin.com/in/edwin-oswaldo-castillo-aka-anubis-villasenor-69a847376",
+      "status": "located",
+      "supports": "Public profile connecting Edwin Oswaldo Castillo and Anubis Villaseñor",
+      "limitations": [
+        "Self-reported; do not treat as authoritative legal identity record"
+      ]
+    },
+    {
+      "id": "EXT-005",
+      "kind": "community post",
+      "platform": "AVIXA Xchange",
+      "url": "https://xchange.avixa.org/posts/tamv-2026-modelo-de-plataforma-civilizatoria-para-experiencias-av-inmersivas",
+      "status": "located",
+      "supports": "A public TAMV post attributed to Edwin Oswaldo Castillo Trejo dated 2026-02-15",
+      "limitations": [
+        "Does not imply AVIXA endorsement, certification or peer review"
+      ]
+    },
+    {
+      "id": "EXT-006",
+      "kind": "community post",
+      "platform": "AVIXA Xchange",
+      "url": "https://xchange.avixa.org/posts/isabella-villasenor-ai",
+      "status": "located",
+      "supports": "A public post about Isabella AI attributed to the author",
+      "limitations": [
+        "Author's assertions, not independent validation"
+      ]
+    },
+    {
+      "id": "EXT-007",
+      "kind": "researcher identifier",
+      "platform": "ORCID",
+      "url": "https://orcid.org/0009-0008-5050-1539",
+      "status": "provided; direct work-level reconciliation pending",
+      "supports": "Persistent identifier supplied by the project",
+      "limitations": [
+        "No work-level match was established from this search pass"
+      ]
+    },
+    {
+      "id": "EXT-008",
+      "kind": "code hosting profile",
+      "platform": "GitHub",
+      "url": "https://github.com/OsoPanda1",
+      "status": "located",
+      "supports": "Public account/repository discovery",
+      "limitations": [
+        "Repository search is not a full audit of commits, code, licensing or deployments"
+      ]
+    },
+    {
+      "id": "EXT-009",
+      "kind": "code hosting profile",
+      "platform": "GitHub",
+      "url": "https://github.com/AnubisVillasenor1",
+      "status": "located",
+      "supports": "Public account and relevant repository discovery including Isabella-VERSION-TERMINUS-V6 and tamv-creator-intelligence",
+      "limitations": [
+        "Repository discovery is not implementation or security validation"
+      ]
+    },
+    {
+      "id": "EXT-010",
+      "kind": "institutional report",
+      "platform": "WIPO",
+      "url": "https://www.wipo.int/web-publications/global-innovation-index-2025/en/gii-2025-results.html",
+      "status": "located",
+      "supports": "Global Innovation Index 2025 regional rankings and analysis",
+      "limitations": [
+        "Aggregate index does not prove causal claims about a particular project or the capacity of an entire region"
+      ]
+    },
+    {
+      "id": "EXT-011",
+      "kind": "institutional standard/guidance",
+      "platform": "NIST",
+      "url": "https://doi.org/10.6028/NIST.AI.600-1",
+      "status": "located",
+      "supports": "AI RMF Generative AI Profile as a risk-management reference",
+      "limitations": [
+        "Guidance is not automatic certification or proof of TAMV conformity"
+      ]
+    },
+    {
+      "id": "EXT-012",
+      "kind": "standard",
+      "platform": "W3C",
+      "url": "https://www.w3.org/TR/did-core/",
+      "status": "official reference target",
+      "supports": "DID Core specification",
+      "limitations": [
+        "TAMV identifiers are not assumed conformant without a registered method/specification and implementation evidence"
+      ]
+    },
+    {
+      "id": "EXT-013",
+      "kind": "standard",
+      "platform": "W3C",
+      "url": "https://www.w3.org/TR/vc-data-model-2.0/",
+      "status": "official reference target",
+      "supports": "Verifiable Credentials Data Model 2.0",
+      "limitations": [
+        "Reference does not validate any TAMV credential implementation"
+      ]
+    },
+    {
+      "id": "EXT-014",
+      "kind": "standard",
+      "platform": "W3C",
+      "url": "https://www.w3.org/TR/prov-o/",
+      "status": "official reference target",
+      "supports": "PROV-O provenance ontology",
+      "limitations": [
+        "Reference does not prove provenance records are complete or truthful"
+      ]
+    },
+    {
+      "id": "EXT-015",
+      "kind": "standard",
+      "platform": "OpenSSF SLSA",
+      "url": "https://slsa.dev/",
+      "status": "official reference target",
+      "supports": "Software artifact provenance model",
+      "limitations": [
+        "Using the word provenance does not establish a SLSA level"
+      ]
+    },
+    {
+      "id": "EXT-016",
+      "kind": "standard",
+      "platform": "NIST SSDF",
+      "url": "https://csrc.nist.gov/pubs/sp/800/218/final",
+      "status": "official reference target",
+      "supports": "Secure Software Development Framework",
+      "limitations": [
+        "Conformity requires evidence mapped to practices"
+      ]
+    },
+    {
+      "id": "EXT-017",
+      "kind": "research data metadata",
+      "platform": "DataCite",
+      "url": "https://schema.datacite.org/",
+      "status": "official reference target",
+      "supports": "DataCite metadata schema versions",
+      "limitations": [
+        "DOI existence does not establish content quality, authorship or peer review"
+      ]
+    },
+    {
+      "id": "EXT-018",
+      "kind": "research infrastructure",
+      "platform": "OpenAIRE",
+      "url": "https://www.openaire.eu/",
+      "status": "official reference target",
+      "supports": "Research graph and open-science infrastructure discovery",
+      "limitations": [
+        "No claim of a confirmed TAMV record is made here"
+      ]
+    },
+    {
+      "id": "EXT-019",
+      "kind": "scholarly article",
+      "platform": "Scientific Data",
+      "url": "https://doi.org/10.1038/sdata.2016.18",
+      "status": "bibliographic result retrieved; publisher verification recommended",
+      "supports": "FAIR guiding principles for research data management",
+      "limitations": [
+        "Principles do not certify truthfulness or universal openness"
+      ]
+    },
+    {
+      "id": "EXT-020",
+      "kind": "systematic literature review",
+      "platform": "Systems Engineering",
+      "url": "https://doi.org/10.1002/sys.21681",
+      "status": "bibliographic result retrieved; publisher verification recommended",
+      "supports": "Technical debt in systems engineering",
+      "limitations": [
+        "Does not measure TAMV's technical debt"
+      ]
+    },
+    {
+      "id": "EXT-021",
+      "kind": "systematic literature review",
+      "platform": "Journal of Systems and Software",
+      "url": "https://doi.org/10.1016/j.jss.2022.111483",
+      "status": "bibliographic result retrieved; publisher verification recommended",
+      "supports": "Identification and measurement of requirements technical debt",
+      "limitations": [
+        "Application requires repository/process-specific evidence"
+      ]
+    },
+    {
+      "id": "EXT-022",
+      "kind": "article",
+      "platform": "Data Intelligence",
+      "url": "https://doi.org/10.3724/2096-7004.di.2024.0061",
+      "status": "bibliographic result retrieved; publisher verification recommended",
+      "supports": "FAIR management of 3D data in cultural heritage and a digital twin case",
+      "limitations": [
+        "Specific case study; not proof of TAMV territorial twin validity"
+      ]
+    },
+    {
+      "id": "EXT-023",
+      "kind": "institutional registry",
+      "platform": "Zenodo / DataCite",
+      "url": "https://doi.org/10.5281/zenodo.19436662",
+      "status": "conflict recorded in internal documentation; direct metadata resolution pending",
+      "supports": "A DOI target that must be reconciled with deposited metadata",
+      "limitations": [
+        "Do not assign to a particular module until DOI metadata, version history and object contents are reconciled"
+      ]
+    },
+    {
+      "id": "EXT-024",
+      "kind": "institutional registry",
+      "platform": "Zenodo / DataCite",
+      "url": "https://doi.org/10.5281/zenodo.20606361",
+      "status": "declared by project; direct metadata resolution pending",
+      "supports": "A DOI target referenced by project materials",
+      "limitations": [
+        "No claim about exact title/authorship/version is made in this register"
+      ]
+    },
+    {
+      "id": "EXT-025",
+      "kind": "institutional registry",
+      "platform": "Figshare",
+      "url": "https://doi.org/10.6084/m9.figshare.32098846",
+      "status": "declared by project; direct metadata resolution pending",
+      "supports": "A Figshare DOI target referenced by project materials",
+      "limitations": [
+        "Metadata and object content require direct verification"
+      ]
+    },
+    {
+      "id": "EXT-026",
+      "kind": "institutional registry",
+      "platform": "OSF",
+      "url": "https://osf.io/p68bc/",
+      "status": "declared by project; direct metadata resolution pending",
+      "supports": "OSF project URL referenced in project materials",
+      "limitations": [
+        "Metadata and object content require direct verification"
+      ]
+    },
+    {
+      "id": "EXT-027",
+      "kind": "institutional registry",
+      "platform": "OSF",
+      "url": "https://osf.io/t3wmy/",
+      "status": "declared by project; direct metadata resolution pending",
+      "supports": "OSF project URL referenced in project materials",
+      "limitations": [
+        "Metadata and object content require direct verification"
+      ]
+    },
+    {
+      "id": "EXT-028",
+      "kind": "research identity",
+      "platform": "ISNI",
+      "url": "https://isni.org/",
+      "status": "identifier declared by project; direct record resolution pending",
+      "supports": "ISNI as a verification target",
+      "limitations": [
+        "The identifier string alone does not confirm the current ISNI record or its attribution"
+      ]
+    },
+    {
+      "id": "EXT-029",
+      "kind": "other platforms",
+      "platform": "Frontiers / WEF / Microsoft / OpenAI Forum / ResearchGate / Loops",
+      "url": null,
+      "status": "not resolved in this search pass",
+      "supports": "Targets for subsequent platform-specific searches",
+      "limitations": [
+        "No absence claim; search/indexing/authentication constraints may apply"
+      ]
+    },
+    {
+      "id": "EXT-030",
+      "kind": "other platforms",
+      "platform": "CERN / Zenodo / DataCite / OpenAIRE / AVIXA / Lounge.ai / Google Developers",
+      "url": null,
+      "status": "partially covered; work-level reconciliation pending",
+      "supports": "Priority source domains for continued research",
+      "limitations": [
+        "Discovery and direct metadata verification are different stages"
+      ]
+    },
+    {
+      "id": "EXT-031",
+      "kind": "peer-reviewed article",
+      "platform": "Scientific Data",
+      "url": "https://doi.org/10.5334/dsj-2020-043",
+      "status": "metadata retrieved from Undermind; publisher check recommended",
+      "supports": "CARE Principles for Indigenous Data Governance",
+      "limitations": [
+        "Does not establish any specific community governance arrangement in TAMV"
+      ]
+    },
+    {
+      "id": "EXT-032",
+      "kind": "peer-reviewed article",
+      "platform": "Scientific Data",
+      "url": "https://doi.org/10.1038/s41597-020-0486-7",
+      "status": "metadata retrieved from Undermind; publisher check recommended",
+      "supports": "TRUST principles for digital repositories",
+      "limitations": [
+        "Does not certify a TAMV repository"
+      ]
+    },
+    {
+      "id": "EXT-033",
+      "kind": "peer-reviewed article",
+      "platform": "Data Science Journal",
+      "url": "https://doi.org/10.5334/dsj-2024-033",
+      "status": "metadata retrieved from Undermind; publisher check recommended",
+      "supports": "Limitations and divergence in FAIR assessment tools and metrics",
+      "limitations": [
+        "Specific to FAIR assessment; no universal quality score"
+      ]
+    },
+    {
+      "id": "EXT-035",
+      "kind": "peer-reviewed article",
+      "platform": "Scientific Data",
+      "url": "https://doi.org/10.1038/s41597-022-01710-x",
+      "status": "metadata retrieved from Undermind; publisher check recommended",
+      "supports": "FAIR principles for research software",
+      "limitations": [
+        "Principles do not prove software quality or reproducibility by themselves"
+      ]
+    },
+    {
+      "id": "EXT-036",
+      "kind": "peer-reviewed article",
+      "platform": "Chasqui",
+      "url": "https://doi.org/10.16921/chasqui.v1i149.4628",
+      "status": "metadata retrieved from Undermind; publisher check recommended",
+      "supports": "Analysis of four Latin American digital-sovereignty collectives",
+      "limitations": [
+        "Qualitative/case-based evidence; not a universal regional result"
+      ]
+    },
+    {
+      "id": "EXT-037",
+      "kind": "peer-reviewed article",
+      "platform": "International Review of Applied Economics",
+      "url": "https://doi.org/10.1080/02692171.2024.2433443",
+      "status": "metadata retrieved from Undermind; publisher check recommended",
+      "supports": "Social empowerment challenges in CoopCycle Argentina",
+      "limitations": [
+        "Case-specific; not evidence of TAMV governance outcomes"
+      ]
+    },
+    {
+      "id": "EXT-038",
+      "kind": "peer-reviewed article",
+      "platform": "Communication, Culture & Critique",
+      "url": "https://doi.org/10.1093/ccc/tcad036",
+      "status": "metadata retrieved from Undermind; publisher check recommended",
+      "supports": "Worker-owned technologies from below",
+      "limitations": [
+        "Conceptual/empirical transfer requires context"
+      ]
+    },
+    {
+      "id": "EXT-039",
+      "kind": "peer-reviewed article",
+      "platform": "Liinc em Revista",
+      "url": "https://doi.org/10.18617/liinc.v20i2.7294",
+      "status": "metadata retrieved from Undermind; publisher check recommended",
+      "supports": "Platform cooperativism and cooperative federations in North-South context",
+      "limitations": [
+        "Does not establish TAMV's legal or cooperative status"
+      ]
+    },
+    {
+      "id": "EXT-040",
+      "kind": "peer-reviewed article",
+      "platform": "Information, Communication & Society",
+      "url": "https://doi.org/10.1080/1369118X.2021.1928264",
+      "status": "metadata retrieved from Undermind; publisher check recommended",
+      "supports": "Network sovereignty in low-income rural communities in Mexico and Tanzania",
+      "limitations": [
+        "Specific settings; avoid broad causal generalization"
+      ]
+    },
+    {
+      "id": "EXT-041",
+      "kind": "peer-reviewed article",
+      "platform": "Internet Policy Review",
+      "url": "https://doi.org/10.14763/2026.1.2061",
+      "status": "metadata retrieved from Undermind; publisher check recommended",
+      "supports": "Digital solidarity economy and free-culture networks in Argentina and Brazil",
+      "limitations": [
+        "Does not prove TAMV impact or sustainability"
+      ]
+    },
+    {
+      "id": "EXT-042",
+      "kind": "primary author profile snapshot",
+      "platform": "ORCID",
+      "url": "https://orcid.org/0009-0008-5050-1539",
+      "title": "Edwin Oswaldo Castillo Trejo — ORCID public profile",
+      "status": "profile excerpt supplied by the profile holder; recorded as a dated primary-source snapshot, not independently fetched through the ORCID API",
+      "supports": "Public name/identity associations, self-description, activity declarations and a partial list of 33 claimed works; excerpt includes Zenodo, Figshare and OSF identifiers",
+      "limitations": [
+        "The supplied excerpt is not a complete ORCID export; the profile reports 33 works but the text contains only the visible subset",
+        "Self-authored biography is not independent evaluation",
+        "ORCID activity categories do not independently establish accreditation, funding awards, peer review or production readiness",
+        "Version DOI and concept DOI relationships must be checked against Zenodo/DataCite metadata"
+      ],
+      "snapshot": "docs/encyclopedia/evidence/orcid-profile-snapshot-2026-12-01.md",
+      "snapshot_date": "2026-12-01"
+    },
+    {
+      "id": "EXT-043",
+      "kind": "official project website / author-published article",
+      "platform": "TAMV Online Odoo",
+      "url": "https://tamvonline-oficial.odoo.com/blog/noticias-2/rdm-digital-21-600-horas-de-investigacion-ignoradas-por-el-sistema-seran-puestas-al-servicio-de-un-pueblo-magico-en-hidalgo-6",
+      "title": "RDM DIGITAL — dossier de visión integral",
+      "status": "public page located by web search; self-published source",
+      "supports": "Publicly published project narrative, author attribution, stated architecture and research-hour totals at publication time",
+      "limitations": [
+        "Self-published project narrative; hour totals and technical capabilities are not independently audited by this page",
+        "Claims about standards, resilience or operational status require source-code, test and deployment evidence"
+      ]
+    },
+    {
+      "id": "EXT-044",
+      "kind": "official project website",
+      "platform": "TAMV Online Odoo",
+      "url": "https://tamvonline-oficial.odoo.com/",
+      "title": "TAMV Online — public project site",
+      "status": "public page located by web search; self-published source",
+      "supports": "Public project description and declared RDM Digital/TAMV architecture and maturity narrative",
+      "limitations": [
+        "Website copy is not independent implementation evidence",
+        "Displayed progress percentages are project-declared unless backed by reproducible measurement"
+      ]
+    },
+    {
+      "id": "EXT-045",
+      "kind": "code-hosting profile",
+      "platform": "GitHub",
+      "url": "https://github.com/OsoPanda1",
+      "title": "OsoPanda1 public GitHub profile",
+      "status": "public profile located by web search",
+      "supports": "Public profile metadata, linked websites and public repository discovery",
+      "limitations": [
+        "Profile metadata does not establish legal identity, repository quality, release status or operational integration"
+      ]
+    },
+    {
+      "id": "EXT-046",
+      "kind": "community mailing-list post",
+      "platform": "Groups.io / TAMVONLINE-ECOSISTEM-LATAM",
+      "url": "https://groups.io/g/TAMVONLINE-ECOSISTEM-LATAM/topic/official_canon_lanzamiento/118818168",
+      "title": "[OFFICIAL CANON] Lanzamiento del Libro Blanco UTAMV",
+      "status": "publicly indexed community post located by web search; author/community statement",
+      "supports": "Existence of a public post announcing a UTAMV white paper and linking Zenodo/GitHub resources",
+      "limitations": [
+        "Post is not proof of institutional accreditation, external funding, partnership, peer review or production capability"
+      ]
+    }
+  ],
+  "researchContext": {
+    "workspaceTitle": "TAMV Online Network — Investigación científica aplicada y evolución de producción",
+    "priorDeepSearchesReviewed": [
+      {
+        "path": "/investigacion-abierta/TAMV web research evidence and source citations",
+        "status": "completed",
+        "finished": "2026-11-26",
+        "limitation": "Summary based on available abstracts and metadata, not full-text review of all papers"
+      },
+      {
+        "path": "/investigacion-abierta/Infraestructura científica abierta, procedencia y evaluación verificable",
+        "status": "completed",
+        "finished": "2026-11-23",
+        "limitation": "Summary based on available abstracts and metadata, not full-text review of all papers"
+      },
+      {
+        "path": "/gobernanza-comunitaria/Gobernanza de plataformas comunitarias y soberanía digital latinoamericana",
+        "status": "completed",
+        "finished": "2026-11-23",
+        "limitation": "Summary based on available abstracts and metadata, not full-text review of all papers"
+      }
+    ],
+    "newDeepSearch": {
+      "path": "/investigacion-abierta/Enciclopedia TAMV — trazabilidad académica y consolidación",
+      "status": "in_progress",
+      "url": "https://app.undermind.ai/projects/35383148-1cf7-4662-8e78-a2ce27051a53?path=/investigacion-abierta/Enciclopedia%20TAMV%20%E2%80%94%20trazabilidad%20acad%C3%A9mica%20y%20consolidaci%C3%B3n"
+    }
+  }
+}

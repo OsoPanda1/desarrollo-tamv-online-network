@@ -1,89 +1,83 @@
-# Enciclopedia de Conocimiento Nativo — TAMV Online Network
+# Enciclopedia de Conocimiento Nativo de TAMV Online Network
 
-**Versión:** 4.0.0  
-**Fecha de corte:** 2026-12-01  
-**Snapshot de árbol de referencia (histórico):** `17de2e3e9c0848762a18487c4a0342c9d5076005`  
-**Rama de trabajo:** `chore/repository-sanitization-docs-dedup-2026-12`  
-**Base:** `main` en `10a9ef8618bfa43a68b8148e60eefd453bffe916`
+**Versión editorial:** 0.3.0  
+**Corte de fuentes internas inicial:** commit `d600e3a77b233ac705329af850d347f31dd46fdf`  
+**Actualización de investigación y reconciliación:** 1 de diciembre de 2026  
+**Estado:** borrador curado y trazable; requiere revisión editorial y validación automatizada antes de declararse publicación canónica.
 
-> Esta enciclopedia es la capa de conocimiento consolidada del repositorio. No reemplaza el código, las pruebas, los contratos, las migraciones, los logs de CI, la configuración de infraestructura ni las auditorías históricas. Su función es establecer una ruta de consulta única y trazable.
+## Propósito
 
-## Estructura
+Esta enciclopedia organiza definiciones, diseños, contratos, implementaciones observables, pruebas, referencias, decisiones y asuntos abiertos de TAMV Online Network y sus proyectos vinculados. Su propósito es permitir que usuarios, autores, investigadores, evaluadores y desarrolladores rastreen el origen de cada afirmación y distingan la visión del proyecto de una capacidad demostrada.
 
-1. [Prefacio y metodología](00-prefacio-y-metodologia.md)
-2. [Taxonomía del ecosistema](01-taxonomia-ecosistema.md)
-3. [Arquitectura heptafederada, genealogía de mapas y entidades](02-arquitectura-heptafederada-y-variantes.md)
-4. [Entidades, módulos y subproyectos](03-entidades-modulos-subproyectos.md)
-5. [Librerías, estándares y referencias](04-librerias-estandares-referencias.md)
-6. [Matriz de trazabilidad y evidencia](05-matriz-trazabilidad-evidencia.md)
-7. [Guía de consulta por perfil](06-guia-consulta-usuarios.md)
-8. [Estado de madurez, límites y registro de términos](07-estado-madurez-y-glosario.md)
-9. [Inventario físico del corpus y bibliografía](08-inventario-fisico-corpus.md)
-10. [Auditoría de la fuente V3 y registro de afirmaciones](09-auditoria-fuente-v3-y-registro-afirmaciones.md)
-11. [Taxonomía heptafederada dual y matriz de correspondencia](10-taxonomia-heptafederada-y-matriz-correspondencia.md)
-12. [Doctrina de verificación operativa y defensa ante pares](11-doctrina-verificacion-operativa.md)
-13. [HCU: perfiles de grafo y reproducibilidad](12-hcu-perfiles-y-reproducibilidad.md)
-14. [Éxodo Brutal — Manifiesto de TAMV Online Network para Latinoamérica](13-exodo-brutal-manifiesto-latinoamericano.md)
+No otorga aprobación institucional, validez jurídica, acreditación académica, revisión por pares, titularidad intelectual ni garantía de seguridad.
 
-## Regla de lectura
+## Navegación principal
 
-Una afirmación dentro de esta enciclopedia debe poder clasificarse por origen:
+| Capítulo | Contenido |
+|---|---|
+| [00. Prefacio y metodología](00-prefacio-metodologia.md) | Alcance del corpus, atribución, taxonomía de evidencia y límites. |
+| [01. Taxonomía general](01-taxonomia-del-ecosistema.md) | Núcleo, áreas funcionales, relaciones entre sistemas. |
+| [02. Federaciones y mapas históricos](02-federaciones-y-modelos-historicos.md) | Mapa de siete áreas, seis variantes históricas y brecha con HCU. |
+| [03. Proyectos y subproyectos](03-proyectos-y-subproyectos.md) | Ocho repositorios del contrato de federación y módulos vinculados. |
+| [04. Módulos técnicos](04-modulos-tecnicos.md) | Aplicación, APIs, HCU, Isabella, MSR, CEV, TPVA y migraciones. |
+| [05. Gobernanza, identidad y seguridad](05-gobernanza-identidad-seguridad.md) | LATAMV, CROWN, LGS, identidad, criptografía y privacidad. |
+| [06. Ciencia abierta y evidencia](06-ciencia-abierta-evidencia.md) | DOI, ORCID, ROR, repositorios de investigación, recibos y provenance. |
+| [07. Librerías, estándares y plataformas](07-librerias-estandares-plataformas.md) | Dependencias versionadas, normas externas y servicios de investigación. |
+| [08. Registro bibliográfico](08-registro-bibliografico.md) | Corpus BibTeX de 364 registros y referencias seleccionadas. |
+| [09. Matriz de trazabilidad](09-matriz-trazabilidad.md) | Afirmaciones, fuentes, estado, límites y tareas de cierre. |
+| [10. Guía de consulta y glosario](10-guia-consulta-y-glosario.md) | Rutas por perfil, FAQs y vocabulario controlado. |
+| [11. Inventario y mantenimiento](11-inventario-y-mantenimiento.md) | Fuentes de verdad, actualizaciones y control de cambios. |
+| [12. Taxonomías alternativas](12-propuestas-documentales-no-canonicas.md) | Modelos propuestos externos a la taxonomía canónica y reglas de adopción. |
+| [13. Investigación externa y protocolo de consolidación](13-investigacion-y-protocolo-de-consolidacion.md) | Descubrimiento de fuentes públicas, estándares, literatura, estados de evidencia y procedimiento reproducible. |
+| [14. Éxodo Brutal — manifiesto latinoamericano](14-exodo-brutal-manifiesto-latinoamericano.md) | Testimonio programático y memoria cultural; las afirmaciones cuantitativas conservan su estado declarado. |
+| [15. Reconciliación, versiones y respaldos](15-reconciliacion-versiones-y-respaldo.md) | Gobernanza editorial, procedencia, estados de evidencia, conflictos, versiones y cierre verificable. |
 
-- **[INTERNO]**: procede del repositorio o de documentación interna fechada.
-- **[EXTERNO]**: procede de una norma, especificación, artículo o fuente externa identificable.
-- **[DESARROLLO]**: corresponde a una decisión de implementación, iteración, experimento o propuesta.
-- **[DECLARADO]**: afirmación del propio proyecto que todavía no constituye verificación independiente.
-- **[NO CONSTA EN FUENTES]**: no existe evidencia suficiente en el corpus auditado para sostenerla.
+## Registros legibles por máquina
 
-## Edición V4.0 y procedencia incorporada
+- [Registro interno de fuentes](evidence/source-register.json)
+- [Registro de afirmaciones](evidence/claims-register.json)
+- [Registro de descubrimiento externo](evidence/external-discovery-register.json)
+- [Manifiesto de respaldo y procedencia de la reconciliación](evidence/reconciliation-backup-manifest.json)
+- [Manifiesto histórico del árbol Git de origen](evidence/repository-tree-manifest.json)
+- [Manifiesto del árbol de integración — corte 2 de diciembre de 2026](evidence/repository-tree-manifest-reconciliation-2026-12-02.json)
+- [Resumen del corpus bibliográfico](evidence/citation-corpus-summary.json)
+- [Repositorios públicos relacionados](evidence/related-public-repositories.json)
+- [Brechas conocidas](evidence/known-gaps.md)
 
-Se incorpora como fuente interna el DOCX V3 recibido el 1 de diciembre de 2026, identificado por SHA-256 `d6318c4bc3c8a4849512802a98af9f8937a529df15b95ae74acd9b34fe076284`. El capítulo 09 conserva sus afirmaciones y métricas como declaraciones del documento, sin elevarlas a hechos actuales. Los capítulos 10–12 separan las dos taxonomías de federaciones, unifican la doctrina de cinco niveles de verificación y documentan el perfil HCU de siete dominios.
+## Convenciones de evidencia
 
-**Recuento histórico de paths:** 969 archivos; 140 rutas bajo `docs/`; 14 archivos bajo `docs/encyclopedia/`; 15 archivos SQL de migración; 87 handlers bajo `app/api/`; 52 páginas bajo `app/`. Estos valores pertenecen exclusivamente al snapshot `17de2e3e9c0848762a18487c4a0342c9d5076005`; no deben presentarse como un recuento actual de la rama después de nuevas incorporaciones. Recontar el árbol de la revisión final antes de publicar métricas. En ningún caso son pruebas de calidad, cobertura o despliegue.
+| Etiqueta | Significado |
+|---|---|
+| **DECLARADO** | Una fuente del proyecto afirma una capacidad o intención. |
+| **ESPECIFICADO** | Existe un contrato, esquema, procedimiento o diseño. |
+| **CÓDIGO OBSERVADO** | Se localizó código relacionado; no implica ejecución. |
+| **PRUEBA DOCUMENTADA** | Existe un test/vector; no implica que se haya ejecutado en este corte. |
+| **PRUEBA REPRODUCIDA** | Ejecución real ligada a SHA, entorno, comando y resultado. |
+| **INTEGRACIÓN DEMOSTRADA** | Un flujo entre componentes pasó pruebas explícitas. |
+| **DESPLIEGUE OBSERVADO** | Un servicio se vinculó a un commit y un entorno mediante evidencia. |
+| **VERIFICADO EXTERNAMENTE** | Un tercero independiente evaluó una propiedad delimitada. |
+| **PENDIENTE / NO IMPLEMENTADO** | La fuente lo declara pendiente o falta evidencia para cerrarlo. |
+| **[NO CONSTA EN FUENTES]** | El corpus revisado no respalda el dato. |
+| **EN CONFLICTO** | Hay atribuciones incompatibles; ambas procedencias se preservan. |
 
-## Memoria cultural y manifiesto autoral
+## Estado de publicación y límites
 
-El capítulo [13. Éxodo Brutal — Manifiesto de TAMV Online Network para Latinoamérica](13-exodo-brutal-manifiesto-latinoamericano.md) conserva el manifiesto como fuente histórico-cultural y testimonio programático, con hash del archivo recibido y notas de cautela para sus cifras externas. Es memoria de la motivación del proyecto, no evidencia de que un módulo técnico esté implementado o desplegado.
+El árbol fuente fijado por el manifiesto contiene 950 archivos. Se inspeccionó el árbol completo y se leyeron fuentes canónicas de alto impacto, pero no se leyó semánticamente cada archivo del árbol ni el código completo de todos los repositorios relacionados. El manifiesto fija el inventario y la matriz explica qué fuente respalda cada afirmación.
 
-## Doctrina de verificación y estados técnicos
+La investigación externa añadida es exploratoria: distingue fuentes localizadas de destinos pendientes de verificación directa. Las bibliotecas externas de investigación no se consideran parte de Git; su consulta no prueba sincronización, licencia de redistribución ni revisión exhaustiva. El corpus bibliográfico local conserva 364 registros, con temas que el propio índice declara inferencias editoriales.
 
-La edición V4 adopta los cinco niveles de verificación operativa del capítulo 11: **DECLARADO → IMPLEMENTADO → PROBADO → DESPLEGADO → VERIFICADO EXTERNAMENTE**. Cada promoción exige evidencia propia vinculada al commit, entorno, método y alcance. La escala no sustituye los estados de artefacto **ESPECIFICADO**, **IMPLEMENTADO**, **VALIDADO**, **INTEGRADO**, **EN PRODUCCIÓN** y **EXTERNO-VERIFICADO** ni los estados del registro de federación. Son ejes separados y no se heredan automáticamente.
+La integración automática o bidireccional con LITLE [NO CONSTA EN FUENTES]. Para declararla pública y canónica se requieren revisión humana, revisión de derechos y privacidad, pruebas de datos/enlaces, aprobación editorial y release con SHA.
 
-**No se permite inferir un estado superior a partir de uno inferior.**
 
-## Fuente de autoridad
+### Evidencia primaria del perfil ORCID
 
-La jerarquía vigente del repositorio es:
+El fragmento de ORCID aportado por el titular se conserva como fotografía documental fechada, sin reproducir correos personales: [registro ORCID y obras visibles](./evidence/orcid-profile-snapshot-2026-12-01.md). La transcripción declara 33 obras, pero no representa una exportación completa ni valida de forma independiente la calidad, revisión por pares o estado de implementación de cada trabajo.
 
-1. comportamiento observable de código y pruebas;
-2. contratos técnicos;
-3. procedimientos de operación y liberación;
-4. auditorías fechadas;
-5. investigación, roadmap y estrategia.
 
-Esta jerarquía está definida por `docs/README.md`. [INTERNO]
+## Historial y rutas de legado
 
-## Historial y evidencia
+La navegación canónica es la tabla de capítulos anterior. Los archivos con nomenclatura de la Enciclopedia V4 se conservan provisionalmente como legado hasta revisar sus referencias entrantes y consumidores. No deben tratarse como una segunda versión canónica. El manifiesto Git incluido en los registros describe el corte histórico indicado en sus metadatos, no el árbol de esta rama.
 
-Los documentos históricos no se eliminan por parecer repetidos. Un documento fechado conserva:
+## Control de versión editorial
 
-- su contexto temporal;
-- su rama o commit;
-- sus hipótesis;
-- los resultados observados en ese momento;
-- las limitaciones conocidas.
-
-La enciclopedia sintetiza ese material, pero no lo sustituye como evidencia primaria.
-
-## Mantenimiento
-
-Cada actualización de esta obra debe incluir:
-
-- fecha de corte;
-- commit auditado;
-- fuentes nuevas o modificadas;
-- cambios en estado de madurez;
-- términos nuevos o reconciliados;
-- contradicciones abiertas;
-- validaciones ejecutadas realmente.
-
+La versión editorial 0.2.0 identifica el corte documental inicial de la estructura nativa; la rama de reconciliación añade los capítulos 14–15, la integración del manifiesto histórico y fuentes públicas adicionales. La versión no implica revisión por pares, auditoría independiente ni release de producción.

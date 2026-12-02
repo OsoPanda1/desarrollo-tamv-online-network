@@ -1,0 +1,118 @@
+import assert from "node:assert/strict";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { dirname, resolve, relative } from "node:path";
+import test from "node:test";
+
+const root = process.cwd();
+const encyclopediaRoot = resolve(root, "docs/encyclopedia");
+
+function readJson(path) {
+  return JSON.parse(readFileSync(resolve(root, path), "utf8"));
+}
+
+function getMarkdownFiles(dir) {
+  return readdirSync(dir, { recursive: true })
+    .filter((path) => typeof path === "string" && path.toLowerCase().endsWith(".md"))
+    .map((path) => resolve(dir, path));
+}
+
+test("encyclopedia registers parse as JSON", () => {
+  const files = [
+    "docs/encyclopedia/evidence/source-register.json",
+    "docs/encyclopedia/evidence/claims-register.json",
+    "docs/encyclopedia/evidence/repository-tree-manifest.json",
+    "docs/encyclopedia/evidence/citation-corpus-summary.json",
+    "docs/encyclopedia/evidence/related-public-repositories.json",
+  ];
+  for (const file of files) {
+    assert.doesNotThrow(() => readJson(file), file + " must be valid JSON");
+  }
+});
+
+test("source and claim IDs are unique and claim sources resolve", () => {
+  const sources = readJson("docs/encyclopedia/evidence/source-register.json");
+  const claimsRegister = readJson("docs/encyclopedia/evidence/claims-register.json");
+  const ids = [
+    ...sources.internalSources.map((item) => item.id),
+    ...sources.externalReferences.map((item) => item.id),
+  ];
+  assert.equal(new Set(ids).size, ids.length, "source IDs must be unique");
+  const known = new Set(ids);
+  const claimIds = claimsRegister.claims.map((item) => item.id);
+  assert.equal(new Set(claimIds).size, claimIds.length, "claim IDs must be unique");
+  assert.equal(claimsRegister.claimCount, claimsRegister.claims.length);
+  for (const claim of claimsRegister.claims) {
+    for (const sourceId of claim.sourceIds) {
+      assert.ok(known.has(sourceId), claim.id + " references unknown source " + sourceId);
+    }
+  }
+});
+
+test("repository tree manifest is complete for its stated source tree", () => {
+  const manifest = readJson("docs/encyclopedia/evidence/repository-tree-manifest.json");
+  assert.equal(manifest.sourceCommit, "d600e3a77b233ac705329af850d347f31dd46fdf");
+  assert.equal(manifest.sourceTreeSha, "c73a863073cb340a29f748dd6618e2d3109c06a7");
+  assert.equal(manifest.recursiveTreeTruncated, false);
+  assert.equal(manifest.fileBlobCount, manifest.files.length);
+  assert.equal(new Set(manifest.files.map((item) => item.path)).size, manifest.files.length);
+  for (const item of manifest.files) {
+    assert.match(item.sha, /^[0-9a-f]{40}$/);
+    assert.ok(item.path.length > 0);
+  }
+});
+
+test("bibliography summary matches the source BibTeX and normalized index", () => {
+  const summary = readJson("docs/encyclopedia/evidence/citation-corpus-summary.json");
+  const index = readJson("data/governance/digital-sovereignty-bibliography.json");
+  const bib = readFileSync(resolve(root, "public/research/soberania-digital/search-papers.bib"), "utf8");
+  const entries = [...bib.matchAll(/@\w+\s*\{\s*[^,\s]+/g)];
+  assert.equal(summary.recordCount, 364);
+  assert.equal(index.records.length, summary.recordCount);
+  assert.equal(entries.length, summary.recordCount);
+  assert.equal(index.coverage.withDoi, summary.withDOI);
+  assert.equal(index.coverage.withoutDoi, summary.withoutDOI);
+  assert.equal(index.coverage.withYear, summary.withYear);
+});
+
+test("related repository catalogue excludes private records and labels audit status", () => {
+  const catalogue = readJson("docs/encyclopedia/evidence/related-public-repositories.json");
+  assert.equal(catalogue.privateContentIncluded, false);
+  for (const item of catalogue.publicDiscoveryCandidates) {
+    assert.notEqual(item.visibility, "private");
+    assert.equal(item.auditStatus, "catalogued_not_audited");
+  }
+  for (const item of catalogue.formalFederationRepositories) {
+    assert.ok(item.repository.startsWith("OsoPanda1/"));
+  }
+});
+
+test("encyclopedia and indexes have no broken relative Markdown targets", () => {
+  const markdownFiles = [
+    resolve(root, "README.md"),
+    resolve(root, "docs/README.md"),
+    ...getMarkdownFiles(encyclopediaRoot),
+  ];
+  const broken = [];
+  for (const file of markdownFiles) {
+    const source = readFileSync(file, "utf8");
+    const regex = /!?\[[^\]]*\]\(([^)]+)\)/g;
+    for (const match of source.matchAll(regex)) {
+      const raw = match[1].trim();
+      if (!raw || raw.startsWith("#") || /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(raw) || raw.startsWith("//")) continue;
+      const targetText = decodeURIComponent(raw.split("#")[0].split("?")[0]);
+      if (!targetText) continue;
+      const target = resolve(dirname(file), targetText);
+      if (!existsSync(target)) {
+        broken.push(relative(root, file) + " -> " + raw);
+      }
+    }
+  }
+  assert.deepEqual(broken, [], "broken relative Markdown targets: " + broken.join("; "));
+});
+
+test("entrypoint links to the native knowledge encyclopedia", () => {
+  const rootReadme = readFileSync(resolve(root, "README.md"), "utf8");
+  const docsReadme = readFileSync(resolve(root, "docs/README.md"), "utf8");
+  assert.match(rootReadme, /docs\/encyclopedia\/README\.md/);
+  assert.match(docsReadme, /encyclopedia\/README\.md/);
+});
