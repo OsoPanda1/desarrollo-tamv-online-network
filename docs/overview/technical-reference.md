@@ -1,4 +1,6 @@
 # TAMV Online Network — referencia técnica detallada
+
+> **Ubicación reorganizada.** Este archivo conserva la referencia técnica detallada que antes ocupaba el `README.md` raíz. Para inicio rápido, navegación canónica y políticas de autoridad documental, consulta [`README.md`](../../README.md) y [`docs/README.md`](../README.md). Los estados y las métricas deben contrastarse con el commit auditado y sus pruebas; los documentos fechados son snapshots históricos.
 **Tecnología Avanzada Mexicana Versátil · Territorio Autónomo de Memoria Viva**
 
 TAMV Online Network es una iniciativa mexicana independiente de tecnología, investigación, memoria territorial, gobernanza digital y sistemas de evidencia. Este repositorio contiene la aplicación web institucional, sus contratos API, la capa de gobernanza y evidencia, pruebas, migraciones y documentación técnica.
