@@ -1,7 +1,6 @@
 # MSR v2 — evidencia verificable y gobernanza ejecutable
 
-**Estado:** implementación parcial, probada localmente. No es producción, no es
-una red descentralizada y no cuenta con auditoría externa.
+**Estado:** implementación parcial. La biblioteca incluye pruebas unitarias y de contrato; la revisión actual no debe considerarse aprobada hasta que CI y las pruebas de integración del commit correspondiente se ejecuten. No es producción, no es una red descentralizada y no cuenta con auditoría externa.
 
 Este documento describe lo que el repositorio implementa hoy en
 `lib/msr/v2/`, qué queda fuera y cómo se comprueba. La especificación objetivo
@@ -199,7 +198,15 @@ UNIQUE (tenant_id, principal_id, idempotency_scope, idempotency_key)
 ```
 
 Sin esa restricción, dos procesos pueden crear dos operaciones válidas a la vez.
-Este repositorio todavía no incluye esa migración ni un outbox/inbox durable.
+En la capa HTTP transaccional, `migrations/0013_msr_v2_transactional.sql` define esa clave única y un outbox vinculado al recibo; la ruta de emisión escribe idempotencia, recibo, outbox y respuesta cacheada dentro de una transacción. `lib/msr/v2/idempotency.ts` sigue siendo un helper en memoria y no debe confundirse con esa ruta persistente. Estas garantías requieren que la migración esté aplicada y validada en PostgreSQL: la existencia del SQL no demuestra un despliegue ni concurrencia real.
+
+## 6.1 API transaccional y checkpoints locales
+
+La capa HTTP actualmente incluye emisión autenticada de recibos, lectura del recibo por su propietario, verificación criptográfica autocontenida y preparación de checkpoints locales (`POST/GET /api/v2/msr/checkpoints`) con pruebas de inclusión (`GET /api/v2/msr/checkpoints/:id/proof`). Las migraciones `0013_msr_v2_transactional.sql` y `0014_msr_gasless_checkpoints.sql` declaran el esquema correspondiente.
+
+Los checkpoints usan SHA-256 y Merkle con separación de dominio; `PREPARED` significa persistencia local y **no** implica envío de transacción, finalidad EVM, testigo independiente ni firma del checkpoint. La prueba de inclusión se valida contra el recibo persistido y sus metadatos de árbol. La revisión de rendimiento reemplaza actualizaciones secuenciales por recibo con una actualización SQL por conjunto. Todo ello debe verificarse en CI y contra PostgreSQL de staging antes de declararlo probado en integración o producción.
+
+No hay aún un worker de outbox que complete de forma duradera entregas externas, reconciliación de operaciones de proveedor, testigos independientes con firmas verificadas, anclaje RFC 3161 ni consenso distribuido.
 
 ## 7. Errores RFC 9457
 
