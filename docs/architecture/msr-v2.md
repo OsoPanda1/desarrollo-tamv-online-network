@@ -204,7 +204,7 @@ En la capa HTTP transaccional, `migrations/0013_msr_v2_transactional.sql` define
 
 ## 6.1 API transaccional y checkpoints locales
 
-La capa HTTP actualmente incluye emisión autenticada de recibos, lectura del recibo por su propietario, verificación criptográfica autocontenida y preparación de checkpoints locales (`POST/GET /api/v2/msr/checkpoints`) con pruebas de inclusión (`GET /api/v2/msr/checkpoints/:id/proof`). Las migraciones `0013_msr_v2_transactional.sql` y `0014_msr_gasless_checkpoints.sql` declaran el esquema correspondiente.
+La capa HTTP actualmente incluye emisión autenticada de recibos, lectura del recibo por su propietario, verificación criptográfica autocontenida y preparación de checkpoints locales (`POST/GET /api/v2/msr/checkpoints`) con pruebas de inclusión (`GET /api/v2/msr/checkpoints/:id/proof`). Las migraciones `0013_msr_v2_transactional.sql` y `0015_msr_gasless_checkpoints.sql` declaran el esquema correspondiente.
 
 Los checkpoints usan SHA-256 y Merkle con separación de dominio; `PREPARED` significa persistencia local y **no** implica envío de transacción, finalidad EVM, testigo independiente ni firma del checkpoint. La prueba de inclusión se valida contra el recibo persistido y sus metadatos de árbol. La revisión de rendimiento reemplaza actualizaciones secuenciales por recibo con una actualización SQL por conjunto. Todo ello debe verificarse en CI y contra PostgreSQL de staging antes de declararlo probado en integración o producción.
 

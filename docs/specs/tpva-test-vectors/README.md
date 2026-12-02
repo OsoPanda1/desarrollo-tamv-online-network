@@ -1,6 +1,6 @@
 # Vectores TPVA Receipt v1
 
-Todos los archivos son sintéticos. No contienen secretos, claves privadas ni datos reales de usuarios. Las firmas se generan en memoria dentro de `tests/tpva-receipt-v1.test.mjs` con un par Ed25519 efímero; los archivos conservan un valor de ejemplo de 128 ceros.
+Todos los archivos son sintéticos. No contienen secretos, claves privadas ni datos reales de usuarios. La prueba positiva firma el vector `valid` en memoria con un par Ed25519 efímero; por ello, el valor de firma que queda almacenado en `valid.receipt.json` es solo un marcador estructural, no una firma válida. El vector `invalid-signature.receipt.json` conserva una firma hexadecimal bien formada de 128 caracteres `f`, deliberadamente distinta y no coincidente con la clave de prueba; al usar la firma almacenada, debe fallar con `signature_invalid`.
 
 | Vector | Propósito | Estado esperado |
 |---|---|---|

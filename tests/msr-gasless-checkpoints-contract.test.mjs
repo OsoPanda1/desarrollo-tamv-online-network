@@ -40,7 +40,7 @@ test("Merkle checkpoint uses domain-separated SHA-256 and bounded deterministic 
 });
 
 test("checkpoint migration preserves auditable lifecycle and prevents invalid roots", async () => {
-  const migration = await source("migrations/0014_msr_gasless_checkpoints.sql");
+  const migration = await source("migrations/0015_msr_gasless_checkpoints.sql");
   assert.match(migration, /merkle_root varchar\(64\).*CHECK/);
   assert.match(migration, /PREPARED.*ANCHOR_PENDING.*ANCHORED.*FAILED/s);
   assert.match(migration, /anchor_tx_hash/);

@@ -20,7 +20,7 @@ const MAX_CHARS = 24_000;
 
 const SOURCES = [
   { path: "README.md", tags: ["institucional", "vision", "estado"] },
-  { path: "UNIFICACION-HUB.md", tags: ["federacion", "arquitectura"] },
+  { path: "docs/history/unificacion-hub-2026-11-23.md", tags: ["federacion", "arquitectura", "historico"] },
   { path: "SECURITY.md", tags: ["seguridad", "divulgacion"] },
   { path: "AGENTS.md", tags: ["agentes", "gobernanza"] },
   { path: "CITATION.cff", tags: ["cita", "academia"] },

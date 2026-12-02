@@ -1,0 +1,43 @@
+.section { margin: 2.5rem auto; padding: clamp(1rem, 2.3vw, 2rem); border: 1px solid #cbd6df; border-radius: 1.25rem; background: #f5f8fa; color: #153348; }
+.heading { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(16rem, 0.9fr); gap: 1.25rem; align-items: end; margin-bottom: 1.25rem; }
+.eyebrow { margin: 0 0 .45rem; color: #48677d; font-size: .75rem; font-weight: 800; letter-spacing: .12em; }
+.heading h2 { margin: 0; color: #102d43; font-size: clamp(1.35rem, 2.4vw, 2rem); line-height: 1.15; }
+.heading > p { margin: 0; color: #34566d; line-height: 1.55; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: 1rem 0 1.25rem; }
+.meta > span { display: inline-flex; gap: .35rem; align-items: center; padding: .55rem .75rem; border: 1px solid #c8d6df; border-radius: 999px; color: #23465c; background: #fff; font-size: .86rem; }
+.meta strong { color: #102d43; }
+.meta .status { margin-left: auto; border-color: #e0c89b; background: #fff8e9; color: #684d1c; font-weight: 700; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.card { min-width: 0; padding: 1rem; border: 1px solid #d4dfe5; border-radius: .9rem; background: #fff; box-shadow: 0 7px 20px rgb(18 48 68 / 5%); }
+.cardHead { display: grid; grid-template-columns: 2.35rem minmax(0, 1fr); gap: .7rem; align-items: start; margin-bottom: .85rem; }
+.code { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: .65rem; background: #173b53; color: #fff; font-size: .9rem; font-weight: 800; }
+.card h3 { margin: 0 0 .35rem; color: #17384e; font-size: 1.08rem; }
+.cardHead p { margin: 0; color: #4b6575; font-size: .9rem; line-height: 1.45; }
+.atoms { display: grid; gap: .7rem; list-style: none; padding: 0; margin: 0; }
+.atoms li { padding: .8rem; border: 1px solid #e0e7eb; border-radius: .7rem; background: #f9fbfc; }
+.atomTitle { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .45rem; color: #1b3f55; }
+.atomTitle > span { color: #745822; font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; }
+.atoms li p { margin: .4rem 0 .65rem; color: #4b6575; font-size: .86rem; line-height: 1.45; }
+.metrics { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .7rem; }
+.metrics span { padding: .25rem .48rem; border-radius: .35rem; background: #eaf0f4; color: #23465c; font-size: .76rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.useAtom { min-height: 2.3rem; padding: .45rem .7rem; border: 1px solid #183c54; border-radius: .45rem; background: #183c54; color: #fff; font-weight: 700; cursor: pointer; }
+.useAtom:hover { background: #23536e; }
+.useAtom:focus-visible { outline: 3px solid #bd8b45; outline-offset: 2px; }
+.footnote { margin: 1rem 0 0; color: #4a6574; font-size: .85rem; line-height: 1.55; }
+@media (max-width: 760px) { .heading { grid-template-columns: 1fr; } .grid { grid-template-columns: 1fr; } .relationships { grid-template-columns: 1fr; } .meta .status { margin-left: 0; } }
+
+.relationshipSection { margin-top: 1.25rem; padding: 1rem; border: 1px solid #d4dfe5; border-radius: .9rem; background: #fff; }
+.relationshipHeading h3 { margin: 0 0 .35rem; color: #17384e; font-size: 1.08rem; }
+.relationshipHeading p { margin: 0; color: #4b6575; font-size: .9rem; line-height: 1.5; }
+.relationships { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; padding: 0; margin: 1rem 0 0; list-style: none; }
+.relationship { min-width: 0; padding: .8rem; border: 1px solid #e0e7eb; border-radius: .65rem; background: #f9fbfc; }
+.relationshipRoute { display: flex; flex-wrap: wrap; gap: .35rem .45rem; align-items: center; color: #193f56; font-size: .83rem; }
+.relationshipFederation { padding: .17rem .34rem; border-radius: .3rem; background: #183c54; color: #fff; font-size: .7rem; font-weight: 800; }
+.relationshipArrow { color: #8d6334; font-weight: 900; }
+.relationship > p { margin: .55rem 0; color: #4b6575; font-size: .82rem; line-height: 1.45; }
+.relationshipMetrics { display: flex; flex-wrap: wrap; gap: .4rem; }
+.relationshipMetrics span { padding: .2rem .42rem; border-radius: .3rem; background: #eaf0f4; color: #23465c; font-size: .74rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.apiLink { margin: .65rem 0 0; }
+.apiLink a { color: #174c6b; font-size: .86rem; font-weight: 800; text-decoration: underline; text-underline-offset: .18em; }
+.apiLink a:focus-visible { outline: 3px solid #bd8b45; outline-offset: 3px; }

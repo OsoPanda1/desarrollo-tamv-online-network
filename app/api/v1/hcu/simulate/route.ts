@@ -2,6 +2,7 @@ import { auth } from "@/lib/auth"
 import { db } from "@/lib/db"
 import { hcuRunReservations, hcuRuns, user } from "@/lib/db/schema"
 import { simulateHcu, HCU_MODEL_VERSION, type HcuAtom, type HcuEdge } from "@/lib/hcu/model"
+import { getHcuFederationModel, HCU_FEDERATION_MODEL_VERSION } from "@/lib/hcu/federation-model"
 import { estimateHcuSimulationWork, isHcuGraphWithinLimits, MAX_HCU_SIMULATION_WORK } from "@/lib/hcu/budget"
 import { apiError, apiJson, isSameOriginRequest, readJsonBody, RequestBodyError } from "@/lib/http"
 import { sha256, sha3_512, canonicalJson } from "@/lib/research/provenance"
@@ -56,7 +57,9 @@ export async function POST(request: Request) {
       return apiError("Alcanzaste el límite de 20 simulaciones por día.", 429)
     }
 
-    const graph = await getUserHcuGraph(session.user.id)
+    const graph = input.modelProfile === "federations-v1"
+      ? getHcuFederationModel()
+      : await getUserHcuGraph(session.user.id)
     if (!isHcuGraphWithinLimits(graph.atoms.length, graph.edges.length)) {
       return apiError("El grafo excede el presupuesto operativo de simulación. Reduce su complejidad.", 503)
     }
@@ -122,6 +125,9 @@ export async function POST(request: Request) {
     const atoms: HcuAtom[] = graph.atoms.map((atom) => ({ id: atom.id, domainId: atom.domainId, influenceX: atom.influenceX, riskY: atom.riskY, evidenceZ: atom.evidenceZ, isQuarantined: atom.isQuarantined }))
     const edges: HcuEdge[] = graph.edges.map((edge) => ({ id: edge.id, sourceAtomIds: edge.sourceAtomIds, targetAtomIds: edge.targetAtomIds, weight: edge.weight, sign: edge.sign, delayYears: edge.delayYears, evidenceStatus: edge.evidenceStatus }))
     const sourceGraphHash = sha3_512(canonicalJson({
+      modelProfile: input.modelProfile,
+      profileVersion: input.modelProfile === "federations-v1" ? HCU_FEDERATION_MODEL_VERSION : "database-public-graph-v1",
+      domains: graph.domains.map(({ id, nameEs, nameEn, descriptionEs, descriptionEn, sortOrder }) => ({ id, nameEs, nameEn, descriptionEs, descriptionEn, sortOrder })).sort((left, right) => left.id.localeCompare(right.id)),
       atoms: graph.atoms.map(({ id, domainId, nameEs, nameEn, descriptionEs, descriptionEn, influenceX, riskY, evidenceZ, tri, roleCode, isProvisional, isQuarantined }) => ({ id, domainId, nameEs, nameEn, descriptionEs, descriptionEn, influenceX, riskY, evidenceZ, tri, roleCode, isProvisional, isQuarantined })).sort((left, right) => left.id.localeCompare(right.id)),
       edges: graph.edges.map(({ id, sourceAtomIds, targetAtomIds, weight, sign, delayYears, tqafLevel, evidenceStatus, sourceTitle, sourceUrl }) => ({ id, sourceAtomIds, targetAtomIds, weight, sign, delayYears, tqafLevel, evidenceStatus, sourceTitle, sourceUrl })).sort((left, right) => left.id.localeCompare(right.id)),
     }))

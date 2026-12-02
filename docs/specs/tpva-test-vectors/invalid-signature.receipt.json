@@ -57,6 +57,6 @@
     "algorithm": "Ed25519",
     "kid": "tpva-test-key-01",
     "public_key_ref": "test-keys/tpva-test-key-01.pub.pem",
-    "value": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    "value": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
   }
 }
