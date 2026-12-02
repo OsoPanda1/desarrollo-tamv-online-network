@@ -444,6 +444,23 @@
       "limitations": [
         "Does not prove TAMV impact or sustainability"
       ]
+    },
+    {
+      "id": "EXT-042",
+      "kind": "primary author profile snapshot",
+      "platform": "ORCID",
+      "url": "https://orcid.org/0009-0008-5050-1539",
+      "title": "Edwin Oswaldo Castillo Trejo — ORCID public profile",
+      "status": "profile excerpt supplied by the profile holder; recorded as a dated primary-source snapshot, not independently fetched through the ORCID API",
+      "supports": "Public name/identity associations, self-description, activity declarations and a partial list of 33 claimed works; excerpt includes Zenodo, Figshare and OSF identifiers",
+      "limitations": [
+        "The supplied excerpt is not a complete ORCID export; the profile reports 33 works but the text contains only the visible subset",
+        "Self-authored biography is not independent evaluation",
+        "ORCID activity categories do not independently establish accreditation, funding awards, peer review or production readiness",
+        "Version DOI and concept DOI relationships must be checked against Zenodo/DataCite metadata"
+      ],
+      "snapshot": "docs/encyclopedia/evidence/orcid-profile-snapshot-2026-12-01.md",
+      "snapshot_date": "2026-12-01"
     }
   ],
   "researchContext": {
