@@ -1,0 +1,5985 @@
+{
+  "schemaVersion": "1.0",
+  "title": "TAMV integration Git tree manifest — pre-manifest snapshot",
+  "snapshotDate": "2026-12-02",
+  "sourceBranch": "docs/encyclopedia-canonical-reconciliation-2026-12",
+  "sourceCommit": "49869752b6f97ef61f64ca834b73dc2ef5ad90c4",
+  "sourceTreeSha": "49869752b6f97ef61f64ca834b73dc2ef5ad90c4",
+  "recursiveTreeTruncated": false,
+  "fileBlobCount": 995,
+  "treeEntryCount": 1300,
+  "manifestExcludesSelf": true,
+  "scope": "Complete recursive Git tree for sourceCommit; this file was added afterward and is intentionally not included in its own snapshot.",
+  "files": [
+    {
+      "path": ".cursor/mcp.json",
+      "mode": "100644",
+      "sha": "1d89a689923823e1e686cc327e632cf9789514c4",
+      "size": 123
+    },
+    {
+      "path": ".env.example",
+      "mode": "100644",
+      "sha": "3ba455b5652f8c077a95d72d100c20bac0fe0715",
+      "size": 9511
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
+      "mode": "100644",
+      "sha": "24896199eae9aec67e1ded61915d67485a64d4f2",
+      "size": 2633
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/config.yml",
+      "mode": "100644",
+      "sha": "590b982e68f2c08934b1a14f854015bd6f62b8a3",
+      "size": 831
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/feature_request.yml",
+      "mode": "100644",
+      "sha": "4bbb8d72c4b84b91564ed89f9da78ed3c4f68779",
+      "size": 2073
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/research_contribution.yml",
+      "mode": "100644",
+      "sha": "7ee1e32cea7682ff97e68bd51367d4e94e1dca66",
+      "size": 2258
+    },
+    {
+      "path": ".github/PULL_REQUEST_TEMPLATE.md",
+      "mode": "100644",
+      "sha": "28b4736dbfaa9a62cfa3a049db6680b091fb30c9",
+      "size": 1678
+    },
+    {
+      "path": ".github/dependabot.yml",
+      "mode": "100644",
+      "sha": "477a291ad2322aa4e1846705469f651e5e0be7d2",
+      "size": 505
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "mode": "100644",
+      "sha": "62b60c66b8d649d3c752c319df22dbe8359c15de",
+      "size": 4161
+    },
+    {
+      "path": ".github/workflows/codeql.yml",
+      "mode": "100644",
+      "sha": "c36060cabd2e24bae02acd5a6bddca2b0da8652d",
+      "size": 1289
+    },
+    {
+      "path": ".github/workflows/license-compliance.yml",
+      "mode": "100644",
+      "sha": "68b6241581c699c7ada87110db04d4d2dfc61b21",
+      "size": 6145
+    },
+    {
+      "path": ".github/workflows/meticulous-agent-swarm.yml",
+      "mode": "100644",
+      "sha": "92900154864f03fb15607a4c178685f0dabf12ea",
+      "size": 1767
+    },
+    {
+      "path": ".github/workflows/research-review-contract.yml",
+      "mode": "100644",
+      "sha": "dd8aa35d00e8705dbf6bdee89d88e0a0600a63d4",
+      "size": 1370
+    },
+    {
+      "path": ".github/workflows/secret-scan.yml",
+      "mode": "100644",
+      "sha": "985f7208b3c9e38fb12930cd862207c26f9b2156",
+      "size": 973
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "sha": "e4500df9c64f2fc0eb73a486b6449a319594f734",
+      "size": 493
+    },
+    {
+      "path": ".mcp.json",
+      "mode": "100644",
+      "sha": "1d89a689923823e1e686cc327e632cf9789514c4",
+      "size": 123
+    },
+    {
+      "path": "AGENTS.md",
+      "mode": "100644",
+      "sha": "af3b7c84114bafeee578bf1adff2ef74af2cc6a2",
+      "size": 679
+    },
+    {
+      "path": "CITATION.cff",
+      "mode": "100644",
+      "sha": "875a4f7a2adc930f2e5ac768f031cffd149fb4bb",
+      "size": 724
+    },
+    {
+      "path": "CODE_OF_CONDUCT.md",
+      "mode": "100644",
+      "sha": "d65400ede1e8c40ddfc047bee43c83165451e060",
+      "size": 3199
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "mode": "100644",
+      "sha": "38432a04939c491ae3f94b980a1b6ddcf8920d6b",
+      "size": 8898
+    },
+    {
+      "path": "LICENSE",
+      "mode": "100644",
+      "sha": "137069b823873b8bcf42979bcf8e9371052d26a2",
+      "size": 10280
+    },
+    {
+      "path": "LICENSE-DOCS",
+      "mode": "100644",
+      "sha": "13ca539f377dc705af32b8d2ce89262298ea2f06",
+      "size": 17023
+    },
+    {
+      "path": "LICENSES.md",
+      "mode": "100644",
+      "sha": "bbefabdbdf655a7c3797e7c030c6a8d53386e921",
+      "size": 5201
+    },
+    {
+      "path": "LICENSES/CC-BY-4.0.md",
+      "mode": "100644",
+      "sha": "554e4ba995a9e57a7fcd10d26671ab37a17c9719",
+      "size": 982
+    },
+    {
+      "path": "LICENSES/ODbL-1.0.md",
+      "mode": "100644",
+      "sha": "8a867d00cf3344dbf0826cd5b90d5d71323e96c5",
+      "size": 1026
+    },
+    {
+      "path": "LICENSES/README.md",
+      "mode": "100644",
+      "sha": "1f0d9e67ca5fd806d423bb837c1bb22266d0b004",
+      "size": 6095
+    },
+    {
+      "path": "LICENSES/TAMV-PRIVATE-LICENSE-DRAFT.md",
+      "mode": "100644",
+      "sha": "e88137500db8267272671791c5e9c0bf746f381f",
+      "size": 5890
+    },
+    {
+      "path": "LICENSES/TRADEMARK-AND-AFFILIATION-POLICY-DRAFT.md",
+      "mode": "100644",
+      "sha": "57afdc434306e89471033c6baec892f1af8825c6",
+      "size": 2466
+    },
+    {
+      "path": "NOTICE",
+      "mode": "100644",
+      "sha": "9609d14283d02f36a54335e2064cbf82668d43a6",
+      "size": 993
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "sha": "f27527eb8fd5a85db9bf542eeb4a1abc248e2b0a",
+      "size": 10045
+    },
+    {
+      "path": "SECURITY.md",
+      "mode": "100644",
+      "sha": "4a703e5a2f82958d882ba0fab198118c28e31781",
+      "size": 1822
+    },
+    {
+      "path": "UNIFICACION-HUB.md",
+      "mode": "100644",
+      "sha": "434a3b85f7b0d551efdf7e25751e1fa863a61e1d",
+      "size": 663
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/.gitignore",
+      "mode": "100644",
+      "sha": "7614695b417bfd00037aa52709d0cf3e3121ad56",
+      "size": 1447
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/LICENSE",
+      "mode": "100644",
+      "sha": "54f812b430ffb87a004d80bc0eec3e2591adb619",
+      "size": 1107
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/NOTICE",
+      "mode": "100644",
+      "sha": "ce6605bd875e6f1c5c012f669f3776d0c8964778",
+      "size": 2139
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/README.md",
+      "mode": "100644",
+      "sha": "9d301000ea3c5c7dcf96083db47e1e9b30d37556",
+      "size": 8972
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/i18n/glossary.md",
+      "mode": "100644",
+      "sha": "cedccbeccfc15c5f3dff1c4b1bd2f4e14865d010",
+      "size": 6836
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/i18n/locales.json",
+      "mode": "100644",
+      "sha": "535f54ed7918652f6f0bdceb92e7c11e8c862c81",
+      "size": 4025
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/i18n/pages.json",
+      "mode": "100644",
+      "sha": "a4c1cfc400e07e9683ce0ae94277c1284f398146",
+      "size": 2189
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/i18n/residue-allow.txt",
+      "mode": "100644",
+      "sha": "8fe6ec92b21465499af7c22ceeba27bd119a48b4",
+      "size": 1101
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/tools/brand-build.py",
+      "mode": "100644",
+      "sha": "20be01951cd2e09ba1da62ebc3bc1d56248ce5d7",
+      "size": 8011
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/tools/brand-inspect.py",
+      "mode": "100644",
+      "sha": "297737bec523684a785d7e5db679fd8b90304958",
+      "size": 1083
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/tools/brand-variant-patch.mjs",
+      "mode": "100644",
+      "sha": "fd9d0cd808055b9ad5d34219e01a75d65339c81e",
+      "size": 27652
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/tools/evidence-links-patch.mjs",
+      "mode": "100644",
+      "sha": "e91ae02864e968f555506bc6e854b56d19287067",
+      "size": 7547
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/tools/i18n.mjs",
+      "mode": "100644",
+      "sha": "c34eda9b0b227a157c0c91da5c0a493e0dce3591",
+      "size": 21924
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/tools/map-data-audit.mjs",
+      "mode": "100644",
+      "sha": "11ff3045b2bbd8f1de50f5c4b6c22ec4a9f16f0a",
+      "size": 29104
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/tools/map-static-patch.mjs",
+      "mode": "100644",
+      "sha": "760fc1d859bb9de57b5d29020c1bc6e1b77e6275",
+      "size": 17578
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/tools/orcid-sync-patch.mjs",
+      "mode": "100644",
+      "sha": "6f1d6125c1f5c631146c802f37c993963247a735",
+      "size": 22670
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/tools/redesign-patch.mjs",
+      "mode": "100644",
+      "sha": "21de01dda6a436c21de22f817cd3448451c54b31",
+      "size": 8208
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/tools/repo-count-patch.mjs",
+      "mode": "100644",
+      "sha": "756cd5985955102a940f6a37efee4b0e568a4832",
+      "size": 5450
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/tools/repo-link-patch.mjs",
+      "mode": "100644",
+      "sha": "d8db9b9b60ee537ef9024df16caead59c767084a",
+      "size": 7282
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/tools/schema-audit.mjs",
+      "mode": "100644",
+      "sha": "a0dd78f7bcb456e9ca1b5494a11937cdca290383",
+      "size": 12804
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/tools/schema-inject-patch.mjs",
+      "mode": "100644",
+      "sha": "f0dd6937fb3265842d47091f9104e16f6d409d40",
+      "size": 8190
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/tools/sitemap-link-patch.mjs",
+      "mode": "100644",
+      "sha": "5ac045287fe8f4542232ab8c23a3933fdda48c48",
+      "size": 3129
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/tools/vetra-log-audit.mjs",
+      "mode": "100644",
+      "sha": "5600291366d2ed03aacd3fa6684a7643b383f0cd",
+      "size": 15863
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/tools/vetra-log.mjs",
+      "mode": "100644",
+      "sha": "83dddcf7a3d2c2e02af08785644077f7cbab469d",
+      "size": 22656
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/tools/vetra-section-patch.mjs",
+      "mode": "100644",
+      "sha": "dc818a1977948cefc6be00548dee8418d2d6e255",
+      "size": 12602
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/web/404.html",
+      "mode": "100644",
+      "sha": "97a0e43b7e26b9f0009acc7343f1023c89802252",
+      "size": 14234
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/web/assets/brand/emblem-mark.webp",
+      "mode": "100644",
+      "sha": "1220715f87ddcd16e22077bf4a95d74167bb02fb",
+      "size": 71334
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/web/assets/brand/isabella-hummingbird.webp",
+      "mode": "100644",
+      "sha": "a0eecc1a98b4a72f32460adf4e9c922372404b51",
+      "size": 71008
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/web/assets/brand/og-cover.jpg",
+      "mode": "100644",
+      "sha": "39d22645cfafc77b5b7faa7d038b7ec5ad61a0cf",
+      "size": 97902
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/web/assets/brand/tamv-lockup.webp",
+      "mode": "100644",
+      "sha": "a8acf608dfa1b0830fb039ec855c379472de9a9a",
+      "size": 33956
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/web/assets/brand/tamv-mark.webp",
+      "mode": "100644",
+      "sha": "8842949a1bf3131dc7b1b705a31d9e223c871893",
+      "size": 25056
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/web/assets/brand/tamv-wordmark.webp",
+      "mode": "100644",
+      "sha": "679f6335c2abb7efeb3d57446c9595f0cbd7149e",
+      "size": 45614
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/web/assets/fonts.css",
+      "mode": "100644",
+      "sha": "7c4bf73cf994f55c90763a6b4d8dc5ee74b2844a",
+      "size": 2808
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/web/assets/fonts/fraunces-400_700-latin.woff2",
+      "mode": "100644",
+      "sha": "cb295bf0e09bde54e1846be5553ddcf0e089e680",
+      "size": 67304
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/web/assets/fonts/fraunces-italic-400_700-latin.woff2",
+      "mode": "100644",
+      "sha": "b2cf6488f732b4d102ca6b8b6bad4a9117d00153",
+      "size": 81520
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/web/assets/fonts/ibm-plex-mono-400-latin.woff2",
+      "mode": "100644",
+      "sha": "0804aaff92260b5359330f63e05b9ac25ccabeee",
+      "size": 14708
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/web/assets/fonts/ibm-plex-mono-500-latin.woff2",
+      "mode": "100644",
+      "sha": "090f82f7ec7997047324e07650865305a099969a",
+      "size": 14888
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/web/assets/fonts/ibm-plex-sans-400-latin.woff2",
+      "mode": "100644",
+      "sha": "b757bc5ca2d8845a5b8d5349c860553f1772dd69",
+      "size": 45712
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/web/assets/fonts/ibm-plex-sans-500-latin.woff2",
+      "mode": "100644",
+      "sha": "b757bc5ca2d8845a5b8d5349c860553f1772dd69",
+      "size": 45712
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/web/assets/fonts/ibm-plex-sans-600-latin.woff2",
+      "mode": "100644",
+      "sha": "b757bc5ca2d8845a5b8d5349c860553f1772dd69",
+      "size": 45712
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/web/assets/fonts/ibm-plex-sans-italic-400-latin.woff2",
+      "mode": "100644",
+      "sha": "cf026fe3494a9f603ab51c522853c24529f3d40b",
+      "size": 24356
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/web/assets/mapa/graph.js",
+      "mode": "100644",
+      "sha": "b51fb96ed423b921c5900db2076cfc73ab3d9cd5",
+      "size": 58052
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/web/assets/mapa/map.css",
+      "mode": "100644",
+      "sha": "f0a8886635c03221767d67edc10d4804a06f01fd",
+      "size": 29221
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/web/assets/mapa/map.js",
+      "mode": "100644",
+      "sha": "d8631fbeb5348392780493ff6d449cd174ac3767",
+      "size": 58835
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/web/assets/mark.svg",
+      "mode": "100644",
+      "sha": "2b206c9b746e9b2b5a0fe0ba845eca59289bfa47",
+      "size": 731
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/web/assets/site.css",
+      "mode": "100644",
+      "sha": "ef4c8dd1888e6fc040ddd591cd65bfd9df8b7a73",
+      "size": 31844
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/web/assets/site.js",
+      "mode": "100644",
+      "sha": "2b913105a27a515ec41ae42828c8f1fcb1e43f7c",
+      "size": 5481
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/web/auditoria/vetra-log.json",
+      "mode": "100644",
+      "sha": "7139d60604a968aee6007d6b48a454e060097a1e",
+      "size": 1981
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/web/calidad.html",
+      "mode": "100644",
+      "sha": "d9c1c4bb5215b9093feb8c1d194fc8d6bc96c13c",
+      "size": 39763
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/web/contacto.html",
+      "mode": "100644",
+      "sha": "6dd1efcec5c7b9732cdf246624fb185f65852d66",
+      "size": 33344
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/web/convocatoria.html",
+      "mode": "100644",
+      "sha": "1f19dba579c16e1991dcb1b056a7e405ae99a1dd",
+      "size": 30945
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/web/en/404.html",
+      "mode": "100644",
+      "sha": "94ed5af2d826d21587d51c8d6d7666bbeca8750d",
+      "size": 14014
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/web/en/call.html",
+      "mode": "100644",
+      "sha": "ac10df1f4d6228e8ec0e4e6fe70545474c17cbc1",
+      "size": 30553
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/web/en/contact.html",
+      "mode": "100644",
+      "sha": "4ea2654740618551eee4c84e7605f2da831a7126",
+      "size": 32224
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/web/en/governance.html",
+      "mode": "100644",
+      "sha": "9e8566d5d195990f2674886d81fb9967e774c2e1",
+      "size": 41737
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/web/en/identity.html",
+      "mode": "100644",
+      "sha": "84523092b3b9c87f82eb548668b5b2ca9a0ffd04",
+      "size": 32827
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/web/en/index.html",
+      "mode": "100644",
+      "sha": "303ecbd30f55a27b8c7bdb40de571e1ed53e706d",
+      "size": 27602
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/web/en/living-universe.html",
+      "mode": "100644",
+      "sha": "76f476fa822ac2ac2bcdba6d39f3fc84d05b205a",
+      "size": 67495
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/web/en/membership.html",
+      "mode": "100644",
+      "sha": "fa2a047ce9efeebe516154004bdc5c93170f45f4",
+      "size": 30740
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/web/en/organization.html",
+      "mode": "100644",
+      "sha": "f7739b4ce2667a30f18291de2c0d3eecd4f69b8a",
+      "size": 31984
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/web/en/outputs.html",
+      "mode": "100644",
+      "sha": "8c11ccce8daf01b0ab2aaf4f9b31229ce837a006",
+      "size": 26136
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/web/en/quality.html",
+      "mode": "100644",
+      "sha": "d8a581ffeea9d5d0aee9616c4194cf814753a99b",
+      "size": 38685
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/web/en/research.html",
+      "mode": "100644",
+      "sha": "285c705eb9d2162b822a7e6bf84c95d584a64ad6",
+      "size": 38052
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/web/en/ror.html",
+      "mode": "100644",
+      "sha": "763b5b0f4cd4092144d5a18792a4ebe06c18678b",
+      "size": 37072
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/web/gobernanza.html",
+      "mode": "100644",
+      "sha": "39b0309f1eb3324d4894f943e3a4a389dc8de30c",
+      "size": 43356
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/web/identificador.html",
+      "mode": "100644",
+      "sha": "3d848fde832d76af07c29f6e94c23fdbe8ccc21c",
+      "size": 33516
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/web/index.html",
+      "mode": "100644",
+      "sha": "b2629272926ea8c5dfb1b7fb9fe60f5f6d55c1df",
+      "size": 28432
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/web/investigacion.html",
+      "mode": "100644",
+      "sha": "d762e07da79abe8bfff6296b2a2aa3d9d3985f81",
+      "size": 39331
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/web/mapa.html",
+      "mode": "100644",
+      "sha": "9c5ddc359080abfbff1d0000eec5504c50d6847c",
+      "size": 69379
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/web/membresia.html",
+      "mode": "100644",
+      "sha": "08d1aa7170a4d203302570dfe4760267029d7f77",
+      "size": 31645
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/web/organizacion.html",
+      "mode": "100644",
+      "sha": "d3421add58b86b07e1371cd883dfcb1cd001aab4",
+      "size": 32622
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/web/organization.json",
+      "mode": "100644",
+      "sha": "9c414a259c8f06bd5209337c2fbfac19f9ac0762",
+      "size": 6396
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/web/produccion.html",
+      "mode": "100644",
+      "sha": "93af26fe96fe19ba4e4e8e18f54ca7c2ac72de08",
+      "size": 26827
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/web/robots.txt",
+      "mode": "100644",
+      "sha": "35321218dc5ee6cc62ccaf52304c7eab8b6ef05c",
+      "size": 98
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/web/ror-record-draft.json",
+      "mode": "100644",
+      "sha": "61332f2d6fceba0838420c63ef3aab2d233cd94a",
+      "size": 4917
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/web/ror.html",
+      "mode": "100644",
+      "sha": "3f017a6c1803f5d18ebb2bb631c155872a42f49e",
+      "size": 37653
+    },
+    {
+      "path": "WEBINSTITUCIONAL-TAMVONLINE/web/sitemap.xml",
+      "mode": "100644",
+      "sha": "e7ea15e0abe9c69a2557786e5f81d19221fdf9e9",
+      "size": 2148
+    },
+    {
+      "path": "app/.well-known/jwks.json/route.ts",
+      "mode": "100644",
+      "sha": "3b8b19ecc9a6931628a4fa34a2de56827ff654a1",
+      "size": 846
+    },
+    {
+      "path": "app/api/account/consent/route.ts",
+      "mode": "100644",
+      "sha": "2e47d493601ea36a1ff77aa2b738f22621c2ed9e",
+      "size": 1874
+    },
+    {
+      "path": "app/api/assistant/route.ts",
+      "mode": "100644",
+      "sha": "e6d9ee13217eda647d7bdd250f38c7c0fd91d068",
+      "size": 4041
+    },
+    {
+      "path": "app/api/auth/[...all]/route.ts",
+      "mode": "100644",
+      "sha": "a9f479b67285448fce3aa9c226af19a8b63ee321",
+      "size": 907
+    },
+    {
+      "path": "app/api/billing/checkout/route.ts",
+      "mode": "100644",
+      "sha": "678946e1ac4331242e3488844ff50f4bc6587a58",
+      "size": 12060
+    },
+    {
+      "path": "app/api/billing/me/route.ts",
+      "mode": "100644",
+      "sha": "cb5bdceaf2cca287f68d465ab14179995b7f866e",
+      "size": 2320
+    },
+    {
+      "path": "app/api/billing/portal/route.ts",
+      "mode": "100644",
+      "sha": "f1d697c4635d0a4be55ea5a7fb79dfd33157af18",
+      "size": 2850
+    },
+    {
+      "path": "app/api/forum/topics/[id]/replies/route.ts",
+      "mode": "100644",
+      "sha": "f6765152653c3b5d4c53993954e68c65a4b15cf8",
+      "size": 4019
+    },
+    {
+      "path": "app/api/forum/topics/route.ts",
+      "mode": "100644",
+      "sha": "54b68f341267c707bfab774506f7cb12eabc5135",
+      "size": 4103
+    },
+    {
+      "path": "app/api/health/ready/route.ts",
+      "mode": "100644",
+      "sha": "413125f9e0d8e5250810018e6420a1721c7db79e",
+      "size": 1457
+    },
+    {
+      "path": "app/api/health/route.ts",
+      "mode": "100644",
+      "sha": "dffcf129a8ce126e1c7f5a26ccf9255de32f61b6",
+      "size": 497
+    },
+    {
+      "path": "app/api/lgs/audit/route.ts",
+      "mode": "100644",
+      "sha": "e5d279dc3814c26b4520cb4faa3865f3f2b9a2e7",
+      "size": 5965
+    },
+    {
+      "path": "app/api/memberships/course-progress/route.ts",
+      "mode": "100644",
+      "sha": "5e16904a305a21f1bcf8c8172aad338e70a66f0f",
+      "size": 3771
+    },
+    {
+      "path": "app/api/social-relay/publications/[id]/image/route.ts",
+      "mode": "100644",
+      "sha": "24297b85ea6442085d65eb6c4c7abc3d73d79e47",
+      "size": 1337
+    },
+    {
+      "path": "app/api/social-relay/publications/[id]/route.ts",
+      "mode": "100644",
+      "sha": "ccbf0adb765c7f446a1f0b4f67cb9fd669142592",
+      "size": 13873
+    },
+    {
+      "path": "app/api/social-relay/publications/route.ts",
+      "mode": "100644",
+      "sha": "6f4b8127c7bd912e42b2cd4f37cf6e31649c7edf",
+      "size": 9507
+    },
+    {
+      "path": "app/api/tamv-pass/metadata/route.ts",
+      "mode": "100644",
+      "sha": "5d029027840a559b4f9ca42a1b063ece1bc82539",
+      "size": 984
+    },
+    {
+      "path": "app/api/tamv-pass/token/route.ts",
+      "mode": "100644",
+      "sha": "d385faee1cacb8f2a7f0f7bbb5a7454cc3c02cbd",
+      "size": 5043
+    },
+    {
+      "path": "app/api/v1/achievements/route.ts",
+      "mode": "100644",
+      "sha": "8f00bbafda61c29749c3ad4f8abbf1aa092273ed",
+      "size": 592
+    },
+    {
+      "path": "app/api/v1/admin/bootstrap/route.ts",
+      "mode": "100644",
+      "sha": "145b84f94881bbc058f6cec660207048bf262c34",
+      "size": 3163
+    },
+    {
+      "path": "app/api/v1/collaboration/access-check/route.ts",
+      "mode": "100644",
+      "sha": "ecee846d798f81c7e75e3ac3b50ee62e5be7791e",
+      "size": 1463
+    },
+    {
+      "path": "app/api/v1/collaboration/collaborators/[id]/status/route.ts",
+      "mode": "100644",
+      "sha": "a67c6e088d58d94dcc93c56316326ce864ae5460",
+      "size": 4383
+    },
+    {
+      "path": "app/api/v1/collaboration/contributions/[id]/github/sync/route.ts",
+      "mode": "100644",
+      "sha": "8594b8ef903e3500f7ac65a96edc27b2740e4a97",
+      "size": 10930
+    },
+    {
+      "path": "app/api/v1/collaboration/contributions/[id]/reviews/route.ts",
+      "mode": "100644",
+      "sha": "9df32d99cbed17582c651afc1692e5886a7b4338",
+      "size": 5755
+    },
+    {
+      "path": "app/api/v1/collaboration/contributions/[id]/route.ts",
+      "mode": "100644",
+      "sha": "d1f3027ace71375cb10e7c135deafbfa90729ea9",
+      "size": 2074
+    },
+    {
+      "path": "app/api/v1/collaboration/contributions/[id]/scan/route.ts",
+      "mode": "100644",
+      "sha": "345cce335317c154cc6ba185ca1bc8b1a373fe89",
+      "size": 11137
+    },
+    {
+      "path": "app/api/v1/collaboration/contributions/[id]/transitions/route.ts",
+      "mode": "100644",
+      "sha": "cc5c5a40e06d0107288e8453f16a92817f25dbfc",
+      "size": 8764
+    },
+    {
+      "path": "app/api/v1/collaboration/contributions/route.ts",
+      "mode": "100644",
+      "sha": "9eab7d355536c374058a995ba41e6e26edc4e6d4",
+      "size": 7699
+    },
+    {
+      "path": "app/api/v1/collaboration/events/route.ts",
+      "mode": "100644",
+      "sha": "1f2062697576269315aaa061210c8e6fc592a412",
+      "size": 4583
+    },
+    {
+      "path": "app/api/v1/collaboration/events/verify/route.ts",
+      "mode": "100644",
+      "sha": "41765a4be32a0b672a47b0b0775496393279970b",
+      "size": 1769
+    },
+    {
+      "path": "app/api/v1/collaboration/github/oauth/callback/route.ts",
+      "mode": "100644",
+      "sha": "e0c4545b0878a34759dfd2e1a23cadebd82c5f86",
+      "size": 2701
+    },
+    {
+      "path": "app/api/v1/collaboration/github/oauth/start/route.ts",
+      "mode": "100644",
+      "sha": "3e7c1672ccaf2ad2b4f6c6cc31f417b7b5b99141",
+      "size": 1654
+    },
+    {
+      "path": "app/api/v1/collaboration/grants/[id]/revoke/route.ts",
+      "mode": "100644",
+      "sha": "8042ce224e6dade0e8906981d60aa577de0db4b8",
+      "size": 2972
+    },
+    {
+      "path": "app/api/v1/collaboration/grants/route.ts",
+      "mode": "100644",
+      "sha": "9fb718106d86b617759f7e6f2be33bdee6de19f4",
+      "size": 6691
+    },
+    {
+      "path": "app/api/v1/collaboration/identity/route.ts",
+      "mode": "100644",
+      "sha": "bd8a76f6a0c553633518ab945c4cfef9c6873e19",
+      "size": 6111
+    },
+    {
+      "path": "app/api/v1/collaboration/migrations/[id]/actions/route.ts",
+      "mode": "100644",
+      "sha": "c818ea1bbebabc9aee7fe7f37ce9ee67c8280145",
+      "size": 11936
+    },
+    {
+      "path": "app/api/v1/collaboration/migrations/route.ts",
+      "mode": "100644",
+      "sha": "262ba500e473ded12dd24ae9665a9772f456adb2",
+      "size": 8147
+    },
+    {
+      "path": "app/api/v1/collaboration/projects/route.ts",
+      "mode": "100644",
+      "sha": "85daf5faa2ba5187c90b5efa28561bf43d087ba9",
+      "size": 1458
+    },
+    {
+      "path": "app/api/v1/collaboration/promotions/[id]/actions/route.ts",
+      "mode": "100644",
+      "sha": "309cdc9b8f124f4c026e6e330e20784d5a03d17c",
+      "size": 10150
+    },
+    {
+      "path": "app/api/v1/collaboration/promotions/route.ts",
+      "mode": "100644",
+      "sha": "c2fb00268a20ddbea93c1bac4682c6bebbaa412f",
+      "size": 10705
+    },
+    {
+      "path": "app/api/v1/collaboration/webhooks/github/route.ts",
+      "mode": "100644",
+      "sha": "da735814dfa8e082e6efa515181aeda85a938cdd",
+      "size": 15969
+    },
+    {
+      "path": "app/api/v1/ecosystem/metadata/route.ts",
+      "mode": "100644",
+      "sha": "69c63e39aabab915ec489dacf748345f32a97c13",
+      "size": 1038
+    },
+    {
+      "path": "app/api/v1/ecosystem/route.ts",
+      "mode": "100644",
+      "sha": "426c394a1c640921089a9ad25b3260861dd6abf1",
+      "size": 612
+    },
+    {
+      "path": "app/api/v1/evidence/receipts/verify/route.ts",
+      "mode": "100644",
+      "sha": "8fd0307a7a27ece1eb523a7fbc7726358fb2eed5",
+      "size": 4071
+    },
+    {
+      "path": "app/api/v1/exports/research/route.ts",
+      "mode": "100644",
+      "sha": "2794de25c80e828b3efbdba561d2b4b6622494dd",
+      "size": 4972
+    },
+    {
+      "path": "app/api/v1/governance/evolution/route.ts",
+      "mode": "100644",
+      "sha": "26d50ebd53a5433833f2a2ef42b33e788ca32867",
+      "size": 381
+    },
+    {
+      "path": "app/api/v1/governance/operations/[id]/route.ts",
+      "mode": "100644",
+      "sha": "b796f2ee823d76a4e8bb86118380e138e8122d94",
+      "size": 651
+    },
+    {
+      "path": "app/api/v1/governance/operations/by-idempotency-key/[key]/route.ts",
+      "mode": "100644",
+      "sha": "8e3f64b0d9ca8135c89a781650172e72080e0245",
+      "size": 1067
+    },
+    {
+      "path": "app/api/v1/governance/provenance/route.ts",
+      "mode": "100644",
+      "sha": "7b9ae4afc13567470802ef4029fbf6f9085e3fea",
+      "size": 424
+    },
+    {
+      "path": "app/api/v1/hcu/atoms/route.ts",
+      "mode": "100644",
+      "sha": "4372f9622d165938dff53a5f98e379ff1e87eba9",
+      "size": 3354
+    },
+    {
+      "path": "app/api/v1/hcu/graph/route.ts",
+      "mode": "100644",
+      "sha": "3d7a97037cf1ca8969cb91ab2e3cc8f28c7378f5",
+      "size": 3528
+    },
+    {
+      "path": "app/api/v1/hcu/hyperedges/route.ts",
+      "mode": "100644",
+      "sha": "cf6a2af0066b306f38c164579bc75395b39cb089",
+      "size": 3283
+    },
+    {
+      "path": "app/api/v1/hcu/runs/[id]/export/route.ts",
+      "mode": "100644",
+      "sha": "f6942016ffc8575820215edf5e505f58345fbcd4",
+      "size": 2221
+    },
+    {
+      "path": "app/api/v1/hcu/runs/route.ts",
+      "mode": "100644",
+      "sha": "2b0958b2f502a0a6a3750667a1c9c82902bcd5b9",
+      "size": 463
+    },
+    {
+      "path": "app/api/v1/hcu/seed/route.ts",
+      "mode": "100644",
+      "sha": "7d9a06cc8a25c7f612b1a15af36cbaae9a67b157",
+      "size": 614
+    },
+    {
+      "path": "app/api/v1/hcu/simulate/route.ts",
+      "mode": "100644",
+      "sha": "63fa7db8208e851c3c630fd60f6681812f66116a",
+      "size": 9017
+    },
+    {
+      "path": "app/api/v1/huggingface/route.ts",
+      "mode": "100644",
+      "sha": "d983d5490729481ddbee28eb82023540d8118999",
+      "size": 1774
+    },
+    {
+      "path": "app/api/v1/isabella/[...path]/route.ts",
+      "mode": "100644",
+      "sha": "8ae2f4c901567c5e11e0ba1feffe01dc0ecb0fe8",
+      "size": 618
+    },
+    {
+      "path": "app/api/v1/isabella/ml/models/[id]/approve/route.ts",
+      "mode": "100644",
+      "sha": "7366120ca436a9633dad09350b95d8e9c1a6e235",
+      "size": 2856
+    },
+    {
+      "path": "app/api/v1/isabella/ml/predict/route.ts",
+      "mode": "100644",
+      "sha": "e8fa199fcd09179ead025083882cceb570b3e754",
+      "size": 1920
+    },
+    {
+      "path": "app/api/v1/isabella/ml/train/route.ts",
+      "mode": "100644",
+      "sha": "3cc03710f3e41963430edead2739c9965937a094",
+      "size": 3859
+    },
+    {
+      "path": "app/api/v1/moderation/proposals/[id]/review/route.ts",
+      "mode": "100644",
+      "sha": "5f92c9712785bd300b7642d3ca24f5bf93e4aa9e",
+      "size": 7763
+    },
+    {
+      "path": "app/api/v1/msr/[...path]/route.ts",
+      "mode": "100644",
+      "sha": "9af7396c66bd8ecf2d9925f012ee1b77669c5110",
+      "size": 618
+    },
+    {
+      "path": "app/api/v1/observability/route.ts",
+      "mode": "100644",
+      "sha": "04e0202a79bba0fb3c6f8b36747100a4093b5818",
+      "size": 3781
+    },
+    {
+      "path": "app/api/v1/provenance/validate/route.ts",
+      "mode": "100644",
+      "sha": "76368e90e3afa2e806ab863f06d4036a20b8cfd8",
+      "size": 4263
+    },
+    {
+      "path": "app/api/v1/research/federated/route.ts",
+      "mode": "100644",
+      "sha": "6cf09025a986a91f5fdcf38abe7eb2abad924f36",
+      "size": 5553
+    },
+    {
+      "path": "app/api/v1/research/interests/route.ts",
+      "mode": "100644",
+      "sha": "dd2cce9f1eca25a4c14f1429f2a1513551f080c4",
+      "size": 2884
+    },
+    {
+      "path": "app/api/v1/research/projects/route.ts",
+      "mode": "100644",
+      "sha": "9bd801661794b5a92fc998dfeb940e472d30dd10",
+      "size": 1356
+    },
+    {
+      "path": "app/api/v1/research/proposals/[id]/appeal/route.ts",
+      "mode": "100644",
+      "sha": "47435893a5cbd8557131aeaa28788cac3585a663",
+      "size": 3832
+    },
+    {
+      "path": "app/api/v1/research/proposals/[id]/consent/route.ts",
+      "mode": "100644",
+      "sha": "66c164d2cd3060edd5e54c43337e143c6776e236",
+      "size": 4955
+    },
+    {
+      "path": "app/api/v1/research/proposals/[id]/evidence/route.ts",
+      "mode": "100644",
+      "sha": "f1227f05c63bf7f38ee376d170711c09fde1a6a1",
+      "size": 3201
+    },
+    {
+      "path": "app/api/v1/research/proposals/[id]/resubmit/route.ts",
+      "mode": "100644",
+      "sha": "6ec229966b8d887748945eccfeed55d22f5b1153",
+      "size": 4088
+    },
+    {
+      "path": "app/api/v1/research/proposals/[id]/tqaf/route.ts",
+      "mode": "100644",
+      "sha": "7cb1fe6470ec222f6b87edc365406e8daf32b1b1",
+      "size": 6099
+    },
+    {
+      "path": "app/api/v1/research/proposals/route.ts",
+      "mode": "100644",
+      "sha": "79c3ea68621870999c1e41fcd74cfe74f538342d",
+      "size": 4311
+    },
+    {
+      "path": "app/api/v1/research/topics/route.ts",
+      "mode": "100644",
+      "sha": "6a6dac5758031d5bed2ae4c176a8b6e349f253a9",
+      "size": 1247
+    },
+    {
+      "path": "app/api/v1/researcher-profile/route.ts",
+      "mode": "100644",
+      "sha": "2a6ca6867b4e9e8874c300b25c2ebbfeae06a706",
+      "size": 3961
+    },
+    {
+      "path": "app/api/v1/researchers/route.ts",
+      "mode": "100644",
+      "sha": "a1bb12cbe4b9c92a21e530a28bed788e2fddf7cb",
+      "size": 383
+    },
+    {
+      "path": "app/api/v1/standard/evaluate/route.ts",
+      "mode": "100644",
+      "sha": "cf5b6bf07153acff57092d31d168ef5cb84d389b",
+      "size": 4196
+    },
+    {
+      "path": "app/api/v1/standard/references/route.ts",
+      "mode": "100644",
+      "sha": "9d42fa5b2b3bb8c558509d99d79f931087ed195d",
+      "size": 581
+    },
+    {
+      "path": "app/api/v1/standard/route.ts",
+      "mode": "100644",
+      "sha": "dab0996899fd5845692adf2647d0bc126e7ba1d9",
+      "size": 632
+    },
+    {
+      "path": "app/api/v1/standard/schema/route.ts",
+      "mode": "100644",
+      "sha": "eb0dc229bc675303928ff8806ece4b83133dd7f5",
+      "size": 1924
+    },
+    {
+      "path": "app/api/v1/tamv-pass/verify/route.ts",
+      "mode": "100644",
+      "sha": "91633453fc20c60c4e198c730e85de5554b30338",
+      "size": 1925
+    },
+    {
+      "path": "app/api/v2/msr/checkpoints/[id]/proof/route.ts",
+      "mode": "100644",
+      "sha": "1f27ac451293e08c647ea5c5e3f2d0c47fd61b29",
+      "size": 6404
+    },
+    {
+      "path": "app/api/v2/msr/checkpoints/route.ts",
+      "mode": "100644",
+      "sha": "8137780f9bffc1fcd46b21f618734f0cc4e3e6b6",
+      "size": 9091
+    },
+    {
+      "path": "app/api/v2/msr/receipts/[id]/route.ts",
+      "mode": "100644",
+      "sha": "d2d1b9ace5387248c76a31d3ee96aed27ff23485",
+      "size": 2255
+    },
+    {
+      "path": "app/api/v2/msr/receipts/issue/route.ts",
+      "mode": "100644",
+      "sha": "3a3a2f844c380cf7747fcb340a27eb5987bbdbf0",
+      "size": 11768
+    },
+    {
+      "path": "app/api/v2/msr/receipts/verify/route.ts",
+      "mode": "100644",
+      "sha": "678d34562420136608ff10cf9a3e72970d58042a",
+      "size": 8560
+    },
+    {
+      "path": "app/api/webhooks/stripe/route.ts",
+      "mode": "100644",
+      "sha": "295b37ac16a6cae763ea4dd54afc3481db5c9268",
+      "size": 12458
+    },
+    {
+      "path": "app/apoyar/page.tsx",
+      "mode": "100644",
+      "sha": "126cb547d29e6e912dae2f65f204d09864459a7f",
+      "size": 7998
+    },
+    {
+      "path": "app/arquitectura/cuantica/page.css",
+      "mode": "100644",
+      "sha": "a02be6ed6f507def1f10d408571b097e9d99a0a4",
+      "size": 10831
+    },
+    {
+      "path": "app/arquitectura/cuantica/page.tsx",
+      "mode": "100644",
+      "sha": "1b331704d157061a69627881c28c0ccf429e0a9a",
+      "size": 20528
+    },
+    {
+      "path": "app/arquitectura/page.tsx",
+      "mode": "100644",
+      "sha": "8aa316bde1b13150e91456b8f69685fe986373a5",
+      "size": 3157
+    },
+    {
+      "path": "app/atlas/page.tsx",
+      "mode": "100644",
+      "sha": "bf5853b36f3447bb4de72f448980d40f0527ccd0",
+      "size": 7504
+    },
+    {
+      "path": "app/auditoria-creator/page.tsx",
+      "mode": "100644",
+      "sha": "e89aac306580c8f2d72c3f4783aaa67c0ec7a3cf",
+      "size": 10399
+    },
+    {
+      "path": "app/comunidad/page.tsx",
+      "mode": "100644",
+      "sha": "01f9b06d011155db7e6ca22fdc05ef4b31d4c82d",
+      "size": 6466
+    },
+    {
+      "path": "app/cuenta/page.tsx",
+      "mode": "100644",
+      "sha": "2ff54612b683ebe633271f3820ec93d0f055669c",
+      "size": 12352
+    },
+    {
+      "path": "app/desarrolladores/independiente/page.tsx",
+      "mode": "100644",
+      "sha": "438596fa7ebeb003718911140065433490cc7484",
+      "size": 13463
+    },
+    {
+      "path": "app/desarrolladores/page.tsx",
+      "mode": "100644",
+      "sha": "280fd26e4f8029cf27d5095b17335e495520ef7a",
+      "size": 29004
+    },
+    {
+      "path": "app/ecosistema/page.tsx",
+      "mode": "100644",
+      "sha": "2aacdbcb922f1ab2dca79ce93de023b39270ed17",
+      "size": 2519
+    },
+    {
+      "path": "app/estandar/page.tsx",
+      "mode": "100644",
+      "sha": "f1789480355933b1821fa97c4d680c112e3f2942",
+      "size": 15160
+    },
+    {
+      "path": "app/evidence.css",
+      "mode": "100644",
+      "sha": "a8b0bc6adeabe6753d7ebdbaa9ce9692e18f0534",
+      "size": 14111
+    },
+    {
+      "path": "app/excelencia/page.tsx",
+      "mode": "100644",
+      "sha": "c7c277def6980cb1f2f44cd86a0baf1be7b31568",
+      "size": 16633
+    },
+    {
+      "path": "app/formacion/page.tsx",
+      "mode": "100644",
+      "sha": "92d14e42221460d7b61776824e8b3068c833b715",
+      "size": 21165
+    },
+    {
+      "path": "app/foro/page.tsx",
+      "mode": "100644",
+      "sha": "98dfab09b6516ae6267097279d29383ea2a29d9d",
+      "size": 485
+    },
+    {
+      "path": "app/fuentes/page.tsx",
+      "mode": "100644",
+      "sha": "4e5f5b10b8ccaa5e9f8ef741ab16221ccf1e3adf",
+      "size": 17683
+    },
+    {
+      "path": "app/globals.css",
+      "mode": "100644",
+      "sha": "8e049ee80abd40a45aa804cac089fec42982b34f",
+      "size": 378249
+    },
+    {
+      "path": "app/gobernanza/page.tsx",
+      "mode": "100644",
+      "sha": "6435e7cb06c97cc077c7a30d8eedc123d7db797f",
+      "size": 21459
+    },
+    {
+      "path": "app/guia/page.tsx",
+      "mode": "100644",
+      "sha": "e4124573200d01cfad08afc7c2008363494ab839",
+      "size": 18708
+    },
+    {
+      "path": "app/hcu/page.tsx",
+      "mode": "100644",
+      "sha": "f2dd02407e05a83afaad6bcfefd542d7a1f6ff13",
+      "size": 9559
+    },
+    {
+      "path": "app/institucionalizacion/page.tsx",
+      "mode": "100644",
+      "sha": "b385e5f074a6670289f015989318255f64de801e",
+      "size": 10013
+    },
+    {
+      "path": "app/investigacion/[slug]/page.tsx",
+      "mode": "100644",
+      "sha": "45655c20aa2a62832748d931e43a9ebe8fe870a9",
+      "size": 3839
+    },
+    {
+      "path": "app/investigacion/page.tsx",
+      "mode": "100644",
+      "sha": "b22b27ffac74c2bf434c4568d7b88b7d619346b1",
+      "size": 6610
+    },
+    {
+      "path": "app/investigacion/publicaciones/page.tsx",
+      "mode": "100644",
+      "sha": "e2ce9013bc046d926fa5134a101cea377094a1c6",
+      "size": 3819
+    },
+    {
+      "path": "app/investigadores/page.tsx",
+      "mode": "100644",
+      "sha": "cbcf76d1b4cfa40c823d5c9aa5ac99a366bd20de",
+      "size": 3890
+    },
+    {
+      "path": "app/isabella/page.tsx",
+      "mode": "100644",
+      "sha": "f5e6731937e47f010c56a2c6d058b76695409709",
+      "size": 56367
+    },
+    {
+      "path": "app/layout.tsx",
+      "mode": "100644",
+      "sha": "dbb24d0fb665be781b37f17842d094eaff315a21",
+      "size": 1974
+    },
+    {
+      "path": "app/logros/page.tsx",
+      "mode": "100644",
+      "sha": "2bd703abf183eb840c860545f40015703f6906d4",
+      "size": 5715
+    },
+    {
+      "path": "app/memberships.css",
+      "mode": "100644",
+      "sha": "2c7994683a6a8f09b2b7047f45087abfcf9d5c8e",
+      "size": 11083
+    },
+    {
+      "path": "app/membresias/condiciones/page.tsx",
+      "mode": "100644",
+      "sha": "a0d43dd593c5c4f3564f13c60c5dccc4a8757f73",
+      "size": 7564
+    },
+    {
+      "path": "app/membresias/page.tsx",
+      "mode": "100644",
+      "sha": "a627b9730755355d09bacb1e4d4c28c3add5769d",
+      "size": 18426
+    },
+    {
+      "path": "app/navigation.css",
+      "mode": "100644",
+      "sha": "3e8743a717c2561a64177215f123a00313e79ff3",
+      "size": 6741
+    },
+    {
+      "path": "app/origenes/page.tsx",
+      "mode": "100644",
+      "sha": "ce03cb666ed721e166fdae91bfbadf35fe8efe3c",
+      "size": 54079
+    },
+    {
+      "path": "app/page.tsx",
+      "mode": "100644",
+      "sha": "c23c6bcc5000c7280587ac2cffa937a6f59276f6",
+      "size": 1417
+    },
+    {
+      "path": "app/pearl.css",
+      "mode": "100644",
+      "sha": "847271fa8c5f8ec5b50fbd377e5bb74946fa4b6e",
+      "size": 63358
+    },
+    {
+      "path": "app/portal/colaboracion/page.tsx",
+      "mode": "100644",
+      "sha": "d30fabfe3e747391ff1719e77a9512ad69704c79",
+      "size": 1224
+    },
+    {
+      "path": "app/portal/hcu/[id]/page.tsx",
+      "mode": "100644",
+      "sha": "45b1b98244f990fce4ac7044aae768a12884a432",
+      "size": 2864
+    },
+    {
+      "path": "app/portal/hcu/page.tsx",
+      "mode": "100644",
+      "sha": "b1370b2aca263bcc058fecc042753122ad5e01ac",
+      "size": 3507
+    },
+    {
+      "path": "app/portal/intereses/page.tsx",
+      "mode": "100644",
+      "sha": "f3e7ee8216cbfbe9311eb818d827e16810dd3633",
+      "size": 2409
+    },
+    {
+      "path": "app/portal/lgs/page.tsx",
+      "mode": "100644",
+      "sha": "c71b26c0dceeeac5c01a73d644799d737ee6f77c",
+      "size": 1723
+    },
+    {
+      "path": "app/portal/moderacion/page.tsx",
+      "mode": "100644",
+      "sha": "1aa07fcb4a12df243f76a5e07f1c5ccce6fa497e",
+      "size": 6708
+    },
+    {
+      "path": "app/portal/moderacion/propuestas/[id]/page.tsx",
+      "mode": "100644",
+      "sha": "1c2aef2ffd3b52195ce3fbc31276fa691256addb",
+      "size": 2188
+    },
+    {
+      "path": "app/portal/page.tsx",
+      "mode": "100644",
+      "sha": "47a4c3ae350f2f93151f895cf8b60213ff7c45be",
+      "size": 2891
+    },
+    {
+      "path": "app/portal/perfil/page.tsx",
+      "mode": "100644",
+      "sha": "f1da0005e33e870600f00ac97195e7668dc55987",
+      "size": 1862
+    },
+    {
+      "path": "app/portal/propuestas/[id]/apelar/page.tsx",
+      "mode": "100644",
+      "sha": "215bb6370143f5538956f50cf18f1d6616d40b35",
+      "size": 1602
+    },
+    {
+      "path": "app/portal/propuestas/[id]/page.tsx",
+      "mode": "100644",
+      "sha": "4371ce1f7a1c2d5086c6e06529826e47e48acc24",
+      "size": 6321
+    },
+    {
+      "path": "app/portal/propuestas/nueva/page.tsx",
+      "mode": "100644",
+      "sha": "90c03fed120cd071ee91fd2d07280d66fb8d2690",
+      "size": 1533
+    },
+    {
+      "path": "app/portal/propuestas/page.tsx",
+      "mode": "100644",
+      "sha": "d8ed7317b351c14933584b8e12344544601123db",
+      "size": 2350
+    },
+    {
+      "path": "app/portal/social-relay/page.tsx",
+      "mode": "100644",
+      "sha": "c0f25089a4f78e92b89996df56f96d490b24509a",
+      "size": 726
+    },
+    {
+      "path": "app/privacidad/page.tsx",
+      "mode": "100644",
+      "sha": "35fddfb711ae69083dada49d80dff2c996bda161",
+      "size": 5210
+    },
+    {
+      "path": "app/proyectos/[slug]/page.tsx",
+      "mode": "100644",
+      "sha": "0521f92549ae3a988bdb9a28640a2a5ea706be27",
+      "size": 4650
+    },
+    {
+      "path": "app/proyectos/page.tsx",
+      "mode": "100644",
+      "sha": "e53d2133e21f9b368cc8e7961e42a51b28391b8c",
+      "size": 4139
+    },
+    {
+      "path": "app/quienes-somos/page.tsx",
+      "mode": "100644",
+      "sha": "8efb18684d3e2186562961c2dd613619f484936a",
+      "size": 21469
+    },
+    {
+      "path": "app/robots.ts",
+      "mode": "100644",
+      "sha": "a18439f68703f0abf040d9d3f266b262ac38f4b7",
+      "size": 320
+    },
+    {
+      "path": "app/sign-in/page.tsx",
+      "mode": "100644",
+      "sha": "8d75fdc960c14a69b6f59b1b6e1205b925a05a29",
+      "size": 1217
+    },
+    {
+      "path": "app/sign-up/page.tsx",
+      "mode": "100644",
+      "sha": "6d2611b8afbfd355f8cd157a359e1f96c9c83b20",
+      "size": 1250
+    },
+    {
+      "path": "app/sitemap.ts",
+      "mode": "100644",
+      "sha": "36016115b23e4558ea6973482fb1e15595247979",
+      "size": 1211
+    },
+    {
+      "path": "app/soberania-digital/page.css",
+      "mode": "100644",
+      "sha": "f47392c93d5fce5d756e35a7e2ccb99a6af18aa9",
+      "size": 23414
+    },
+    {
+      "path": "app/soberania-digital/page.tsx",
+      "mode": "100644",
+      "sha": "878cabb210b768f3b8365b6279c2c01d3e9e04ab",
+      "size": 22285
+    },
+    {
+      "path": "app/standard.css",
+      "mode": "100644",
+      "sha": "1912b97e5a53941be500049eb93a89ea9633e0f7",
+      "size": 12687
+    },
+    {
+      "path": "app/unete/page.tsx",
+      "mode": "100644",
+      "sha": "136beb695461f5e779c03eca9c8973e425eb59f2",
+      "size": 16942
+    },
+    {
+      "path": "app/utamv/page.tsx",
+      "mode": "100644",
+      "sha": "0bf5df84a1744ca1dc0ae762beecaff1302ce0fd",
+      "size": 69452
+    },
+    {
+      "path": "app/visuals.css",
+      "mode": "100644",
+      "sha": "aacaf9892fea539a47e36ed5ac66739bc582de6b",
+      "size": 30042
+    },
+    {
+      "path": "components.json",
+      "mode": "100644",
+      "sha": "45921ecdea324a57c73917317f80bcd77a3978d6",
+      "size": 428
+    },
+    {
+      "path": "components/achievements/achievement-gallery.tsx",
+      "mode": "100644",
+      "sha": "48f49bb1ae64927b1d54ec8613557f93597c82f2",
+      "size": 2573
+    },
+    {
+      "path": "components/achievements/achievement-summary.tsx",
+      "mode": "100644",
+      "sha": "69c4e8b6ae3e41bd97402b33415af13c95fdc8e9",
+      "size": 2963
+    },
+    {
+      "path": "components/achievements/badge-card.tsx",
+      "mode": "100644",
+      "sha": "20d1478b68ece4feb930b8c01d66d3a71da3863f",
+      "size": 2493
+    },
+    {
+      "path": "components/audit/audit-sheet-generator.tsx",
+      "mode": "100644",
+      "sha": "289a99fe6b3d9656ae89cf4e0d9614f76c13c027",
+      "size": 22205
+    },
+    {
+      "path": "components/auth-form.tsx",
+      "mode": "100644",
+      "sha": "8fea404c86bac65d4240563ce4d70b1bc3e638d6",
+      "size": 8073
+    },
+    {
+      "path": "components/ecosystem-metadata-board.tsx",
+      "mode": "100644",
+      "sha": "23e6f7f03cf01f322a379d9681cd8653e20dadeb",
+      "size": 11039
+    },
+    {
+      "path": "components/evidence/receipt-builder.tsx",
+      "mode": "100644",
+      "sha": "83a8f7dca2039d02a10ed4bbb3b758aaeb857565",
+      "size": 25198
+    },
+    {
+      "path": "components/evidence/receipt-verifier.tsx",
+      "mode": "100644",
+      "sha": "5f7340e1a9f41f958a378e589ea6c10662584002",
+      "size": 10495
+    },
+    {
+      "path": "components/excellence/fair-record-generator.tsx",
+      "mode": "100644",
+      "sha": "aaa5b6b2c6631da63c815edf1081b974e8fa1c30",
+      "size": 9977
+    },
+    {
+      "path": "components/forum/forum-board.tsx",
+      "mode": "100644",
+      "sha": "fc4f50f8773d2ae79f4cc096eb8d52df317a8e21",
+      "size": 11976
+    },
+    {
+      "path": "components/hcu/hcu-3d-canvas.tsx",
+      "mode": "100644",
+      "sha": "615dfed004b0114d27adce8ffd1e6444ecd6cbb9",
+      "size": 41564
+    },
+    {
+      "path": "components/hcu/hcu-analytics-overview.tsx",
+      "mode": "100644",
+      "sha": "00116f2d401a8b4b7d914c751ffbdb49c6cb147a",
+      "size": 9107
+    },
+    {
+      "path": "components/hcu/hcu-experience.tsx",
+      "mode": "100644",
+      "sha": "803ad3b88a20a7e57051d7be2d86cb022bde057a",
+      "size": 4736
+    },
+    {
+      "path": "components/hcu/hcu-federation-model.module.css",
+      "mode": "100644",
+      "sha": "68655c67b73c2d2c6507a496de6091d44fc213a9",
+      "size": 4522
+    },
+    {
+      "path": "components/hcu/hcu-federation-model.tsx",
+      "mode": "100644",
+      "sha": "f52fcc548766d03ae3c292a2b1f9e10c874fb040",
+      "size": 6855
+    },
+    {
+      "path": "components/hcu/hcu-graph.tsx",
+      "mode": "100644",
+      "sha": "3fcdfade017983dd12dac4641019f0e306a3299a",
+      "size": 32021
+    },
+    {
+      "path": "components/hcu/hcu-map-preview.tsx",
+      "mode": "100644",
+      "sha": "f3006573c4c1301c8ff75814f2bbe4d98ee06577",
+      "size": 6618
+    },
+    {
+      "path": "components/hcu/hcu-model-editor.tsx",
+      "mode": "100644",
+      "sha": "b5edea050f342b5627d252661ad10ce7f134618d",
+      "size": 12254
+    },
+    {
+      "path": "components/hcu/hcu-simulator.tsx",
+      "mode": "100644",
+      "sha": "083e94c2db5e283c6a9569f74d4d187671882129",
+      "size": 13172
+    },
+    {
+      "path": "components/lgs/lgs-governance-workspace.tsx",
+      "mode": "100644",
+      "sha": "9bdfc3f3fe0e39036797945a49c4eb29e34e30cb",
+      "size": 12582
+    },
+    {
+      "path": "components/lgs/lgs-lifecycle-gate-panel.tsx",
+      "mode": "100644",
+      "sha": "8c16129a14f09c629434a4047ece964c79ad0963",
+      "size": 3028
+    },
+    {
+      "path": "components/lgs/lgs-private-specification.tsx",
+      "mode": "100644",
+      "sha": "dcf95e92c9ac2c87305591ed3119c30d9f6b6463",
+      "size": 1423
+    },
+    {
+      "path": "components/lgs/lgs-risk-assessment-panel.tsx",
+      "mode": "100644",
+      "sha": "a6b68f9a1605e5040fe8196f951b2edd3adcf154",
+      "size": 5435
+    },
+    {
+      "path": "components/member-course-progress.tsx",
+      "mode": "100644",
+      "sha": "f898c6fd129378702c73eaa0f06a858e6da6bdaa",
+      "size": 3300
+    },
+    {
+      "path": "components/membership-checkout.tsx",
+      "mode": "100644",
+      "sha": "4ec7843f4fe5797894444c7ffd41f95e6a6d56cf",
+      "size": 8816
+    },
+    {
+      "path": "components/membership-status.tsx",
+      "mode": "100644",
+      "sha": "03d3a8dfcf41b8aa62c8a47b5c8f175037db80e9",
+      "size": 7757
+    },
+    {
+      "path": "components/portal/admin-bootstrap-form.tsx",
+      "mode": "100644",
+      "sha": "27daffd3fb82b3ce666bd1370faa00289251c135",
+      "size": 2134
+    },
+    {
+      "path": "components/portal/appeal-form.tsx",
+      "mode": "100644",
+      "sha": "27ced6ea3761cb029902bbdbe74ca514927037ff",
+      "size": 2284
+    },
+    {
+      "path": "components/portal/collaboration-console.tsx",
+      "mode": "100644",
+      "sha": "dc13edf1f3864c272a512c4baa0e8a00cfc1f77d",
+      "size": 6448
+    },
+    {
+      "path": "components/portal/collaboration-contribution-detail.tsx",
+      "mode": "100644",
+      "sha": "ffdc8ba2290ce6f1f478235847efaf365aa42ef1",
+      "size": 23108
+    },
+    {
+      "path": "components/portal/collaboration-contributions-panel.tsx",
+      "mode": "100644",
+      "sha": "d09cfc6542e0fe05a203e162aeaee4891c98aa27",
+      "size": 12202
+    },
+    {
+      "path": "components/portal/collaboration-events-panel.tsx",
+      "mode": "100644",
+      "sha": "9ed1d0f00eeace09a1d318eda8ee1fc938b4d242",
+      "size": 10532
+    },
+    {
+      "path": "components/portal/collaboration-governance-panel.tsx",
+      "mode": "100644",
+      "sha": "e0ad0ad219e0db63a7addd3c0ab341a2d3050aab",
+      "size": 16505
+    },
+    {
+      "path": "components/portal/collaboration-grants-panel.tsx",
+      "mode": "100644",
+      "sha": "b160a924aca5d5c583a20b471a463aee97c1bda2",
+      "size": 13278
+    },
+    {
+      "path": "components/portal/collaboration-identity-panel.tsx",
+      "mode": "100644",
+      "sha": "6e41526a55fb2642bf3fa490811736189c7f7fab",
+      "size": 10971
+    },
+    {
+      "path": "components/portal/collaboration-projects-panel.tsx",
+      "mode": "100644",
+      "sha": "dbc2b104a8c20a26ef4e8f1c425a85ce8324f5b4",
+      "size": 7031
+    },
+    {
+      "path": "components/portal/collaboration-types.ts",
+      "mode": "100644",
+      "sha": "dc61766b74f16fdf683b19188b7ba378b5c8072f",
+      "size": 6144
+    },
+    {
+      "path": "components/portal/collaboration-ui.tsx",
+      "mode": "100644",
+      "sha": "a577f9177034d5f09102c958876e5987c92dc7e8",
+      "size": 2237
+    },
+    {
+      "path": "components/portal/collaboration-utils.ts",
+      "mode": "100644",
+      "sha": "ec422254a0cbe321880b0ff1180bec7a55bbf780",
+      "size": 12462
+    },
+    {
+      "path": "components/portal/consent-control.tsx",
+      "mode": "100644",
+      "sha": "545b5b6ae3fcddc0898a3eb600542694da79d874",
+      "size": 2070
+    },
+    {
+      "path": "components/portal/evidence-form.tsx",
+      "mode": "100644",
+      "sha": "ce8177269eecbba806ac0dc43f3dd975f5568062",
+      "size": 3485
+    },
+    {
+      "path": "components/portal/moderation-controls.tsx",
+      "mode": "100644",
+      "sha": "d8e3b650becf50db3f8b3bcde1b530426acee11b",
+      "size": 4133
+    },
+    {
+      "path": "components/portal/portal-nav.tsx",
+      "mode": "100644",
+      "sha": "ccd1bdec9fe3553e8fc6c29e324f1efd1fec52d7",
+      "size": 773
+    },
+    {
+      "path": "components/portal/profile-form.tsx",
+      "mode": "100644",
+      "sha": "759914b04834b11c9158e77297e2c5ed14eeb0b3",
+      "size": 4492
+    },
+    {
+      "path": "components/portal/proposal-form.tsx",
+      "mode": "100644",
+      "sha": "1c73d030d5ac7d7fd1e66734ead3b0edb18b93f2",
+      "size": 5677
+    },
+    {
+      "path": "components/portal/sign-out-button.tsx",
+      "mode": "100644",
+      "sha": "8d2b973ae5634ef7cb3e24d21fabd87e8a2f35a2",
+      "size": 908
+    },
+    {
+      "path": "components/portal/tqaf-assessment-panel.tsx",
+      "mode": "100644",
+      "sha": "d75c319f04768805c21408f2d2e069f13bce9ca8",
+      "size": 6384
+    },
+    {
+      "path": "components/privacy/analytics-consent.tsx",
+      "mode": "100644",
+      "sha": "8f1bf86848ce55993a1540ce6274204a4fecd7fd",
+      "size": 7775
+    },
+    {
+      "path": "components/research-federated-search.tsx",
+      "mode": "100644",
+      "sha": "1bf01502e10511a94a8ac3560d7220f6223edfb3",
+      "size": 13589
+    },
+    {
+      "path": "components/research/external-audit-request-builder.tsx",
+      "mode": "100644",
+      "sha": "9597b9fe3219f9b5a63906a39258dd80e891d319",
+      "size": 6202
+    },
+    {
+      "path": "components/research/interest-form.tsx",
+      "mode": "100644",
+      "sha": "a081798922799d46336036918348962cf93cecc6",
+      "size": 4447
+    },
+    {
+      "path": "components/research/open-investigations.tsx",
+      "mode": "100644",
+      "sha": "da45cc5bc55b0fd17ad93b78ecbde16cf0de5235",
+      "size": 9905
+    },
+    {
+      "path": "components/research/research-review-protocol.tsx",
+      "mode": "100644",
+      "sha": "4b21cf403f6bd19dac55b7ccdc950fb8c289f0d4",
+      "size": 9530
+    },
+    {
+      "path": "components/research/sovereignty-bibliography-explorer.tsx",
+      "mode": "100644",
+      "sha": "6ae7f52468e0174f6070ac94d0b60ff495ba7dea",
+      "size": 10271
+    },
+    {
+      "path": "components/research/topic-catalog.tsx",
+      "mode": "100644",
+      "sha": "1d8e1bdb5e1c0009a853c9264ce537dcdfc469c2",
+      "size": 5268
+    },
+    {
+      "path": "components/shared/document-language.tsx",
+      "mode": "100644",
+      "sha": "30c1bcf0e30a2285e8075abe21e24efe89dece81",
+      "size": 376
+    },
+    {
+      "path": "components/shared/language-switch.tsx",
+      "mode": "100644",
+      "sha": "869a6196918fe6c7183d65cfdd19227ccc3f97ba",
+      "size": 560
+    },
+    {
+      "path": "components/shared/page-intro.tsx",
+      "mode": "100644",
+      "sha": "0c61c97d6a17e7c1e3c7cc56e4e3db4fea181e76",
+      "size": 718
+    },
+    {
+      "path": "components/shared/portal-form-fields.tsx",
+      "mode": "100644",
+      "sha": "a6df29cc63210b25b3ef969f19cbbe7668b072fb",
+      "size": 3281
+    },
+    {
+      "path": "components/shared/tamv-donation-cta.tsx",
+      "mode": "100644",
+      "sha": "1c312fc8a8a835e3434afcf93399b773e59113de",
+      "size": 1146
+    },
+    {
+      "path": "components/shared/tamv-latin-american-pride.tsx",
+      "mode": "100644",
+      "sha": "d28f4228e7f962e4a2eb5b9ca5916d6dfaba8ece",
+      "size": 801
+    },
+    {
+      "path": "components/social-relay/social-relay-center.tsx",
+      "mode": "100644",
+      "sha": "948702e93df5916264730044fb2e347c262c59e2",
+      "size": 23113
+    },
+    {
+      "path": "components/standard-evaluator.tsx",
+      "mode": "100644",
+      "sha": "6aad8e90a4b36eb925eecb39ae5efab3e658cfc2",
+      "size": 11817
+    },
+    {
+      "path": "components/tamv-app-shell.tsx",
+      "mode": "100644",
+      "sha": "f9db3cafbdfc1d424d95f429dad6f4c1df44fba6",
+      "size": 4184
+    },
+    {
+      "path": "components/tamv-architecture-reference.tsx",
+      "mode": "100644",
+      "sha": "0c1af56dbd91e150f418c8f58d790dc3dc334061",
+      "size": 16282
+    },
+    {
+      "path": "components/tamv-assistant.tsx",
+      "mode": "100644",
+      "sha": "33519787332e4c1211ee49128e013a3c45dfda28",
+      "size": 10491
+    },
+    {
+      "path": "components/tamv-data.ts",
+      "mode": "100644",
+      "sha": "25c574806c15f4fbff5018fb0b4275efde068109",
+      "size": 27447
+    },
+    {
+      "path": "components/tamv-evidence-verifier.tsx",
+      "mode": "100644",
+      "sha": "80920423fbb0467a11dd5548eabb9aa42c8988b8",
+      "size": 12110
+    },
+    {
+      "path": "components/tamv-governance-matrix.tsx",
+      "mode": "100644",
+      "sha": "4b550e7f8a86a775af8caafdcd3948928f6208f5",
+      "size": 3697
+    },
+    {
+      "path": "components/tamv-institutional-site.tsx",
+      "mode": "100644",
+      "sha": "e6409795eb18f38a180c986396e167edd244d018",
+      "size": 8627
+    },
+    {
+      "path": "components/tamv-intent-router.tsx",
+      "mode": "100644",
+      "sha": "4cfe53fea949820bef055fe5dba4e00f6f358bbe",
+      "size": 10431
+    },
+    {
+      "path": "components/tamv-intention-discovery.tsx",
+      "mode": "100644",
+      "sha": "9823e396942000ac30b7b10f2238c625fe65fd2a",
+      "size": 9199
+    },
+    {
+      "path": "components/tamv-latamv-constitution.tsx",
+      "mode": "100644",
+      "sha": "6da60e2061c985c70a0c341b1949371d32ca7265",
+      "size": 6265
+    },
+    {
+      "path": "components/tamv-learning-lab.tsx",
+      "mode": "100644",
+      "sha": "9b05fe46bdcb8e3146578a835d30d615f3ade7b8",
+      "size": 18186
+    },
+    {
+      "path": "components/tamv-mind-map.module.css",
+      "mode": "100644",
+      "sha": "50908072249bb89f2c463503de101f48069b425d",
+      "size": 9147
+    },
+    {
+      "path": "components/tamv-mind-map.tsx",
+      "mode": "100644",
+      "sha": "0a9937060cb391acb25a33cc389699a76f19afbb",
+      "size": 33489
+    },
+    {
+      "path": "components/tamv-navigation-chrome.tsx",
+      "mode": "100644",
+      "sha": "72b995c6d246f71eb309a357ccf75950e3fdf430",
+      "size": 517
+    },
+    {
+      "path": "components/tamv-navigation-rails.tsx",
+      "mode": "100644",
+      "sha": "558d168381722465c5b7b39a0af86bc8831a71f1",
+      "size": 10288
+    },
+    {
+      "path": "components/tamv-orbit-webgl.tsx",
+      "mode": "100644",
+      "sha": "f73eb984cd5f859890693513e2014d7792d1eae4",
+      "size": 7112
+    },
+    {
+      "path": "components/tamv-project-explorer.tsx",
+      "mode": "100644",
+      "sha": "99033555e95d237d6c688adbfc3f61bd2696b491",
+      "size": 4709
+    },
+    {
+      "path": "components/tamv-research-citations.module.css",
+      "mode": "100644",
+      "sha": "fa5c632778db1892c03ca1d34e3660cb47717ff9",
+      "size": 1277
+    },
+    {
+      "path": "components/tamv-research-citations.tsx",
+      "mode": "100644",
+      "sha": "e08049c353522ac64bbad0c9a76b2a581d922ce8",
+      "size": 6105
+    },
+    {
+      "path": "components/tamv-research-topics.tsx",
+      "mode": "100644",
+      "sha": "00d0a2cf89680a61d8b127cae1a5801e84e56d44",
+      "size": 6685
+    },
+    {
+      "path": "components/tamv-section-media.module.css",
+      "mode": "100644",
+      "sha": "1ac963df34dc89536189d570705af456aca82295",
+      "size": 6460
+    },
+    {
+      "path": "components/tamv-section-media.tsx",
+      "mode": "100644",
+      "sha": "48d3b7c165dbe68bf5e81d43a60559be58f8d985",
+      "size": 31543
+    },
+    {
+      "path": "components/tamv-site-guide.tsx",
+      "mode": "100644",
+      "sha": "bc63537d168b7a107945e5b29b92978547b4ccb3",
+      "size": 11827
+    },
+    {
+      "path": "components/tamv-site-header.tsx",
+      "mode": "100644",
+      "sha": "d12920af32b77f8de7bfb3bb1ab9605cbc5c0aa8",
+      "size": 5031
+    },
+    {
+      "path": "components/tamv-sovereign-console.tsx",
+      "mode": "100644",
+      "sha": "a9534aa5f891954f7b097dabc2546079d11667df",
+      "size": 49338
+    },
+    {
+      "path": "components/tamv-start-tour.tsx",
+      "mode": "100644",
+      "sha": "b952991b5c1b9c15077c9733513c01675d36776d",
+      "size": 26039
+    },
+    {
+      "path": "components/tamv-territorial-twin-status.tsx",
+      "mode": "100644",
+      "sha": "00feb727e270ebfd12f4ad766d1cadff67b41a49",
+      "size": 4450
+    },
+    {
+      "path": "components/tamv-visual-systems.module.css",
+      "mode": "100644",
+      "sha": "7c52d261ce57edaca57ff564384b77bd41f56ad6",
+      "size": 4696
+    },
+    {
+      "path": "components/tamv-visual-systems.tsx",
+      "mode": "100644",
+      "sha": "a7c2742d9e868a28e0fd77916c790814efdeed75",
+      "size": 10767
+    },
+    {
+      "path": "components/ui/bubble.tsx",
+      "mode": "100644",
+      "sha": "d44338ad2c436893b095faa5eb1c2e06141f0d62",
+      "size": 4808
+    },
+    {
+      "path": "components/ui/button.tsx",
+      "mode": "100644",
+      "sha": "b520e8718163a48ed9abc79cbc51028b7e4b1fcb",
+      "size": 3198
+    },
+    {
+      "path": "components/ui/checkbox.tsx",
+      "mode": "100644",
+      "sha": "fa9806b7e6f9ea27501f393df423738d174b76da",
+      "size": 1538
+    },
+    {
+      "path": "components/ui/field.tsx",
+      "mode": "100644",
+      "sha": "f66bff1d3ff7a96ce167fdc4222aa64acc261509",
+      "size": 6266
+    },
+    {
+      "path": "components/ui/input.tsx",
+      "mode": "100644",
+      "sha": "1158fea871d449d532c89432b198a33d14833b1e",
+      "size": 1039
+    },
+    {
+      "path": "components/ui/label.tsx",
+      "mode": "100644",
+      "sha": "2f6fe5ca4ce5af53fc5d9b75bb2e9a1c6cb4787d",
+      "size": 517
+    },
+    {
+      "path": "components/ui/marker.tsx",
+      "mode": "100644",
+      "sha": "e3f85addd5cd602d037c5d0ba2ed2c52fb745ddf",
+      "size": 1947
+    },
+    {
+      "path": "components/ui/message-scroller.tsx",
+      "mode": "100644",
+      "sha": "62212a652601a19026a1ad4c68a89aee65755969",
+      "size": 3127
+    },
+    {
+      "path": "components/ui/message.tsx",
+      "mode": "100644",
+      "sha": "c308b840476a9fc23fab809b33bfda00d2fb5f4f",
+      "size": 2231
+    },
+    {
+      "path": "components/ui/separator.tsx",
+      "mode": "100644",
+      "sha": "692f8a9bed2ca4b04b5c943029a9e43af1f8ef9b",
+      "size": 544
+    },
+    {
+      "path": "components/ui/textarea.tsx",
+      "mode": "100644",
+      "sha": "9662e56063562f73b271dbdc9165e19b054c5a6e",
+      "size": 841
+    },
+    {
+      "path": "components/visuals/graphs.tsx",
+      "mode": "100644",
+      "sha": "c0774a85c5a0ea6b3e9ab21d4235b4a8086c230c",
+      "size": 27158
+    },
+    {
+      "path": "components/visuals/home-visual-band.tsx",
+      "mode": "100644",
+      "sha": "c800c8d7d8579f915951d2b339b73feccf279762",
+      "size": 2606
+    },
+    {
+      "path": "components/visuals/mind-map.tsx",
+      "mode": "100644",
+      "sha": "733809a1ad99a7782f21e8e56b4432d6915d75a3",
+      "size": 4491
+    },
+    {
+      "path": "components/visuals/plate-figure.tsx",
+      "mode": "100644",
+      "sha": "9dc33a37c918cbebf828e58629d1d38c47419c50",
+      "size": 1420
+    },
+    {
+      "path": "components/visuals/telemetry.tsx",
+      "mode": "100644",
+      "sha": "70679de20893474004311d58337c6bef421593e1",
+      "size": 11854
+    },
+    {
+      "path": "components/visuals/video-capsule.tsx",
+      "mode": "100644",
+      "sha": "a0a1e141be04a3b7fedf04b96fe65b9f84da24db",
+      "size": 3195
+    },
+    {
+      "path": "components/visuals/visual-layer.tsx",
+      "mode": "100644",
+      "sha": "a39cf751ba0b7321f7f740d0bca70d18353dfa67",
+      "size": 3479
+    },
+    {
+      "path": "data/ARCHITECTURE-ba2828.docx",
+      "mode": "100644",
+      "sha": "945d3a626e2bbc0376047b33229b7194786f221f",
+      "size": 70616
+    },
+    {
+      "path": "data/DEPLOYMENT-c9eae9.docx",
+      "mode": "100644",
+      "sha": "7b580b4a955273d8c5bb873ff5b320f850b12a05",
+      "size": 39816
+    },
+    {
+      "path": "data/SKILLS-9d004b.docx",
+      "mode": "100644",
+      "sha": "0c87b7cb150bf6b741ba89f63bdf0258c2a15b8a",
+      "size": 57885
+    },
+    {
+      "path": "data/community-sources.json",
+      "mode": "100644",
+      "sha": "3712778d665feac46975e68eb7f4fa6eeb09504a",
+      "size": 4495
+    },
+    {
+      "path": "data/governance/digital-sovereignty-bibliography.json",
+      "mode": "100644",
+      "sha": "3fccaf242caf56e2d42b7cb658c45b0ec322b8ff",
+      "size": 187112
+    },
+    {
+      "path": "data/isabella/corpus.json",
+      "mode": "100644",
+      "sha": "c739d57769867806769f45c63319eabf4570443e",
+      "size": 104681
+    },
+    {
+      "path": "data/nuevoreadme-2251a0.docx",
+      "mode": "100644",
+      "sha": "cb018a8ba47dca339f6bcc362961e46e113acf6e",
+      "size": 31050
+    },
+    {
+      "path": "data/seed/hcu-federation-model.json",
+      "mode": "100644",
+      "sha": "2cf8a80b2f6fb23604fc67e2385cf17e68269e3d",
+      "size": 26494
+    },
+    {
+      "path": "data/seed/hcu-graph.json",
+      "mode": "100644",
+      "sha": "fe852f6d755c401a98bd8ca7f65a5906bc3e9140",
+      "size": 46451
+    },
+    {
+      "path": "data/seed/hub-content.json",
+      "mode": "100644",
+      "sha": "cefd160f61751d95a99c6550c5b58b78d5fe647c",
+      "size": 57273
+    },
+    {
+      "path": "docs/LGS-PRODUCTION-READINESS.md",
+      "mode": "100644",
+      "sha": "8e2eff66144dfbf6f14ef5a5282b54b319b015c9",
+      "size": 6840
+    },
+    {
+      "path": "docs/OPERATIONS-0004-PUBLIC-RATE-LIMITS.md",
+      "mode": "100644",
+      "sha": "ed342014b951634ebfedfb2d168b410afd03a799",
+      "size": 5402
+    },
+    {
+      "path": "docs/README.md",
+      "mode": "100644",
+      "sha": "515ae5913208da723b6853dea20f2e3e6713985e",
+      "size": 6192
+    },
+    {
+      "path": "docs/api/openapi-v1-ecosystem.yaml",
+      "mode": "100644",
+      "sha": "f3ffae40703261dbb0328fc11e768214d0f9ccbd",
+      "size": 18242
+    },
+    {
+      "path": "docs/api/public-api-quickstart.md",
+      "mode": "100644",
+      "sha": "3ec4f731041ec07a7c5c484ce30f17f968f06dfb",
+      "size": 11173
+    },
+    {
+      "path": "docs/architecture/ecosystem-federation-v1.md",
+      "mode": "100644",
+      "sha": "f3fc3521934794f3a2c71cfcf232c19414238263",
+      "size": 11990
+    },
+    {
+      "path": "docs/architecture/evidence-receipt-v1.md",
+      "mode": "100644",
+      "sha": "4b33ee79b2f38e1c465686b6e0c821c50aea29ca",
+      "size": 27315
+    },
+    {
+      "path": "docs/architecture/federation-contract.md",
+      "mode": "100644",
+      "sha": "888a528c730c7a0d0aec6c3abb8e907ba19841cd",
+      "size": 4793
+    },
+    {
+      "path": "docs/architecture/federation-reconciliation.md",
+      "mode": "100644",
+      "sha": "cc55bb8c6d3c5cb5862ed4b4e7e4d292e977b7b2",
+      "size": 7003
+    },
+    {
+      "path": "docs/architecture/github-public-metadata-adapter-v1.md",
+      "mode": "100644",
+      "sha": "4a36f0734e765afde1111695418d10f2eda0a9e5",
+      "size": 3924
+    },
+    {
+      "path": "docs/architecture/hcu-observatory-v2.md",
+      "mode": "100644",
+      "sha": "07761fb737c1442b1742b3753902b5916e4b69ef",
+      "size": 7569
+    },
+    {
+      "path": "docs/architecture/hcu-reconciliation.md",
+      "mode": "100644",
+      "sha": "6e99e38e7354155f10396d59452c9a3770cc67ab",
+      "size": 18244
+    },
+    {
+      "path": "docs/architecture/institutional-research-federation-v1.md",
+      "mode": "100644",
+      "sha": "d9744e2a99870ead39b5794711a7d7b1b01f1b04",
+      "size": 8593
+    },
+    {
+      "path": "docs/architecture/isabella-native-ml-runtime.md",
+      "mode": "100644",
+      "sha": "f65d1efac89764aa4c364ce8e22378fedb855ac0",
+      "size": 4894
+    },
+    {
+      "path": "docs/architecture/msr-local-first-gasless.md",
+      "mode": "100644",
+      "sha": "c9edef842daf1769af0f430447da325c37594bb6",
+      "size": 3433
+    },
+    {
+      "path": "docs/architecture/msr-v2-http-verification.md",
+      "mode": "100644",
+      "sha": "53d0523f392a059eb53f739de1336242d0860eb2",
+      "size": 1966
+    },
+    {
+      "path": "docs/architecture/msr-v2-transactional-api.md",
+      "mode": "100644",
+      "sha": "6278cf4d3f8d420cca5033ea917a98f7d82fb018",
+      "size": 6627
+    },
+    {
+      "path": "docs/architecture/msr-v2.md",
+      "mode": "100644",
+      "sha": "d4693bd7eefa9743ba2787e40dded8f48246d1f8",
+      "size": 13017
+    },
+    {
+      "path": "docs/architecture/provenance-record.schema.json",
+      "mode": "100644",
+      "sha": "c05f9f8edc00db7595742e31fe7df8ebfe644689",
+      "size": 2233
+    },
+    {
+      "path": "docs/architecture/tamv-unified-stack-functional-roadmap-2026-11-28.md",
+      "mode": "100644",
+      "sha": "0d72a0284a04b9f1fc7a415fe1d2a01da98a4b7b",
+      "size": 16183
+    },
+    {
+      "path": "docs/audit/2026-11-23-production-deployment-memberships-audit.md",
+      "mode": "100644",
+      "sha": "891de180f7c4dba434df8db262413742f4a92d05",
+      "size": 26680
+    },
+    {
+      "path": "docs/audit/2026-11-23-tamv-html-hub-audit.md",
+      "mode": "100644",
+      "sha": "99076b5975d846430a7c8c38798dc35b595362fa",
+      "size": 13248
+    },
+    {
+      "path": "docs/audit/2026-11-26-total-project-audit.md",
+      "mode": "100644",
+      "sha": "0b6723a07da3d70463f25e44b317ac9d6975fed1",
+      "size": 22704
+    },
+    {
+      "path": "docs/audit/2026-11-28-admin-bootstrap-rate-limit.md",
+      "mode": "100644",
+      "sha": "70f3016c1140ec38bd01008b6a63d07d9a2e198a",
+      "size": 1080
+    },
+    {
+      "path": "docs/audit/2026-11-28-auth-abuse-rate-limiting.md",
+      "mode": "100644",
+      "sha": "ee814c3c6b2c35a2d32d4737acbbea20553556ae",
+      "size": 1826
+    },
+    {
+      "path": "docs/audit/2026-11-28-founder-profile-and-release-readiness.md",
+      "mode": "100644",
+      "sha": "3ae0300e72d7a3f6a2f96325bfcfa41fb0261b1b",
+      "size": 12780
+    },
+    {
+      "path": "docs/audit/2026-11-28-quality-gates-and-http-hardening.md",
+      "mode": "100644",
+      "sha": "679f15c8c7e29ae416a1ad4be96b1af3417cbf51",
+      "size": 2404
+    },
+    {
+      "path": "docs/audit/2026-11-28-release-readiness-assessment.md",
+      "mode": "100644",
+      "sha": "8fea28c8c6e2ad87ae42f9c6ba27811c67d37d89",
+      "size": 4811
+    },
+    {
+      "path": "docs/audit/2026-11-28-research-first-visual-system.md",
+      "mode": "100644",
+      "sha": "8bfdc09554b0a68934445cec7176010c770ec1c1",
+      "size": 8415
+    },
+    {
+      "path": "docs/audit/2026-11-28-secret-boundary-and-assets-audit.md",
+      "mode": "100644",
+      "sha": "0bbdf1057ab6c42d5a57101c97b513f4ec33aed6",
+      "size": 7880
+    },
+    {
+      "path": "docs/audit/2026-11-baseline.md",
+      "mode": "100644",
+      "sha": "c5eccf0b2316886a6050adef9b9e7ae66e2a06cd",
+      "size": 18510
+    },
+    {
+      "path": "docs/audit/hub-images-mapping.md",
+      "mode": "100644",
+      "sha": "94a4c5cc087c175ec6dfa41d8e7e563cb4e7e726",
+      "size": 9226
+    },
+    {
+      "path": "docs/audits/repository-audit-2026-12-01.md",
+      "mode": "100644",
+      "sha": "81598945cbbf353c9d410bb9e87ce37384be791f",
+      "size": 14869
+    },
+    {
+      "path": "docs/collaboration/README.md",
+      "mode": "100644",
+      "sha": "0f8d2a7240b5f71c230ec1467d6447802e674a9e",
+      "size": 5318
+    },
+    {
+      "path": "docs/collaboration/api.md",
+      "mode": "100644",
+      "sha": "0b23069d491e948777c9c810bab7841cc0624a44",
+      "size": 13879
+    },
+    {
+      "path": "docs/collaboration/arquitectura.md",
+      "mode": "100644",
+      "sha": "38d59b99289669641cb6e7ad9d12fefdd8336d52",
+      "size": 9958
+    },
+    {
+      "path": "docs/collaboration/canonical-evidence-2026-11-29.md",
+      "mode": "100644",
+      "sha": "8e49308cd97ee3bfc3c6adacfe6bcefd1a3f9f70",
+      "size": 12258
+    },
+    {
+      "path": "docs/collaboration/operacion.md",
+      "mode": "100644",
+      "sha": "c07a7b22088b7c1c1b7f92dca194f7283ab38722",
+      "size": 11748
+    },
+    {
+      "path": "docs/collaboration/piloto.md",
+      "mode": "100644",
+      "sha": "aac3eb8bae828ae841c598f7df19633ff57440a2",
+      "size": 7956
+    },
+    {
+      "path": "docs/collaboration/seguridad.md",
+      "mode": "100644",
+      "sha": "a2624c4ce2d157a0c0b9248db5a560615d8637f7",
+      "size": 11735
+    },
+    {
+      "path": "docs/database/migrations.md",
+      "mode": "100644",
+      "sha": "de710be79b894249dd365583c2e3131d769169bf",
+      "size": 9057
+    },
+    {
+      "path": "docs/development/ai-gateway-coding-agents.md",
+      "mode": "100644",
+      "sha": "15516635cfc62af774b0b302b0c87d8a0a01fa20",
+      "size": 3859
+    },
+    {
+      "path": "docs/encyclopedia/00-prefacio-metodologia.md",
+      "mode": "100644",
+      "sha": "54d837006cf287d19e99682b4f2de0559a126b65",
+      "size": 7335
+    },
+    {
+      "path": "docs/encyclopedia/00-prefacio-y-metodologia.md",
+      "mode": "100644",
+      "sha": "5cc80d264bcc414e253a24fb0aab5e905f5f6b1f",
+      "size": 9537
+    },
+    {
+      "path": "docs/encyclopedia/01-taxonomia-del-ecosistema.md",
+      "mode": "100644",
+      "sha": "abfd543a618acb2425b5f23257066e79d70aa821",
+      "size": 5222
+    },
+    {
+      "path": "docs/encyclopedia/01-taxonomia-ecosistema.md",
+      "mode": "100644",
+      "sha": "0ffa36d307aa444670a54269c9515026e8f85e11",
+      "size": 7665
+    },
+    {
+      "path": "docs/encyclopedia/02-arquitectura-heptafederada-y-variantes.md",
+      "mode": "100644",
+      "sha": "4b70b80d46239a23ec54d6b15dc7afc1504708b7",
+      "size": 7156
+    },
+    {
+      "path": "docs/encyclopedia/02-federaciones-y-modelos-historicos.md",
+      "mode": "100644",
+      "sha": "14c2b9fee066f2f11a5254c5dc48306bd9b5bec6",
+      "size": 5988
+    },
+    {
+      "path": "docs/encyclopedia/03-entidades-modulos-subproyectos.md",
+      "mode": "100644",
+      "sha": "f5bec191356f49f72039de2e8e0bdcf6c8d88b57",
+      "size": 11480
+    },
+    {
+      "path": "docs/encyclopedia/03-proyectos-y-subproyectos.md",
+      "mode": "100644",
+      "sha": "d61683cf2cc9fab203f186a910b35a510123205b",
+      "size": 9084
+    },
+    {
+      "path": "docs/encyclopedia/04-librerias-estandares-referencias.md",
+      "mode": "100644",
+      "sha": "5d22ec36905538ad613966c0bfb75a597d9e645f",
+      "size": 7057
+    },
+    {
+      "path": "docs/encyclopedia/04-modulos-tecnicos.md",
+      "mode": "100644",
+      "sha": "5268e90255b51fee0f94a06509e6f8e2ffbe26b9",
+      "size": 10691
+    },
+    {
+      "path": "docs/encyclopedia/05-gobernanza-identidad-seguridad.md",
+      "mode": "100644",
+      "sha": "ff7b988e9a6f08619bfb318c9b777b85e39a1648",
+      "size": 8709
+    },
+    {
+      "path": "docs/encyclopedia/05-matriz-trazabilidad-evidencia.md",
+      "mode": "100644",
+      "sha": "eff36992587cf1e1c34ab8df54bc5e8e9842cb26",
+      "size": 7884
+    },
+    {
+      "path": "docs/encyclopedia/06-ciencia-abierta-evidencia.md",
+      "mode": "100644",
+      "sha": "1a935bca341f965eb5ab2ef9bbf1630411964665",
+      "size": 7907
+    },
+    {
+      "path": "docs/encyclopedia/06-guia-consulta-usuarios.md",
+      "mode": "100644",
+      "sha": "6c8b6126eb819dd3ebe6edbe56bf758fe341f86a",
+      "size": 6165
+    },
+    {
+      "path": "docs/encyclopedia/07-estado-madurez-y-glosario.md",
+      "mode": "100644",
+      "sha": "e3ea4c1a09949aea7ed0dff58d2b45ddf756a4d1",
+      "size": 7976
+    },
+    {
+      "path": "docs/encyclopedia/07-librerias-estandares-plataformas.md",
+      "mode": "100644",
+      "sha": "fea4dd323c460d8f7a661b94236a795174798944",
+      "size": 9153
+    },
+    {
+      "path": "docs/encyclopedia/08-inventario-fisico-corpus.md",
+      "mode": "100644",
+      "sha": "e63cafb720083d7ccb4e0f391c425b17b22fbc24",
+      "size": 13935
+    },
+    {
+      "path": "docs/encyclopedia/08-registro-bibliografico.md",
+      "mode": "100644",
+      "sha": "932157faf14fb9f323d220abfd6f6ae86ba93348",
+      "size": 8163
+    },
+    {
+      "path": "docs/encyclopedia/09-auditoria-fuente-v3-y-registro-afirmaciones.md",
+      "mode": "100644",
+      "sha": "6b3a5fbda8a519061f268f84ede4712050910bd1",
+      "size": 12029
+    },
+    {
+      "path": "docs/encyclopedia/09-matriz-trazabilidad.md",
+      "mode": "100644",
+      "sha": "14b8173aad2393a5714cf88b894d86ec1c9d4c9f",
+      "size": 9187
+    },
+    {
+      "path": "docs/encyclopedia/10-guia-consulta-y-glosario.md",
+      "mode": "100644",
+      "sha": "8b31ff457a7e1737770b93eb24bcace12219c891",
+      "size": 7650
+    },
+    {
+      "path": "docs/encyclopedia/10-taxonomia-heptafederada-y-matriz-correspondencia.md",
+      "mode": "100644",
+      "sha": "c921021bafcacc6bb68d518d8c6ccc8c75105f15",
+      "size": 7779
+    },
+    {
+      "path": "docs/encyclopedia/11-doctrina-verificacion-operativa.md",
+      "mode": "100644",
+      "sha": "a821386582b9bc0f4381a3c0c029db8a9a9576b1",
+      "size": 8466
+    },
+    {
+      "path": "docs/encyclopedia/11-inventario-y-mantenimiento.md",
+      "mode": "100644",
+      "sha": "ed73ed79bdb4af3bf4013cc3d15c48a5322a4b6f",
+      "size": 4689
+    },
+    {
+      "path": "docs/encyclopedia/12-hcu-perfiles-y-reproducibilidad.md",
+      "mode": "100644",
+      "sha": "6812ce5958cf5b8b6a26c1c21301f9dc972bf997",
+      "size": 7643
+    },
+    {
+      "path": "docs/encyclopedia/12-propuestas-documentales-no-canonicas.md",
+      "mode": "100644",
+      "sha": "4189a467ac459fe88725b5f6faed6540ae60ee83",
+      "size": 4797
+    },
+    {
+      "path": "docs/encyclopedia/13-investigacion-y-protocolo-de-consolidacion.md",
+      "mode": "100644",
+      "sha": "d1885ac4e85f5dc4e70603eda7018db3354179ac",
+      "size": 31445
+    },
+    {
+      "path": "docs/encyclopedia/14-exodo-brutal-manifiesto-latinoamericano.md",
+      "mode": "100644",
+      "sha": "1033e7e8ddfaa37740ed67469459973b4a399e3e",
+      "size": 16340
+    },
+    {
+      "path": "docs/encyclopedia/15-reconciliacion-versiones-y-respaldo.md",
+      "mode": "100644",
+      "sha": "ec5e426693bd1f5fd6af18be4649107a3148de45",
+      "size": 7934
+    },
+    {
+      "path": "docs/encyclopedia/README.md",
+      "mode": "100644",
+      "sha": "13fdc21599276f492312bc644034f8d666618ff7",
+      "size": 7568
+    },
+    {
+      "path": "docs/encyclopedia/evidence/citation-corpus-summary.json",
+      "mode": "100644",
+      "sha": "8194e2dca86bdac5009be937da1b18506a6704fd",
+      "size": 4820
+    },
+    {
+      "path": "docs/encyclopedia/evidence/claims-register.json",
+      "mode": "100644",
+      "sha": "867c2e6ddfe3d297c6d308f199b3902e7543bb41",
+      "size": 11914
+    },
+    {
+      "path": "docs/encyclopedia/evidence/external-discovery-register.json",
+      "mode": "100644",
+      "sha": "25bf4954888201ac35ecb6f77f29cfb94ccc48d8",
+      "size": 22028
+    },
+    {
+      "path": "docs/encyclopedia/evidence/known-gaps.md",
+      "mode": "100644",
+      "sha": "fc65e1806892a0e21eba25c90b1363d0be0642a6",
+      "size": 4885
+    },
+    {
+      "path": "docs/encyclopedia/evidence/orcid-profile-snapshot-2026-12-01.md",
+      "mode": "100644",
+      "sha": "7318c4f4bd6f2cf5ba6097cdb12984aa405bb58a",
+      "size": 12606
+    },
+    {
+      "path": "docs/encyclopedia/evidence/reconciliation-backup-manifest.json",
+      "mode": "100644",
+      "sha": "7efb0dcb5f7050051fe7042a48a141ca1b9ecd4d",
+      "size": 3330
+    },
+    {
+      "path": "docs/encyclopedia/evidence/related-public-repositories.json",
+      "mode": "100644",
+      "sha": "5fafbf71d9f17e61cc6a451a1c274ab4ab658414",
+      "size": 17710
+    },
+    {
+      "path": "docs/encyclopedia/evidence/repository-tree-manifest.json",
+      "mode": "100644",
+      "sha": "fed0406d0e726d6b8419c08bc1e5b15e01586fe6",
+      "size": 164147
+    },
+    {
+      "path": "docs/encyclopedia/evidence/source-register.json",
+      "mode": "100644",
+      "sha": "d91c348d593070493871c5d1040396d93c7413aa",
+      "size": 16406
+    },
+    {
+      "path": "docs/evidence/README.md",
+      "mode": "100644",
+      "sha": "0ab586650641ba7ca2f55fbcfceff4136c16ba03",
+      "size": 2245
+    },
+    {
+      "path": "docs/evidence/huggingface-governance-datasets-snapshot.json",
+      "mode": "100644",
+      "sha": "02f2c85388f518e01ea952a9c3d25d6debbb4d76",
+      "size": 40422
+    },
+    {
+      "path": "docs/evidence/huggingface-public-snapshot.json",
+      "mode": "100644",
+      "sha": "4ff213ad94ed8ed5088a8eaeb29d1d8da10b2049",
+      "size": 9510
+    },
+    {
+      "path": "docs/giro-inesperado-latam-onu-2027.pdf",
+      "mode": "100644",
+      "sha": "f7f88177d45035dd142f3d0ddd5346174972af86",
+      "size": 95047
+    },
+    {
+      "path": "docs/governance/agent-governance-notebook.md",
+      "mode": "100644",
+      "sha": "99a4b08f82670e420514d182d67da418a7ee5953",
+      "size": 20804
+    },
+    {
+      "path": "docs/governance/ambiguous-write-recovery-v1.md",
+      "mode": "100644",
+      "sha": "9e39066ddd176e76b12a70377fe0e80fd2f56302",
+      "size": 5178
+    },
+    {
+      "path": "docs/governance/audit-2026-11-30-response.json",
+      "mode": "100644",
+      "sha": "0ad2903b79e8a2ca7fb5ad5ad260b34a11f17eb0",
+      "size": 9353
+    },
+    {
+      "path": "docs/governance/audit-2026-11-30-response.md",
+      "mode": "100644",
+      "sha": "55eef7cd4c2b62074ee59b37390666edb8fc57d7",
+      "size": 8528
+    },
+    {
+      "path": "docs/governance/evolution-program.md",
+      "mode": "100644",
+      "sha": "7eac9780536394a33acc21857bf0a32bd8905a7f",
+      "size": 13671
+    },
+    {
+      "path": "docs/governance/evolution-registry.json",
+      "mode": "100644",
+      "sha": "2287da85d0f4f2b89202ebed5eb088017d80cf79",
+      "size": 22821
+    },
+    {
+      "path": "docs/governance/latamv-v2-specification.md",
+      "mode": "100644",
+      "sha": "6c91b3840c8b9dfad6b0d402fe4f44c05fa37cee",
+      "size": 6467
+    },
+    {
+      "path": "docs/governance/licensing-status.md",
+      "mode": "100644",
+      "sha": "d0e908ad0c344b2ce36417ddaa63d30de2a9cd75",
+      "size": 3536
+    },
+    {
+      "path": "docs/governance/operational-unification.md",
+      "mode": "100644",
+      "sha": "6881dd3672af12ec2187f9dc56fe700e9f8ae688",
+      "size": 12910
+    },
+    {
+      "path": "docs/history/unificacion-hub-2026-11-23.md",
+      "mode": "100644",
+      "sha": "e09b9fab2ef7e4cd17fc5df7058261c3357819d6",
+      "size": 27461
+    },
+    {
+      "path": "docs/institutional/charter-and-cooperation.md",
+      "mode": "100644",
+      "sha": "1ccca05087523dc1df5dce3112275c4946e6e738",
+      "size": 14864
+    },
+    {
+      "path": "docs/integration/identity-federation-contract.md",
+      "mode": "100644",
+      "sha": "bf7f335753095a2baffc6e17f26ae4b2a6e58c3f",
+      "size": 5085
+    },
+    {
+      "path": "docs/integrations/chat-sdk-with-vercel-connect.md",
+      "mode": "100644",
+      "sha": "aeaa2b84663dcaf2b69ef9814c94ce3adbf96f48",
+      "size": 3910
+    },
+    {
+      "path": "docs/integrations/msr-api-proxy.md",
+      "mode": "100644",
+      "sha": "98cd08215eaa70f4b0e967b5da7a957bb6e6056a",
+      "size": 2103
+    },
+    {
+      "path": "docs/integrations/tamv-isabella-smoke-test.md",
+      "mode": "100644",
+      "sha": "6a202fab70fbf17e64c851eff046f5d653897da1",
+      "size": 1573
+    },
+    {
+      "path": "docs/integrations/vercel-connect-sdk.md",
+      "mode": "100644",
+      "sha": "82f9ecf75e80cffa447f7645d48ee51af8100831",
+      "size": 5179
+    },
+    {
+      "path": "docs/legal/LICENSING-IMPLEMENTATION-PLAN.md",
+      "mode": "100644",
+      "sha": "fab84d0e6102bae50752febbed6021e2c70bc783",
+      "size": 5916
+    },
+    {
+      "path": "docs/legal/LICENSING-VALIDATION-TRACKER.md",
+      "mode": "100644",
+      "sha": "8c72af613ff21d15ab0a7ef02c4f1e93da223f70",
+      "size": 9104
+    },
+    {
+      "path": "docs/legal/RESEARCH-SYNTHESIS-HYBRID-LICENSING.md",
+      "mode": "100644",
+      "sha": "8a8b20d8f944f9cd1f95f8abd81785e2d6af8cc1",
+      "size": 8762
+    },
+    {
+      "path": "docs/legal/asset-register.csv",
+      "mode": "100644",
+      "sha": "d89d1a41699097c62c4ef3fef2a2085f91831531",
+      "size": 4999
+    },
+    {
+      "path": "docs/operations/vercel-connect-cost-optimization.md",
+      "mode": "100644",
+      "sha": "0dbc019b0fecf10c5462e4f326cb2d66e87b60a8",
+      "size": 2758
+    },
+    {
+      "path": "docs/overview/technical-reference.md",
+      "mode": "100644",
+      "sha": "e4b44402c31ebb5b112ff88bf03e88e755e0b779",
+      "size": 39110
+    },
+    {
+      "path": "docs/presentation/tamv-executive-brief.html",
+      "mode": "100644",
+      "sha": "5ec68ccd53b1c61f840d68e3cf7539049db9a42e",
+      "size": 4410
+    },
+    {
+      "path": "docs/presentation/tamv-executive-brief.md",
+      "mode": "100644",
+      "sha": "785d416758bdd33d1f2411fe51c0957d562a9fa6",
+      "size": 1581
+    },
+    {
+      "path": "docs/production/adopted-capabilities.md",
+      "mode": "100644",
+      "sha": "f800c98941bc367f0f6fab1b938267b63b19491f",
+      "size": 10610
+    },
+    {
+      "path": "docs/production/deployment-verification.json",
+      "mode": "100644",
+      "sha": "e6bf2d01d28cc22c5aed9969332b45f9f53f96d9",
+      "size": 1840
+    },
+    {
+      "path": "docs/production/deployment-verification.md",
+      "mode": "100644",
+      "sha": "f6bb32d28073e9f42ca16c872691249b05748a44",
+      "size": 3012
+    },
+    {
+      "path": "docs/production/membership-billing-runbook.md",
+      "mode": "100644",
+      "sha": "10b72a85e01a9c9f49a4ebd093b8d47665e09f32",
+      "size": 8790
+    },
+    {
+      "path": "docs/production/pnpm-lockfile-repair.md",
+      "mode": "100644",
+      "sha": "b7ddb9abe218cf198f7a01b904f8dab7dcc9947a",
+      "size": 1915
+    },
+    {
+      "path": "docs/production/readiness-scorecard.md",
+      "mode": "100644",
+      "sha": "604d5735a4cbe4e56a943823d50d40bd700095a7",
+      "size": 7120
+    },
+    {
+      "path": "docs/qa/METICULOUS-INTEGRATION.md",
+      "mode": "100644",
+      "sha": "4514fad02ec9c7f504779a15442ba16b623812b6",
+      "size": 6526
+    },
+    {
+      "path": "docs/research/MEDIA_DISTRIBUTION_AUDIT_V1.md",
+      "mode": "100644",
+      "sha": "bc9bba166f40be74b64e336e2de9a5a16eb176b9",
+      "size": 9027
+    },
+    {
+      "path": "docs/research/MIND_MAPS_IMPLEMENTATION_V1.md",
+      "mode": "100644",
+      "sha": "6ea152bd711f272d665c5f2b7bb1e0f9dfbf101e",
+      "size": 8120
+    },
+    {
+      "path": "docs/research/SECTION_EVIDENCE_AND_CITATIONS.md",
+      "mode": "100644",
+      "sha": "b287481781311f334904daa4cd24141485884f72",
+      "size": 16744
+    },
+    {
+      "path": "docs/research/TAMV-REPOSITORY-COMPATIBILITY-INVENTORY-v1.md",
+      "mode": "100644",
+      "sha": "0273db9a95c46a30711e82efe70cc1793a84f2c3",
+      "size": 7740
+    },
+    {
+      "path": "docs/research/TAMV-RESEARCH-TO-ENGINEERING-ROADMAP-v1.md",
+      "mode": "100644",
+      "sha": "267b32a3217efa817d6c8985ade344e8269894e8",
+      "size": 17752
+    },
+    {
+      "path": "docs/research/open-investigations-register.md",
+      "mode": "100644",
+      "sha": "84ace43ed7b8c0b6ad93075cf9d081f484bec0e4",
+      "size": 14264
+    },
+    {
+      "path": "docs/research/proof-drop-method-analysis-v1.md",
+      "mode": "100644",
+      "sha": "f3d82fc12812306c9b79a11548d104a03252ec56",
+      "size": 10916
+    },
+    {
+      "path": "docs/research/review-record-contract.md",
+      "mode": "100644",
+      "sha": "b0f5c87851bad78b7c9a367990496a8f133f2576",
+      "size": 3166
+    },
+    {
+      "path": "docs/research/review-record-template.json",
+      "mode": "100644",
+      "sha": "8649d7eafde598fc7b1bc04cc7b1fc54f51e79f2",
+      "size": 779
+    },
+    {
+      "path": "docs/roadmap/README.md",
+      "mode": "100644",
+      "sha": "2a999f07b54b3b23dc6cdf8e7e0fa99f9bb96c99",
+      "size": 2851
+    },
+    {
+      "path": "docs/roadmap/module-completion-matrix-2026-11.md",
+      "mode": "100644",
+      "sha": "d8a7536545bdff61e5634e37b40903f0bae62c9e",
+      "size": 26703
+    },
+    {
+      "path": "docs/roadmap/phase-0-closure-runbook.md",
+      "mode": "100644",
+      "sha": "734645577fef3ed6a5f61d647e974b9a6ebaaffa",
+      "size": 9371
+    },
+    {
+      "path": "docs/security-review/TPVA_MASTER_BLUEPRINT.md",
+      "mode": "100644",
+      "sha": "399ab522ac5e8e6c6d027b19d465126f4f2818fd",
+      "size": 29550
+    },
+    {
+      "path": "docs/security/TAMV-PASS-ARCHITECTURE.md",
+      "mode": "100644",
+      "sha": "8accf69c27008a326ce87b0f47a9d0aaac1bb21b",
+      "size": 14264
+    },
+    {
+      "path": "docs/security/release-gates.md",
+      "mode": "100644",
+      "sha": "7e99641a8259e8459bc498857c0d459a13216745",
+      "size": 5266
+    },
+    {
+      "path": "docs/security/release-readiness.md",
+      "mode": "100644",
+      "sha": "f7a5fa17fa19e25e545fe9e89cd2b53761f283d3",
+      "size": 5554
+    },
+    {
+      "path": "docs/security/triple-hardening-controls.md",
+      "mode": "100644",
+      "sha": "1f78e0d6b3756aa91c00a71d47f3c5bd25b5473d",
+      "size": 11642
+    },
+    {
+      "path": "docs/security/triple-hardening.md",
+      "mode": "100644",
+      "sha": "83ff76b6fda6c4665ad05620fad36813a991c457",
+      "size": 4894
+    },
+    {
+      "path": "docs/social-relay/README.md",
+      "mode": "100644",
+      "sha": "f7c85cc2dc3f91b658e886e0c54e163a0334d4da",
+      "size": 3194
+    },
+    {
+      "path": "docs/specs/msr-v2-test-vectors/invalid-merkle.json",
+      "mode": "100644",
+      "sha": "abddaf00a34ce6a3c7ea4c79bfdadcee50a8e02d",
+      "size": 5138
+    },
+    {
+      "path": "docs/specs/msr-v2-test-vectors/invalid-signature.json",
+      "mode": "100644",
+      "sha": "3cedcda448a7fca09d00b9000c2abf8ccb842486",
+      "size": 5056
+    },
+    {
+      "path": "docs/specs/msr-v2-test-vectors/revoked-key.json",
+      "mode": "100644",
+      "sha": "332f8ba6dda79944ab45cb064c3a09b399840e45",
+      "size": 5133
+    },
+    {
+      "path": "docs/specs/msr-v2-test-vectors/stale-checkpoint.json",
+      "mode": "100644",
+      "sha": "7e7572291b9abad94187158898f52169a7058ca0",
+      "size": 5179
+    },
+    {
+      "path": "docs/specs/msr-v2-test-vectors/valid.json",
+      "mode": "100644",
+      "sha": "d585b059c857deba34be838026bd9e60d1fee987",
+      "size": 5105
+    },
+    {
+      "path": "docs/specs/tpva-receipt-v1.md",
+      "mode": "100644",
+      "sha": "3a5979b7375e91d724f60ded23232731307cd0d5",
+      "size": 3122
+    },
+    {
+      "path": "docs/specs/tpva-receipt-v1.schema.json",
+      "mode": "100644",
+      "sha": "4d1d460b6b22ac4582522b577797facff53783ae",
+      "size": 5260
+    },
+    {
+      "path": "docs/specs/tpva-test-vectors/README.md",
+      "mode": "100644",
+      "sha": "c0daa148346a9a36cbe5e3def1446b7df67fae49",
+      "size": 2078
+    },
+    {
+      "path": "docs/specs/tpva-test-vectors/additional-property.receipt.json",
+      "mode": "100644",
+      "sha": "7389ab04267895a83f671b820a34ba7cae0b6d5b",
+      "size": 1980
+    },
+    {
+      "path": "docs/specs/tpva-test-vectors/altered-hash.receipt.json",
+      "mode": "100644",
+      "sha": "a869dfe29a8606d3ca66b0ddb651d34c9a01c719",
+      "size": 1957
+    },
+    {
+      "path": "docs/specs/tpva-test-vectors/external-claim.receipt.json",
+      "mode": "100644",
+      "sha": "78117fd80e6b6279c9a3159c7d1223da774d89cd",
+      "size": 1498
+    },
+    {
+      "path": "docs/specs/tpva-test-vectors/external-without-provider.receipt.json",
+      "mode": "100644",
+      "sha": "6971c2193bea553a460adc737c6e8e4fdb946cda",
+      "size": 1352
+    },
+    {
+      "path": "docs/specs/tpva-test-vectors/incomplete-receipt.receipt.json",
+      "mode": "100644",
+      "sha": "dc2b02894240089770d925475533d5828f357a9a",
+      "size": 1367
+    },
+    {
+      "path": "docs/specs/tpva-test-vectors/invalid-signature.receipt.json",
+      "mode": "100644",
+      "sha": "a80848b112471c02a482a2762e998511ce646b2f",
+      "size": 1957
+    },
+    {
+      "path": "docs/specs/tpva-test-vectors/mandatory-failed.receipt.json",
+      "mode": "100644",
+      "sha": "8ee75731719b2dbdb4e606f8614e988219e206fb",
+      "size": 1957
+    },
+    {
+      "path": "docs/specs/tpva-test-vectors/missing-evidence-ref.receipt.json",
+      "mode": "100644",
+      "sha": "d6ce802cd3e4b81051afe80838150826b72512e7",
+      "size": 1952
+    },
+    {
+      "path": "docs/specs/tpva-test-vectors/noncanonical-date.receipt.json",
+      "mode": "100644",
+      "sha": "575218eeddf0669b3635fc10b07c67735696fe1e",
+      "size": 1953
+    },
+    {
+      "path": "docs/specs/tpva-test-vectors/oversized-evidence.receipt.json",
+      "mode": "100644",
+      "sha": "d5c4aba4c267dc7cb34cdbd3d583e0299add3143",
+      "size": 1962
+    },
+    {
+      "path": "docs/specs/tpva-test-vectors/path-traversal.receipt.json",
+      "mode": "100644",
+      "sha": "e96359c0c11742ff1d01fa6d301b4375dd148dfe",
+      "size": 1949
+    },
+    {
+      "path": "docs/specs/tpva-test-vectors/revoked-key.receipt.json",
+      "mode": "100644",
+      "sha": "b66fda664839b988bcf45868e618c451ef2d0f5f",
+      "size": 1960
+    },
+    {
+      "path": "docs/specs/tpva-test-vectors/unknown-key.receipt.json",
+      "mode": "100644",
+      "sha": "7b75461bb62887cfd545ab522952d0380aae0ea2",
+      "size": 1960
+    },
+    {
+      "path": "docs/specs/tpva-test-vectors/valid.receipt.json",
+      "mode": "100644",
+      "sha": "9254a6c54cf4d978cf2ed2df36db7eab00f369d9",
+      "size": 1957
+    },
+    {
+      "path": "docs/specs/tpva-test-vectors/with-notes.receipt.json",
+      "mode": "100644",
+      "sha": "3fd11b466bf0a962dcf0c7379d17a10ea26ef153",
+      "size": 2068
+    },
+    {
+      "path": "docs/standards/etia-v1.md",
+      "mode": "100644",
+      "sha": "866b8ef017e93b7c947428a63853753633690479",
+      "size": 10131
+    },
+    {
+      "path": "docs/strategy/developer-adoption-latam.md",
+      "mode": "100644",
+      "sha": "b02e5dcab276c923b2974326f120b16ea9e05389",
+      "size": 10155
+    },
+    {
+      "path": "docs/strategy/evidence-driven-research-to-production.md",
+      "mode": "100644",
+      "sha": "bf50c7c3a5f443573d85acdfef8d8e13d0fb2c44",
+      "size": 17366
+    },
+    {
+      "path": "docs/strategy/experience-growth-architecture.md",
+      "mode": "100644",
+      "sha": "02ff6c8e99035cb7fe91bca8bb1ff44627e0bb14",
+      "size": 5818
+    },
+    {
+      "path": "docs/strategy/institutional-legalization-and-ror-roadmap.md",
+      "mode": "100644",
+      "sha": "f3f3080ab90bfd20d6f2aeccb1f4ac2dc9d5f4eb",
+      "size": 4661
+    },
+    {
+      "path": "docs/strategy/obsidian-operating-system-v1.md",
+      "mode": "100644",
+      "sha": "d78f2c633e7cd11890f7a0aaa5d7d7c0c6d9cb23",
+      "size": 6688
+    },
+    {
+      "path": "docs/strategy/tamv-platform-excellence-roadmap.md",
+      "mode": "100644",
+      "sha": "aba403f20ada1acaa9d5be328177201086d519e8",
+      "size": 15078
+    },
+    {
+      "path": "examples/standard-declaration.json",
+      "mode": "100644",
+      "sha": "8de1a9c4ba6bc06f4d25f358bb5b170d06724034",
+      "size": 6878
+    },
+    {
+      "path": "govcard_unified/.gitignore",
+      "mode": "100644",
+      "sha": "704e078f220339782197a9ef3efc8805627bfebd",
+      "size": 70
+    },
+    {
+      "path": "govcard_unified/README.md",
+      "mode": "100644",
+      "sha": "48bd19bee60a2d8eccfc4c03dd64a85f86ba9cbd",
+      "size": 9914
+    },
+    {
+      "path": "govcard_unified/demo_end_to_end.py",
+      "mode": "100644",
+      "sha": "4160793ed8f8e685a712715ace4366fe589bd016",
+      "size": 5576
+    },
+    {
+      "path": "govcard_unified/pyproject.toml",
+      "mode": "100644",
+      "sha": "364f88c9849274c735ff27c548ca68e7ca5d67d2",
+      "size": 511
+    },
+    {
+      "path": "govcard_unified/src/govcard_unified/__init__.py",
+      "mode": "100644",
+      "sha": "dc2a92d7d6610916486fe32691b28ea0ab105f2b",
+      "size": 2120
+    },
+    {
+      "path": "govcard_unified/src/govcard_unified/compliance.py",
+      "mode": "100644",
+      "sha": "b9be571f5f078ada7b1015b7a5b67e9edb5ccc05",
+      "size": 3490
+    },
+    {
+      "path": "govcard_unified/src/govcard_unified/engine.py",
+      "mode": "100644",
+      "sha": "e408507d72fa4a90a7b76c2792ef63b1bac2a075",
+      "size": 5187
+    },
+    {
+      "path": "govcard_unified/src/govcard_unified/exporters.py",
+      "mode": "100644",
+      "sha": "8c53a4512315e70b1298addef409b463d5526d4a",
+      "size": 2431
+    },
+    {
+      "path": "govcard_unified/src/govcard_unified/hooks.py",
+      "mode": "100644",
+      "sha": "b9d0800fed780b88dffa8e73453b8d561b363b40",
+      "size": 1013
+    },
+    {
+      "path": "govcard_unified/src/govcard_unified/identity_delegation.py",
+      "mode": "100644",
+      "sha": "42b686b8bc50a523326cfc40b8636fad7c439362",
+      "size": 1695
+    },
+    {
+      "path": "govcard_unified/src/govcard_unified/ledger.py",
+      "mode": "100644",
+      "sha": "2d9491a6118bdfada17213e9b02f5083f65eea3a",
+      "size": 3546
+    },
+    {
+      "path": "govcard_unified/src/govcard_unified/models.py",
+      "mode": "100644",
+      "sha": "bd1ee588b913e67ed64c32eaa7bbb9756d9a674c",
+      "size": 2696
+    },
+    {
+      "path": "govcard_unified/src/govcard_unified/receipts.py",
+      "mode": "100644",
+      "sha": "46466ab94336404a237057295606834efcfd1e5b",
+      "size": 3972
+    },
+    {
+      "path": "govcard_unified/src/govcard_unified/scanner.py",
+      "mode": "100644",
+      "sha": "03a21be8f1a3914348981d3adf5161c2c4e633c1",
+      "size": 2590
+    },
+    {
+      "path": "govcard_unified/src/govcard_unified/telemetry_decay.py",
+      "mode": "100644",
+      "sha": "2e07de59c2eb63a535e3edf19cf0eff761fe06d3",
+      "size": 3140
+    },
+    {
+      "path": "govcard_unified/tests/test_govcard_unified.py",
+      "mode": "100644",
+      "sha": "75edb3a928a4d717687ff033836ce30255e9f817",
+      "size": 7694
+    },
+    {
+      "path": "lib/account-policy.ts",
+      "mode": "100644",
+      "sha": "8cc28120cf2c9448699fdb3c7ea23474db1e4e6c",
+      "size": 250
+    },
+    {
+      "path": "lib/achievements/catalog.ts",
+      "mode": "100644",
+      "sha": "7e14fe8229985ebee3253cefd0a840df68030924",
+      "size": 12037
+    },
+    {
+      "path": "lib/achievements/facts.ts",
+      "mode": "100644",
+      "sha": "b5198ff552a0c9b5129cae252e7c7d19c4421d04",
+      "size": 3974
+    },
+    {
+      "path": "lib/achievements/view.ts",
+      "mode": "100644",
+      "sha": "01e7bfbbdcb5d01d88841dc7191f4b6817116889",
+      "size": 1452
+    },
+    {
+      "path": "lib/architecture/quantum-readiness.ts",
+      "mode": "100644",
+      "sha": "3db051005b8a23f892902d37b870a8e022ad2d02",
+      "size": 38587
+    },
+    {
+      "path": "lib/auth-client.ts",
+      "mode": "100644",
+      "sha": "4c185a7bfca5a9eb2a4c4e98e329511ad1d671d0",
+      "size": 113
+    },
+    {
+      "path": "lib/auth-helpers.ts",
+      "mode": "100644",
+      "sha": "f8456cd5f51aff6897e84053e4ad4f41b87ad7db",
+      "size": 1657
+    },
+    {
+      "path": "lib/auth-runtime-config.ts",
+      "mode": "100644",
+      "sha": "b93e623928ce307d6085bd30834966721fe0e1d1",
+      "size": 4059
+    },
+    {
+      "path": "lib/auth.ts",
+      "mode": "100644",
+      "sha": "4a2b26fe59aaa24c1103f33b9912e20cdebba485",
+      "size": 3250
+    },
+    {
+      "path": "lib/billing/checkout-readiness.ts",
+      "mode": "100644",
+      "sha": "16f971fc77b10164bff20deb013edee20db63497",
+      "size": 1505
+    },
+    {
+      "path": "lib/billing/entitlement-query.ts",
+      "mode": "100644",
+      "sha": "9585f64a423d93ac5b3269d7c209c47a1c11564a",
+      "size": 453
+    },
+    {
+      "path": "lib/billing/entitlement.ts",
+      "mode": "100644",
+      "sha": "db8f8338c77d6ad2605cdb3e99aefd2f1501ffa4",
+      "size": 286
+    },
+    {
+      "path": "lib/billing/event-order.ts",
+      "mode": "100644",
+      "sha": "fd30bf05ed14afb77e10dc78989d99dbae6bec1e",
+      "size": 2344
+    },
+    {
+      "path": "lib/billing/plans.ts",
+      "mode": "100644",
+      "sha": "85d540de65ab8ef8aa81e6e832f297f783cb9f08",
+      "size": 2056
+    },
+    {
+      "path": "lib/billing/signature.ts",
+      "mode": "100644",
+      "sha": "e6e60be410bb1c93faa87120f36ec1523afcc5ce",
+      "size": 1378
+    },
+    {
+      "path": "lib/billing/stripe.ts",
+      "mode": "100644",
+      "sha": "77c400c54c6a4b0d12e3611c65c0d062892463eb",
+      "size": 2266
+    },
+    {
+      "path": "lib/collaboration/access.ts",
+      "mode": "100644",
+      "sha": "d3043254699284b9638d40eb67cd0e23c9c4de64",
+      "size": 6883
+    },
+    {
+      "path": "lib/collaboration/cla.ts",
+      "mode": "100644",
+      "sha": "4366ffe4a84277ccff0c7278a2458dab0eda8630",
+      "size": 2607
+    },
+    {
+      "path": "lib/collaboration/contributions.ts",
+      "mode": "100644",
+      "sha": "81e4a01fa250678108317330b9bf9794ed285a28",
+      "size": 8349
+    },
+    {
+      "path": "lib/collaboration/github-evidence.ts",
+      "mode": "100644",
+      "sha": "38ff25ef1f62be4f661bf5ea499f6f364bab6032",
+      "size": 10856
+    },
+    {
+      "path": "lib/collaboration/github-oauth.ts",
+      "mode": "100644",
+      "sha": "2671c98d2965d489d6f7e2770100a9a32815021d",
+      "size": 6647
+    },
+    {
+      "path": "lib/collaboration/github-webhook.ts",
+      "mode": "100644",
+      "sha": "8ca104f08484422b6a9a6d7e3ad08a9eefbe0ea6",
+      "size": 8486
+    },
+    {
+      "path": "lib/collaboration/pkce.ts",
+      "mode": "100644",
+      "sha": "5013e71f25efcef989498dc6863d03d3dabe73b4",
+      "size": 2093
+    },
+    {
+      "path": "lib/collaboration/policy.ts",
+      "mode": "100644",
+      "sha": "19accf31566063ff92afd9f158a9322982ac9e0b",
+      "size": 8246
+    },
+    {
+      "path": "lib/collaboration/scanner.ts",
+      "mode": "100644",
+      "sha": "b905c2c253115aa6ba1232604a197626879ec9d7",
+      "size": 39393
+    },
+    {
+      "path": "lib/collaboration/store.ts",
+      "mode": "100644",
+      "sha": "66a6b454e04b294b0991c98bf60d4433ba12f440",
+      "size": 7372
+    },
+    {
+      "path": "lib/collaboration/workflow.ts",
+      "mode": "100644",
+      "sha": "e02c43068cae227ddf985dc78fa7aaba87ac089b",
+      "size": 4684
+    },
+    {
+      "path": "lib/db/index.ts",
+      "mode": "100644",
+      "sha": "4ef5d72aba9484bdc4e12b21e4e2532311def176",
+      "size": 659
+    },
+    {
+      "path": "lib/db/pool-config.ts",
+      "mode": "100644",
+      "sha": "4f42a05219901efafdaed0ff004493df28506faf",
+      "size": 797
+    },
+    {
+      "path": "lib/db/readiness.ts",
+      "mode": "100644",
+      "sha": "95dcbabc4b8894a46dfdb247fce1b4d6a677012f",
+      "size": 5387
+    },
+    {
+      "path": "lib/db/schema.ts",
+      "mode": "100644",
+      "sha": "d7c904e3d601de94db51728d0141058d522d7ddc",
+      "size": 28960
+    },
+    {
+      "path": "lib/db/schema/msr-v2.ts",
+      "mode": "100644",
+      "sha": "08d8cb1a3d8c59813dcb8ec3907a066a559237ba",
+      "size": 4128
+    },
+    {
+      "path": "lib/ecosystem/github-metadata.ts",
+      "mode": "100644",
+      "sha": "835f11d02ccc12dcaff83e699ae2c6afd2ce0f01",
+      "size": 8568
+    },
+    {
+      "path": "lib/ecosystem/institutional-research.ts",
+      "mode": "100644",
+      "sha": "833ae02825c9c00705f08f4b6ab32d49f80e9a13",
+      "size": 8383
+    },
+    {
+      "path": "lib/ecosystem/provenance.ts",
+      "mode": "100644",
+      "sha": "933d3703a0c73ba898a92d2fd67de4ea7d405019",
+      "size": 2486
+    },
+    {
+      "path": "lib/ecosystem/public-research-providers.ts",
+      "mode": "100644",
+      "sha": "f15bb1ca2af30296f225630dab07dc94e67fc2dc",
+      "size": 18056
+    },
+    {
+      "path": "lib/ecosystem/registry.ts",
+      "mode": "100644",
+      "sha": "fce7e3cd95eff0cf17cc61ddf9e09ea44507c04e",
+      "size": 7784
+    },
+    {
+      "path": "lib/evidence/receipt.ts",
+      "mode": "100644",
+      "sha": "83ae9643fa5a69be4e5285e901932ecf885f87ce",
+      "size": 17880
+    },
+    {
+      "path": "lib/governance/agent-runtime/budget-meter.ts",
+      "mode": "100644",
+      "sha": "b842500bf633db794d96fb158d77925863172cd4",
+      "size": 2009
+    },
+    {
+      "path": "lib/governance/agent-runtime/capability-contract.ts",
+      "mode": "100644",
+      "sha": "a4c238a0031290b1e55c8aa79999d2d687dcca26",
+      "size": 3693
+    },
+    {
+      "path": "lib/governance/agent-runtime/credential-broker.ts",
+      "mode": "100644",
+      "sha": "a234579e3eaa9645dd49a14ad945ddc7ef5475c3",
+      "size": 1885
+    },
+    {
+      "path": "lib/governance/agent-runtime/governed-tool-runner.ts",
+      "mode": "100644",
+      "sha": "56c8ff8af35c8eeef11758abe36499fb1875eb62",
+      "size": 14367
+    },
+    {
+      "path": "lib/governance/agent-runtime/index.ts",
+      "mode": "100644",
+      "sha": "600c957dfec52ba6e571fa247318ef7090e9d645",
+      "size": 262
+    },
+    {
+      "path": "lib/governance/agent-runtime/intent-router.ts",
+      "mode": "100644",
+      "sha": "a3ba838398b12bd5125ac48bc14dda8fdc3fbfac",
+      "size": 2594
+    },
+    {
+      "path": "lib/governance/agent-runtime/kill-switch.ts",
+      "mode": "100644",
+      "sha": "9da93b841ce102b267feb747fede68d153cabcb9",
+      "size": 1598
+    },
+    {
+      "path": "lib/governance/agent-runtime/redaction.ts",
+      "mode": "100644",
+      "sha": "3fa5543d598207a184ae9a6c69dffec99d2f30ea",
+      "size": 1971
+    },
+    {
+      "path": "lib/governance/ambiguous-write.ts",
+      "mode": "100644",
+      "sha": "558ddfd88016d4f28bb41fa031e4f59deff1ac35",
+      "size": 7580
+    },
+    {
+      "path": "lib/governance/claim-guard.ts",
+      "mode": "100644",
+      "sha": "b8d71bd6b69b1b26d3a34e838db87c62ba431f05",
+      "size": 2488
+    },
+    {
+      "path": "lib/governance/decision-log.ts",
+      "mode": "100644",
+      "sha": "47f39b790a85ed59ee7e57cf251a57c6deee6d96",
+      "size": 1926
+    },
+    {
+      "path": "lib/governance/decision-receipt.ts",
+      "mode": "100644",
+      "sha": "d0eedbca50d7e2d8a4817da6302b00b675eb6b55",
+      "size": 6717
+    },
+    {
+      "path": "lib/governance/digital-sovereignty.ts",
+      "mode": "100644",
+      "sha": "e2b004ec3247d3f2d38004d5e8e324661fc8f3e4",
+      "size": 46905
+    },
+    {
+      "path": "lib/governance/evolution-api-auth.ts",
+      "mode": "100644",
+      "sha": "6a019bd8cf7eb3f572005cfa92febe772268f757",
+      "size": 1173
+    },
+    {
+      "path": "lib/governance/evolution-api-response.ts",
+      "mode": "100644",
+      "sha": "324aa81c2c75e7948717428dd50d9c6b875f201d",
+      "size": 1815
+    },
+    {
+      "path": "lib/governance/external-audit-request.ts",
+      "mode": "100644",
+      "sha": "af70e6de635010ed5323c5f25c4f194c4b6a19b0",
+      "size": 7100
+    },
+    {
+      "path": "lib/governance/latamv-v2.ts",
+      "mode": "100644",
+      "sha": "ba92a8a5a24d08f248de02d7bb300d269adce336",
+      "size": 7645
+    },
+    {
+      "path": "lib/governance/operation-read-http.ts",
+      "mode": "100644",
+      "sha": "9193cd0f0d16bda6bc231c84a22348e4f23c2a7e",
+      "size": 1717
+    },
+    {
+      "path": "lib/governance/operation-read.ts",
+      "mode": "100644",
+      "sha": "66b6821ab5bc08407a93b9b58b48dba5d9986282",
+      "size": 7226
+    },
+    {
+      "path": "lib/governance/runtime-provenance.ts",
+      "mode": "100644",
+      "sha": "6a1b9689a05ca72213975d0986c7816baaa2284b",
+      "size": 2683
+    },
+    {
+      "path": "lib/governance/unified-card.ts",
+      "mode": "100644",
+      "sha": "5b7cc3b389ab5c4a91429265e2d1b5cf0ab2b32d",
+      "size": 5178
+    },
+    {
+      "path": "lib/governance/unified-policy.ts",
+      "mode": "100644",
+      "sha": "70a82e55e5d0ff61eccc9a9f11c8cae7867c6f1a",
+      "size": 3347
+    },
+    {
+      "path": "lib/governance/unified.ts",
+      "mode": "100644",
+      "sha": "a3f95ff6faa130b2f61c9b770d0d5db973cd4bf6",
+      "size": 5328
+    },
+    {
+      "path": "lib/hcu/budget.ts",
+      "mode": "100644",
+      "sha": "86e635dbded6245d5353f708aa71c223ba5e1424",
+      "size": 924
+    },
+    {
+      "path": "lib/hcu/federation-model.ts",
+      "mode": "100644",
+      "sha": "abe5b41cf1434f11c4cfdc0eebc1f82f17bb060a",
+      "size": 7810
+    },
+    {
+      "path": "lib/hcu/model.ts",
+      "mode": "100644",
+      "sha": "962f194e322ee1b9b936b766a57c0ad6d58d43d7",
+      "size": 9787
+    },
+    {
+      "path": "lib/hcu/seed-catalog.ts",
+      "mode": "100644",
+      "sha": "c7362b96b3b3faf3e41c79e3895025c8be29837b",
+      "size": 3134
+    },
+    {
+      "path": "lib/health.ts",
+      "mode": "100644",
+      "sha": "aea5275f6a6ab197ec925847e002abbf664b9e27",
+      "size": 2877
+    },
+    {
+      "path": "lib/http.ts",
+      "mode": "100644",
+      "sha": "d306ef085837b28beb3f979e80c23cad5421c6ea",
+      "size": 6031
+    },
+    {
+      "path": "lib/huggingface/governance-datasets-snapshot.ts",
+      "mode": "100644",
+      "sha": "78143fc4a43c2fdfef42a0d8bbc4fa2a2129acfb",
+      "size": 2855
+    },
+    {
+      "path": "lib/huggingface/public-snapshot.ts",
+      "mode": "100644",
+      "sha": "c664a6131900dcba834e72ceadb884702dba0431",
+      "size": 2401
+    },
+    {
+      "path": "lib/i18n.ts",
+      "mode": "100644",
+      "sha": "7f539cd61bb3a678acc3fa199fa1e95426109ad5",
+      "size": 708
+    },
+    {
+      "path": "lib/identifiers.ts",
+      "mode": "100644",
+      "sha": "21c8e9dc8069282c2e6a6d62c8fd8ef188472b83",
+      "size": 834
+    },
+    {
+      "path": "lib/isabella-agent.ts",
+      "mode": "100644",
+      "sha": "683b31f05527078ce880d0f25de2099ebda822f6",
+      "size": 5236
+    },
+    {
+      "path": "lib/isabella-search.ts",
+      "mode": "100644",
+      "sha": "375d5fb7edabfd823cfa12b5eb812fca404cd62d",
+      "size": 1019
+    },
+    {
+      "path": "lib/isabella-tools.ts",
+      "mode": "100644",
+      "sha": "f26859268d6b1b58c46522273672f46306925898",
+      "size": 7617
+    },
+    {
+      "path": "lib/isabella/api.ts",
+      "mode": "100644",
+      "sha": "f0c17bf0b0dd590245f92ae4aeb34b468a05544f",
+      "size": 24366
+    },
+    {
+      "path": "lib/isabella/argus.ts",
+      "mode": "100644",
+      "sha": "b63ca1148dfc33a560dba5c061f98b3ce0a67978",
+      "size": 4677
+    },
+    {
+      "path": "lib/isabella/index.ts",
+      "mode": "100644",
+      "sha": "0b8d0c7debb4249eabc47dbf6c4d555e2bfbc570",
+      "size": 701
+    },
+    {
+      "path": "lib/isabella/kernel.ts",
+      "mode": "100644",
+      "sha": "a485e5b53abc5e3199ad00826db52658390c1bf0",
+      "size": 7707
+    },
+    {
+      "path": "lib/isabella/lumen.ts",
+      "mode": "100644",
+      "sha": "cdc59c8a41a2eba03fe5b29170e6372a5e7395d7",
+      "size": 8269
+    },
+    {
+      "path": "lib/isabella/ml-http.ts",
+      "mode": "100644",
+      "sha": "c743513bf57f8c6b1dba41d71a65a4283ef6ef92",
+      "size": 2073
+    },
+    {
+      "path": "lib/isabella/mnemos.ts",
+      "mode": "100644",
+      "sha": "9f59920db46ad7ed5d0ae48ecc4a04b352b67c5b",
+      "size": 5735
+    },
+    {
+      "path": "lib/isabella/model/config.ts",
+      "mode": "100644",
+      "sha": "1f096887fc0f472ee125c7b6420b7893bc6db9e2",
+      "size": 4066
+    },
+    {
+      "path": "lib/isabella/model/deepseek.ts",
+      "mode": "100644",
+      "sha": "8c9715d7c4387bea20989260285ae7bea7eec3de",
+      "size": 5602
+    },
+    {
+      "path": "lib/isabella/model/gateway.ts",
+      "mode": "100644",
+      "sha": "bdf5195fb96a900b93690220ca791fad6c07a6d2",
+      "size": 15834
+    },
+    {
+      "path": "lib/isabella/model/index.ts",
+      "mode": "100644",
+      "sha": "072f6f1909fc2a13251bf78d45d3cfb6d4f49e6b",
+      "size": 391
+    },
+    {
+      "path": "lib/isabella/model/types.ts",
+      "mode": "100644",
+      "sha": "5e2735e1533d3f90995d97d2f67c58280da25eb9",
+      "size": 3281
+    },
+    {
+      "path": "lib/isabella/native-ml.ts",
+      "mode": "100644",
+      "sha": "722340982efc5cbc0ff3f7843bcf3c128fe7f35e",
+      "size": 13808
+    },
+    {
+      "path": "lib/isabella/orion.ts",
+      "mode": "100644",
+      "sha": "cb7ad4dde4b5e37fe8fe4f647b4dcf39a18bd342",
+      "size": 5206
+    },
+    {
+      "path": "lib/isabella/sophia.ts",
+      "mode": "100644",
+      "sha": "ca1b77c7014ab76732ffcd8c109cea0d62858c11",
+      "size": 5320
+    },
+    {
+      "path": "lib/isabella/text.ts",
+      "mode": "100644",
+      "sha": "63e08b313cc367bd955d7539857c432a44ca1b33",
+      "size": 2729
+    },
+    {
+      "path": "lib/isabella/types.ts",
+      "mode": "100644",
+      "sha": "ce9c83309a62f50ce1e1188a3c07a32fe913394d",
+      "size": 8958
+    },
+    {
+      "path": "lib/lgs-founder-guard.ts",
+      "mode": "100644",
+      "sha": "3a708f065bdc57b61b9e85d3405561d75fb049b9",
+      "size": 1961
+    },
+    {
+      "path": "lib/lgs/access-policy.ts",
+      "mode": "100644",
+      "sha": "094ae1dcefcadad2f5e8fc42b9755cf2ea286ec4",
+      "size": 1338
+    },
+    {
+      "path": "lib/lgs/audit-chain.ts",
+      "mode": "100644",
+      "sha": "977263a164b0e96f190e512d473f4a33331e134c",
+      "size": 3229
+    },
+    {
+      "path": "lib/lgs/lifecycle-gates.ts",
+      "mode": "100644",
+      "sha": "8c0584749a84411431bfb25f2af9626c043c1591",
+      "size": 1614
+    },
+    {
+      "path": "lib/lgs/merkle.ts",
+      "mode": "100644",
+      "sha": "dc68a948ba4dfe6548e02f56f22bdafc588854cb",
+      "size": 5199
+    },
+    {
+      "path": "lib/lgs/private-spec.ts",
+      "mode": "100644",
+      "sha": "300551f9660f93bad32541683aa7dcd0f31aa5ba",
+      "size": 398
+    },
+    {
+      "path": "lib/lgs/risk-engine.ts",
+      "mode": "100644",
+      "sha": "a1041da46190dcaf691ee12d51da49ecdc52fa0e",
+      "size": 2767
+    },
+    {
+      "path": "lib/msr/codec.ts",
+      "mode": "100644",
+      "sha": "eaf6870130e077e702ea807beb640ed945577d7d",
+      "size": 2345
+    },
+    {
+      "path": "lib/msr/ledger.ts",
+      "mode": "100644",
+      "sha": "b4d6b01e384c1b793406e71695b9b8da0ef16a82",
+      "size": 29300
+    },
+    {
+      "path": "lib/msr/msr-proxy.ts",
+      "mode": "100644",
+      "sha": "4fc2ab49db7e6a65e3a4440effd5c3b7b3e14c32",
+      "size": 8278
+    },
+    {
+      "path": "lib/msr/server.ts",
+      "mode": "100644",
+      "sha": "9e2dd0753e984839f6e32a4c833891771bb60ce3",
+      "size": 19330
+    },
+    {
+      "path": "lib/msr/store.ts",
+      "mode": "100644",
+      "sha": "a822fe2a07c171176b18a6885e01365f21caa86f",
+      "size": 2039
+    },
+    {
+      "path": "lib/msr/v2/canonical.ts",
+      "mode": "100644",
+      "sha": "2e5663211cc2cd57a77b45ef03ff53de91876af0",
+      "size": 3651
+    },
+    {
+      "path": "lib/msr/v2/checkpoints.ts",
+      "mode": "100644",
+      "sha": "a2b75fa3e3eac0de9f7cf5688582857e383ea099",
+      "size": 8505
+    },
+    {
+      "path": "lib/msr/v2/crypto.ts",
+      "mode": "100644",
+      "sha": "3a8e8aafbdab3154599b3ea89e29ee93381a8169",
+      "size": 7111
+    },
+    {
+      "path": "lib/msr/v2/errors.ts",
+      "mode": "100644",
+      "sha": "cfb43ea8791d536f6e5c4c579345fae74687792a",
+      "size": 4137
+    },
+    {
+      "path": "lib/msr/v2/idempotency.ts",
+      "mode": "100644",
+      "sha": "bc6b423cbf0948b398c5193815cfbd236c146b68",
+      "size": 4626
+    },
+    {
+      "path": "lib/msr/v2/index.ts",
+      "mode": "100644",
+      "sha": "84088b4fe5dae75fe358384c342e3f788b818851",
+      "size": 3343
+    },
+    {
+      "path": "lib/msr/v2/merkle.ts",
+      "mode": "100644",
+      "sha": "cdd45bc0d0da752088493fb54d1604689a528588",
+      "size": 7320
+    },
+    {
+      "path": "lib/msr/v2/policy.ts",
+      "mode": "100644",
+      "sha": "5d3c537c385721de41903ccf34ce9dcbab6d241e",
+      "size": 18121
+    },
+    {
+      "path": "lib/msr/v2/receipts.ts",
+      "mode": "100644",
+      "sha": "b66278f9ff98674f134da2ca5cf159532c77b317",
+      "size": 7865
+    },
+    {
+      "path": "lib/msr/v2/state.ts",
+      "mode": "100644",
+      "sha": "db1a8730fdf000cafb7e39e83df7f52e80095456",
+      "size": 9128
+    },
+    {
+      "path": "lib/msr/v2/verifier.ts",
+      "mode": "100644",
+      "sha": "f32c32fa16222ee122d4c3bab87ba0e62c9835e2",
+      "size": 13521
+    },
+    {
+      "path": "lib/navigation.ts",
+      "mode": "100644",
+      "sha": "86ed18a1058545c4fafc596f0972c56a9013cb0a",
+      "size": 6293
+    },
+    {
+      "path": "lib/operations/index.ts",
+      "mode": "100644",
+      "sha": "bd4424346c071aba72e4dd7b927b63e327bb4a92",
+      "size": 637
+    },
+    {
+      "path": "lib/operations/memory.ts",
+      "mode": "100644",
+      "sha": "0df3869760ff24ca456fedb290a317d30d7bdd8d",
+      "size": 14566
+    },
+    {
+      "path": "lib/proofs/canonical.ts",
+      "mode": "100644",
+      "sha": "4f208f363b5521931f3ea6291048c1b9e59550c9",
+      "size": 2614
+    },
+    {
+      "path": "lib/proofs/hash.ts",
+      "mode": "100644",
+      "sha": "88752e06737b01f200d9021564147ca5b7ab842e",
+      "size": 481
+    },
+    {
+      "path": "lib/proofs/types.ts",
+      "mode": "100644",
+      "sha": "497a102a7f99136f982d397af1b306c962e60c3b",
+      "size": 1739
+    },
+    {
+      "path": "lib/proofs/validate.ts",
+      "mode": "100644",
+      "sha": "822596a2513825088921869fae7ae2679c88e0a6",
+      "size": 10149
+    },
+    {
+      "path": "lib/proofs/verify.ts",
+      "mode": "100644",
+      "sha": "672e8450666301ae3c76f0791ebbcfb974facf27",
+      "size": 4249
+    },
+    {
+      "path": "lib/rate-limit/distributed.ts",
+      "mode": "100644",
+      "sha": "75468e33549f94e292e33497b580c3b8cbb98745",
+      "size": 3179
+    },
+    {
+      "path": "lib/rate-limit/server.ts",
+      "mode": "100644",
+      "sha": "033e5c74db93ca23a7d3a4baeff0eb9d3358207d",
+      "size": 5397
+    },
+    {
+      "path": "lib/research/appeals.ts",
+      "mode": "100644",
+      "sha": "9315f3fed5d31a58a7c9096130773ee736f46d4e",
+      "size": 473
+    },
+    {
+      "path": "lib/research/csv.ts",
+      "mode": "100644",
+      "sha": "c3db5dbb77cde395f60a1f62d715a8dc37882eee",
+      "size": 379
+    },
+    {
+      "path": "lib/research/provenance.ts",
+      "mode": "100644",
+      "sha": "2f7fd6b72d3a7263dd85bacde178d1f9be463f27",
+      "size": 1042
+    },
+    {
+      "path": "lib/research/queries.ts",
+      "mode": "100644",
+      "sha": "f0903ec7ae357155e007d666f546a1cdc700e399",
+      "size": 12060
+    },
+    {
+      "path": "lib/research/tqaf.ts",
+      "mode": "100644",
+      "sha": "d9871500ce321d32b28b4ec4b13938d7a8ef86c6",
+      "size": 1850
+    },
+    {
+      "path": "lib/research/workflow.ts",
+      "mode": "100644",
+      "sha": "39676f345b7dcd0fcddaac2d332a287480856d58",
+      "size": 1056
+    },
+    {
+      "path": "lib/safe-redirect.ts",
+      "mode": "100644",
+      "sha": "296ab39ed42307b26c038c4d53de7fb95c260b57",
+      "size": 665
+    },
+    {
+      "path": "lib/seo.ts",
+      "mode": "100644",
+      "sha": "c2fe0fffc054e7c60801e66ef6fcf5c9f8e3a162",
+      "size": 1282
+    },
+    {
+      "path": "lib/skills/contracts.ts",
+      "mode": "100644",
+      "sha": "d9056648c91d796ab625ef9e7365110799b9a88d",
+      "size": 4609
+    },
+    {
+      "path": "lib/skills/index.ts",
+      "mode": "100644",
+      "sha": "c493762cd5464058c642fd5333030cd3af756802",
+      "size": 2467
+    },
+    {
+      "path": "lib/skills/output-gate.ts",
+      "mode": "100644",
+      "sha": "c6447c95cc2079870b47a2a1a8241ef77afee605",
+      "size": 3402
+    },
+    {
+      "path": "lib/skills/packs/evidence.ts",
+      "mode": "100644",
+      "sha": "4774e53e133f281b8e4b6346f3875e5748b2ec41",
+      "size": 2641
+    },
+    {
+      "path": "lib/skills/packs/isabella.ts",
+      "mode": "100644",
+      "sha": "0ba03e877f9122c8d47858fbc8749254029dd904",
+      "size": 7386
+    },
+    {
+      "path": "lib/skills/packs/presentation.ts",
+      "mode": "100644",
+      "sha": "fe505bc7d99afa9db26e4f1f40e8031167a05f5d",
+      "size": 3806
+    },
+    {
+      "path": "lib/skills/packs/readiness.ts",
+      "mode": "100644",
+      "sha": "353c61c21bfe6c4b70e2c6702fee4ba4ae00dfa1",
+      "size": 3017
+    },
+    {
+      "path": "lib/skills/packs/secret-boundary.ts",
+      "mode": "100644",
+      "sha": "90a18095d704d472baab6d2b077fe51ea2d436af",
+      "size": 2579
+    },
+    {
+      "path": "lib/skills/registry.ts",
+      "mode": "100644",
+      "sha": "891bd5e217c2d57aab80e1a9319d32e243e61f74",
+      "size": 6086
+    },
+    {
+      "path": "lib/social-relay-shared.ts",
+      "mode": "100644",
+      "sha": "738c36e9f3c3c8d933f7f70221537c03312a5def",
+      "size": 6284
+    },
+    {
+      "path": "lib/social-relay.ts",
+      "mode": "100644",
+      "sha": "c9c958d6903c11def24e11cadb3d9600a0e7cef5",
+      "size": 818
+    },
+    {
+      "path": "lib/standard/canonical.ts",
+      "mode": "100644",
+      "sha": "b07ae734aafd6c8fed347a59642fd96f73a4a974",
+      "size": 1078
+    },
+    {
+      "path": "lib/standard/evaluator.ts",
+      "mode": "100644",
+      "sha": "db328ecb462b71437c0be5afe4aeb4466cc02f1f",
+      "size": 82805
+    },
+    {
+      "path": "lib/standard/index.ts",
+      "mode": "100644",
+      "sha": "fe6d668e93292c5e9a1e381d4fa6d55958a14bfe",
+      "size": 4337
+    },
+    {
+      "path": "lib/standard/references.ts",
+      "mode": "100644",
+      "sha": "f89baf27f74933d9702f786da70d99016cf67e2a",
+      "size": 42553
+    },
+    {
+      "path": "lib/standard/schema.ts",
+      "mode": "100644",
+      "sha": "b5c6cd3977fbe88bd20fc4fc85ccc00b1b5afd05",
+      "size": 10387
+    },
+    {
+      "path": "lib/standard/taxonomy.ts",
+      "mode": "100644",
+      "sha": "2bb2492842884ab3aed7923f0003de518eebb51e",
+      "size": 20622
+    },
+    {
+      "path": "lib/tamv-intent-classifier.ts",
+      "mode": "100644",
+      "sha": "e5a7a8594943d3a51d4aeb6d2c150a1962053e74",
+      "size": 1510
+    },
+    {
+      "path": "lib/tamv-learning-curriculum.ts",
+      "mode": "100644",
+      "sha": "c645c76a5c0b93160463bbb6f86f5b69ac549428",
+      "size": 40229
+    },
+    {
+      "path": "lib/tamv-pass/contract.ts",
+      "mode": "100644",
+      "sha": "8ccd3dcc04d2abb62b7fcefb01475c246a09a82b",
+      "size": 949
+    },
+    {
+      "path": "lib/tamv-pass/tokens.ts",
+      "mode": "100644",
+      "sha": "106a1004e7fb23ef34358c1e267a5d0d2dd1d4ea",
+      "size": 12518
+    },
+    {
+      "path": "lib/tamv-pass/verifier.ts",
+      "mode": "100644",
+      "sha": "b17caa8b08459b709d1f46a8e43305ce1c957300",
+      "size": 7389
+    },
+    {
+      "path": "lib/utils.ts",
+      "mode": "100644",
+      "sha": "fed2fe91e4d2321f997c0209881db87fe0d07ba9",
+      "size": 166
+    },
+    {
+      "path": "lib/validation.ts",
+      "mode": "100644",
+      "sha": "c3f76c37825773b689da8e2add95e0b5b491372c",
+      "size": 11837
+    },
+    {
+      "path": "lib/visuals/catalog.ts",
+      "mode": "100644",
+      "sha": "094575bb51b6c6f94d58aa75c9b57903e6186df0",
+      "size": 23470
+    },
+    {
+      "path": "migrations/0001_integrity_indexes.sql",
+      "mode": "100644",
+      "sha": "27cd47c62d4b5b2271588a20f969282cc13320b6",
+      "size": 1290
+    },
+    {
+      "path": "migrations/0002_public_query_indexes.sql",
+      "mode": "100644",
+      "sha": "9b304e2c1e4ee70a413107cb6806fabff08fe3fd",
+      "size": 1339
+    },
+    {
+      "path": "migrations/0003_memberships_billing.sql",
+      "mode": "100644",
+      "sha": "04ea90fcddce5834e68b4894b89948a03a5f34e1",
+      "size": 2893
+    },
+    {
+      "path": "migrations/0004_public_rate_limits.sql",
+      "mode": "100644",
+      "sha": "5823be33eb8320c197314ded81bf628565c719ae",
+      "size": 807
+    },
+    {
+      "path": "migrations/0005_lgs_audit_events.sql",
+      "mode": "100644",
+      "sha": "dbe153715d7edc8e387c1fe3a005ccfd4e8f0098",
+      "size": 2218
+    },
+    {
+      "path": "migrations/0006_stripe_checkout_ordering.sql",
+      "mode": "100644",
+      "sha": "9e344b50402210af5720f86826e2615ce24c3929",
+      "size": 798
+    },
+    {
+      "path": "migrations/0007_hcu_run_reservations.sql",
+      "mode": "100644",
+      "sha": "a41be1c78d3506cae93b5cd3b81fa0a84a371538",
+      "size": 545
+    },
+    {
+      "path": "migrations/0008_collaboration_governance.sql",
+      "mode": "100644",
+      "sha": "d49ceea8e135339d0b460b21843b865bea9fda06",
+      "size": 19128
+    },
+    {
+      "path": "migrations/0009_ambiguous_write_recovery.sql",
+      "mode": "100644",
+      "sha": "5d4b6bba224ffff6e3e0b5d54fe48fb6c84f8bca",
+      "size": 9603
+    },
+    {
+      "path": "migrations/0010_account_policy_consents.sql",
+      "mode": "100644",
+      "sha": "e9c3284a34b31b5e10c1e72be3d02464c3a332a8",
+      "size": 1050
+    },
+    {
+      "path": "migrations/0011_social_relay_publications.sql",
+      "mode": "100644",
+      "sha": "d8b73ce0941eeb440e52a709742cbefd4f4f1832",
+      "size": 3673
+    },
+    {
+      "path": "migrations/0012_community_forum.sql",
+      "mode": "100644",
+      "sha": "cfc158f878af4dbbafbda7e1692cf3a32730d67e",
+      "size": 1458
+    },
+    {
+      "path": "migrations/0013_msr_v2_transactional.sql",
+      "mode": "100644",
+      "sha": "29feb6bff7b3a422d826e49625f87a27a7875178",
+      "size": 3391
+    },
+    {
+      "path": "migrations/0014_isabella_native_ml_registry.sql",
+      "mode": "100644",
+      "sha": "aa5066bd580d4252b97a26cc2876b421c9d1aa66",
+      "size": 1429
+    },
+    {
+      "path": "migrations/0015_msr_gasless_checkpoints.sql",
+      "mode": "100644",
+      "sha": "94fc52464fe0fd50d79cd19cf62e53573dcdbcc3",
+      "size": 1910
+    },
+    {
+      "path": "next.config.mjs",
+      "mode": "100644",
+      "sha": "5a59d8ce2706b98685f867c90ba2ed45e8a36aa3",
+      "size": 2185
+    },
+    {
+      "path": "package.json",
+      "mode": "100644",
+      "sha": "ac5ed9cc2d960a5188f6cbc69beda9a418a11e5b",
+      "size": 3603
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "mode": "100644",
+      "sha": "499b2bc69d29037b028b54223d46ad2d384aa1a0",
+      "size": 123536
+    },
+    {
+      "path": "pnpm-workspace.yaml",
+      "mode": "100644",
+      "sha": "b5d8774d084909a3f2a1481980fbc383fa2db066",
+      "size": 67
+    },
+    {
+      "path": "postcss.config.mjs",
+      "mode": "100644",
+      "sha": "a869506ee48c89838ee770863c5d99ba97eeb930",
+      "size": 144
+    },
+    {
+      "path": "public/.well-known/security.txt",
+      "mode": "100644",
+      "sha": "a1d8c6cff62d5024f6b5acabb2c0cea77fc68a7e",
+      "size": 562
+    },
+    {
+      "path": "public/apple-icon.png",
+      "mode": "100644",
+      "sha": "f9418b406bdb93a28dfc30c2ea61bef97b9d7c22",
+      "size": 2626
+    },
+    {
+      "path": "public/build-evidence.json",
+      "mode": "100644",
+      "sha": "cf086267d6165eaaad4c2090959afd7cf94eefd9",
+      "size": 728
+    },
+    {
+      "path": "public/icon-dark-32x32.png",
+      "mode": "100644",
+      "sha": "12c825a109e3c3b7941d957d8a2ac936d5717c5b",
+      "size": 585
+    },
+    {
+      "path": "public/icon-light-32x32.png",
+      "mode": "100644",
+      "sha": "a3462ccd8a6f9c1da6893d213f8868200cf3c80a",
+      "size": 566
+    },
+    {
+      "path": "public/icon.svg",
+      "mode": "100644",
+      "sha": "5c11e6c50d2df379c5018d3bca984c866097ad58",
+      "size": 1304
+    },
+    {
+      "path": "public/openapi.yaml",
+      "mode": "100644",
+      "sha": "834b6da3e100eb3c93faae23d7e78d992461f806",
+      "size": 61842
+    },
+    {
+      "path": "public/placeholder-logo.png",
+      "mode": "100644",
+      "sha": "8a792ac2ddfbe047639f7907c82f14c73e3de3d9",
+      "size": 568
+    },
+    {
+      "path": "public/placeholder-logo.svg",
+      "mode": "100644",
+      "sha": "b1695aafcd5925a0b3eb122b9e553b8a0f4a0d47",
+      "size": 3208
+    },
+    {
+      "path": "public/placeholder-user.jpg",
+      "mode": "100644",
+      "sha": "6fa7543d38ed8fdb38f03b5c0f40ad2d66827d4a",
+      "size": 1635
+    },
+    {
+      "path": "public/placeholder.jpg",
+      "mode": "100644",
+      "sha": "6bfe96336dbe567f5f1e9129f5bccdc78b114bba",
+      "size": 1064
+    },
+    {
+      "path": "public/placeholder.svg",
+      "mode": "100644",
+      "sha": "e763910b27fdd9ac872f56baede51bc839402347",
+      "size": 3253
+    },
+    {
+      "path": "public/research/soberania-digital/search-papers.bib",
+      "mode": "100644",
+      "sha": "2bcc6f4de3a0a5a5e1c782798866814b10948beb",
+      "size": 100646
+    },
+    {
+      "path": "public/security/tamv-secret-boundaries.svg",
+      "mode": "100644",
+      "sha": "85dbf5a82acb1e19dbae7273a3dae0a2f96d6934",
+      "size": 6827
+    },
+    {
+      "path": "public/standards/example-declaration.json",
+      "mode": "100644",
+      "sha": "8de1a9c4ba6bc06f4d25f358bb5b170d06724034",
+      "size": 6878
+    },
+    {
+      "path": "public/tamv-hero-banner.jpg",
+      "mode": "100644",
+      "sha": "98dbdf54fcb8039299a1df56b617543c520fdb43",
+      "size": 1036158
+    },
+    {
+      "path": "public/tamv-mark.svg",
+      "mode": "100644",
+      "sha": "d846bc128689cad613a28d3d8294e3df9d979ef9",
+      "size": 684
+    },
+    {
+      "path": "public/tamv-official.jpg",
+      "mode": "100644",
+      "sha": "fad7f6e43294ef037a30aa63f5e661cdca7163bc",
+      "size": 144810
+    },
+    {
+      "path": "public/tamv-research-editorial.png",
+      "mode": "100644",
+      "sha": "f725cc7e2de2f0a4b36dc554fd32e48620b87dac",
+      "size": 1640305
+    },
+    {
+      "path": "public/visuals/accessibility-by-design.svg",
+      "mode": "100644",
+      "sha": "95686119e300fbf8cf56d4bc58c4d3f5c73eb5f8",
+      "size": 2189
+    },
+    {
+      "path": "public/visuals/ai-governance-framework.svg",
+      "mode": "100644",
+      "sha": "42db62ee9bc761c92edbda67f20ba5d6482b3e91",
+      "size": 3193
+    },
+    {
+      "path": "public/visuals/badges/aprendiz.svg",
+      "mode": "100644",
+      "sha": "5b7f37af1235e00ec5d4b118d37fa73a4bbddf1d",
+      "size": 9719
+    },
+    {
+      "path": "public/visuals/badges/archivo.svg",
+      "mode": "100644",
+      "sha": "58f3d3ac2879e6e8d85117fe991759bfc8496f63",
+      "size": 9726
+    },
+    {
+      "path": "public/visuals/badges/cartografo.svg",
+      "mode": "100644",
+      "sha": "cafcb1ef962b6791f96a3d2a0bec73ae0eb9f105",
+      "size": 9671
+    },
+    {
+      "path": "public/visuals/badges/constelacion.svg",
+      "mode": "100644",
+      "sha": "c60977ae4ebfe523fd037e51251d8f0973ac2626",
+      "size": 9663
+    },
+    {
+      "path": "public/visuals/badges/curador.svg",
+      "mode": "100644",
+      "sha": "4f8557770b7297ce33688a3e6c8fc7567daff988",
+      "size": 9631
+    },
+    {
+      "path": "public/visuals/badges/custodio.svg",
+      "mode": "100644",
+      "sha": "125497a3982ef0d3137a7c093050f6f4b9369dd9",
+      "size": 9791
+    },
+    {
+      "path": "public/visuals/badges/faro.svg",
+      "mode": "100644",
+      "sha": "e8a76d4a568491f2f1510eaadf4db2228546be91",
+      "size": 9782
+    },
+    {
+      "path": "public/visuals/badges/graduado.svg",
+      "mode": "100644",
+      "sha": "b5d5ba2a48244c6dfc1968690a9129ba1ed63e49",
+      "size": 10171
+    },
+    {
+      "path": "public/visuals/badges/identidad.svg",
+      "mode": "100644",
+      "sha": "b114a5abf6d739f992b9ee48c4ce8c9e7df150c8",
+      "size": 9818
+    },
+    {
+      "path": "public/visuals/badges/legado.svg",
+      "mode": "100644",
+      "sha": "9d2ee3c0021f27d2c5f3fafa248c1c8cee29a046",
+      "size": 9810
+    },
+    {
+      "path": "public/visuals/badges/membresia.svg",
+      "mode": "100644",
+      "sha": "b79d28efc7420ae05b56cc97e14969d642344ef8",
+      "size": 9784
+    },
+    {
+      "path": "public/visuals/badges/nodo.svg",
+      "mode": "100644",
+      "sha": "8c42bd10a5c67085ebbbbeb8faa9c09fb0ca6b57",
+      "size": 9868
+    },
+    {
+      "path": "public/visuals/badges/perfil.svg",
+      "mode": "100644",
+      "sha": "0858b95917e73e9411eabbf68cd8efe9b8ef156e",
+      "size": 9743
+    },
+    {
+      "path": "public/visuals/badges/publicador.svg",
+      "mode": "100644",
+      "sha": "ba0528831ca0f7b4c66bff6b72d965f348f99d3e",
+      "size": 9898
+    },
+    {
+      "path": "public/visuals/badges/revisor.svg",
+      "mode": "100644",
+      "sha": "ad891bb13fc0fcc1a913cf0c147fafac235a6867",
+      "size": 9724
+    },
+    {
+      "path": "public/visuals/badges/semilla.svg",
+      "mode": "100644",
+      "sha": "1867401a21c696dabeaddedbcccb13512204bb48",
+      "size": 9770
+    },
+    {
+      "path": "public/visuals/badges/simulador.svg",
+      "mode": "100644",
+      "sha": "a30297d1b5030e5ae103a2172a411da3f149c1e9",
+      "size": 9704
+    },
+    {
+      "path": "public/visuals/badges/tejedor.svg",
+      "mode": "100644",
+      "sha": "3866921855e5238cffc210541745745239d27d10",
+      "size": 9802
+    },
+    {
+      "path": "public/visuals/badges/trazador.svg",
+      "mode": "100644",
+      "sha": "9f61a328e2731bc98e239068db3ee6a02c7bdc01",
+      "size": 9752
+    },
+    {
+      "path": "public/visuals/badges/voz.svg",
+      "mode": "100644",
+      "sha": "d9ef7d75bad8ba52b6fb992010f65cca348713fa",
+      "size": 9702
+    },
+    {
+      "path": "public/visuals/collaborator-staging-flow.svg",
+      "mode": "100644",
+      "sha": "85dc2e6957435f71b4e125168feecd5a79f93070",
+      "size": 2522
+    },
+    {
+      "path": "public/visuals/cryptographic-provenance.svg",
+      "mode": "100644",
+      "sha": "99c3ff96bf6bcf12f11368bd9e43dd56b32e0eb9",
+      "size": 2666
+    },
+    {
+      "path": "public/visuals/developer-connector-architecture.svg",
+      "mode": "100644",
+      "sha": "5f2554c38e41e6a0287fa1e5b72bd12c25fb3b0e",
+      "size": 2551
+    },
+    {
+      "path": "public/visuals/evidence-gated-roadmap.svg",
+      "mode": "100644",
+      "sha": "2deca221dcdef3d07b7ab09dfabde6fb0d620257",
+      "size": 2644
+    },
+    {
+      "path": "public/visuals/founder-edwin-oswaldo-castillo-trejo.webp",
+      "mode": "100644",
+      "sha": "79ba39cb6e1fd22e50e7614623ab9b9fcfc04bfd",
+      "size": 8634
+    },
+    {
+      "path": "public/visuals/hcu-hypergraph-field.svg",
+      "mode": "100644",
+      "sha": "c84f3ad2946c0f262a216011c47f23e9dbac7b44",
+      "size": 4982
+    },
+    {
+      "path": "public/visuals/human-oversight-ai.svg",
+      "mode": "100644",
+      "sha": "4b33d05cdc71b76e6bbe11045edd00d860af8bcb",
+      "size": 2742
+    },
+    {
+      "path": "public/visuals/knowledge-provenance.svg",
+      "mode": "100644",
+      "sha": "dcee5a0aac1c3b78bf17e64c467af451ecc85abc",
+      "size": 2460
+    },
+    {
+      "path": "public/visuals/learning-pathway.svg",
+      "mode": "100644",
+      "sha": "0d1be7eaa29deeec81c08dcbcfa1b6d3dc7b1dc6",
+      "size": 2249
+    },
+    {
+      "path": "public/visuals/open-science-lab.svg",
+      "mode": "100644",
+      "sha": "207953fba1770d45af7155d249376de530937814",
+      "size": 2697
+    },
+    {
+      "path": "public/visuals/plates/01-memoria-territorial.svg",
+      "mode": "100644",
+      "sha": "521f995ebcb826c036f20efa5434d7624c259c9c",
+      "size": 15770
+    },
+    {
+      "path": "public/visuals/plates/02-infraestructura-digital.svg",
+      "mode": "100644",
+      "sha": "800d7566e85d8ff7318d2617e1dd5d7e232cac15",
+      "size": 9287
+    },
+    {
+      "path": "public/visuals/plates/03-inteligencia-hibrida.svg",
+      "mode": "100644",
+      "sha": "427d207ad5f695cd2ac6c32e77bcc6c5d6f6e30e",
+      "size": 27580
+    },
+    {
+      "path": "public/visuals/plates/04-gobernanza.svg",
+      "mode": "100644",
+      "sha": "bd18f667c5be193b802ca328e080454704b42dcb",
+      "size": 6340
+    },
+    {
+      "path": "public/visuals/plates/05-investigacion-abierta.svg",
+      "mode": "100644",
+      "sha": "997449675aedda12f853f724841b06ee262520f7",
+      "size": 6944
+    },
+    {
+      "path": "public/visuals/plates/06-hcu.svg",
+      "mode": "100644",
+      "sha": "2127f60ada7e3bf3dc69a47cbf1d51a2f55a5ce1",
+      "size": 12576
+    },
+    {
+      "path": "public/visuals/plates/07-ecosistema.svg",
+      "mode": "100644",
+      "sha": "290ff1e176bf04295a64211bfa9d58f8e9962ecb",
+      "size": 4390
+    },
+    {
+      "path": "public/visuals/plates/08-formacion.svg",
+      "mode": "100644",
+      "sha": "25b376835a84ac5ac05e167413d1746102a08f91",
+      "size": 11852
+    },
+    {
+      "path": "public/visuals/plates/09-membresias.svg",
+      "mode": "100644",
+      "sha": "6d6f359fc1d42c33d695f424733e0baa89d71a3c",
+      "size": 6339
+    },
+    {
+      "path": "public/visuals/plates/10-comunidad.svg",
+      "mode": "100644",
+      "sha": "5dcefb8ba0c314569d0db7f2d160772669c6ad24",
+      "size": 39834
+    },
+    {
+      "path": "public/visuals/plates/11-desarrolladores.svg",
+      "mode": "100644",
+      "sha": "9430be298767e74b2a3702b044e0207e5795c8c7",
+      "size": 10064
+    },
+    {
+      "path": "public/visuals/plates/12-trazabilidad.svg",
+      "mode": "100644",
+      "sha": "ad2cf938a4aadb5c1847b8f5ea44a8ac9299d699",
+      "size": 22551
+    },
+    {
+      "path": "public/visuals/plates/13-procedencia.svg",
+      "mode": "100644",
+      "sha": "ad7ad8baabe41d0dc7f0b16355ee768739e6c5ca",
+      "size": 6920
+    },
+    {
+      "path": "public/visuals/plates/14-consentimiento.svg",
+      "mode": "100644",
+      "sha": "45aa5205eb478ce434d7289707e70168f9f3b2fe",
+      "size": 15714
+    },
+    {
+      "path": "public/visuals/plates/15-observabilidad.svg",
+      "mode": "100644",
+      "sha": "be4c27bf562456a17ba243e8d6feb805da06395c",
+      "size": 12599
+    },
+    {
+      "path": "public/visuals/plates/16-federacion.svg",
+      "mode": "100644",
+      "sha": "785dc26372a5511bbafb82c4cc06f183753d8c95",
+      "size": 4387
+    },
+    {
+      "path": "public/visuals/plates/17-publicaciones.svg",
+      "mode": "100644",
+      "sha": "22e8df57859225e3cde17df9cfd9d3784cef1888",
+      "size": 4443
+    },
+    {
+      "path": "public/visuals/plates/18-investigadores.svg",
+      "mode": "100644",
+      "sha": "3389a8ef53a74661dc0053efda5d0dcff3b411f6",
+      "size": 27522
+    },
+    {
+      "path": "public/visuals/plates/19-isabella.svg",
+      "mode": "100644",
+      "sha": "667882bd3e42da8e202774634f9d389d70a80733",
+      "size": 22535
+    },
+    {
+      "path": "public/visuals/plates/20-utamv.svg",
+      "mode": "100644",
+      "sha": "7c48527975d9ba4233c64ddae4851b14241b1bd4",
+      "size": 9217
+    },
+    {
+      "path": "public/visuals/posters/01-memoria.png",
+      "mode": "100644",
+      "sha": "d1e101a3439e819f92f1abc62b74f99e0c785152",
+      "size": 489506
+    },
+    {
+      "path": "public/visuals/posters/02-estratos.png",
+      "mode": "100644",
+      "sha": "5d3b8686b7d43222528c177e79127c31b515f621",
+      "size": 545129
+    },
+    {
+      "path": "public/visuals/posters/03-reticula.png",
+      "mode": "100644",
+      "sha": "a052992856531f144bd0234ccdc23400525d3315",
+      "size": 476779
+    },
+    {
+      "path": "public/visuals/posters/04-ondas.png",
+      "mode": "100644",
+      "sha": "e012cbdfbdf9bc7e424076ccad54e3fe549b480e",
+      "size": 526949
+    },
+    {
+      "path": "public/visuals/posters/05-helice.png",
+      "mode": "100644",
+      "sha": "b4f9b0046f7ce256b9a5d435b73c369d59d040b0",
+      "size": 466627
+    },
+    {
+      "path": "public/visuals/posters/06-flujo.png",
+      "mode": "100644",
+      "sha": "2a452109b4e473da627917bda46b4c1870b922c5",
+      "size": 508102
+    },
+    {
+      "path": "public/visuals/posters/07-espectro.png",
+      "mode": "100644",
+      "sha": "c9f8410655731766a563f4277c3ae5ee3993d005",
+      "size": 486933
+    },
+    {
+      "path": "public/visuals/posters/08-constelacion.png",
+      "mode": "100644",
+      "sha": "28b24b9285b23cc94e19f0fa3c4d71383a1f632e",
+      "size": 484534
+    },
+    {
+      "path": "public/visuals/research-evidence-network.svg",
+      "mode": "100644",
+      "sha": "4059a3e4247d37e8c8727087d2c81ff2ac9b8a35",
+      "size": 2975
+    },
+    {
+      "path": "public/visuals/tamv-innovation-hub-hero.svg",
+      "mode": "100644",
+      "sha": "ec4f6e03573db8b36b4f3a34cad4ec0776c8eb75",
+      "size": 4985
+    },
+    {
+      "path": "public/visuals/videos/01-memoria.mp4",
+      "mode": "100644",
+      "sha": "82cddf2507341a28b9670b3b9ac2c6d965927635",
+      "size": 43209
+    },
+    {
+      "path": "public/visuals/videos/02-estratos.mp4",
+      "mode": "100644",
+      "sha": "bf90d780c04129bc10bb8758079daba91e3aa20b",
+      "size": 749561
+    },
+    {
+      "path": "public/visuals/videos/03-reticula.mp4",
+      "mode": "100644",
+      "sha": "028ebd4e3f203cca7da1d67c20f28892c0ae3382",
+      "size": 101570
+    },
+    {
+      "path": "public/visuals/videos/04-ondas.mp4",
+      "mode": "100644",
+      "sha": "f883952eb930a63c26ee8db78454298739d9dd20",
+      "size": 638717
+    },
+    {
+      "path": "public/visuals/videos/05-helice.mp4",
+      "mode": "100644",
+      "sha": "0244fd2660108333f367a217bc0bb0d50798ead6",
+      "size": 98889
+    },
+    {
+      "path": "public/visuals/videos/06-flujo.mp4",
+      "mode": "100644",
+      "sha": "63e41449fd383ac4fd3c275713f77c77a98a0837",
+      "size": 613219
+    },
+    {
+      "path": "public/visuals/videos/07-espectro.mp4",
+      "mode": "100644",
+      "sha": "805d4032b44da1e02fc8178b062f801412fec98f",
+      "size": 79658
+    },
+    {
+      "path": "public/visuals/videos/08-constelacion.mp4",
+      "mode": "100644",
+      "sha": "d0d35472295b2e88ee52c94d9e61a0713f2e82fa",
+      "size": 39006
+    },
+    {
+      "path": "public/visuals/zero-trust-security.svg",
+      "mode": "100644",
+      "sha": "bd8567b5c7c878a69218564f41efae2cf7ea53fd",
+      "size": 3989
+    },
+    {
+      "path": "scripts/audit-repository-gaps.mjs",
+      "mode": "100644",
+      "sha": "04f831c5d375e3a80a8aa0a5db1668ab8f16794e",
+      "size": 10421
+    },
+    {
+      "path": "scripts/build-isabella-corpus.mjs",
+      "mode": "100644",
+      "sha": "67fec251af3c6611f9883755de25b4526fc22e1a",
+      "size": 3739
+    },
+    {
+      "path": "scripts/build-presentation.mjs",
+      "mode": "100644",
+      "sha": "3403e7b48aad455ed61eb621f81274268d1fdc5a",
+      "size": 9280
+    },
+    {
+      "path": "scripts/build-sovereignty-bibliography.mjs",
+      "mode": "100644",
+      "sha": "db6bf80b0ed468bbfbc63eaf52340a2fbebb24fe",
+      "size": 14881
+    },
+    {
+      "path": "scripts/build-tpva-evidence-pack.mjs",
+      "mode": "100644",
+      "sha": "950bfb72b50c468d6504682705639d6228f4fdbb",
+      "size": 4268
+    },
+    {
+      "path": "scripts/check-audit-response.mjs",
+      "mode": "100644",
+      "sha": "dbbe16e7ed4e6807c33688fce38ebc1b1d390a38",
+      "size": 6555
+    },
+    {
+      "path": "scripts/check-env-example.mjs",
+      "mode": "100644",
+      "sha": "a23ed0ceebabfe862d213f252c550ec263f90085",
+      "size": 4751
+    },
+    {
+      "path": "scripts/check-evolution-registry.mjs",
+      "mode": "100644",
+      "sha": "713c0710fe0309b250217965089bc5c8b1c20216",
+      "size": 3520
+    },
+    {
+      "path": "scripts/check-operations-memory.mjs",
+      "mode": "100644",
+      "sha": "e484734dd982725103a3133e86a896791e056cd1",
+      "size": 2007
+    },
+    {
+      "path": "scripts/check-secret-boundary.mjs",
+      "mode": "100644",
+      "sha": "9a7cefbd0af56388f08c44c8b5ae3f40d692a587",
+      "size": 3228
+    },
+    {
+      "path": "scripts/db-migrate.mjs",
+      "mode": "100644",
+      "sha": "df6d6839fdeb22bb4fa5f3dd91c2331f80d21da5",
+      "size": 8177
+    },
+    {
+      "path": "scripts/db-migration-contract.mjs",
+      "mode": "100644",
+      "sha": "733500b813351440033258b37c8200b61d3fdbee",
+      "size": 5189
+    },
+    {
+      "path": "scripts/db-preflight.mjs",
+      "mode": "100644",
+      "sha": "0a0806b4faa02eddc51c5a37b771307a9cb1d1f4",
+      "size": 11452
+    },
+    {
+      "path": "scripts/derive-public-counts.mjs",
+      "mode": "100644",
+      "sha": "90847ab3365d204ea5ba64cd02dca1e2700dfe13",
+      "size": 1804
+    },
+    {
+      "path": "scripts/generate-plates.mjs",
+      "mode": "100644",
+      "sha": "0fc732e16e021858438a5c9b8482be3b0be1ae77",
+      "size": 26880
+    },
+    {
+      "path": "scripts/generate-visuals.mjs",
+      "mode": "100644",
+      "sha": "e54176089a9555cd58e53d01ea9f6544cf50bae6",
+      "size": 19167
+    },
+    {
+      "path": "scripts/hf-evidence-snapshot.mjs",
+      "mode": "100644",
+      "sha": "4e3bfa0fdebbd1b8fab8017248ee872a0ae9064d",
+      "size": 5351
+    },
+    {
+      "path": "scripts/hf-governance-datasets-snapshot.mjs",
+      "mode": "100644",
+      "sha": "92541f68aca74ae99b7b93dfd3900c11a041a56e",
+      "size": 6891
+    },
+    {
+      "path": "scripts/ledger-integrity-check.mjs",
+      "mode": "100644",
+      "sha": "74401e04729c4ed9caf51956715afbe68322a5b9",
+      "size": 10099
+    },
+    {
+      "path": "scripts/msr-node.mjs",
+      "mode": "100644",
+      "sha": "113c2a238f76b119413dff9e83552d3c8043a218",
+      "size": 3852
+    },
+    {
+      "path": "scripts/msr-v2-vectors.mjs",
+      "mode": "100644",
+      "sha": "dcef2fb6c5ae783c83e06a2d96e2556abe03f823",
+      "size": 7666
+    },
+    {
+      "path": "scripts/msr-v2-verify.mjs",
+      "mode": "100644",
+      "sha": "bb7840ffb786dd44c0d1cd3321e4ad51a3b166bd",
+      "size": 1416
+    },
+    {
+      "path": "scripts/production-readiness-report.mjs",
+      "mode": "100644",
+      "sha": "ae3784ed9694ba9b7bdf5acf0c3dc1cf9d7dba6a",
+      "size": 19837
+    },
+    {
+      "path": "scripts/smoke-tamv-isabella.mjs",
+      "mode": "100644",
+      "sha": "f9a849ddba3dd4ea40d19b0332a9e2eb2c0e6c5f",
+      "size": 4388
+    },
+    {
+      "path": "scripts/standard-check.mjs",
+      "mode": "100644",
+      "sha": "52308de71003ad9e74ef65537d949bd6cf0adf31",
+      "size": 3260
+    },
+    {
+      "path": "scripts/validate-research-review.mjs",
+      "mode": "100644",
+      "sha": "64a4c627a5f0a964d6408f949dbe6268d0b345f3",
+      "size": 7563
+    },
+    {
+      "path": "scripts/verify-deployment.mjs",
+      "mode": "100644",
+      "sha": "d6a01e2292e5d5df5decf410984bfe0320a5e373",
+      "size": 14097
+    },
+    {
+      "path": "scripts/write-build-evidence.mjs",
+      "mode": "100644",
+      "sha": "7faaa19db7f73f670db12c46911b97e40fe67b78",
+      "size": 3708
+    },
+    {
+      "path": "tamv-msr/.dockerignore",
+      "mode": "100644",
+      "sha": "1797b3b62161954b51d3e42dbb346353c6404566",
+      "size": 55
+    },
+    {
+      "path": "tamv-msr/.env.example",
+      "mode": "100644",
+      "sha": "a856237553cf65a4ab286ecd644a9b4960f97d6d",
+      "size": 76
+    },
+    {
+      "path": "tamv-msr/.gitignore",
+      "mode": "100644",
+      "sha": "a817a747933ec49a21666f40de3e7276514bd67d",
+      "size": 54
+    },
+    {
+      "path": "tamv-msr/Dockerfile",
+      "mode": "100644",
+      "sha": "ca08b0a94af71e3aa85df0de5385f060658a09ab",
+      "size": 424
+    },
+    {
+      "path": "tamv-msr/README.md",
+      "mode": "100644",
+      "sha": "c0f060c1109ec70ccb371453d57dae1bb62c6f43",
+      "size": 7610
+    },
+    {
+      "path": "tamv-msr/deploy/msr.service",
+      "mode": "100644",
+      "sha": "69f646bc97b9f1156706a2749bdcb49bf9376a8e",
+      "size": 470
+    },
+    {
+      "path": "tamv-msr/docker-compose.yml",
+      "mode": "100644",
+      "sha": "15c68da1cbcfe570fc39985693c17b27e893485c",
+      "size": 782
+    },
+    {
+      "path": "tamv-msr/msr/__init__.py",
+      "mode": "100644",
+      "sha": "7a5ecf787c3bc391472336a5f7330f8a76b6105a",
+      "size": 94
+    },
+    {
+      "path": "tamv-msr/msr/__main__.py",
+      "mode": "100644",
+      "sha": "dd8a8c90e6b7af74ed3657ef5b74aaa5ebf0abd4",
+      "size": 52
+    },
+    {
+      "path": "tamv-msr/msr/api.py",
+      "mode": "100644",
+      "sha": "68b4da6bb5a75f1c46450f3a7015fb3e961529eb",
+      "size": 9084
+    },
+    {
+      "path": "tamv-msr/msr/cli.py",
+      "mode": "100644",
+      "sha": "545503774fad033e6ca1bb8f8aa992b672d9bf85",
+      "size": 12930
+    },
+    {
+      "path": "tamv-msr/msr/client.py",
+      "mode": "100644",
+      "sha": "07b5b90cb6b2c35c4736792ed753eef653941ddc",
+      "size": 2940
+    },
+    {
+      "path": "tamv-msr/msr/codec.py",
+      "mode": "100644",
+      "sha": "73b8c5c822d95af2f725761898668b7c905a6752",
+      "size": 2215
+    },
+    {
+      "path": "tamv-msr/msr/crypto.py",
+      "mode": "100644",
+      "sha": "d9a889c4d80d20fbc840a0129afd44e811a68e8d",
+      "size": 4698
+    },
+    {
+      "path": "tamv-msr/msr/demo.py",
+      "mode": "100644",
+      "sha": "d194dd2b18962653bd9c84a3fb4dd90b7b5e1c3c",
+      "size": 3536
+    },
+    {
+      "path": "tamv-msr/msr/explorer.html",
+      "mode": "100644",
+      "sha": "4eff68aef18db55287721d57e541a8f679879d51",
+      "size": 4331
+    },
+    {
+      "path": "tamv-msr/msr/ledger.py",
+      "mode": "100644",
+      "sha": "315202199d58263d2a6d6cacf0b52deb79875403",
+      "size": 7862
+    },
+    {
+      "path": "tamv-msr/msr/merkle.py",
+      "mode": "100644",
+      "sha": "ffd81d5adf993661c3daee0a747cea5172635bd2",
+      "size": 1271
+    },
+    {
+      "path": "tamv-msr/msr/rules.py",
+      "mode": "100644",
+      "sha": "be3c9c2ace6ea4537d85812a314598898e2d7235",
+      "size": 16090
+    },
+    {
+      "path": "tamv-msr/requirements-dev.txt",
+      "mode": "100644",
+      "sha": "da58098b21b6c9cd04958106d8ac52b942ff8fa3",
+      "size": 40
+    },
+    {
+      "path": "tamv-msr/requirements.txt",
+      "mode": "100644",
+      "sha": "6289a6d0b2b5262a3915df3bc2063a7ad9a9a3bd",
+      "size": 54
+    },
+    {
+      "path": "tamv-msr/tests/conftest.py",
+      "mode": "100644",
+      "sha": "7b435dacb60fbf3082eef8fc35fc3c1d5e36692f",
+      "size": 2666
+    },
+    {
+      "path": "tamv-msr/tests/test_msr.py",
+      "mode": "100644",
+      "sha": "caadb9bc82ac6cf5127ea89ae1b1db7b014b322d",
+      "size": 12552
+    },
+    {
+      "path": "tests/account-policy-consent-contract.test.mjs",
+      "mode": "100644",
+      "sha": "e8c3b5996dc5023413df1b46ccb3028afb25c9ff",
+      "size": 2144
+    },
+    {
+      "path": "tests/admin-bootstrap-rate-limit.test.mjs",
+      "mode": "100644",
+      "sha": "26843aed3364f654db48e09324bac9cb45da6776",
+      "size": 1216
+    },
+    {
+      "path": "tests/agent-governance-runtime.test.mjs",
+      "mode": "100644",
+      "sha": "8e905efd5f447ca94b26520e3ed00bdff90c94c6",
+      "size": 16016
+    },
+    {
+      "path": "tests/ambiguous-write-governance.test.mjs",
+      "mode": "100644",
+      "sha": "5619f1482134edb2f3c088b1602c28ccf7c8c826",
+      "size": 3317
+    },
+    {
+      "path": "tests/analytics-consent-contract.test.mjs",
+      "mode": "100644",
+      "sha": "721c75e065e898b7398d8aec66c6df06a77aa6cc",
+      "size": 1907
+    },
+    {
+      "path": "tests/audit-response-contract.test.mjs",
+      "mode": "100644",
+      "sha": "abc4a38490096bc2e9dddab49167ee9b8581ff07",
+      "size": 3101
+    },
+    {
+      "path": "tests/auth-rate-limit-contract.test.mjs",
+      "mode": "100644",
+      "sha": "2f4c32a6e02ecd3b0131baa4248f7157f9051c26",
+      "size": 1192
+    },
+    {
+      "path": "tests/auth-runtime-config.test.mjs",
+      "mode": "100644",
+      "sha": "06702c8b5fd2ded9ea5f25c458796a7694f6c84b",
+      "size": 3414
+    },
+    {
+      "path": "tests/billing-ordering-entitlement.test.mjs",
+      "mode": "100644",
+      "sha": "1b088a8c9083a1503475433498da7db63c1f12a4",
+      "size": 5201
+    },
+    {
+      "path": "tests/collaboration-console-utils.test.mjs",
+      "mode": "100644",
+      "sha": "b0107d4174248820a97e4b8b4c02585ca8628ccc",
+      "size": 5695
+    },
+    {
+      "path": "tests/collaboration-github-evidence.test.mjs",
+      "mode": "100644",
+      "sha": "6258dd2342287bd164b958d4538cf0a4ff7be3cb",
+      "size": 10178
+    },
+    {
+      "path": "tests/collaboration-github-webhook.test.mjs",
+      "mode": "100644",
+      "sha": "ae508f6537b882d87e8276e3f878c9821b1a997e",
+      "size": 10779
+    },
+    {
+      "path": "tests/collaboration-policy.test.mjs",
+      "mode": "100644",
+      "sha": "561a4180de6ec354db54f98655b2bcaaffee8808",
+      "size": 11660
+    },
+    {
+      "path": "tests/collaboration-scanner.test.mjs",
+      "mode": "100644",
+      "sha": "c090e403834e31411fd083beb7a0b73d89d386dd",
+      "size": 10813
+    },
+    {
+      "path": "tests/collaboration-staging-owner-config.test.mjs",
+      "mode": "100644",
+      "sha": "90e68f58f6ba2a39ed523b3fab12a8c0a4e97b86",
+      "size": 3250
+    },
+    {
+      "path": "tests/collaboration-validation.test.mjs",
+      "mode": "100644",
+      "sha": "c1f9c7b51db2878c8434fb01662518d64e435bcf",
+      "size": 1405
+    },
+    {
+      "path": "tests/collaboration-workflow.test.mjs",
+      "mode": "100644",
+      "sha": "251d206b91ff4cf1fd878d777ff4cbdd6e927c7d",
+      "size": 5193
+    },
+    {
+      "path": "tests/db-migration-contract.test.mjs",
+      "mode": "100644",
+      "sha": "73c1c1b7cae4da3260989972f0cdc35275644397",
+      "size": 5691
+    },
+    {
+      "path": "tests/db-pool-config.test.mjs",
+      "mode": "100644",
+      "sha": "1ffc19138772a701a73204d6306908dabef59559",
+      "size": 799
+    },
+    {
+      "path": "tests/db-preflight-0008.test.mjs",
+      "mode": "100644",
+      "sha": "070adba3b44d1edaae19f3cbf91669b758fa472f",
+      "size": 1951
+    },
+    {
+      "path": "tests/dependency-usage.test.mjs",
+      "mode": "100644",
+      "sha": "d5a653b3f0edae506d5c9acacf06a4f3c6640df9",
+      "size": 1607
+    },
+    {
+      "path": "tests/developer-adoption-contract.test.mjs",
+      "mode": "100644",
+      "sha": "5e1fddfd6745e4aea3f5e91c522863e36099756a",
+      "size": 3321
+    },
+    {
+      "path": "tests/digital-sovereignty.test.mjs",
+      "mode": "100644",
+      "sha": "b36cf2402c458a95b91a0d6e130e0662f51a3250",
+      "size": 14151
+    },
+    {
+      "path": "tests/distributed-rate-limit.test.mjs",
+      "mode": "100644",
+      "sha": "dbc381d555247579290460ba191a47a1faa63d69",
+      "size": 10072
+    },
+    {
+      "path": "tests/documentation-navigation.test.mjs",
+      "mode": "100644",
+      "sha": "f5488d63ea24f017d02687f29d79103f1ecd0889",
+      "size": 1508
+    },
+    {
+      "path": "tests/ecosystem-github-metadata.test.mjs",
+      "mode": "100644",
+      "sha": "bbb6d1f51478c06e1487e92fce0c53122c46d524",
+      "size": 8941
+    },
+    {
+      "path": "tests/ecosystem-registry.test.mjs",
+      "mode": "100644",
+      "sha": "366da212eb828f3538afcc2d3d436405ba6e06be",
+      "size": 4832
+    },
+    {
+      "path": "tests/encyclopedia-native.test.mjs",
+      "mode": "100644",
+      "sha": "3e3c3873faf8ad1eb1e7582276f42625c74b51c6",
+      "size": 5256
+    },
+    {
+      "path": "tests/env-example-contract.test.mjs",
+      "mode": "100644",
+      "sha": "bcd26e833f8598146b7c6bd2680ef271f671bbc5",
+      "size": 2086
+    },
+    {
+      "path": "tests/evidence-receipt-contract.test.mjs",
+      "mode": "100644",
+      "sha": "8989a2a6ffc7f7ec5765602f42ee39aa8372d497",
+      "size": 11682
+    },
+    {
+      "path": "tests/evolution-api-auth.test.mjs",
+      "mode": "100644",
+      "sha": "99893e1178f50677a09eb076b80b109d880f3d2d",
+      "size": 1661
+    },
+    {
+      "path": "tests/evolution-api-response.test.mjs",
+      "mode": "100644",
+      "sha": "ddfdf77060a9489c5afedea196c7c3110633ab91",
+      "size": 2935
+    },
+    {
+      "path": "tests/evolution-registry.test.mjs",
+      "mode": "100644",
+      "sha": "fa92f37a087e4d91d0a35b1bfdd470b1939ddf8f",
+      "size": 1888
+    },
+    {
+      "path": "tests/governance-unification.test.mjs",
+      "mode": "100644",
+      "sha": "dcb99329dc53f0459469eeaea06b5b7104170709",
+      "size": 11256
+    },
+    {
+      "path": "tests/hcu-federation-model.test.mjs",
+      "mode": "100644",
+      "sha": "7a32ee0e9396b28874d0c5f9e63ab7a0118b861c",
+      "size": 7026
+    },
+    {
+      "path": "tests/hcu-observatory-contract.test.mjs",
+      "mode": "100644",
+      "sha": "9c48d8be40636dda93ecd7a31aac07ff345323f5",
+      "size": 11732
+    },
+    {
+      "path": "tests/hcu-seed-catalog.test.mjs",
+      "mode": "100644",
+      "sha": "9eefbd9541f2ee885a670b6a217dab377acf5d7a",
+      "size": 2155
+    },
+    {
+      "path": "tests/hcu-simulation-quota.test.mjs",
+      "mode": "100644",
+      "sha": "f2fe3df57edad02b5ad9b22f1caa21c2f9b214d9",
+      "size": 8263
+    },
+    {
+      "path": "tests/health.test.mjs",
+      "mode": "100644",
+      "sha": "4a582e8d7ecf8438b282da2eb52dccdb9c4adc68",
+      "size": 5740
+    },
+    {
+      "path": "tests/hf-governance-datasets.test.mjs",
+      "mode": "100644",
+      "sha": "c75e2335e27faeeaf5036377aca843a8b1cdb45d",
+      "size": 3325
+    },
+    {
+      "path": "tests/home-media-visibility.test.mjs",
+      "mode": "100644",
+      "sha": "fcdae632bbedae1c7738e1b7c9569a0efe79ed63",
+      "size": 2898
+    },
+    {
+      "path": "tests/http-security-headers.test.mjs",
+      "mode": "100644",
+      "sha": "b804f5c3f6c25adeedafb929e8b799fa5d558ebc",
+      "size": 1360
+    },
+    {
+      "path": "tests/huggingface-public-bridge.test.mjs",
+      "mode": "100644",
+      "sha": "4dcdbd5d9d9a92559bcdebafc018a0374f909e0d",
+      "size": 2941
+    },
+    {
+      "path": "tests/institutional-research-federation.test.mjs",
+      "mode": "100644",
+      "sha": "6225bb05c2c3cc3ccae923e7585d4eb454ff6d8d",
+      "size": 22500
+    },
+    {
+      "path": "tests/institutional-support-and-design.test.mjs",
+      "mode": "100644",
+      "sha": "7ddaf8faacacc4ca02f8d4c9440f26e0f962fea2",
+      "size": 3655
+    },
+    {
+      "path": "tests/institutionalization-ror-contract.test.mjs",
+      "mode": "100644",
+      "sha": "aad7c57f15541aae70012e1d9628bd465071aed5",
+      "size": 1288
+    },
+    {
+      "path": "tests/isabella-ai-gateway-contract.test.mjs",
+      "mode": "100644",
+      "sha": "b983eb5a9bdff346c424dcb5c62f9b6d46d5ca73",
+      "size": 1224
+    },
+    {
+      "path": "tests/isabella-model.test.mjs",
+      "mode": "100644",
+      "sha": "660d0d85ac784e58e70ca874584175ce920c21f7",
+      "size": 1896
+    },
+    {
+      "path": "tests/isabella-native-ml-api-contract.test.mjs",
+      "mode": "100644",
+      "sha": "b191123c6d3710ef41b7cb3f82eccdd3820f3a53",
+      "size": 2268
+    },
+    {
+      "path": "tests/isabella-native-ml.test.mjs",
+      "mode": "100644",
+      "sha": "324ef4960baf81f2ca50299bd5d2611b60a592b0",
+      "size": 4199
+    },
+    {
+      "path": "tests/isabella-search.test.mjs",
+      "mode": "100644",
+      "sha": "e8a044af3a503f50abcd84b692906665f6911fe3",
+      "size": 1026
+    },
+    {
+      "path": "tests/isabella-skills.test.mjs",
+      "mode": "100644",
+      "sha": "b747b68c95d8e9dbaa49d12883aff24ad6229d20",
+      "size": 4169
+    },
+    {
+      "path": "tests/latamv-v2-policy.test.mjs",
+      "mode": "100644",
+      "sha": "fbe80ca58f45289693a776758b8be6eec92338c3",
+      "size": 7633
+    },
+    {
+      "path": "tests/lgs-access-policy.test.mjs",
+      "mode": "100644",
+      "sha": "0e83900d42cceb4a89f8b6d0b4d0242b0a99316e",
+      "size": 2367
+    },
+    {
+      "path": "tests/lgs-audit-chain.test.mjs",
+      "mode": "100644",
+      "sha": "ae3f9e0ab06bc241743ff2a40128ea54aefd1116",
+      "size": 1850
+    },
+    {
+      "path": "tests/lgs-lifecycle-gates.test.mjs",
+      "mode": "100644",
+      "sha": "b39214fd14fddc80c5f0a7ce9f3edd58aa3b67c9",
+      "size": 1282
+    },
+    {
+      "path": "tests/lgs-merkle.test.mjs",
+      "mode": "100644",
+      "sha": "c3c92094e65bd8bccc954956678243a1af3d5865",
+      "size": 2254
+    },
+    {
+      "path": "tests/lgs-private-specification-contract.test.mjs",
+      "mode": "100644",
+      "sha": "99ce0e2200d17dce9d102ae1368b21ce771c182e",
+      "size": 1453
+    },
+    {
+      "path": "tests/lgs-risk-engine.test.mjs",
+      "mode": "100644",
+      "sha": "8a9018cbd537f514cf45667801c1c3aea7213085",
+      "size": 1779
+    },
+    {
+      "path": "tests/media-distribution-contract.test.mjs",
+      "mode": "100644",
+      "sha": "5a474ab3d924b5a17dc09a19a1b8872d7016d4ee",
+      "size": 3976
+    },
+    {
+      "path": "tests/membership-billing-contract.test.mjs",
+      "mode": "100644",
+      "sha": "f31ea581d06850469748f32a3c11f7f00f445cb8",
+      "size": 8341
+    },
+    {
+      "path": "tests/membership-checkout-availability.test.mjs",
+      "mode": "100644",
+      "sha": "12d0d3325adea2498c3c4b0b21f28f05fc0629ae",
+      "size": 914
+    },
+    {
+      "path": "tests/membership-live-gate-ui.test.mjs",
+      "mode": "100644",
+      "sha": "4699b60dcd1ff49e34396892dcefaf23bc5f3ff2",
+      "size": 1893
+    },
+    {
+      "path": "tests/msr-gasless-checkpoints-contract.test.mjs",
+      "mode": "100644",
+      "sha": "33876a30221218858b9a65d656ac960066a77e2b",
+      "size": 3229
+    },
+    {
+      "path": "tests/msr-gasless-checkpoints.test.mjs",
+      "mode": "100644",
+      "sha": "ac4dc240bb2d02708dc5770c1b091d415465bb06",
+      "size": 5835
+    },
+    {
+      "path": "tests/msr-proxy.test.mjs",
+      "mode": "100644",
+      "sha": "bcff9aeefd20449785e823902ceed9ce3190fd29",
+      "size": 4137
+    },
+    {
+      "path": "tests/msr-v2-governance.test.mjs",
+      "mode": "100644",
+      "sha": "62df6d5c01858d148e0e4d9b79ac1a2dc6e768fe",
+      "size": 9734
+    },
+    {
+      "path": "tests/msr-v2-http-verification-contract.test.mjs",
+      "mode": "100644",
+      "sha": "48443efca4891a0a735d6fe941dd2679ea1a88fe",
+      "size": 2030
+    },
+    {
+      "path": "tests/msr-v2-primitives.test.mjs",
+      "mode": "100644",
+      "sha": "2e47608413d38b43e33ce93763e8fe18b33e6712",
+      "size": 5424
+    },
+    {
+      "path": "tests/msr-v2-receipts.test.mjs",
+      "mode": "100644",
+      "sha": "de8bddfaed4989b50f024a88a334985b0fd4772f",
+      "size": 8509
+    },
+    {
+      "path": "tests/msr-v2-transactional-contract.test.mjs",
+      "mode": "100644",
+      "sha": "1022bd5a323a885687eae45101c07ebd60641a0d",
+      "size": 3746
+    },
+    {
+      "path": "tests/msr-v2-vectors.test.mjs",
+      "mode": "100644",
+      "sha": "097cd20380d3112febc308cac409290d3489be6b",
+      "size": 1811
+    },
+    {
+      "path": "tests/navigation.test.mjs",
+      "mode": "100644",
+      "sha": "b281bb0ab1b45847b528cfd52bb7e834712d4021",
+      "size": 11914
+    },
+    {
+      "path": "tests/observability-contract.test.mjs",
+      "mode": "100644",
+      "sha": "7b97dfedd3287ced9109cc4817b25c3345ca64fc",
+      "size": 2280
+    },
+    {
+      "path": "tests/open-integrity-standard.test.mjs",
+      "mode": "100644",
+      "sha": "20f7a6586a3cd568024e5ac25bdd22974ab6452c",
+      "size": 13610
+    },
+    {
+      "path": "tests/open-investigations-register.test.mjs",
+      "mode": "100644",
+      "sha": "64a64d1fac3e9feafec9e87214c8dd480dd13f25",
+      "size": 3595
+    },
+    {
+      "path": "tests/operations-read-api.test.mjs",
+      "mode": "100644",
+      "sha": "30dc0307db5ed72661d2076aa158ba97d480f3b1",
+      "size": 4705
+    },
+    {
+      "path": "tests/phase-0-contracts.test.mjs",
+      "mode": "100644",
+      "sha": "af0c211c15e725f3d69cf4c7be1d763227bd3b58",
+      "size": 2824
+    },
+    {
+      "path": "tests/pkce-oauth.test.mjs",
+      "mode": "100644",
+      "sha": "9480ec05d640f7679c5e5200334f2fc07ce26a29",
+      "size": 2893
+    },
+    {
+      "path": "tests/pnpm-lock-react-contract.test.mjs",
+      "mode": "100644",
+      "sha": "fa21e2dfd88be5c60b9c10dc6902b2f1aee34e22",
+      "size": 878
+    },
+    {
+      "path": "tests/presentation-deck.test.mjs",
+      "mode": "100644",
+      "sha": "7c8b77decb0f544561d53608a03afb9c6b0d7fb4",
+      "size": 2828
+    },
+    {
+      "path": "tests/production-membership-docs.test.mjs",
+      "mode": "100644",
+      "sha": "9ccdc4de548614fdf2baa6bca0e604a1e6c8c5ef",
+      "size": 1101
+    },
+    {
+      "path": "tests/provenance-validation-route.test.mjs",
+      "mode": "100644",
+      "sha": "547de02802a7b2ef125048dc58c2a971e5f26b9c",
+      "size": 5630
+    },
+    {
+      "path": "tests/public-api-openapi.test.mjs",
+      "mode": "100644",
+      "sha": "c9a042632435cea66c200d5666647c1d5c2d0e76",
+      "size": 7199
+    },
+    {
+      "path": "tests/public-rate-limit-routes.test.mjs",
+      "mode": "100644",
+      "sha": "f0ca8add17095088cc5db013927a179205af5958",
+      "size": 1825
+    },
+    {
+      "path": "tests/public-research-providers.test.mjs",
+      "mode": "100644",
+      "sha": "4bf2b571793faa3b5d59bef30b386e0ab27a2e1e",
+      "size": 17579
+    },
+    {
+      "path": "tests/quantum-architecture-contract.test.mjs",
+      "mode": "100644",
+      "sha": "e6052f34022f32288567fd4ef2a98c2209d0ceff",
+      "size": 4564
+    },
+    {
+      "path": "tests/rate-limit-distributed.test.mjs",
+      "mode": "100644",
+      "sha": "7b6977dcc5d6b327955e51bfa030ba3c997ab5b0",
+      "size": 5717
+    },
+    {
+      "path": "tests/readiness-cancellation.test.mjs",
+      "mode": "100644",
+      "sha": "6bc8eec60c6b3ac4b3255fd8e400ffe9554fac6c",
+      "size": 5382
+    },
+    {
+      "path": "tests/registration-flow-contract.test.mjs",
+      "mode": "100644",
+      "sha": "496408452f429125a5ca0c237c8bf833234911cf",
+      "size": 2281
+    },
+    {
+      "path": "tests/research-appeal-workflow.test.mjs",
+      "mode": "100644",
+      "sha": "6a0fc09e234eb317da21ea515f44768f06067411",
+      "size": 3347
+    },
+    {
+      "path": "tests/research-review-validator.test.mjs",
+      "mode": "100644",
+      "sha": "06267e946b807689cbfb9a813175d37803d3719f",
+      "size": 4641
+    },
+    {
+      "path": "tests/runtime-provenance.test.mjs",
+      "mode": "100644",
+      "sha": "10395b87ef16fccefc59ba30e1fa3f64ef638e9e",
+      "size": 2048
+    },
+    {
+      "path": "tests/secret-client-boundary.test.mjs",
+      "mode": "100644",
+      "sha": "82fa6362adb7f36b00f324376406aef7787c05cc",
+      "size": 2313
+    },
+    {
+      "path": "tests/security-txt.test.mjs",
+      "mode": "100644",
+      "sha": "0b43556e0c685721ac268bf704739cd546dae304",
+      "size": 1897
+    },
+    {
+      "path": "tests/security-validation.test.mjs",
+      "mode": "100644",
+      "sha": "f8eeadfaf6bb6660c8a3f3d4e12628eb8437655a",
+      "size": 11870
+    },
+    {
+      "path": "tests/seo-localization.test.mjs",
+      "mode": "100644",
+      "sha": "cb6d623585b680367aa3f8ffacd5199d8d798938",
+      "size": 2673
+    },
+    {
+      "path": "tests/skills-runtime.test.mjs",
+      "mode": "100644",
+      "sha": "e4accb1d2998044d7b8b3b157a14090be5d5ba4c",
+      "size": 7502
+    },
+    {
+      "path": "tests/smoke-tamv-isabella.test.mjs",
+      "mode": "100644",
+      "sha": "7d2ab7ec31e96b6c3c1baa7ab554ba4b4cf9b726",
+      "size": 1516
+    },
+    {
+      "path": "tests/social-relay-contract.test.mjs",
+      "mode": "100644",
+      "sha": "045bcd3ba9115a2f985f94b1be8b2b0faa71ac60",
+      "size": 4314
+    },
+    {
+      "path": "tests/tamv-guide-ui.test.mjs",
+      "mode": "100644",
+      "sha": "505daacfc36f3021a7b17afbdc35f2b52c1a9283",
+      "size": 2363
+    },
+    {
+      "path": "tests/tamv-institutional-charter.test.mjs",
+      "mode": "100644",
+      "sha": "62ef083039f8db21959cd82498a8f7a4fe34e182",
+      "size": 3539
+    },
+    {
+      "path": "tests/tamv-learning-lab.test.mjs",
+      "mode": "100644",
+      "sha": "8825da9c60cff497e805521956561d5ac0d7d087",
+      "size": 4347
+    },
+    {
+      "path": "tests/tamv-living-atlas-home.test.mjs",
+      "mode": "100644",
+      "sha": "757c3d74b34875f649c991fdedba3f7222b852f2",
+      "size": 2096
+    },
+    {
+      "path": "tests/tamv-pass-token.test.mjs",
+      "mode": "100644",
+      "sha": "ba0b215de8d675e2b02f0ccc1f01cd5adfe18928",
+      "size": 9151
+    },
+    {
+      "path": "tests/tamv-pass-verifier.test.mjs",
+      "mode": "100644",
+      "sha": "f84a418d58f881d0a9d47ccc015c3f01a98f28f9",
+      "size": 5635
+    },
+    {
+      "path": "tests/tamv-sovereign-console.test.mjs",
+      "mode": "100644",
+      "sha": "81d53be0b8c3e4f3e01659fc69a357dd8a14c8e6",
+      "size": 12705
+    },
+    {
+      "path": "tests/tpva-evidence-pack.test.mjs",
+      "mode": "100644",
+      "sha": "8f2e0ecee40ef9927dc150e47671157329f80732",
+      "size": 2376
+    },
+    {
+      "path": "tests/tpva-receipt-v1.test.mjs",
+      "mode": "100644",
+      "sha": "0cbce381e8d3e57d989694749af324c106104140",
+      "size": 6739
+    },
+    {
+      "path": "tests/triple-hardening-contract.test.mjs",
+      "mode": "100644",
+      "sha": "c720e45dd3499da3773731137f98b4b9fd83de6d",
+      "size": 4803
+    },
+    {
+      "path": "tests/verify-deployment.test.mjs",
+      "mode": "100644",
+      "sha": "4523cbe30cda3168ac742ea457116dcf3e8424a5",
+      "size": 5397
+    },
+    {
+      "path": "tests/visual-system-contract.test.mjs",
+      "mode": "100644",
+      "sha": "b2c606d9a83cad5870e9c81aaf9a98159dce9078",
+      "size": 8520
+    },
+    {
+      "path": "tsconfig.json",
+      "mode": "100644",
+      "sha": "03cd91de8895464ec94b45073a021af5452e1c2d",
+      "size": 751
+    }
+  ]
+}
