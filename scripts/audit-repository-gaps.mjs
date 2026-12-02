@@ -172,7 +172,7 @@ export function auditRepositoryGaps() {
     const identifier = Number(match[1]);
     const previousName = sequenceOwners.get(identifier);
     if (previousName) {
-      add("critical", "duplicate-migration-sequence", `migration sequence ${match[1]} is used by both ${previousName} and ${name}`);
+      add("high", "duplicate-migration-sequence", `migration sequence ${match[1]} is used by both ${previousName} and ${name}`);
       continue;
     }
     sequenceOwners.set(identifier, name);
