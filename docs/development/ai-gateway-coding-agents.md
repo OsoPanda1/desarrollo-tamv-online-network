@@ -24,7 +24,7 @@ Leave the key blank in committed templates. Configure the real value in the loca
 Conductor is a macOS application. This configuration is for **Claude Code's own inference traffic when launched by Conductor**; it is separate from TAMV's server-side Isabella runtime.
 
 1. In Vercel AI Gateway, create a dedicated API key. Apply an appropriate spend budget and expiry for coding-agent use.
-2. In Conductor, open **Settings → Env**, then configure these variables under Claude Code:
+2. In Conductor, open **Settings → Environment** for environment variables. Claude Code credentials are managed separately under **Settings → Agents → Claude Code**. Configure these variables in the environment settings:
 
    ```dotenv
    ANTHROPIC_BASE_URL=https://ai-gateway.vercel.sh/claude-code
