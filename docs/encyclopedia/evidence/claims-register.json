@@ -2,7 +2,7 @@
   "schemaVersion": "1.0",
   "title": "TAMV claim evidence register",
   "sourceCommit": "d600e3a77b233ac705329af850d347f31dd46fdf",
-  "claimCount": 34,
+  "claimCount": 35,
   "claims": [
     {
       "id": "C-001",
@@ -349,6 +349,16 @@
       "status": "provenance_manifest_added",
       "limitation": "No equivale a una copia binaria independiente del repositorio ni a una atestación de release.",
       "sourceCommit": "ce5bfb96a18fd9edeb900d58af654a728e0d96e8"
+    },
+    {
+      "id": "C-035",
+      "claim": "El manifiesto de árbol de integración registra rutas, blobs y tamaños del commit padre identificado en sus metadatos.",
+      "sourceIds": [
+        "S-031"
+      ],
+      "status": "git_tree_snapshot",
+      "limitation": "Snapshot reproducible del commit fuente indicado; no es un hash criptográfico del contenido completo ni incluye el propio archivo manifiesto.",
+      "sourceCommit": "23071c2524d08cedc050eab7ee7aab03ed5496fc"
     }
   ]
 }
