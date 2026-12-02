@@ -24,4 +24,16 @@
 .useAtom:hover { background: #23536e; }
 .useAtom:focus-visible { outline: 3px solid #bd8b45; outline-offset: 2px; }
 .footnote { margin: 1rem 0 0; color: #4a6574; font-size: .85rem; line-height: 1.55; }
-@media (max-width: 760px) { .heading { grid-template-columns: 1fr; } .grid { grid-template-columns: 1fr; } .meta .status { margin-left: 0; } }
+@media (max-width: 760px) { .heading { grid-template-columns: 1fr; } .grid { grid-template-columns: 1fr; } .relationships { grid-template-columns: 1fr; } .meta .status { margin-left: 0; } }
+
+.relationshipSection { margin-top: 1.25rem; padding: 1rem; border: 1px solid #d4dfe5; border-radius: .9rem; background: #fff; }
+.relationshipHeading h3 { margin: 0 0 .35rem; color: #17384e; font-size: 1.08rem; }
+.relationshipHeading p { margin: 0; color: #4b6575; font-size: .9rem; line-height: 1.5; }
+.relationships { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; padding: 0; margin: 1rem 0 0; list-style: none; }
+.relationship { min-width: 0; padding: .8rem; border: 1px solid #e0e7eb; border-radius: .65rem; background: #f9fbfc; }
+.relationshipRoute { display: flex; flex-wrap: wrap; gap: .35rem .45rem; align-items: center; color: #193f56; font-size: .83rem; }
+.relationshipFederation { padding: .17rem .34rem; border-radius: .3rem; background: #183c54; color: #fff; font-size: .7rem; font-weight: 800; }
+.relationshipArrow { color: #8d6334; font-weight: 900; }
+.relationship > p { margin: .55rem 0; color: #4b6575; font-size: .82rem; line-height: 1.45; }
+.relationshipMetrics { display: flex; flex-wrap: wrap; gap: .4rem; }
+.relationshipMetrics span { padding: .2rem .42rem; border-radius: .3rem; background: #eaf0f4; color: #23465c; font-size: .74rem; font-weight: 700; font-variant-numeric: tabular-nums; }
