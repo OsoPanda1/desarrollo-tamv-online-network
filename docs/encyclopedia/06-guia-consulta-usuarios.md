@@ -24,6 +24,10 @@ No. El corpus conserva seis variantes históricas diferentes.
 
 El repositorio contiene implementación y contratos de Isabella. El estado de producción de cualquier instancia concreta depende del entorno y de la evidencia de despliegue.
 
+**¿Las federaciones F01–F07 de la enciclopedia V3 son las mismas que R1–R7 del repositorio?**
+
+No se debe asumir equivalencia. La fuente V3 y el repositorio contienen mapas heptafederados diferentes. La enciclopedia registra una matriz candidata en el capítulo 10; ninguna fila se considera equivalencia aprobada hasta que exista una decisión arquitectónica versionada.
+
 **¿El HCU es una predicción científica?**
 
 No. La documentación lo presenta como un modelo exploratorio y conserva hipótesis y límites.
