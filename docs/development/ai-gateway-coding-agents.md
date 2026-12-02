@@ -2,20 +2,20 @@
 
 ## Scope
 
-TAMV's server-side Isabella agent uses the Vercel AI SDK Gateway provider. The model is selected by \`TAMV_ISABELLA_MODEL\`; its default preserves the existing \`openai/gpt-5-mini\` selection. Configure a model ID only after confirming it appears in the live catalog:
+TAMV's server-side Isabella agent uses the Vercel AI SDK Gateway provider. The model is selected by `TAMV_ISABELLA_MODEL`; its default preserves the existing `openai/gpt-5-mini` selection. Configure a model ID only after confirming it appears in the live catalog:
 
-\`\`\`sh
+```sh
 curl -fsSL https://ai-gateway.vercel.sh/v1/models
-\`\`\`
+```
 
-For local development, CI, or a non-Vercel server, put an AI Gateway API key in the process environment as \`AI_GATEWAY_API_KEY\`. On Vercel, use the linked project's OIDC authentication where available and correctly configured. Do not commit keys, print them in logs, expose them with a \`NEXT_PUBLIC_\` variable, or paste them into source control. A key is not required in the repository merely because the app uses AI Gateway.
+For local development, CI, or a non-Vercel server, put an AI Gateway API key in the process environment as `AI_GATEWAY_API_KEY`. On Vercel, use the linked project's OIDC authentication where available and correctly configured. Do not commit keys, print them in logs, expose them with a `NEXT_PUBLIC_` variable, or paste them into source control. A key is not required in the repository merely because the app uses AI Gateway.
 
 Example local-only environment entries:
 
-\`\`\`dotenv
+```dotenv
 AI_GATEWAY_API_KEY=
 TAMV_ISABELLA_MODEL=openai/gpt-5-mini
-\`\`\`
+```
 
 Leave the key blank in committed templates. Configure the real value in the local secret store or the deployment's encrypted environment settings.
 
@@ -26,17 +26,17 @@ Conductor is a macOS application. This configuration is for **Claude Code's own 
 1. In Vercel AI Gateway, create a dedicated API key. Apply an appropriate spend budget and expiry for coding-agent use.
 2. In Conductor, open **Settings → Env**, then configure these variables under Claude Code:
 
-   \`\`\`dotenv
+   ```dotenv
    ANTHROPIC_BASE_URL=https://ai-gateway.vercel.sh/claude-code
    ANTHROPIC_AUTH_TOKEN=<your-vercel-ai-gateway-api-key>
    ANTHROPIC_API_KEY=
-   \`\`\`
+   ```
 
 3. Run a trivial prompt, then verify that the request appears in AI Gateway Logs with the expected model and usage.
 
-The dedicated \`/claude-code\` endpoint is for Claude Code's Anthropic Messages protocol. The generic \`/coding-agent\` surface is for agents that do not have a dedicated endpoint; clients that append \`/v1/messages\` themselves use that generic endpoint without a \`/v1\` suffix. Do not interchange endpoints blindly.
+The dedicated `/claude-code` endpoint is for Claude Code's Anthropic Messages protocol. The generic `/coding-agent` surface is for agents that do not have a dedicated endpoint; clients that append `/v1/messages` themselves use that generic endpoint without a `/v1` suffix. Do not interchange endpoints blindly.
 
-\`ANTHROPIC_API_KEY\` must be empty so Claude Code uses \`ANTHROPIC_AUTH_TOKEN\` for the Gateway credential instead of sending a direct Anthropic API key. Do not add these Claude-specific environment variables to the TAMV application runtime.
+`ANTHROPIC_API_KEY` must be empty so Claude Code uses `ANTHROPIC_AUTH_TOKEN` for the Gateway credential instead of sending a direct Anthropic API key. Do not add these Claude-specific environment variables to the TAMV application runtime.
 
 ## Security and cost boundaries
 
