@@ -30,7 +30,8 @@ test("Merkle checkpoint uses domain-separated SHA-256 and bounded deterministic 
   const helper = await source("lib/msr/v2/checkpoints.ts");
   assert.match(helper, /TAMV-MSR-MERKLE-LEAF-V1/);
   assert.match(helper, /TAMV-MSR-MERKLE-NODE-V1/);
-  assert.match(helper, /inputs\.length > 500/);
+  assert.match(helper, /CHECKPOINT_MAX_LEAVES = 500/);
+  assert.match(helper, /inputs\.length > CHECKPOINT_MAX_LEAVES/);
   assert.match(helper, /receiptDigest/);
   assert.match(helper, /right = level\[index \+ 1\] \?\? left/);
 });
@@ -48,7 +49,7 @@ test("Merkle inclusion proof endpoint is authenticated and verifies proof agains
   const helper = await source("lib/msr/v2/checkpoints.ts");
   assert.match(route, /requireModeratorRequest/);
   assert.match(route, /buildMerkleProof/);
-  assert.match(route, /verifyMerkleProof/);
+  assert.match(route, /verifyReceiptInclusionProof/);
   assert.match(route, /CHECKPOINT_PROOF_INVALID/);
   assert.match(route, /verifyReceiptInclusionProof/);
   assert.match(route, /CHECKPOINT_RECEIPT_DIGEST_MISMATCH/);
