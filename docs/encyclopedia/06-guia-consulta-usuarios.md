@@ -28,6 +28,10 @@ El repositorio contiene implementación y contratos de Isabella. El estado de pr
 
 No. La documentación lo presenta como un modelo exploratorio y conserva hipótesis y límites.
 
+**¿El simulador HCU ya cubre las siete federaciones?**
+
+Sí, mediante el perfil seleccionable `federations-v1`, con siete dominios, 21 átomos provisionales y 21 relaciones sintéticas. La federación F6 es Economía y participación. Estos valores permiten probar el motor y no son datos observados ni calibrados. La semilla histórica del hub conserva sus seis dominios y no se reescribe ni se fuerza a corresponder uno a uno con el mapa federativo. El perfil nuevo no se ha aplicado a la base de datos.
+
 **¿MSR elimina el gas de blockchain?**
 
 No. MSR v2 permite trabajo local/checkpointing y documenta límites explícitos; no equivale a un relayer/paymaster EVM activo.
