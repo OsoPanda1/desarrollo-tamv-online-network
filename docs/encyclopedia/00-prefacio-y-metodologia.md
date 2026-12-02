@@ -174,4 +174,4 @@ Esto aplica especialmente a:
 
 ## Memoria autoral e histórica
 
-La enciclopedia incorpora el capítulo [13. Éxodo Brutal — Manifiesto de TAMV Online Network para Latinoamérica](13-exodo-brutal-manifiesto-latinoamericano.md) para preservar la motivación humana, cultural y latinoamericana del proyecto. El texto se clasifica como testimonio y declaración programática: su valor histórico no sustituye la evidencia técnica y sus cifras citadas requieren verificación primaria independiente. La procedencia del archivo recibido queda registrada en el propio capítulo mediante SHA-256.
+La enciclopedia incorpora el capítulo [13. Éxodo Brutal — Manifiesto de TAMV Online Network para Latinoamérica](14-exodo-brutal-manifiesto-latinoamericano.md) para preservar la motivación humana, cultural y latinoamericana del proyecto. El texto se clasifica como testimonio y declaración programática: su valor histórico no sustituye la evidencia técnica y sus cifras citadas requieren verificación primaria independiente. La procedencia del archivo recibido queda registrada en el propio capítulo mediante SHA-256.
