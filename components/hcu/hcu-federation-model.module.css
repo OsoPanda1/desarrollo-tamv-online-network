@@ -37,3 +37,7 @@
 .relationship > p { margin: .55rem 0; color: #4b6575; font-size: .82rem; line-height: 1.45; }
 .relationshipMetrics { display: flex; flex-wrap: wrap; gap: .4rem; }
 .relationshipMetrics span { padding: .2rem .42rem; border-radius: .3rem; background: #eaf0f4; color: #23465c; font-size: .74rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.apiLink { margin: .65rem 0 0; }
+.apiLink a { color: #174c6b; font-size: .86rem; font-weight: 800; text-decoration: underline; text-underline-offset: .18em; }
+.apiLink a:focus-visible { outline: 3px solid #bd8b45; outline-offset: 3px; }
