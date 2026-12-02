@@ -1,0 +1,1 @@
+Enciclopedia: register V3 source claims and verification limits
