@@ -511,6 +511,78 @@
       "limitations": [
         "Post is not proof of institutional accreditation, external funding, partnership, peer review or production capability"
       ]
+    },
+    {
+      "id": "EXT-047",
+      "kind": "publisher metadata",
+      "platform": "Wiley / INCOSE",
+      "url": "https://incose.onlinelibrary.wiley.com/doi/10.1002/sys.21681",
+      "title": "Technical debt in systems engineering—A systematic literature review",
+      "status": "publisher page located; metadata used to correct abbreviated title",
+      "supports": "Published title, authors, date, journal and DOI for the systems engineering technical-debt review",
+      "limitations": [
+        "Does not independently validate TAMV project claims"
+      ]
+    },
+    {
+      "id": "EXT-048",
+      "kind": "publisher metadata",
+      "platform": "ScienceDirect",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0164121222001650",
+      "title": "Identification and measurement of Requirements Technical Debt in software development: A systematic literature review",
+      "status": "publisher page located; DOI/title confirmed",
+      "supports": "Published title, authors, journal, volume, article number and DOI",
+      "limitations": [
+        "Does not independently validate TAMV project claims"
+      ]
+    },
+    {
+      "id": "EXT-049",
+      "kind": "institutional repository metadata",
+      "platform": "University of Oulu",
+      "url": "https://oulurepo.oulu.fi/handle/10024/33470",
+      "title": "Identification and measurement of Requirements Technical Debt in software development",
+      "status": "institutional record located; DOI confirmed",
+      "supports": "Article metadata and DOI relationship",
+      "limitations": [
+        "Secondary repository record, not a substitute for the publisher version of record"
+      ]
+    },
+    {
+      "id": "EXT-050",
+      "kind": "institutional repository metadata",
+      "platform": "University of Bologna",
+      "url": "https://cris.unibo.it/handle/11585/1000766",
+      "title": "A Proposal for a FAIR Management of 3D Data in Cultural Heritage: The Aldrovandi Digital Twin Case",
+      "status": "institutional record located; DOI/title confirmed",
+      "supports": "Published title, authors, journal and DOI",
+      "limitations": [
+        "Does not independently validate TAMV project claims"
+      ]
+    },
+    {
+      "id": "EXT-051",
+      "kind": "bibliographic discovery record",
+      "platform": "Mendeley / Chasqui",
+      "url": "https://www.mendeley.com/catalogue/be80a783-c63c-3f9a-8c14-e151cc9ea40d/",
+      "title": "Construyendo soberanía digital en América Latina: un análisis de las iniciativas de cuatro colectivos sociales",
+      "status": "bibliographic record located; DOI/title confirmed",
+      "supports": "Title, authors, year, journal and DOI for the Chasqui article",
+      "limitations": [
+        "Secondary discovery record; consult publisher/journal record when preparing formal publication"
+      ]
+    },
+    {
+      "id": "EXT-052",
+      "kind": "repository documentation",
+      "platform": "Zenodo Help Center",
+      "url": "https://help.zenodo.org/docs/deposit/about-records/",
+      "title": "About records — versions and persistent identifiers",
+      "status": "official repository guidance located",
+      "supports": "Zenodo versioning model: new published versions use separate records and identifiers",
+      "limitations": [
+        "General repository guidance; does not establish the relation between any particular TAMV DOI pair"
+      ]
     }
   ],
   "researchContext": {
