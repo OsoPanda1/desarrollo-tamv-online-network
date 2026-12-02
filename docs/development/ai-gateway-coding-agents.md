@@ -5,7 +5,7 @@
 TAMV's server-side Isabella agent uses the Vercel AI SDK Gateway provider. The model is selected by `TAMV_ISABELLA_MODEL`; its default preserves the existing `openai/gpt-5-mini` selection. Configure a model ID only after confirming it appears in the live catalog:
 
 ```sh
-curl -fsSL https://ai-gateway.vercel.sh/v1/models
+curl -fsSL https://ai-gateway.vercel.sh/v1/models -H "Authorization: Bearer $AI_GATEWAY_API_KEY"
 ```
 
 For local development, CI, or a non-Vercel server, put an AI Gateway API key in the process environment as `AI_GATEWAY_API_KEY`. On Vercel, use the linked project's OIDC authentication where available and correctly configured. Do not commit keys, print them in logs, expose them with a `NEXT_PUBLIC_` variable, or paste them into source control. A key is not required in the repository merely because the app uses AI Gateway.
@@ -53,3 +53,9 @@ The dedicated `/claude-code` endpoint is for Claude Code's Anthropic Messages pr
 - [ ] A controlled test request succeeds in the actual runtime.
 - [ ] The request appears in AI Gateway Logs under the expected project/key.
 - [ ] Spend and model selection are reviewed before enabling broader use.
+
+## Official references
+
+- [Vercel AI Gateway coding agents](https://vercel.com/docs/ai-gateway/coding-agents)
+- [Conductor provider configuration](https://www.conductor.build/docs/guides/providers)
+- [Vercel AI Gateway model catalog](https://vercel.com/ai-gateway/models)
