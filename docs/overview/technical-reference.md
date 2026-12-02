@@ -1,6 +1,7 @@
 # TAMV Online Network — referencia técnica detallada
 
 > **Ubicación reorganizada.** Este archivo conserva la referencia técnica detallada que antes ocupaba el `README.md` raíz. Para inicio rápido, navegación canónica y políticas de autoridad documental, consulta [`README.md`](../../README.md) y [`docs/README.md`](../README.md). Los estados y las métricas deben contrastarse con el commit auditado y sus pruebas; los documentos fechados son snapshots históricos.
+
 **Tecnología Avanzada Mexicana Versátil · Territorio Autónomo de Memoria Viva**
 
 TAMV Online Network es una iniciativa mexicana independiente de tecnología, investigación, memoria territorial, gobernanza digital y sistemas de evidencia. Este repositorio contiene la aplicación web institucional, sus contratos API, la capa de gobernanza y evidencia, pruebas, migraciones y documentación técnica.
@@ -31,7 +32,7 @@ Una plataforma Next.js bilingüe (ES/EN) con navegación por audiencias y un con
 - **Experiencia institucional:** portada, guía de inicio, investigación, atlas territorial, HCU, portal de propuestas, gobernanza, formación, membresías y hub de soberanía digital.
 - **Investigación y participación:** proyectos, publicaciones, perfiles opt-in, propuestas, consentimiento, evidencias, apelaciones y moderación con controles de servidor.
 - **Gobernanza ejecutable:** LATAMV 2.0, runtime de agentes gobernados, guardia de afirmaciones, ledger LGS y recibos internos.
-- **Evidencia verificable (MSR v2):** biblioteca de recibos Ed25519, verificador determinista, emisión autenticada, consulta del propietario, idempotencia y persistencia de recibo/outbox en una transacción. También existen endpoints de checkpoint Merkle local y prueba de inclusión. Las migraciones 0013 y 0014 están versionadas, pero su aplicación en un entorno de staging/producción no está verificada. No hay evidencia de anclaje EVM patrocinado, testigos independientes, consenso distribuido ni despliegue de producción de esta revisión. **No** se presenta como una blockchain descentralizada.
+- **Evidencia verificable (MSR v2):** biblioteca de recibos Ed25519, verificador determinista, emisión autenticada, consulta del propietario, idempotencia y persistencia de recibo/outbox en una transacción. También existen endpoints de checkpoint Merkle local y prueba de inclusión. Las migraciones 0013 y 0015 están versionadas, pero su aplicación en un entorno de staging/producción no está verificada. La secuencia 0014 se reserva para `0014_isabella_native_ml_registry.sql`. No hay evidencia de anclaje EVM patrocinado, testigos independientes, consenso distribuido ni despliegue de producción de esta revisión. **No** se presenta como una blockchain descentralizada.
 - **Capa cognitiva local (ISA-API v.GENESIS):** ORION, SOPHIA, ARGUS, MNEMOS y LUMEN como módulos deterministas, sin LLM externo ni red.
 - **API pública y federación:** salud, investigación, HCU, exportaciones, ecosistema, procedencia, evidencia y metadatos, con contrato OpenAPI.
 
