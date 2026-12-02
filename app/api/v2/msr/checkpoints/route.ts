@@ -196,7 +196,12 @@ export async function GET(request: Request): Promise<Response> {
   }
   if (!session?.user) return problem(401, "AUTH_REQUIRED", "Inicia sesión para consultar checkpoints.");
 
-  const moderator = await requireModeratorRequest(request.headers, session).catch(() => null);
+  let moderator: Awaited<ReturnType<typeof requireModeratorRequest>>;
+  try {
+    moderator = await requireModeratorRequest(request.headers, session);
+  } catch {
+    return problem(503, "AUTHZ_UNAVAILABLE", "No fue posible comprobar el rol de moderación.");
+  }
   if (!moderator) return problem(403, "MODERATOR_REQUIRED", "Se requiere rol de moderación.");
 
   try {
