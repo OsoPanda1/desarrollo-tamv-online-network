@@ -55,7 +55,7 @@ La presencia de una superficie no demuestra que sus proveedores, secretos, migra
 | Observabilidad web | Vercel Analytics y Speed Insights, sólo en producción |
 | Estilos | CSS por superficie, PostCSS y Tailwind 4 |
 
-Los conteos de páginas, rutas, pruebas y migraciones deben generarse desde el commit auditado; no se mantienen aquí como cifras permanentes. La cifra histórica de 668 pruebas aprobadas corresponde a una ejecución local anterior y no demuestra que la suite actual pase. Las migraciones `0013_msr_v2_transactional.sql` y `0014_msr_gasless_checkpoints.sql` requieren revisión del plan y pruebas contra PostgreSQL de staging antes de cualquier promoción.
+Los conteos de páginas, rutas, pruebas y migraciones deben generarse desde el commit auditado; no se mantienen aquí como cifras permanentes. La cifra histórica de 668 pruebas aprobadas corresponde a una ejecución local anterior y no demuestra que la suite actual pase. Las migraciones `0013_msr_v2_transactional.sql` y `0015_msr_gasless_checkpoints.sql` requieren revisión del plan y pruebas contra PostgreSQL de staging antes de cualquier promoción.
 
 ### Organización del código
 
