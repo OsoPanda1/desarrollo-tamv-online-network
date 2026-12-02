@@ -28,6 +28,22 @@ Existe revisión o evidencia independiente atribuible a un tercero.
 
 Estos estados no son acumulativos automáticamente: una implementación puede no estar integrada; una integración puede no estar desplegada; un despliegue puede no tener evaluación externa.
 
+### Correspondencia candidata
+
+Relación funcional propuesta entre términos de taxonomías diferentes. No debe usarse como equivalencia canónica ni integrarse a contratos sin decisión versionada y aprobada.
+
+### Heptafederación declarativa V3
+
+Taxonomía F01–F07 presentada en el DOCX V3 (identidad, memoria, economía, XR, gobernanza/DAO, cognición, educación/PQC). Se conserva como fuente distinta al mapa canónico del repositorio.
+
+### Perfil HCU `federations-v1`
+
+Modelo sintético con siete dominios, 21 átomos provisionales y 21 relaciones sintéticas. Permite probar cobertura de las siete áreas de referencia, pero no constituye correspondencia validada con los seis dominios del hub histórico ni implica siembra en la base de datos.
+
+### Nivel de verificación operativa
+
+Uno de cinco niveles definidos en el capítulo 11: declarado, implementado, probado, desplegado y verificado externamente. Debe asignarse a una afirmación y alcance concretos, no al proyecto en bloque.
+
 ## 7.2 Términos maestros
 
 ### TAMV Online Network
