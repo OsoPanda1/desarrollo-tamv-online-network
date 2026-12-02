@@ -67,6 +67,7 @@ test("the seven-federation profile is reachable from the HCU page and graph API"
   const simulationRoute = readFileSync(resolve(process.cwd(), "app/api/v1/hcu/simulate/route.ts"), "utf8");
   const simulator = readFileSync(resolve(process.cwd(), "components/hcu/hcu-simulator.tsx"), "utf8");
   const experience = readFileSync(resolve(process.cwd(), "components/hcu/hcu-experience.tsx"), "utf8");
+  const federationComponent = readFileSync(resolve(process.cwd(), "components/hcu/hcu-federation-model.tsx"), "utf8");
 
   assert.match(page, /getHcuFederationModel/);
   assert.match(page, /federationGraph=\{federationGraph\}/);
@@ -81,6 +82,8 @@ test("the seven-federation profile is reachable from the HCU page and graph API"
   assert.match(simulator, /onChange=\{\(event\) => changeModelProfile\(event\.target\.value as ModelProfile\)\}/);
   assert.match(experience, /<HcuSimulator key=\{simulationProfile\}/);
   assert.match(experience, /HcuFederationModel graph=\{federationGraph\}/);
+  assert.match(federationComponent, /api\/v1\/hcu\/graph\?profile=federations-v1/);
+  assert.match(federationComponent, /crossFederationEdges\.map/);
 });
 
 test("the graph integrity digest binds the selected graph profile", () => {
