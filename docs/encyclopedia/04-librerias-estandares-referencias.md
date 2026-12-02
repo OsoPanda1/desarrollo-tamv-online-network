@@ -63,11 +63,11 @@ Fuente: `tamv-msr/requirements.txt` y `requirements-dev.txt`. [INTERNO]
 
 ### Versiones externas verificadas al 2026-12-01
 
-- **OpenAPI Specification 3.2.1**, publicada el 10 de septiembre de 2026. citeturn501370search1turn501370search8
-- **W3C Verifiable Credentials Data Model 2.0**, Recommendation del 15 de mayo de 2025. citeturn501370search0
-- **WCAG 2.2**, Recommendation; la publicación oficial mantiene el historial de actualizaciones y recomienda 2.2 como objetivo de conformidad vigente. citeturn501370search4turn501370search6
-- **SLSA 1.2**, especificación aprobada. citeturn501370search7
-- **NIST AI RMF 1.0** continúa vigente mientras NIST informa que está siendo revisado; NIST también publicó en 2026 una nota conceptual para un perfil de IA confiable en infraestructura crítica. citeturn501370search3
+- **OpenAPI Specification 3.2.1**, publicada el 10 de septiembre de 2026. (fuente oficial: https://spec.openapis.org/oas/latest.html)
+- **W3C Verifiable Credentials Data Model 2.0**, Recommendation del 15 de mayo de 2025. (fuente oficial: https://www.w3.org/TR/vc-data-model/)
+- **WCAG 2.2**, Recommendation; la publicación oficial mantiene el historial de actualizaciones y recomienda 2.2 como objetivo de conformidad vigente. (fuente oficial: https://www.w3.org/TR/wcag/)
+- **SLSA 1.2**, especificación aprobada. (fuente oficial: https://slsa.dev/spec/v1.2/)
+- **NIST AI RMF 1.0** continúa vigente mientras NIST informa que está siendo revisado; NIST también publicó en 2026 una nota conceptual para un perfil de IA confiable en infraestructura crítica. (fuente oficial: https://www.nist.gov/itl/ai-risk-management-framework)
 
 Estas versiones describen el estado de las fuentes externas consultadas; no implican conformidad de TAMV con ninguna de ellas.
 

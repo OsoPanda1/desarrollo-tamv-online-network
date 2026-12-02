@@ -2,7 +2,7 @@
 
 **Versión:** 1.0.0  
 **Fecha de corte:** 2026-12-01  
-**Commit auditado:** `d600e3a77b233ac705329af850d347f31dd46fdf`  
+**Commit auditado:** `ecb94a013d954b6f6de5172cc940d9c004f9c181`  
 **Rama de trabajo:** `chore/repository-sanitization-docs-dedup-2026-12`  
 **Base:** `main` en `10a9ef8618bfa43a68b8148e60eefd453bffe916`
 

@@ -17,7 +17,7 @@ El objetivo no es crear una narrativa publicitaria. El objetivo es permitir que 
 
 ## 0.2 Corpus auditado
 
-El corte de referencia contiene **950 archivos** en el árbol Git y **121 artefactos documentales** identificables por extensión, nombre o ubicación. La carpeta `docs/` contiene **126 archivos** de acuerdo con el árbol inspeccionado. [INTERNO]
+El corte de referencia contiene **960 archivos** en el árbol Git y **131 artefactos documentales** identificables por extensión, nombre o ubicación. La carpeta `docs/` contiene **136 archivos** de acuerdo con el árbol inspeccionado. [INTERNO]
 
 La estructura principal observada comprende:
 

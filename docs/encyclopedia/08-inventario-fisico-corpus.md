@@ -1,14 +1,14 @@
 # 08. Inventario físico del corpus documental y bibliográfico
 
-**Corte:** `cebdd687de015739173d8431c1fba8d36f7cfd88`
+**Corte:** `ecb94a013d954b6f6de5172cc940d9c004f9c181`
 
 Este capítulo no sustituye el contenido de los documentos. Su objetivo es demostrar que la consolidación de la enciclopedia parte de un inventario explícito y reproducible del corpus.
 
 ## 8.1 Inventario cuantitativo
 
-- Archivos totales del árbol auditado: **950**.
-- Artefactos documentales por extensión/nombre en la auditoría previa: **121**.
-- Archivos bajo `docs/`: **126**.
+- Archivos totales del árbol auditado: **960**.
+- Artefactos documentales por extensión/nombre en la auditoría previa, más la presente enciclopedia: **131**.
+- Archivos bajo `docs/`: **136**.
 - Entradas bibliográficas detectadas en `public/research/soberania-digital/search-papers.bib`: **364**.
 - Entradas con campo DOI detectado en ese BibTeX: **352**.
 
