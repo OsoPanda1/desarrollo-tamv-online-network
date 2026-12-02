@@ -117,11 +117,13 @@ El repositorio actual contiene múltiples E1–E3 y algunos puentes de E4 en for
 
 Se adopta el mapa de siete áreas de referencia como canónico del portado, conservando seis mapas históricos incompatibles.
 
-### C-02 — HCU 6 dominios vs 7 federaciones
+### C-02 — HCU histórico de 6 dominios vs 7 federaciones
 
-**Estado:** ABIERTO.
+**Estado:** PARCIALMENTE RESUELTO, CON ALCANCE DELIMITADO.
 
-No hay mapeo canónico.
+La cobertura del mapa canónico de siete federaciones queda implementada para simulación mediante `federations-v1`: 7 dominios, 21 átomos provisionales y 21 relaciones sintéticas en `data/seed/hcu-federation-model.json`. La federación F6 **Economía y participación** ya tiene estructura simulable.
+
+**Sigue ABIERTO:** el mapeo semántico entre los seis dominios históricos de `data/seed/hcu-graph.json` y las siete federaciones. No se ha declarado equivalencia uno a uno ni aplicado ninguna de las dos semillas a la base de datos. Los nuevos valores son hipotéticos y no constituyen calibración empírica.
 
 ### C-03 — EOCT
 
