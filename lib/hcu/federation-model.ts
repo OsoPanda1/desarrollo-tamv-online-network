@@ -23,6 +23,8 @@ export type HcuFederationAtom = {
   evidenceZ: number
   isProvisional: boolean
   isQuarantined: boolean
+  tri: string | null
+  roleCode: string | null
 }
 
 export type HcuFederationEdge = {
