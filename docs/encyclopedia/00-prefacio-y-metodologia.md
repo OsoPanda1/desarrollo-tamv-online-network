@@ -17,7 +17,7 @@ El objetivo no es crear una narrativa publicitaria. El objetivo es permitir que 
 
 ## 0.2 Corpus auditado
 
-El corte de referencia contiene **960 archivos** en el árbol Git y **131 artefactos documentales** identificables por extensión, nombre o ubicación. La carpeta `docs/` contiene **136 archivos** de acuerdo con el árbol inspeccionado. [INTERNO]
+El corte anterior consignó 960 archivos y 136 bajo `docs/`. Tras añadir los capítulos de procedencia V3, taxonomía paralela, doctrina de verificación y HCU, el árbol Git consultado en la rama de trabajo contiene **969 archivos**, **140 paths bajo `docs/`** y **14 documentos en `docs/encyclopedia/`**. Estos números son recuentos de path en un SHA concreto; no representan madurez, cobertura ni calidad. [INTERNO]
 
 La estructura principal observada comprende:
 
@@ -31,11 +31,17 @@ La estructura principal observada comprende:
 - `scripts/`: 28;
 - `tamv-msr/`: 23;
 - `govcard_unified/`: 16;
-- `migrations/`: 15.
+- `migrations/`: 15 archivos SQL en el corte reciente.
 
 Estos conteos son propiedades del árbol auditado, no indicadores de calidad ni de madurez. [INTERNO]
 
-## 0.3 Fuentes internas utilizadas
+## 0.3 Fuente V3 incorporada en esta edición
+
+Se incorporó el archivo aportado `Enciclopedia_Conocimiento_Nativo_TAMV_Online_Network_V3_Canonica.docx`, 15 páginas, versión declarada V3.0, diciembre de 2026. SHA-256 del archivo recibido: `d6318c4bc3c8a4849512802a98af9f8937a529df15b95ae74acd9b34fe076284`. El commit de origen del DOCX [NO CONSTA EN FUENTES]. Sus métricas de ingeniería, pruebas y migraciones se conservan en `09-auditoria-fuente-v3-y-registro-afirmaciones.md` como declaraciones históricas hasta que se localice el corte que las generó.
+
+La fuente contiene una taxonomía de federaciones distinta del mapa canónico local. Ambas se conservan; la matriz candidata del capítulo 10 no se considera decisión de mapeo aprobada.
+
+## 0.4 Fuentes internas utilizadas
 
 ### I-01 — README
 `README.md`: entrada del repositorio, límites de estado, mapa de código y enlaces a contratos principales.
