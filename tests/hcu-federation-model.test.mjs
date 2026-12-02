@@ -55,3 +55,30 @@ test("federation seed rejects a removed domain or a non-provisional atom", () =>
   invalidAtom.atoms[0].isProvisional = false;
   assert.throws(() => validateHcuFederationSeed(invalidAtom), /marked provisional/);
 });
+
+test("the seven-federation profile is reachable from the HCU page and graph API", () => {
+  const page = readFileSync(resolve(process.cwd(), "app/hcu/page.tsx"), "utf8");
+  const graphRoute = readFileSync(resolve(process.cwd(), "app/api/v1/hcu/graph/route.ts"), "utf8");
+  const simulationRoute = readFileSync(resolve(process.cwd(), "app/api/v1/hcu/simulate/route.ts"), "utf8");
+  const simulator = readFileSync(resolve(process.cwd(), "components/hcu/hcu-simulator.tsx"), "utf8");
+  const experience = readFileSync(resolve(process.cwd(), "components/hcu/hcu-experience.tsx"), "utf8");
+
+  assert.match(page, /getHcuFederationModel/);
+  assert.match(page, /federationGraph=\{federationGraph\}/);
+  assert.match(graphRoute, /searchParams\.get\("profile"\)/);
+  assert.match(graphRoute, /getHcuFederationModel/);
+  assert.match(graphRoute, /modelProfile: useFederationProfile/);
+  assert.match(simulationRoute, /input\.modelProfile === "federations-v1"/);
+  assert.match(simulationRoute, /modelProfile: input\.modelProfile/);
+  assert.match(simulator, /value=\{modelProfile\}/);
+  assert.match(simulator, /body: JSON\.stringify\(\{ modelProfile,/);
+  assert.match(simulator, /setQuarantine\(\[\]\)/);
+  assert.match(experience, /HcuFederationModel graph=\{federationGraph\}/);
+});
+
+test("the graph integrity digest binds the selected graph profile", () => {
+  const graphRoute = readFileSync(resolve(process.cwd(), "app/api/v1/hcu/graph/route.ts"), "utf8");
+  const simulationRoute = readFileSync(resolve(process.cwd(), "app/api/v1/hcu/simulate/route.ts"), "utf8");
+  assert.match(graphRoute, /modelProfile: useFederationProfile \? "federations-v1" : "public-graph-v1"/);
+  assert.match(simulationRoute, /modelProfile: input\.modelProfile,[\s\S]*?domains:/);
+});
