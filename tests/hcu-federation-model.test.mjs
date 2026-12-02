@@ -22,6 +22,11 @@ test("HCU exposes exactly seven canonical federation simulation domains", () => 
   assert.equal(graph.domains.length, 7);
   assert.equal(graph.atoms.length, 21);
   assert.equal(graph.edges.length, 21);
+  const domainById = new Map(graph.domains.map((domain) => [domain.id, domain]));
+  const atomById = new Map(graph.atoms.map((atom) => [atom.id, atom]));
+  const crossDomainEdges = graph.edges.filter((edge) => edge.sourceAtomIds.some((sourceId) => edge.targetAtomIds.some((targetId) => atomById.get(sourceId)?.domainId !== atomById.get(targetId)?.domainId)));
+  assert.equal(crossDomainEdges.length, 7);
+  assert.deepEqual(new Set(crossDomainEdges.flatMap((edge) => [...edge.sourceAtomIds, ...edge.targetAtomIds].map((atomId) => domainById.get(atomById.get(atomId).domainId)?.nameEs))).size, 7);
   for (const domain of graph.domains) {
     assert.equal(graph.atoms.filter((atom) => atom.domainId === domain.id).length, 3, domain.nameEs);
   }
