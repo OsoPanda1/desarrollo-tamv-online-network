@@ -248,3 +248,8 @@ La búsqueda web localizó páginas públicas de TAMV en Odoo, el perfil GitHub 
 - [Anuncio UTAMV en Groups.io](https://groups.io/g/TAMVONLINE-ECOSISTEM-LATAM/topic/official_canon_lanzamiento/118818168) — EXT-046.
 
 El capítulo [14. Éxodo Brutal](14-exodo-brutal-manifiesto-latinoamericano.md) conserva el testimonio programático sin tratar sus afirmaciones cuantitativas como datos independientes. El [capítulo 15 de reconciliación y respaldos](15-reconciliacion-versiones-y-respaldo.md) define la jerarquía de procedencia, las reglas de versión y las condiciones de cierre.
+
+
+## 13.9 Auditoría de referencias y DOI
+
+Se incorporó la [auditoría de reconciliación bibliográfica y DOI](evidence/doi-reconciliation-audit-2026-12-02.md). El cotejo de nueve referencias académicas corrigió títulos abreviados y un falso desajuste de CitedEvidence; los identificadores de las obras TAMV que no aparecieron en ese índice permanecen pendientes de consulta directa con los registradores/repositorios. “Not found” no significa “inexistente”. Las relaciones entre DOI de concepto y de versión se mantienen abiertas hasta comparar metadatos y archivos.
