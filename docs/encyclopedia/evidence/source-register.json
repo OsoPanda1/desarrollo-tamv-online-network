@@ -221,6 +221,13 @@
       "kind": "Git tree snapshot of the integration branch parent commit",
       "reviewed": true,
       "limitation": "Snapshot is explicitly pre-manifest; the manifest file itself is excluded from the captured tree to avoid self-reference."
+    },
+    {
+      "id": "S-032",
+      "path": "docs/encyclopedia/evidence/doi-reconciliation-audit-2026-12-02.md",
+      "kind": "bibliographic verification report",
+      "reviewed": true,
+      "limitation": "CitedEvidence index results plus directed public metadata checks; 31 project identifiers remain unverified directly."
     }
   ],
   "externalReferences": [
@@ -463,6 +470,54 @@
       "url": "https://groups.io/g/TAMVONLINE-ECOSISTEM-LATAM/topic/official_canon_lanzamiento/118818168",
       "role": "Primary source for existence of community announcement",
       "status": "located; not institutional validation"
+    },
+    {
+      "id": "R-031",
+      "title": "Technical debt in systems engineering—A systematic literature review",
+      "publisher": "Wiley/INCOSE",
+      "url": "https://incose.onlinelibrary.wiley.com/doi/10.1002/sys.21681",
+      "role": "Publisher metadata for title/DOI reconciliation",
+      "status": "located and checked"
+    },
+    {
+      "id": "R-032",
+      "title": "Requirements Technical Debt systematic review",
+      "publisher": "ScienceDirect",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0164121222001650",
+      "role": "Publisher metadata for title/DOI reconciliation",
+      "status": "located and checked"
+    },
+    {
+      "id": "R-033",
+      "title": "Requirements Technical Debt systematic review",
+      "publisher": "University of Oulu repository",
+      "url": "https://oulurepo.oulu.fi/handle/10024/33470",
+      "role": "Institutional metadata cross-check",
+      "status": "located and checked"
+    },
+    {
+      "id": "R-034",
+      "title": "FAIR Management of 3D Data in Cultural Heritage",
+      "publisher": "University of Bologna repository",
+      "url": "https://cris.unibo.it/handle/11585/1000766",
+      "role": "Institutional metadata for DOI/title reconciliation",
+      "status": "located and checked"
+    },
+    {
+      "id": "R-035",
+      "title": "Construyendo soberanía digital en América Latina",
+      "publisher": "Mendeley / Chasqui",
+      "url": "https://www.mendeley.com/catalogue/be80a783-c63c-3f9a-8c14-e151cc9ea40d/",
+      "role": "Bibliographic metadata cross-check",
+      "status": "located and checked"
+    },
+    {
+      "id": "R-036",
+      "title": "About records — versions and persistent identifiers",
+      "publisher": "Zenodo Help Center",
+      "url": "https://help.zenodo.org/docs/deposit/about-records/",
+      "role": "Repository guidance for DOI/version relations",
+      "status": "official guidance located"
     }
   ]
 }
