@@ -90,7 +90,9 @@
       "riskY": 35,
       "evidenceZ": 20,
       "isProvisional": true,
-      "isQuarantined": false
+      "isQuarantined": false,
+      "tri": null,
+      "roleCode": null
     },
     {
       "id": "fed-id-identity-recovery",
@@ -103,7 +105,9 @@
       "riskY": 48,
       "evidenceZ": 18,
       "isProvisional": true,
-      "isQuarantined": false
+      "isQuarantined": false,
+      "tri": null,
+      "roleCode": null
     },
     {
       "id": "fed-id-provenance-reputation",
@@ -116,7 +120,9 @@
       "riskY": 42,
       "evidenceZ": 22,
       "isProvisional": true,
-      "isQuarantined": false
+      "isQuarantined": false,
+      "tri": null,
+      "roleCode": null
     },
     {
       "id": "fed-knowledge-source-registry",
@@ -129,7 +135,9 @@
       "riskY": 32,
       "evidenceZ": 28,
       "isProvisional": true,
-      "isQuarantined": false
+      "isQuarantined": false,
+      "tri": null,
+      "roleCode": null
     },
     {
       "id": "fed-knowledge-data-lineage",
@@ -142,7 +150,9 @@
       "riskY": 36,
       "evidenceZ": 25,
       "isProvisional": true,
-      "isQuarantined": false
+      "isQuarantined": false,
+      "tri": null,
+      "roleCode": null
     },
     {
       "id": "fed-knowledge-reproducibility",
@@ -155,7 +165,9 @@
       "riskY": 28,
       "evidenceZ": 25,
       "isProvisional": true,
-      "isQuarantined": false
+      "isQuarantined": false,
+      "tri": null,
+      "roleCode": null
     },
     {
       "id": "fed-gov-policy-application",
@@ -168,7 +180,9 @@
       "riskY": 52,
       "evidenceZ": 24,
       "isProvisional": true,
-      "isQuarantined": false
+      "isQuarantined": false,
+      "tri": null,
+      "roleCode": null
     },
     {
       "id": "fed-gov-auditability",
@@ -181,7 +195,9 @@
       "riskY": 35,
       "evidenceZ": 26,
       "isProvisional": true,
-      "isQuarantined": false
+      "isQuarantined": false,
+      "tri": null,
+      "roleCode": null
     },
     {
       "id": "fed-gov-review-appeals",
@@ -194,7 +210,9 @@
       "riskY": 40,
       "evidenceZ": 18,
       "isProvisional": true,
-      "isQuarantined": false
+      "isQuarantined": false,
+      "tri": null,
+      "roleCode": null
     },
     {
       "id": "fed-ai-model-runtime",
@@ -207,7 +225,9 @@
       "riskY": 60,
       "evidenceZ": 23,
       "isProvisional": true,
-      "isQuarantined": false
+      "isQuarantined": false,
+      "tri": null,
+      "roleCode": null
     },
     {
       "id": "fed-ai-risk-evaluation",
@@ -220,7 +240,9 @@
       "riskY": 68,
       "evidenceZ": 22,
       "isProvisional": true,
-      "isQuarantined": false
+      "isQuarantined": false,
+      "tri": null,
+      "roleCode": null
     },
     {
       "id": "fed-ai-human-oversight",
@@ -233,7 +255,9 @@
       "riskY": 38,
       "evidenceZ": 22,
       "isProvisional": true,
-      "isQuarantined": false
+      "isQuarantined": false,
+      "tri": null,
+      "roleCode": null
     },
     {
       "id": "fed-learning-pathways",
@@ -246,7 +270,9 @@
       "riskY": 28,
       "evidenceZ": 18,
       "isProvisional": true,
-      "isQuarantined": false
+      "isQuarantined": false,
+      "tri": null,
+      "roleCode": null
     },
     {
       "id": "fed-learning-competencies",
@@ -259,7 +285,9 @@
       "riskY": 33,
       "evidenceZ": 18,
       "isProvisional": true,
-      "isQuarantined": false
+      "isQuarantined": false,
+      "tri": null,
+      "roleCode": null
     },
     {
       "id": "fed-learning-open-materials",
@@ -272,7 +300,9 @@
       "riskY": 25,
       "evidenceZ": 20,
       "isProvisional": true,
-      "isQuarantined": false
+      "isQuarantined": false,
+      "tri": null,
+      "roleCode": null
     },
     {
       "id": "fed-economy-participation-channels",
@@ -285,7 +315,9 @@
       "riskY": 42,
       "evidenceZ": 15,
       "isProvisional": true,
-      "isQuarantined": false
+      "isQuarantined": false,
+      "tri": null,
+      "roleCode": null
     },
     {
       "id": "fed-economy-value-distribution",
@@ -298,7 +330,9 @@
       "riskY": 54,
       "evidenceZ": 15,
       "isProvisional": true,
-      "isQuarantined": false
+      "isQuarantined": false,
+      "tri": null,
+      "roleCode": null
     },
     {
       "id": "fed-economy-contribution-sustainability",
@@ -311,7 +345,9 @@
       "riskY": 49,
       "evidenceZ": 15,
       "isProvisional": true,
-      "isQuarantined": false
+      "isQuarantined": false,
+      "tri": null,
+      "roleCode": null
     },
     {
       "id": "fed-place-territorial-data",
@@ -324,7 +360,9 @@
       "riskY": 38,
       "evidenceZ": 20,
       "isProvisional": true,
-      "isQuarantined": false
+      "isQuarantined": false,
+      "tri": null,
+      "roleCode": null
     },
     {
       "id": "fed-place-community-networks",
@@ -337,7 +375,9 @@
       "riskY": 35,
       "evidenceZ": 20,
       "isProvisional": true,
-      "isQuarantined": false
+      "isQuarantined": false,
+      "tri": null,
+      "roleCode": null
     },
     {
       "id": "fed-place-spatial-observation",
@@ -350,7 +390,9 @@
       "riskY": 44,
       "evidenceZ": 15,
       "isProvisional": true,
-      "isQuarantined": false
+      "isQuarantined": false,
+      "tri": null,
+      "roleCode": null
     }
   ],
   "hyperedges": [
