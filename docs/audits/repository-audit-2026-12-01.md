@@ -71,3 +71,40 @@ La aplicación ya dispone de hojas de estilo compartidas y de un lenguaje visual
 ## Criterio de aceptación
 
 La evolución no se considerará terminada por el número de archivos o pruebas aisladas. Debe demostrar: reproducibilidad por SHA, pruebas ejecutadas sobre el mismo commit, persistencia transaccional, verificación cruzada, autorización en servidor, consentimiento efectivo, ausencia de migraciones conflictivas, revisión de seguridad y evidencia de despliegue. Todo componente no probado debe permanecer etiquetado como experimental, parcial o especificación.
+
+
+---
+
+## Actualización de saneamiento documental y consistencia — 2026-12-01
+
+Esta sección complementa el corte histórico de la auditoría. La base de trabajo de esta revisión fue `main` en `10a9ef8618bfa43a68b8148e60eefd453bffe916`; los cambios de saneamiento están en la rama `chore/repository-sanitization-docs-dedup-2026-12`. No reescribe los resultados originales ni implica que se haya desplegado el código.
+
+### Hallazgos corregidos en la rama de saneamiento
+
+1. **Colisión real de secuencias SQL.** El árbol contenía `0014_isabella_native_ml_registry.sql` y `0014_msr_gasless_checkpoints.sql`. El migrador rechaza dos migraciones con el mismo prefijo numérico, por lo que no podía construir un plan canónico. La migración MSR se renombró a `0015_msr_gasless_checkpoints.sql`; la prueba de checkpoints y las referencias activas se actualizaron. Se agregó una regresión que carga el directorio `migrations/` real y exige identificadores únicos. **Gate obligatorio:** antes de aplicar en cualquier base compartida, revisar `public.tamv_schema_migrations` y reconciliar cualquier entorno que haya registrado el nombre anterior. Esta rama no aplica SQL ni altera bases de datos.
+
+2. **Vector TPVA mal diferenciado.** Los archivos `valid.receipt.json` e `invalid-signature.receipt.json` eran idénticos byte por byte, aunque el segundo se documentaba como firma alterada. El vector negativo ahora tiene un valor hexadecimal bien formado de 128 caracteres `f`; la prueba exige que difiera del fixture positivo y verifica el fallo esperado. La firma estática del fixture positivo sigue siendo solo un marcador: el test positivo firma en memoria con una clave Ed25519 efímera. Los archivos no representan recibos productivos ni claves de confianza persistentes.
+
+3. **Componente LGS sin referencias.** `components/lgs/lgs-private-spec.tsx` duplicaba la función de renderizado, pero la página protegida `app/portal/lgs/page.tsx` y el contrato de seguridad importan `components/lgs/lgs-private-specification.tsx`. Se eliminó el archivo corto sin referencias, manteniendo el componente usado por la ruta protegida.
+
+4. **Fuente y copia pública de un ejemplo.** `examples/standard-declaration.json` y `public/standards/example-declaration.json` son espejos intencionales con bytes idénticos. Se agregó una prueba de contrato que impide que se desincronicen.
+
+5. **Navegación documental.** El contenido técnico extenso del README se trasladó a `docs/overview/technical-reference.md`; el README raíz queda como entrada y conserva los encabezados históricos como enlaces. El informe `UNIFICACION-HUB.md` fue archivado íntegro en `docs/history/unificacion-hub-2026-11-23.md`; el nombre raíz permanece como alias de compatibilidad. Se añadió `docs/README.md` como índice y se actualizó el generador/corpus de Isabella para apuntar al archivo histórico reubicado. Se añadió un test de enlaces locales en los documentos canónicos.
+
+### Duplicados examinados que se conservan deliberadamente
+
+- `.mcp.json` y `.cursor/mcp.json` son copias idénticas para consumidores distintos; no se borra ninguna mientras ambas configuraciones sean necesarias.
+- El archivo de ejemplo en `public/` es la copia publicada de la fuente editable de `examples/`; se mantiene porque la app ofrece una ruta pública.
+- Los informes con fecha de `docs/audit/` y `docs/audits/` se conservan: son registros de cortes distintos y pueden tener enlaces heredados. La convención nueva es crear auditorías en `docs/audits/` y no presentar un snapshot fechado como estado actual.
+
+### Incidencia visual pendiente de corrección con fuente licenciada
+
+En `WEBINSTITUCIONAL-TAMVONLINE/web/assets/fonts.css`, las tres rutas `ibm-plex-sans-400-latin.woff2`, `ibm-plex-sans-500-latin.woff2` y `ibm-plex-sans-600-latin.woff2` apuntan a archivos cuyo SHA-1 de Git es idéntico. El CSS declara pesos distintos, pero el árbol no contiene tres binarios distintos. No se sustituyeron por un archivo inventado ni por conversiones no verificadas. La corrección requiere incorporar los archivos de peso correctos —o un archivo variable válido y ajustar `@font-face`— preservando la licencia OFL y validando visualmente el sitio estático.
+
+### Validación y límites de este saneamiento
+
+- Inspección estática del árbol Git, inventario de rutas y pruebas, comparaciones SHA de archivos duplicados y rastreo dirigido de imports/referencias.
+- Se añadieron pruebas para secuencias de migración únicas, firmas TPVA negativas no idénticas, sincronización del ejemplo publicado y enlaces Markdown locales.
+- No se afirma aquí ejecución completa de `pnpm install --frozen-lockfile`, `pnpm test`, `pnpm typecheck`, `pnpm build`, regeneración con el binario Node del corpus ni validación en PostgreSQL/Vercel. Esos resultados deben venir de CI con logs y del entorno real sobre el SHA de la rama.
+- No se eliminó documentación histórica por similitud textual ni se declaró muerto un archivo basándose solo en su nombre. La revisión estática no equivale todavía a un análisis completo del grafo de dependencias en runtime.
+
