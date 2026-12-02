@@ -54,6 +54,14 @@ export function HcuSimulator({ atoms, federationAtoms, modelProfile, onModelProf
     }
   }
 
+  function changeModelProfile(profile: ModelProfile) {
+    setQuarantine([])
+    setShocks([{ atomId: shockAtomId, year: startYear, intensity: 0.3 }])
+    setResult(null)
+    setError(null)
+    onModelProfileChange(profile)
+  }
+
   function toggleQuarantine(id: string, checked: boolean) {
     setQuarantine((current) => checked ? [...current, id] : current.filter((atomId) => atomId !== id))
   }
@@ -85,7 +93,7 @@ export function HcuSimulator({ atoms, federationAtoms, modelProfile, onModelProf
     <form className="portal-form hcu-simulator-form" onSubmit={run}>
       <div className="hcu-simulator-head"><p className="eyebrow">{english ? "EXPLORATORY INSTRUMENT" : "INSTRUMENTO EXPLORATORIO"}</p><h2>{english ? "Shape a scenario." : "Configura un escenario."}</h2><p>{english ? "Results are reproducible for the selected model profile, seed and graph digest. Scores and connections in the federation profile are synthetic assumptions, not forecasts or observations." : "Los resultados son reproducibles para el perfil de modelo, la semilla y la huella seleccionados. Los valores y conexiones del perfil federativo son supuestos sintéticos, no pronósticos ni observaciones."}</p></div>
       <PortalFieldGroup>
-        <PortalField id="hcu-model-profile" label={english ? "Simulation graph" : "Grafo de simulación"}><select id="hcu-model-profile" value={modelProfile} onChange={(event) => onModelProfileChange(event.target.value as ModelProfile)}><option value="federations-v1">{english ? "Canonical seven-federation model (synthetic)" : "Modelo canónico de siete federaciones (sintético)"}</option><option value="public-graph-v1">{english ? "Public graph / private model" : "Grafo público / modelo privado"}</option></select></PortalField>
+        <PortalField id="hcu-model-profile" label={english ? "Simulation graph" : "Grafo de simulación"}><select id="hcu-model-profile" value={modelProfile} onChange={(event) => changeModelProfile(event.target.value as ModelProfile)}><option value="federations-v1">{english ? "Canonical seven-federation model (synthetic)" : "Modelo canónico de siete federaciones (sintético)"}</option><option value="public-graph-v1">{english ? "Public graph / private model" : "Grafo público / modelo privado"}</option></select></PortalField>
         <PortalField id="hcu-scenario" label={english ? "Scenario profile" : "Perfil de escenario"}><select id="hcu-scenario" value={scenario} onChange={(event) => setScenario(event.target.value)}><option value="baseline">{english ? "Baseline reference" : "Base de referencia"}</option><option value="conservative">{english ? "Conservative" : "Conservador"}</option><option value="collaborative">{english ? "Collaborative" : "Colaborativo"}</option></select></PortalField>
         <PortalFieldGroup className="form-two-columns">
           <PortalField id="hcu-start-year" label={english ? "Start year" : "Año inicial"}><Input id="hcu-start-year" type="number" min={2026} max={endYear} value={startYear} onChange={(event) => updateStartYear(Number(event.target.value))} required /></PortalField>
