@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "1.0",
+  "title": "TAMV encyclopedia reconciliation backup and provenance manifest",
+  "createdAt": "2026-12-01",
+  "targetBranch": "docs/encyclopedia-canonical-reconciliation-2026-12",
+  "state": "working-branch; not merged; no production release implied",
+  "sourceBranches": [
+    {
+      "purpose": "technical sanitization and HCU federation model",
+      "branch": "chore/repository-sanitization-docs-dedup-2026-12",
+      "headCommit": "ce5bfb96a18fd9edeb900d58af654a728e0d96e8",
+      "pullRequest": 89,
+      "url": "https://github.com/OsoPanda1/desarrollo-tamv-online-network/pull/89"
+    },
+    {
+      "purpose": "native knowledge encyclopedia, evidence registers and integrity test",
+      "branch": "docs/encyclopedia-native-knowledge-2026-12",
+      "headCommit": "6e6d27643483549e2d5f7dee675154af22c48857",
+      "pullRequest": 90,
+      "url": "https://github.com/OsoPanda1/desarrollo-tamv-online-network/pull/90"
+    }
+  ],
+  "integrationPolicy": [
+    "Preserve the full technical base from PR #89.",
+    "Port the native encyclopedia and its evidence/test files from PR #90.",
+    "Do not merge source PRs independently while this integration PR is under review.",
+    "Keep historical documents and source snapshots; never overwrite a dated source snapshot silently.",
+    "Do not infer external validation, production readiness or DOI reconciliation from publication metadata."
+  ],
+  "preservedArtifacts": [
+    {
+      "path": "docs/encyclopedia/evidence/orcid-profile-snapshot-2026-12-01.md",
+      "sourceBranch": "docs/encyclopedia-native-knowledge-2026-12",
+      "sourceCommit": "6e6d27643483549e2d5f7dee675154af22c48857",
+      "gitBlobSha": "7318c4f4bd6f2cf5ba6097cdb12984aa405bb58a",
+      "sourceType": "partial public profile excerpt supplied by profile holder",
+      "retention": "preserve as a dated snapshot; new corrections must create a new version"
+    },
+    {
+      "path": "docs/encyclopedia/14-exodo-brutal-manifiesto-latinoamericano.md",
+      "sourceBranch": "chore/repository-sanitization-docs-dedup-2026-12",
+      "sourceCommit": "ce5bfb96a18fd9edeb900d58af654a728e0d96e8",
+      "sourceGitBlobSha": "5ad67c043a582968833275b45483b72ca16a7409",
+      "sourceTextSha256": "1c66ffb9f8aeffc3f13d8158ab7fc721275e83ad614d1933ade6d37b6712005b",
+      "sourceType": "author-provided manifesto file",
+      "retention": "renumbered chapter; body and source-text hash preserved"
+    },
+    {
+      "path": "docs/encyclopedia/evidence/repository-tree-manifest.json",
+      "sourceBranch": "docs/encyclopedia-native-knowledge-2026-12",
+      "sourceCommit": "6e6d27643483549e2d5f7dee675154af22c48857",
+      "sourceType": "historical Git tree snapshot",
+      "retention": "do not present as current inventory; regenerate from final integration SHA"
+    }
+  ],
+  "releaseChecksRequired": [
+    "Verify JSON schemas and uniqueness of all source/claim IDs.",
+    "Run pnpm docs:encyclopedia:check on the final SHA.",
+    "Run test, typecheck, build and security workflows with readable logs.",
+    "Regenerate the current repository tree manifest.",
+    "Verify relative Markdown links and identify all consumers of legacy V4 paths.",
+    "Review migration history before any database change.",
+    "Keep deployment claims separate from CI and documentation results."
+  ]
+}
