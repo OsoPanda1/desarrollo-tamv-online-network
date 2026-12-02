@@ -11,6 +11,7 @@ test("checkpoint preparation is authenticated, same-origin, role-gated and rate-
   assert.match(route, /requireModeratorRequest/);
   assert.match(route, /enforcePublicRateLimit/);
   assert.match(route, /CHECKPOINT_DATABASE_UNAVAILABLE/);
+  assert.match(route, /AUTHZ_UNAVAILABLE/);
   assert.match(route, /requireModeratorRequest\(request\.headers, session\)/);
   assert.match(route, /FOR UPDATE SKIP LOCKED/);
   assert.match(route, /BEGIN/);
