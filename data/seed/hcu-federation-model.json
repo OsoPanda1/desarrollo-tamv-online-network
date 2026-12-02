@@ -581,113 +581,113 @@
     {
       "id": "fed-edge-15",
       "sourceAtomIds": [
-        "fed-federation-provenance-to-knowledge"
-      ],
-      "targetAtomIds": [
         "fed-id-provenance-reputation"
       ],
-      "weight": "fed-knowledge-source-registry",
-      "sign": 0.22,
+      "targetAtomIds": [
+        "fed-knowledge-source-registry"
+      ],
+      "weight": 0.22,
+      "sign": 1,
       "delayYears": 1,
       "tqafLevel": null,
       "evidenceStatus": "synthetic-hypothesis",
-      "sourceTitle": "Hipótesis de simulación 15: 1",
+      "sourceTitle": "Hipótesis de simulación 15: La procedencia de identidad puede referenciarse en catálogos de fuentes.",
       "sourceUrl": null
     },
     {
       "id": "fed-edge-16",
       "sourceAtomIds": [
-        "fed-federation-knowledge-to-governance"
-      ],
-      "targetAtomIds": [
         "fed-knowledge-reproducibility"
       ],
-      "weight": "fed-gov-auditability",
-      "sign": 0.23,
-      "delayYears": 1,
+      "targetAtomIds": [
+        "fed-gov-auditability"
+      ],
+      "weight": 0.23,
+      "sign": 1,
+      "delayYears": 2,
       "tqafLevel": null,
       "evidenceStatus": "synthetic-hypothesis",
-      "sourceTitle": "Hipótesis de simulación 16: 2",
+      "sourceTitle": "Hipótesis de simulación 16: La reproducibilidad puede apoyar la auditoría.",
       "sourceUrl": null
     },
     {
       "id": "fed-edge-17",
       "sourceAtomIds": [
-        "fed-federation-governance-to-ai"
-      ],
-      "targetAtomIds": [
         "fed-gov-policy-application"
       ],
-      "weight": "fed-ai-risk-evaluation",
-      "sign": 0.25,
+      "targetAtomIds": [
+        "fed-ai-risk-evaluation"
+      ],
+      "weight": 0.25,
+      "sign": 1,
       "delayYears": 1,
       "tqafLevel": null,
       "evidenceStatus": "synthetic-hypothesis",
-      "sourceTitle": "Hipótesis de simulación 17: 1",
+      "sourceTitle": "Hipótesis de simulación 17: Las políticas pueden determinar controles de evaluación de IA.",
       "sourceUrl": null
     },
     {
       "id": "fed-edge-18",
       "sourceAtomIds": [
-        "fed-federation-ai-to-learning"
-      ],
-      "targetAtomIds": [
         "fed-ai-human-oversight"
       ],
-      "weight": "fed-learning-competencies",
-      "sign": 0.18,
-      "delayYears": 1,
+      "targetAtomIds": [
+        "fed-learning-competencies"
+      ],
+      "weight": 0.18,
+      "sign": 1,
+      "delayYears": 2,
       "tqafLevel": null,
       "evidenceStatus": "synthetic-hypothesis",
-      "sourceTitle": "Hipótesis de simulación 18: 2",
+      "sourceTitle": "Hipótesis de simulación 18: La supervisión puede alimentar aprendizaje sobre competencias.",
       "sourceUrl": null
     },
     {
       "id": "fed-edge-19",
       "sourceAtomIds": [
-        "fed-federation-learning-to-economy"
-      ],
-      "targetAtomIds": [
         "fed-learning-pathways"
       ],
-      "weight": "fed-economy-participation-channels",
-      "sign": 0.2,
-      "delayYears": 1,
+      "targetAtomIds": [
+        "fed-economy-participation-channels"
+      ],
+      "weight": 0.2,
+      "sign": 1,
+      "delayYears": 2,
       "tqafLevel": null,
       "evidenceStatus": "synthetic-hypothesis",
-      "sourceTitle": "Hipótesis de simulación 19: 2",
+      "sourceTitle": "Hipótesis de simulación 19: El aprendizaje puede conectarse con canales de participación.",
       "sourceUrl": null
     },
     {
       "id": "fed-edge-20",
       "sourceAtomIds": [
-        "fed-federation-economy-to-place"
-      ],
-      "targetAtomIds": [
         "fed-economy-contribution-sustainability"
       ],
-      "weight": "fed-place-community-networks",
-      "sign": 0.19,
-      "delayYears": 1,
+      "targetAtomIds": [
+        "fed-place-community-networks"
+      ],
+      "weight": 0.19,
+      "sign": 1,
+      "delayYears": 2,
       "tqafLevel": null,
       "evidenceStatus": "synthetic-hypothesis",
-      "sourceTitle": "Hipótesis de simulación 20: 2",
+      "sourceTitle": "Hipótesis de simulación 20: La sostenibilidad de aportaciones puede afectar la continuidad comunitaria.",
       "sourceUrl": null
     },
     {
       "id": "fed-edge-21",
       "sourceAtomIds": [
-        "fed-federation-place-to-identity"
-      ],
-      "targetAtomIds": [
         "fed-place-spatial-observation"
       ],
-      "weight": "fed-id-identity-recovery",
-      "sign": 0.16,
-      "delayYears": 1,
+      "targetAtomIds": [
+        "fed-id-identity-recovery"
+      ],
+      "weight": 0.16,
+      "sign": 1,
+      "delayYears": 3,
       "tqafLevel": null,
       "evidenceStatus": "synthetic-hypothesis",
-      "sourceTitle": "Hipótesis de simulación 21: 3",
+      "sourceTitle": "Hipótesis de simulación 21: La observación territorial puede aportar contexto, sin probar identidad.",
       "sourceUrl": null
     }
   ],
