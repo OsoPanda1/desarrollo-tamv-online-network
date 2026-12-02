@@ -114,25 +114,27 @@ Ejemplo incorrecto:
 
 No es admisible salvo que exista una decisión de mapeo versionada, justificada y atribuida.
 
-## 2.5 HCU no equivale a las siete federaciones
+## 2.5 HCU: seis dominios históricos y cobertura de siete federaciones
 
-El HCU del hub histórico contiene **seis dominios** y 26 átomos, más el nodo agregado Ω Core. El área “Economía y participación” del mapa de siete áreas del repositorio es un placeholder documental sin átomos cuantificados y no entra en la simulación actual. [INTERNO, I-06]
+El HCU del hub histórico conserva **seis dominios**, 26 átomos y ocho hiperaristas, más el nodo agregado Ω Core. La semilla original `data/seed/hcu-graph.json` permanece separada y no ha sido reescrita.
 
-Por tanto:
+Para que ninguna federación canónica quede fuera de la simulación, el repositorio incorpora un perfil independiente `federations-v1` en `data/seed/hcu-federation-model.json`: **siete dominios, 21 átomos provisionales y 21 relaciones sintéticas**. El dominio F6, **Economía y participación**, ya dispone de tres átomos de modelo —canales de participación económica, distribución trazable de valor y sostenibilidad de aportaciones— y relaciones internas e inter-federación.
 
-**6 dominios HCU ≠ 7 federaciones TAMV**
+Esto resuelve la **cobertura de simulación** de las siete áreas canónicas; no resuelve ni inventa una equivalencia uno a uno entre los seis dominios históricos y las siete federaciones.
 
-La correspondencia entre ambos sigue abierta.
+**6 dominios históricos HCU ≠ 7 federaciones TAMV; perfil separado de simulación = 7 dominios canónicos.**
+
+Los 21 átomos y 21 relaciones son parámetros sintéticos y provisionales, no mediciones independientes, indicadores empíricos ni prueba de integración federada en producción. El perfil no se ha aplicado a la base de datos. [INTERNO, I-06; `docs/architecture/hcu-reconciliation.md`]
 
 ## 2.6 Modelos HCU y estados epistemológicos
 
-El hub histórico define fórmulas de incertidumbre, potencial, coherencia, tensión y estados dinámicos. El modelo actual del repositorio usa una dinámica diferente y no reproduce Ω, κ ni las mismas reglas de error.
+El hub histórico define fórmulas de incertidumbre, potencial, coherencia, tensión y estados dinámicos. El motor actual del repositorio está versionado como `tamv-hcu-exploratory-v3`; admite `federations-v1` y `public-graph-v1` como perfiles de grafo separados y no reproduce íntegramente Ω, κ ni las reglas de estado del hub histórico.
 
 La reconciliación documenta expresamente que:
 
-- los valores HCU son hipótesis declaradas de prototipos;
-- no constituyen mediciones independientes;
-- los escenarios A/B/C del hub y `baseline/conservative/collaborative` del repositorio no son equivalentes numéricamente.
+- los valores del hub histórico son hipótesis declaradas de prototipos;
+- los valores X/Y/Z del nuevo perfil son parámetros sintéticos y todos los átomos están marcados provisionales;
+- los escenarios históricos A/B/C y `baseline` / `conservative` / `collaborative` del motor actual no son equivalentes numéricamente ni semánticamente.
 
 [INTERNO, I-06]
 
