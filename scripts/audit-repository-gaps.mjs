@@ -116,7 +116,8 @@ export function auditRepositoryGaps() {
   }
 
   const openapi = read("public/openapi.yaml");
-  const documented = new Set([...openapi.matchAll(/^  (\/[^:]+):$/gmu)].map((match) => match[1]));
+  const toOpenApiPath = (route) => route.replace(/\[([^\]]+)\]/gu, "{$1}");
+  const documented = new Set([...openapi.matchAll(/^  (\/[^:]+):$/gmu)].map((match) => toOpenApiPath(match[1])));
   const contractTest = read("tests/public-api-openapi.test.mjs");
   const publicBlock = contractTest.match(/const publicGets = new Set\(\[([\s\S]*?)\]\);/u)?.[1] ?? "";
   const privateBlock = contractTest.match(/const privateGets = new Set\(\[([\s\S]*?)\]\);/u)?.[1] ?? "";
@@ -128,7 +129,7 @@ export function auditRepositoryGaps() {
     if (!/export (?:async )?function GET/u.test(source)) continue;
     const route = appRoute(file);
     if (!publicGets.has(route) && !privateGets.has(route)) add("high", "unclassified-get-route", `GET ${route} is not classified in the OpenAPI contract test`);
-    if (publicGets.has(route) && !documented.has(route)) add("high", "undocumented-public-route", `GET ${route} is public but missing from public/openapi.yaml`);
+    if (publicGets.has(route) && !documented.has(toOpenApiPath(route))) add("high", "undocumented-public-route", `GET ${route} is public but missing from public/openapi.yaml`);
   }
 
   const packageJson = JSON.parse(read("package.json"));

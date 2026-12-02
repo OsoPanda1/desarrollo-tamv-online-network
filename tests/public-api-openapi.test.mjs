@@ -21,6 +21,11 @@ function documentedPaths(spec) {
   return [...spec.matchAll(/^  (\/[^:]+):$/gm)].map((match) => match[1]);
 }
 
+// Next.js uses [id] for dynamic segments; OpenAPI uses {id}.
+function toOpenApiPath(path) {
+  return path.replace(/\[([^\]]+)\]/g, "{$1}");
+}
+
 test("published OpenAPI contract documents implemented public GET endpoints", () => {
   const spec = read("public/openapi.yaml");
   for (const path of [
@@ -104,6 +109,8 @@ test("the public contract uses an explicit allowlist for every GET route", () =>
     "/api/health",
     "/api/health/ready",
     "/api/tamv-pass/metadata",
+    "/api/forum/topics",
+    "/api/forum/topics/[id]/replies",
     "/api/v1/achievements",
     "/api/v1/ecosystem",
     "/api/v1/ecosystem/metadata",
@@ -129,6 +136,11 @@ test("the public contract uses an explicit allowlist for every GET route", () =>
     "/api/billing/me",
     "/api/lgs/audit",
     "/api/memberships/course-progress",
+    "/api/social-relay/publications",
+    "/api/social-relay/publications/[id]/image",
+    "/api/v2/msr/checkpoints",
+    "/api/v2/msr/checkpoints/[id]/proof",
+    "/api/v2/msr/receipts/[id]",
     "/api/v1/collaboration/contributions",
     "/api/v1/collaboration/contributions/[id]",
     "/api/v1/collaboration/events",
@@ -152,10 +164,10 @@ test("the public contract uses an explicit allowlist for every GET route", () =>
     "every GET route must be classified explicitly",
   );
   for (const path of publicGets) {
-    assert.ok(paths.includes(path), "undocumented public GET route: " + path);
+    assert.ok(paths.includes(toOpenApiPath(path)), "undocumented public GET route: " + path);
   }
   for (const path of privateGets) {
-    assert.equal(paths.includes(path), false, "private GET route must not be published: " + path);
+    assert.equal(paths.includes(toOpenApiPath(path)), false, "private GET route must not be published: " + path);
   }
 
   assert.ok(paths.includes("/api/v1/tamv-pass/verify"));

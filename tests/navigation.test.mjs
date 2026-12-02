@@ -26,7 +26,7 @@ const topicCatalog = await readFile(new URL("../components/research/topic-catalo
 const search = await readFile(new URL("../components/research-federated-search.tsx", import.meta.url), "utf8");
 
 test("central navigation separates audiences without changing server authorization", () => {
-  assert.deepEqual(primaryNavigation.map((link) => link.href), ["/proyectos", "/guia", "/origenes", "/atlas"]);
+  assert.deepEqual(primaryNavigation.map((link) => link.href), ["/proyectos", "/guia", "/comunidad", "/foro", "/origenes", "/atlas"]);
   assert.equal(discoveryNavigation.length, 9);
   assert.equal(discoveryNavigation.at(-1)?.href, "/soberania-digital");
   assert.equal(userNavigation.length, 4);
@@ -96,7 +96,8 @@ test("top navigation consumes central configuration and exposes profile, origins
   assert.match(header, /name="q"/);
   assert.match(header, /minLength=\{3\}/);
   assert.match(header, /maxLength=\{180\}/);
-  assert.match(header, /localizedPath\("\/portal\/perfil", locale\)/);
+  assert.match(header, /localizedPath\("\/sign-in", locale\)/);
+  assert.match(header, /localizedPath\("\/portal", locale\)/);
 });
 
 test("global search forwards a bounded query into the existing federated search", () => {

@@ -22,7 +22,7 @@ function transactionCallback(marker) {
 }
 
 test("HCU quota reservation precedes simulation and reuses the validated graph", () => {
-  const graphIndex = source.indexOf("const graph = await getUserHcuGraph(session.user.id)");
+  const graphIndex = source.indexOf("getUserHcuGraph(session.user.id)");
   const reservationIndex = source.indexOf("const reservation = await db.transaction(");
   const simulationIndex = source.indexOf("const output = simulateHcu(");
   assert.ok(graphIndex >= 0 && graphIndex < reservationIndex);

@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "status": "generated",
   "algorithm": "SHA-512",
-  "manifestSha512": "bc84091279fab3f2a45d9603d9f737e9d993493adfbc080996f68e6588de39544cfe571e159964c68cabe5b6515fcec239530093ea556778aa66a4b21ae728f2",
+  "manifestSha512": "1ec50dd9504e7ba2fc77ef2e48fbdaf81c56a12ffef9ecbc94d2667c7579127f36d68edddde89f97263058d9221eddde8b42197a98f323eb3376ba996b48329a",
   "commitSha": null,
   "branch": null,
   "environment": "local-build",
-  "generatedAt": "2026-12-02T06:04:02.734Z",
+  "generatedAt": "2026-12-02T06:21:46.513Z",
   "manifestFiles": [
     ".next/BUILD_ID",
     ".next/build-manifest.json",

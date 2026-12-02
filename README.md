@@ -77,7 +77,7 @@ Consulta el [inventario técnico detallado](docs/overview/technical-reference.md
 
 ## HCU y visualización territorial
 
-Consulta la documentación de [arquitectura HCU](docs/architecture/hcu-observatory-v2.md) y el capítulo HCU de la [referencia técnica](docs/overview/technical-reference.md).
+Consulta la documentación de [arquitectura HCU](docs/architecture/hcu-observatory-v2.md), el Observatorio HCU y su mapa `graph.js` de visualización territorial, y el capítulo HCU de la [referencia técnica](docs/overview/technical-reference.md). El Observatorio HCU no se sincroniza automáticamente con la base de datos operativa.
 
 ## Isabella — ISA-API v.GENESIS
 
@@ -189,7 +189,7 @@ Consulta el inventario de rutas y módulos en la [referencia técnica](docs/over
 
 ## Membresías y pagos
 
-Consulta el [runbook de membresías y facturación](docs/production/membership-billing-runbook.md). La existencia de rutas de checkout no demuestra que Stripe esté configurado ni que se hayan completado transacciones reales.
+Consulta el [runbook de membresías y facturación](docs/production/membership-billing-runbook.md). La existencia de rutas de checkout no demuestra que Stripe esté configurado ni que se hayan completado transacciones reales. Para sostener la investigación independiente y el mantenimiento de herramientas digitales y documentación, consulta el apoyo institucional en `/apoyar` y las membresías en `/membresias`.
 
 ## Pruebas visuales
 
@@ -197,7 +197,7 @@ Las capturas y verificaciones visuales deben registrar navegador, viewport, fech
 
 ## Licenciamiento híbrido y derechos
 
-Consulta [LICENSES.md](LICENSES.md), [estado de licencias](docs/governance/licensing-status.md) y [plan jurídico](docs/legal/LICENSING-IMPLEMENTATION-PLAN.md). Las notas de trabajo no equivalen a una opinión legal.
+La licencia del código original es Apache-2.0 (`LICENSE`) y la documentación propia se distribuye bajo CC BY 4.0 (`LICENSE-DOCS`). Consulta [LICENSES.md](LICENSES.md), [estado de licencias](docs/governance/licensing-status.md) y [plan jurídico](docs/legal/LICENSING-IMPLEMENTATION-PLAN.md). Las notas de trabajo no equivalen a una opinión legal.
 
 ## Limitaciones conocidas
 

@@ -48,7 +48,7 @@ test("every simulated atom and relationship has bounded, traceable, non-empirica
   assert.ok(graph.atoms.every((atom) => atom.isProvisional === true));
   assert.ok(graph.atoms.every((atom) => [atom.influenceX, atom.riskY, atom.evidenceZ].every((n) => Number.isFinite(n) && n >= 0 && n <= 100)));
   assert.ok(graph.edges.every((edge) => edge.evidenceStatus.includes("synthetic-hypothesis")));
-  assert.ok(graph.edges.every((edge) => [...edge.sourceAtomIds, ...edge.targetAtomIds].every((id) => atomIds.has(id)));
+  assert.ok(graph.edges.every((edge) => [...edge.sourceAtomIds, ...edge.targetAtomIds].every((id) => atomIds.has(id))));
   assert.ok(graph.edges.every((edge) => edge.sourceUrl === null));
   assert.equal(graph.domains.find((domain) => domain.nameEs === "Economía y participación")?.id, "hcu-fed-economy-participation");
 });

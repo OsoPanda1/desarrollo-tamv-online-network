@@ -491,4 +491,4 @@ Las descripciones, estados, integraciones, licencias y métricas deben interpret
 **Proyecto impulsado con colaboración de tecnología latinoamericana TAMV ONLINE NETWORK. Orgullosamente Realmontenses.**
 
 
-> **Ubicación reorganizada.** Este archivo conserva la referencia técnica detallada que antes ocupaba el `README.md` raíz. Para inicio rápido, navegación canónica y políticas de autoridad documental, consulta [`README.md`](../../../../README.md) y [`docs/README.md`](../../../README.md). Los estados y las métricas deben contrastarse con el commit auditado y sus pruebas; los documentos fechados son snapshots históricos.
+> **Ubicación reorganizada.** Este archivo conserva la referencia técnica detallada que antes ocupaba el `README.md` raíz. Para inicio rápido, navegación canónica y políticas de autoridad documental, consulta [`README.md`](../../README.md) y [`docs/README.md`](../README.md). Los estados y las métricas deben contrastarse con el commit auditado y sus pruebas; los documentos fechados son snapshots históricos.
