@@ -210,3 +210,8 @@ Nunca comprometas secretos ni claves privadas. Consulta [SECURITY.md](SECURITY.m
 ## Contribuir
 
 Lee [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), el [índice documental](docs/README.md) y el [template de pull request](.github/PULL_REQUEST_TEMPLATE.md). Describe el comportamiento observado, el test añadido y cualquier gate aún pendiente.
+
+
+## Enciclopedia de conocimiento nativo
+
+Consulta la [Enciclopedia de Conocimiento Nativo de TAMV](docs/encyclopedia/README.md), con trazabilidad documental, registros de evidencia y límites de verificación.
