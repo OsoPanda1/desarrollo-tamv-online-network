@@ -101,6 +101,8 @@ Esta sección complementa el corte histórico de la auditoría. La base de traba
 
 En `WEBINSTITUCIONAL-TAMVONLINE/web/assets/fonts.css`, las tres rutas `ibm-plex-sans-400-latin.woff2`, `ibm-plex-sans-500-latin.woff2` y `ibm-plex-sans-600-latin.woff2` apuntan a archivos cuyo SHA-1 de Git es idéntico. El CSS declara pesos distintos, pero el árbol no contiene tres binarios distintos. No se sustituyeron por un archivo inventado ni por conversiones no verificadas. La corrección requiere incorporar los archivos de peso correctos —o un archivo variable válido y ajustar `@font-face`— preservando la licencia OFL y validando visualmente el sitio estático.
 
+6. **Símbolos muertos en el auditor de brechas.** En `scripts/audit-repository-gaps.mjs`, `statSync` estaba importado sin uso y `ASSET_EXTENSIONS` se declaraba sin consultarse. Ambos se retiraron; el análisis de secuencias queda implementado a través de la lógica que sí usa el auditor. La inspección textual posterior confirmó cero apariciones de esos dos símbolos en el archivo.
+
 ### Validación y límites de este saneamiento
 
 - Inspección estática del árbol Git, inventario de rutas y pruebas, comparaciones SHA de archivos duplicados y rastreo dirigido de imports/referencias.
