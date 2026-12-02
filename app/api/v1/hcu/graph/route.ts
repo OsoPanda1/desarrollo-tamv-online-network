@@ -22,6 +22,7 @@ export async function GET(request: Request) {
     }
     const digest = sha3_512(canonicalJson({
       modelProfile: useFederationProfile ? "federations-v1" : "public-graph-v1",
+      profileVersion: useFederationProfile ? HCU_FEDERATION_MODEL_VERSION : HCU_MODEL_VERSION,
       domains: [...snapshot.domains].sort((left, right) => left.id.localeCompare(right.id)),
       atoms: [...snapshot.atoms].sort((left, right) => left.id.localeCompare(right.id)),
       edges: [...snapshot.edges].sort((left, right) => left.id.localeCompare(right.id)),
