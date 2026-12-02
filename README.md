@@ -443,7 +443,7 @@ El registro inicial está `UNREVIEWED` y no prueba titularidad. La licencia priv
 - Migraciones, backup/restauración, rate limits y billing requieren staging y configuración autorizados.
 - HCU y Atlas no son modelos causales validados ni un gemelo territorial productivo.
 - TPVA Fase 1 no equivale a certificación externa.
-- MSR v2 sí incluye emisión/consulta/verificación de recibos, persistencia transaccional declarada en la migración 0013 y preparación/verificación local de checkpoints mediante la migración 0014. No hay evidencia de migraciones aplicadas o pruebas de integración con PostgreSQL para esta revisión; tampoco hay worker de outbox, firmas de checkpoint, testigos independientes verificados, anclaje RFC 3161, ML-DSA/SLH-DSA implementados ni consenso distribuido.
+- MSR v2 incluye emisión, consulta y verificación de recibos, un esquema de idempotencia/outbox transaccional definido en la migración 0013 y preparación/pruebas de inclusión de checkpoints locales en la migración 0014. En esta revisión, la aplicación de las migraciones y la integración contra PostgreSQL aún no están verificadas. Tampoco se implementan un worker operativo de outbox, firma del checkpoint, testigos independientes verificados, anclaje RFC 3161, ML-DSA/SLH-DSA ni consenso distribuido.
 - `lib/isabella/` es determinista y local; MNEMOS no es durable y la API no se ha probado con tráfico real.
 - Los listados de Hugging Face son descubrimiento: no evalúan, adoptan ni licencian repositorios.
 - Los patrones de terceros se implementan como módulos propios, no como productos adoptados.
