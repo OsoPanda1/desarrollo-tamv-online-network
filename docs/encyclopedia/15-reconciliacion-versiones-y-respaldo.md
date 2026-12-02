@@ -52,9 +52,10 @@ Los perfiles y publicaciones del autor son evidencia de que una declaración fue
 2. Conservar snapshots originales como artefactos inmutables; las correcciones editoriales se hacen en una copia nueva.
 3. Registrar la procedencia de cada texto aportado, evitando correos personales y datos sensibles innecesarios.
 4. Mantener una lista de archivos de legado que no se hayan eliminado hasta verificar referencias entrantes y consumidores automatizados.
-5. No usar el manifiesto del árbol Git de `d600e3a77b233ac705329af850d347f31dd46fdf` como inventario actual: es una fotografía histórica de ese corte.
-6. Generar el inventario final desde el SHA de integración y volver a ejecutar las pruebas de documentación. Guardar el resultado de las pruebas junto con el SHA.
-7. No presentar un commit de documentación como respaldo externo, certificación, auditoría independiente o despliegue.
+5. Mantener el [manifiesto de respaldo y procedencia](evidence/reconciliation-backup-manifest.json) para registrar ramas/commits de origen y artefactos preservados; no equivale a una copia binaria independiente.
+6. No usar el manifiesto del árbol Git de `d600e3a77b233ac705329af850d347f31dd46fdf` como inventario actual: es una fotografía histórica de ese corte.
+7. Generar el inventario final desde el SHA de integración y volver a ejecutar las pruebas de documentación. Guardar el resultado de las pruebas junto con el SHA.
+8. No presentar un commit de documentación como respaldo externo, certificación, auditoría independiente o despliegue.
 
 ## 15.6 Conflictos abiertos y resolución
 
