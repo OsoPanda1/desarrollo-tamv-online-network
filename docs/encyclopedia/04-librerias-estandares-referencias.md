@@ -47,21 +47,29 @@ Fuente: `tamv-msr/requirements.txt` y `requirements-dev.txt`. [INTERNO]
 
 ## 4.3 Frameworks y estándares técnicos
 
-| Estándar/marco | Aplicación en TAMV | Tipo de respaldo |
-|---|---|---|
 | OpenAPI | contrato de API pública | estándar externo + archivo local |
 | W3C PROV | procedencia | marco externo |
 | RO-Crate | empaquetado de artefactos de investigación | literatura/estándar abierto |
-| SLSA | procedencia de builds | marco externo |
-| W3C Verifiable Credentials | modelo de credenciales verificables | estándar externo |
-| WCAG 2.2 | accesibilidad web | estándar externo |
-| NIST AI RMF | gestión de riesgo de IA | marco externo |
+| SLSA | procedencia de builds | SLSA 1.2 es la especificación aprobada consultada en el corte |
+| W3C Verifiable Credentials | modelo de credenciales verificables | W3C Recommendation, VC Data Model 2.0 |
+| WCAG 2.2 | accesibilidad web | W3C Recommendation |
+| NIST AI RMF | gestión de riesgo de IA | marco externo; NIST indica que AI RMF 1.0 está en revisión |
 | FAIR | datos interoperables/reutilizables | principios externos |
 | CARE | gobierno comunitario/indígena de datos | principios externos |
 | TRUST | custodia de repositorios | principios externos |
 | SPDX | licenciamiento/SBOM | estándar externo |
 | OWASP API Security | riesgos de API | guía externa |
 | OpenSSF | seguridad de software | herramientas/marcos externos |
+
+### Versiones externas verificadas al 2026-12-01
+
+- **OpenAPI Specification 3.2.1**, publicada el 10 de septiembre de 2026. citeturn501370search1turn501370search8
+- **W3C Verifiable Credentials Data Model 2.0**, Recommendation del 15 de mayo de 2025. citeturn501370search0
+- **WCAG 2.2**, Recommendation; la publicación oficial mantiene el historial de actualizaciones y recomienda 2.2 como objetivo de conformidad vigente. citeturn501370search4turn501370search6
+- **SLSA 1.2**, especificación aprobada. citeturn501370search7
+- **NIST AI RMF 1.0** continúa vigente mientras NIST informa que está siendo revisado; NIST también publicó en 2026 una nota conceptual para un perfil de IA confiable en infraestructura crítica. citeturn501370search3
+
+Estas versiones describen el estado de las fuentes externas consultadas; no implican conformidad de TAMV con ninguna de ellas.
 
 ## 4.4 Distinción crítica: estándar ≠ cumplimiento
 

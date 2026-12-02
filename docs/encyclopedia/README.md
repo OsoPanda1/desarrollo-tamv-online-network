@@ -18,6 +18,7 @@
 6. [Matriz de trazabilidad y evidencia](05-matriz-trazabilidad-evidencia.md)
 7. [Guía de consulta por perfil](06-guia-consulta-usuarios.md)
 8. [Estado de madurez, límites y registro de términos](07-estado-madurez-y-glosario.md)
+9. [Inventario físico del corpus y bibliografía](08-inventario-fisico-corpus.md)
 
 ## Regla de lectura
 
