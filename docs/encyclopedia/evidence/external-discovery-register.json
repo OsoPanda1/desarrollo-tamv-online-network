@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "title": "TAMV encyclopedia external discovery register",
-  "cutoffDate": "2026-12-01",
+  "cutoffDate": "2026-12-02",
   "researchMode": "exploratory; search results are discovery, not exhaustive verification",
   "attributionRule": "A platform page supports the existence of a public statement, not the truth of the statement or independent validation of implementation.",
   "sources": [
