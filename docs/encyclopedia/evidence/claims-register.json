@@ -358,7 +358,7 @@
       ],
       "status": "git_tree_snapshot",
       "limitation": "Snapshot reproducible del commit fuente indicado; no es un hash criptográfico del contenido completo ni incluye el propio archivo manifiesto.",
-      "sourceCommit": "23071c2524d08cedc050eab7ee7aab03ed5496fc"
+      "sourceCommit": "49869752b6f97ef61f64ca834b73dc2ef5ad90c4"
     }
   ]
 }
