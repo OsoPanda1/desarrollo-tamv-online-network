@@ -225,3 +225,14 @@ Esta literatura aporta marcos y casos comparativos, no evidencia de que TAMV ya 
 Las revisiones de Undermind identifican respaldo fuerte para principios y métodos de metadatos, procedencia y gestión de riesgos; respaldo moderado y dependiente del contexto para casos de gobernanza comunitaria; y ausencia de evidencia externa suficiente para validar por sí sola las afirmaciones particulares de TAMV. Los resultados se derivan de búsquedas y resúmenes disponibles: no deben presentarse como una revisión sistemática formal de esta enciclopedia, ni como evaluación independiente del software.
 
 La nueva búsqueda profunda de consolidación permanece en estado asíncrono. Cuando termine, se deberán cotejar los trabajos relevantes a texto completo y añadir únicamente referencias con metadatos y pertinencia confirmados.
+
+
+## 12. Evidencia primaria del perfil ORCID del autor
+
+Se incorpora el registro detallado del perfil ORCID proporcionado por el titular como una fuente primaria de identidad pública y producción declarada: [registro de evidencia ORCID](./evidence/orcid-profile-snapshot-2026-12-01.md). La transcripción declara 33 obras, pero el fragmento recibido solo contiene una selección visible; por tanto, no se afirma que el inventario incorporado sea exhaustivo.
+
+El perfil permite documentar el nombre, la asociación pública con Anubis Villaseñor, los proyectos declarados, las actividades registradas y una parte sustancial de los identificadores de Zenodo, Figshare y OSF. La biografía y las descripciones técnicas se etiquetan como autodescripción del titular, no como evaluación independiente. Las categorías de ORCID no demuestran por sí solas acreditación institucional, adjudicación de financiación, certificación de seguridad, revisión por pares o madurez productiva.
+
+Se añade una regla de interpretación bibliográfica: los campos «DOI» y «Version of DOI» pueden describir la relación entre un DOI de versión y uno de concepto. La diferencia numérica no basta para declarar una contradicción. La relación debe resolverse mediante metadatos de Zenodo/DataCite. Los registros que comparten título también deben compararse por fecha, archivo, relaciones de versión y metadatos antes de clasificarlos como duplicados.
+
+La identidad pública del autor y la existencia de depósitos son afirmaciones distintas de la validez técnica de las arquitecturas descritas. Cada claim sobre TINA/Isabella, TAMV, criptografía poscuántica, gobernanza, soberanía digital o infraestructura debe vincularse a una versión concreta del artefacto y a evidencia específica de implementación y pruebas.
