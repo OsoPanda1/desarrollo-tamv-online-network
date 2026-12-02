@@ -7,54 +7,80 @@
 >
 > **Summary.** The hub HCU graph (6 domains, 26 atoms, 8 hyperedges, scenarios A/B/C) was ported as a **declared seed** in `data/seed/hcu-graph.json`, not applied to the database (no `DATABASE_URL` in this environment). All values are **declared hypotheses** from the author's prototypes, not independent measurements. Scenarios A/B/C are **not** the repository simulator's scenarios (`baseline` / `conservative` / `collaborative`): §1 proposes an explicit mapping, with what each side loses and gains. The repository model (`lib/hcu/model.ts`) does **not** compute Ω/Κ or error states as the hub does; it is a different exploratory simulator, and this reconciliation does not change it.
 
-## 1. Escenarios: A/B/C del hub vs. `baseline` / `conservative` / `collaborative` del repo
+## 1. Escenarios históricos del hub y perfiles actuales del simulador
 
-### 1.1 Lo que dice el hub (§9.2)
+### 1.1 Parámetros del hub histórico (§9.2)
 
-| Esc. | Nombre | γ ganancia | δ persistencia | α amplificación por riesgo |
-|---|---|---|---|---|
+| Escenario histórico | Nombre | γ ganancia | δ persistencia | α amplificación por riesgo |
+|---|---|---:|---:|---:|
 | A | Expansión controlada | 0,8 | 0,6 | 0,2 |
 | B | Transformación estructural | 1 | 0,72 | 0,5 |
 | C | Mutación sistémica | 1,3 | 0,85 | 1 |
 
-Los tres parámetros actúan juntos en la recurrencia del hub (§9.1): `a_i(t) = clip[−1,1]( δ·a_i(t−1) + Σ σ_ei · w_e · γ · (1 + α·(r_i − ½)) · s_e(t−λ_e) + c_i(t) + u_i(t) )`. El hub los declara **hipótesis iniciales, no estimaciones empíricas** (§9.4).
+Los tres parámetros actúan conjuntamente en la recurrencia histórica del hub (§9.1). Son hipótesis iniciales del prototipo, no estimaciones empíricas (§9.4).
 
-### 1.2 Lo que hace el repo
+### 1.2 Perfiles actuales del motor del repositorio
 
-`lib/hcu/model.ts` aplica un único factor por escenario (`scenarioFactor`): `baseline: 1`, `conservative: 0,75`, `collaborative: 1,1`. Ese factor multiplica la señal de las hiperaristas y los choques. El modelo no tiene persistencia δ ni amplificación por riesgo α separadas; su dinámica viene de la propagación por aristas (× 0,12), una penalización de riesgo `(riskY/100)·0,012`, ruido cuya amplitud depende de la evidencia media declarada, y átomos en cuarentena fijados a 0. La interfaz (`components/hcu/hcu-simulator.tsx`) los presenta como *Reference / Conservative assumptions / Collaborative assumptions*.
+El motor `lib/hcu/model.ts` se versionó como `tamv-hcu-exploratory-v3`. Los parámetros visibles de escenario son factores de ganancia, no los tripletes históricos A/B/C:
 
-### 1.3 Tabla de correspondencia PROPUESTA (no un renombrado)
+| Perfil actual | Factor de ganancia |
+|---|---:|
+| `baseline` | 1,00 |
+| `conservative` | 0,75 |
+| `collaborative` | 1,10 |
 
-| Hub | Repo (propuesto) | Por qué se aproxima | Qué se pierde | Qué se gana |
-|---|---|---|---|---|
-| A — Expansión controlada | `conservative` (0,75) | Ambos atenúan la propagación respecto al caso de referencia | La estructura A (δ 0,6; α 0,2) no existe en el repo: el factor único 0,75 atenúa aristas y choques por igual, sin persistencia ni amplificación diferenciadas | Comparabilidad directa con el escenario más prudente del simulador |
-| B — Transformación estructural | `baseline` (1) | Ambos son el caso neutro/de referencia de su sistema | δ 0,72 y α 0,5 de B no tienen contraparte: el `baseline` del repo no decae con persistencia ni amplifica por riesgo | B es el escenario por defecto del caso demostrativo del hub y `baseline` el del simulador; la comparación es la menos distorsionada |
-| C — Mutación sistémica | `collaborative` (1,1) — **correspondencia débil, véase nota** | Ambos amplifican respecto al caso neutro | Mucho: C amplifica con γ 1,3, δ 0,85 y α 1, mientras `collaborative` solo multiplica por 1,1; y la narrativa difiere — C es mutación sistémica (riesgo), `collaborative` es beneficio de colaboración | Solo una aproximación direccional (amplificación); no debe leerse como equivalencia |
+El motor usa además decaimiento base 0,62 y amplificación de riesgo base 0,30, con variación muestreada; perturba la ganancia ±15 %, el decaimiento ±10 %, la amplificación de riesgo ±20 %, el peso de aristas ±25 % y el rezago ±1 año. Son supuestos de sensibilidad, no calibración empírica ni intervalos de confianza poblacionales.
 
-**Nota sobre C:** la correspondencia C → `collaborative` subestima sistemáticamente a C y cambia su sentido (mutación ≠ colaboración). Hasta que el simulador tenga un escenario de alta ganancia propio, los resultados de C del hub **no** deben presentarse como resultados de `collaborative`. A/B/C son narrativas del documento maestro; `baseline` / `conservative` / `collaborative` son parámetros del simulador del repo. Ningún nombre del hub fue renombrado en silencio: la semilla conserva los parámetros A/B/C en `hubScenarios` y el simulador conserva los suyos.
+La interfaz ya no rotula estos perfiles como A/B/C. El perfil seleccionado del grafo forma parte de la entrada de simulación y de la huella de integridad.
 
-*EN: A/B/C are narratives of the master document; the repository simulator approximates them with `baseline` / `conservative` / `collaborative`. The C → `collaborative` mapping is weak: it understates C (γ 1.3, δ 0.85, α 1 vs. a single 1.1 factor) and reverses its meaning (systemic mutation vs. collaboration benefit).*
+### 1.3 Regla de no equivalencia
 
-## 2. Dominios: 6 del hub + Ω Core vs. 7 ámbitos de referencia del repo
+**No se establece correspondencia numérica ni semántica uno a uno entre A/B/C históricos y `baseline` / `conservative` / `collaborative`.** El hub y el motor actual conservan definiciones, ecuaciones y finalidades distintas. Comparar sus trayectorias como si compartieran parámetros sería incorrecto. El motor v3 también consume las variaciones muestreadas de decaimiento y amplificación de riesgo, corrigiendo el desacoplamiento anterior entre parámetros declarados y valores muestreados.
 
-| Hub (6 dominios, `data/seed/hcu-graph.json`) | Átomos | Repo |
-|---|---|---|
-| 1 · IA y Cognición | 5 (`ia`, `ag`, `mem`, `rns`, `edu` †) | Ámbito de referencia del grafo público |
-| 2 · Economía Soberana | 5 (`mia`, `edig`, `fsos`, `isa`, `trab` †) | Ámbito de referencia del grafo público |
-| 3 · Gobernanza | 4 (`ggl`, `icie`, `ddig`, `vet`) | Ámbito de referencia del grafo público |
-| 4 · Clima y Biosfera | 4 (`cc`, `ten`, `bio`, `ecir`) | Ámbito de referencia del grafo público |
-| 5 · Salud y Vida | 4 (`sg`, `sm`, `bte`, `mp`) | Ámbito de referencia del grafo público |
-| 6 · Seguridad | 4 (`cib`, `cdel`, `ghib`, `sdig`) | Ámbito de referencia del grafo público |
-| Ω Core | — (nodo virtual, media de los 6 dominios) | No es una fila de `hcu_domains` ni un átomo: es lectura agregada |
-| — (no existe en el hub) | 0 | **Economía y participación**: séptimo ámbito de referencia del repo, **placeholder documental sin átomos cuantificados ni relaciones**; no entra en la simulación hasta definir indicadores revisados (`app/hcu/page.tsx`) |
+*EN: Historical hub scenarios A/B/C and current engine profiles `baseline`, `conservative`, and `collaborative` are distinct parameterizations and must not be treated as numerically or semantically equivalent.*
 
-† **Provisionales:** `edu` (Educación) y `trab` (Trabajo) llevan valores X/Y/Z provisionales según el hub (§9.4: nodos referidos por los prototipos pero sin puntajes; `isProvisional: true` en la semilla). Los otros 24 átomos no llevan la marca de provisionalidad del hub, pero sus puntajes tampoco son mediciones: provienen de los prototipos del autor (preguntas abiertas Q2/Q3, §9.5).
+## 2. Dominios históricos del hub y cobertura del mapa federativo canónico
 
-**Ω Core.** En el hub, Ω Core es un nodo virtual cuyos valores son medias de los 6 dominios (X 89,37 · Y 77,13 · Z 93,36, calculados en `derivedAggregates` de la semilla). No se inserta como dominio ni como átomo. El ejemplo transcrito del hub (§8, Seguridad) declara X 92,8 · Y 88 · Z 93,3, coherente con las medias calculadas (92,75 / 88 / 93,25).
+### 2.1 Snapshot histórico: seis dominios
 
-**Advertencia de correspondencia abierta.** La pregunta Q1 del hub (§9.5) —correspondencia entre los 6 dominios HCU y las 7 federaciones de la gobernanza— sigue abierta. Nada en esta reconciliación la resuelve: los 6 dominios del hub no se mapean a federaciones.
+La semilla histórica `data/seed/hcu-graph.json` conserva los seis dominios, 26 átomos y ocho hiperaristas declarados en el prototipo:
 
-*EN: The repository's seventh reference area, "Economy and participation", is a documentary placeholder with no quantified atoms; it does not enter simulations until reviewed indicators are defined. Ω Core is a virtual aggregate node, not a domain row.*
+| Dominio histórico del hub | Átomos declarados |
+|---|---|
+| IA y Cognición | 5 (`ia`, `ag`, `mem`, `rns`, `edu` †) |
+| Economía Soberana | 5 (`mia`, `edig`, `fsos`, `isa`, `trab` †) |
+| Gobernanza | 4 (`ggl`, `icie`, `ddig`, `vet`) |
+| Clima y Biosfera | 4 (`cc`, `ten`, `bio`, `ecir`) |
+| Salud y Vida | 4 (`sg`, `sm`, `bte`, `mp`) |
+| Seguridad | 4 (`cib`, `cdel`, `ghib`, `sdig`) |
+| Ω Core | Nodo virtual agregado; no es una fila de dominio ni un átomo |
+
+† `edu` y `trab` se marcan provisionales en la semilla histórica. Los demás valores X/Y/Z tampoco son mediciones independientes: proceden del prototipo y las preguntas metodológicas Q2/Q3 siguen abiertas.
+
+### 2.2 Perfil separado de cobertura federativa: siete dominios
+
+Para que ninguna de las siete federaciones canónicas quede fuera de un ejercicio de simulación, se incorporó `data/seed/hcu-federation-model.json`, servido por `lib/hcu/federation-model.ts` y seleccionable como `federations-v1`.
+
+| # | Federación canónica TAMV | Dominio de simulación | Átomos provisionales | Relaciones sintéticas internas |
+|---:|---|---|---:|---:|
+| F1 | Identidad y confianza | `hcu-fed-identity-trust` | 3 | 2 |
+| F2 | Conocimiento e investigación | `hcu-fed-knowledge-research` | 3 | 2 |
+| F3 | Gobernanza y responsabilidad | `hcu-fed-governance-accountability` | 3 | 2 |
+| F4 | Inteligencia artificial | `hcu-fed-artificial-intelligence` | 3 | 2 |
+| F5 | Aprendizaje y academia | `hcu-fed-learning-academia` | 3 | 2 |
+| F6 | Economía y participación | `hcu-fed-economy-participation` | 3 | 2 |
+| F7 | Territorio y comunidad | `hcu-fed-place-community` | 3 | 2 |
+| **Total** | **7 federaciones canónicas cubiertas** | **Perfil independiente** | **21** | **14 internas + 7 inter-federación** |
+
+El perfil contiene 21 átomos provisionales y 21 relaciones sintéticas, con etiquetas ES/EN, IDs estables y parámetros acotados para ejecutar el motor de sensibilidad. La sección F6, **Economía y participación**, completa la cobertura funcional que faltaba: canales de participación económica, distribución trazable de valor y sostenibilidad de aportaciones. Estos elementos son hipótesis de instrumentación, no métricas observadas, datos financieros reales ni indicadores calibrados. Las siete relaciones inter-federación son conexiones sintéticas para ejercitar propagación entre áreas; no prueban que las integraciones estén implementadas en producción.
+
+### 2.3 Qué cierra y qué permanece abierto
+
+La cobertura del mapa canónico queda completada **en el perfil sintético de simulación `federations-v1`**; no se ha convertido la semilla histórica de seis dominios en siete ni se ha inferido una correspondencia entre sus temas y las federaciones. La pregunta histórica Q1 —cómo corresponden los seis dominios originales a las siete federaciones— **permanece abierta**. Son dos modelos de alcance diferente: uno preserva el snapshot temático de origen; el otro permite ensayar cobertura de las siete áreas canónicas.
+
+Ambas semillas permanecen como datos de código y **no se han aplicado a la base de datos** mediante este cambio. El perfil federativo está implementado para simulación y visualización, pero no se debe afirmar que las siete filas y sus átomos ya están sembrados en PostgreSQL, ni que los parámetros estén validados empíricamente.
+
+*EN: The historical six-domain seed remains unchanged. A separate `federations-v1` profile covers the seven canonical TAMV areas with 21 provisional atoms and 21 synthetic relationships. It provides simulation coverage, not a one-to-one mapping of the legacy hub domains, empirical calibration or a database migration.*
 
 ## 3. Fórmulas del hub y su relación con `lib/hcu/model.ts`
 
@@ -80,14 +106,14 @@ El estado es **dinámico**, no un atributo almacenado: sin choques, la activaci�
 
 ### 3.2 Qué hace (y no hace) `lib/hcu/model.ts`
 
-El modelo del repo **no calcula Ω ni κ, no calcula Q_i(t) por átomo y no tiene regla de error ±0,05 ni estados Fluye/En error/Latente**. Lo que hace:
+El motor actual **no reproduce exactamente** las fórmulas Ω/κ, Q_i(t) por átomo ni los estados de error ±0,05 y Fluye/En error/Latente del hub. Lo que hace:
 
-- Valores iniciales `influenceX / 100`; propagación por aristas con peso muestreado (× 0,85–1,15), señal × 0,12, factor de escenario.
-- Choques: `intensidad · 0,06 · scenarioFactor` en el año indicado (escala distinta a la del hub, donde el choque se suma directamente a `a_i(t)` en escala ±1 con saturación).
-- Penalización de riesgo `(riskY/100)·0,012`; ruido con amplitud `max(0,008, (1 − evidenciaMedia/100)·0,035)`; átomos en cuarentena fijados a 0.
+- Inicialización a partir de `influenceX / 100`; propagación por hiperaristas con peso muestreado (× 0,75–1,25), ganancia del perfil (±15 %), decaimiento base muestreado (±10 %) y amplificación de riesgo base muestreada (±20 %).
+- Choques: la intensidad se suma al nodo durante el año elegido y la activación se acota a [−1, 1]. Los resultados dependen del perfil explícito: `federations-v1` o `public-graph-v1`.
+- El resumen calcula incertidumbre, potencial ajustado y coherencia a partir de parámetros de evidencia declarados. Los nodos en cuarentena no transmiten señales por hiperaristas ni por medias de dominio, pero permanecen en el grafo y pueden recibir efectos.
 - Salida: índice 0–100 por año con P10 / mediana / P90, `meanRisk`, `meanEvidence`, lista de átomos en cuarentena. Sus `assumptions` ya declaran que el índice es una salida hipotética, no probabilidad ni predicción causal.
 
-**Consecuencia.** Ω/Κ y los estados de error del hub no son reproducibles con el simulador del repo sin extender el modelo, y esta fase no lo extiende. El documento de reconciliación registra la brecha; cualquier portado futuro de Ω/Κ debe hacerse como cambio de modelo explícito, con revisión, no como ajuste silencioso.
+**Consecuencia.** El motor v3 continúa sin reproducir los estados de error específicos del hub ni toda su semántica de Ω/Κ. La incorporación de `federations-v1` resuelve la cobertura de las siete federaciones en una simulación separada; no afirma equivalencia matemática con el hub histórico.
 
 *EN: The repository model does not compute Ω or Κ, per-atom Q, or ±0.05 error states. Its 0–100 P10–P90 index is a different exploratory computation; hub Ω/Κ and error states cannot be reproduced with it as-is.*
 
@@ -124,11 +150,11 @@ Los 5 casos preparados del hub (`PRESETS` en el mapa) están en `preparedFailure
 - `H2` (Resiliencia planetaria) declara como receptor al nodo de dominio `D5` (Seguridad), que no es un átomo. `getPublicHcuGraph()` filtra las aristas con extremos no atómicos, por lo que la semilla registra `D5` aparte en `targetDomainIds` y **no** lo expande silenciosamente a los 4 átomos de Seguridad.
 - `sign` es único por arista en el esquema (`smallint`): H1–H6 tienen signo +1 en todos sus receptores; H7 (→ `cc`) y H8 (→ `cdel`) tienen −1. Los signos por receptor se conservan literales en `hubTargetRefs`.
 - El esquema exige `name_en`/`description_en` NOT NULL en `hcu_atoms`, pero el hub no publica nombres ni descripciones en inglés: la semilla los deja en `null` y documenta el hueco. **No se inventaron traducciones.**
-- No se tocó `lib/hcu/model.ts` ni los componentes HCU. No se encontró un error objetivo en el modelo durante esta fase; la brecha Ω/Κ es una diferencia de diseño documentada en §3, no un bug.
+- El cambio posterior creó un perfil de simulación independiente para las siete federaciones y versionó el motor a `tamv-hcu-exploratory-v3`. El snapshot histórico de seis dominios no se sobrescribió.
 
 **Pendiente**
 
 1. Aplicar `data/seed/hcu-graph.json` a la base de datos (sin `DATABASE_URL` en este entorno): revisión humana, aportar `nameEn`/`descriptionEn` con traducción revisada, reconciliar ids de dominio con las filas existentes, y ejecutar upsert con `userId: "system"`, `visibility: "public"`.
-2. Definir indicadores revisados para «Economía y participación» antes de que entre en simulación (pregunta abierta del repo, no del hub).
+2. Revisar con responsables de dominio los supuestos sintéticos de `federations-v1`, sobre todo X/Y/Z y los coeficientes de las 21 relaciones; hasta entonces todos los átomos son provisionales.
 3. Calibración empírica de fuerzas y rezagos (Q3 del hub) y procedencia/método de X/Y/Z (Q2 del hub): siguen abiertas; ningún valor de la semilla debe citarse como medición.
-4. Decidir si el simulador incorpora un escenario de alta ganancia propio para el escenario C del hub, en lugar de la correspondencia débil con `collaborative` (§1.3).
+4. Si se requiere comparar escenarios históricos A/B/C, implementar y probar un perfil de modelo separado con sus tripletes originales; no reutilizar `baseline` / `conservative` / `collaborative` como si fueran equivalentes.
