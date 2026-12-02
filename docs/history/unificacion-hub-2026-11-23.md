@@ -1,6 +1,6 @@
 # Unificación del hub TAMV — informe histórico de portado
 
-> **Archivo histórico — corte 2026-11-23.** Conservado como registro del portado y sus límites, no como fuente del estado actual. Para la documentación vigente usa el [índice canónico](../../../README.md) y la [auditoría del repositorio](../../../audits/repository-audit-2026-12-01.md). Las referencias a ramas, estados de CI, migraciones y pendientes describen aquel corte temporal.
+> **Archivo histórico — corte 2026-11-23.** Conservado como registro del portado y sus límites, no como fuente del estado actual. Para la documentación vigente usa el [índice canónico](../../../README.md) y la [auditoría del repositorio](../audits/repository-audit-2026-12-01.md). Las referencias a ramas, estados de CI, migraciones y pendientes describen aquel corte temporal.
 
 **Rama:** `unify/hub-tamv-v9` (desde `main` en `92d7d88`)
 **Fecha:** 2026-11-23
