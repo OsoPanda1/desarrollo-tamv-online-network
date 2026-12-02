@@ -128,7 +128,7 @@ Los 21 átomos y 21 relaciones son parámetros sintéticos y provisionales, no m
 
 ## 2.6 Modelos HCU y estados epistemológicos
 
-El hub histórico define fórmulas de incertidumbre, potencial, coherencia, tensión y estados dinámicos. El motor actual del repositorio está versionado como `tamv-hcu-exploratory-v3`; admite `federations-v1` y `public-graph-v1` como perfiles de grafo separados y no reproduce íntegramente Ω, κ ni las reglas de estado del hub histórico.
+El hub histórico define fórmulas por nodo para incertidumbre, potencial, coherencia, tensión y estados dinámicos. El motor actual del repositorio está versionado como `tamv-hcu-exploratory-v3`; admite `federations-v1` y `public-graph-v1` como perfiles de grafo separados, calcula resúmenes agregados de incertidumbre/potencial/coherencia y no reproduce íntegramente la dinámica por nodo ni las reglas de estado de error del hub histórico.
 
 La reconciliación documenta expresamente que:
 
