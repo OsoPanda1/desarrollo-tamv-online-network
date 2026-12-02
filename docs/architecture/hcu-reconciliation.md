@@ -115,7 +115,7 @@ El motor actual **no reproduce exactamente** las fórmulas Ω/κ, Q_i(t) por át
 
 **Consecuencia.** El motor v3 continúa sin reproducir los estados de error específicos del hub ni toda su semántica de Ω/Κ. La incorporación de `federations-v1` resuelve la cobertura de las siete federaciones en una simulación separada; no afirma equivalencia matemática con el hub histórico.
 
-*EN: The repository model does not compute Ω or Κ, per-atom Q, or ±0.05 error states. Its 0–100 P10–P90 index is a different exploratory computation; hub Ω/Κ and error states cannot be reproduced with it as-is.*
+*EN: The repository engine reports aggregate uncertainty, adjusted potential and coherence, but does not reproduce the hub's full per-node Ω/κ/Q dynamics or its ±0.05 state transitions. Its 0–100 P10–P90 index is a different exploratory computation; the historical hub's node-level dynamics and error states cannot be reproduced with it as-is.*
 
 ## 4. Casos preparados de fallas del hub ↔ choques del simulador
 
