@@ -89,6 +89,10 @@ test("external-review claims never become an external badge in offline verificat
 });
 
 test("negative vectors fail closed with deterministic states", () => {
+  const validFixture = vector("valid");
+  const invalidSignatureFixture = vector("invalid-signature");
+  assert.notEqual(invalidSignatureFixture.signature.value, validFixture.signature.value);
+  assert.equal(invalidSignatureFixture.signature.value, "f".repeat(128));
   const cases = [
     ["altered-hash", "FAILED", "receipt_hash_mismatch", { useStoredSignature: true }],
     ["invalid-signature", "FAILED", "signature_invalid", { useStoredSignature: true }],
