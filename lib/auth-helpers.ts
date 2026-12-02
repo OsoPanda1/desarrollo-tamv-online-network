@@ -39,8 +39,11 @@ export async function requireModeratorPage() {
   return { user, role }
 }
 
-export async function requireModeratorRequest(requestHeaders: Headers) {
-  const session = await getRequestSession(requestHeaders)
+export async function requireModeratorRequest(
+  requestHeaders: Headers,
+  existingSession?: Awaited<ReturnType<typeof getRequestSession>>,
+) {
+  const session = existingSession ?? await getRequestSession(requestHeaders)
   if (!session?.user) return null
   const role = await getAppRole(session.user.id)
   if (!["admin", "editor", "reviewer"].includes(role)) return null
