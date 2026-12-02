@@ -1,7 +1,7 @@
 import { canonicalJson, sha256 } from "../research/provenance.ts"
 import type { SimulationInput } from "../validation.ts"
 
-export const HCU_MODEL_VERSION = "tamv-hcu-exploratory-v2"
+export const HCU_MODEL_VERSION = "tamv-hcu-exploratory-v3"
 
 export type HcuAtom = {
   id: string
@@ -42,12 +42,17 @@ export type HcuSimulationOutput = {
   quarantinedAtomIds: string[]
 }
 
-type ScenarioParameters = { gain: number; decay: number; riskAmplification: number }
+type ScenarioParameters = { factor: number }
+type SampledParameters = { gain: number; decay: number; riskAmplification: number; edges: HcuEdge[] }
 
+const SCENARIO_DECAY_BASE = 0.62
+const SCENARIO_RISK_AMPLIFICATION_BASE = 0.3
+
+// These are current-engine gain factors, not the legacy hub A/B/C triplets.
 const scenarios: Record<SimulationInput["scenario"], ScenarioParameters> = {
-  baseline: { gain: 0.8, decay: 0.6, riskAmplification: 0.2 },
-  conservative: { gain: 1, decay: 0.72, riskAmplification: 0.5 },
-  collaborative: { gain: 1.3, decay: 0.85, riskAmplification: 1 },
+  baseline: { factor: 1 },
+  conservative: { factor: 0.75 },
+  collaborative: { factor: 1.1 },
 }
 
 function clamp(value: number, min = -1, max = 1) {
@@ -71,10 +76,11 @@ function percentile(sortedValues: number[], fraction: number) {
   return Number((sortedValues[index] * 100).toFixed(2))
 }
 
-function sampleParameters(edges: HcuEdge[], scenario: ScenarioParameters, random: () => number) {
+function sampleParameters(edges: HcuEdge[], scenario: ScenarioParameters, random: () => number): SampledParameters {
   return {
-    gain: scenario.gain * (0.85 + random() * 0.3),
-    decay: Math.min(0.95, scenario.decay * (0.9 + random() * 0.2)),
+    gain: scenario.factor * (0.85 + random() * 0.3),
+    decay: Math.min(0.95, SCENARIO_DECAY_BASE * (0.9 + random() * 0.2)),
+    riskAmplification: SCENARIO_RISK_AMPLIFICATION_BASE * (0.8 + random() * 0.4),
     edges: edges.map((edge) => {
       const lagSample = random()
       const lagShift = lagSample < 1 / 3 ? -1 : lagSample < 2 / 3 ? 0 : 1
@@ -121,7 +127,7 @@ function runScenario(
     }
 
     for (const atom of atoms) {
-      let value = parameters.decay * (previous.get(atom.id) ?? 0)
+      let value = sampled.decay * (previous.get(atom.id) ?? 0)
       value += 0.1 * sampled.gain * (domainMeans.get(atom.domainId) ?? 0)
 
       for (const edge of sampled.edges) {
@@ -134,7 +140,7 @@ function runScenario(
         if (!liveSources.length) continue
         const sourceSignal = liveSources.reduce((sum, sourceId) => sum + (sourceState.get(sourceId) ?? 0), 0) / Math.sqrt(liveSources.length)
         const risk = atom.riskY / 100
-        value += edge.sign * edge.weight * sampled.gain * (1 + parameters.riskAmplification * (risk - 0.5)) * sourceSignal
+        value += edge.sign * edge.weight * sampled.gain * (1 + sampled.riskAmplification * (risk - 0.5)) * sourceSignal
       }
 
       const shock = input.shocks
@@ -226,7 +232,8 @@ export function simulateHcu(
     modelVersion: HCU_MODEL_VERSION,
     assumptions: [
       "El indicador 0–100 es tensión relativa simulada sobre activaciones acotadas entre −1 y 1; no es probabilidad, medición observada ni pronóstico causal.",
-      "A, B y C son escenarios hipotéticos con ganancia, persistencia y amplificación por riesgo documentadas; sus parámetros no están calibrados empíricamente.",
+      "baseline / conservative / collaborative usan factores de ganancia 1 / 0.75 / 1.1; el decaimiento base y la amplificación de riesgo son parámetros compartidos con variación muestreada. No equivalen numéricamente a los tripletes históricos A/B/C del hub (γ, δ, α).",
+      "modelProfile federations-v1 usa el modelo sintético canónico de siete federaciones; public-graph-v1 usa el grafo público disponible y el modelo privado del usuario.",
       "Cada corrida usa la misma semilla y perturba peso ±25 %, rezago ±1 año, ganancia ±15 % y persistencia ±10 %; P10–P90 describe sensibilidad interna, no un intervalo de confianza poblacional.",
       "Una cuarentena impide que el nodo transmita por hiperaristas o por el promedio de su dominio, pero no impide que reciba efectos.",
       "La incertidumbre y coherencia usan evidencia declarada. Los valores y fuentes del grafo no equivalen a validación externa.",
