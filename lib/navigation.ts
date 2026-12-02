@@ -52,6 +52,7 @@ export const userNavigation: NavigationGroup[] = [
       { href: "/investigacion/publicaciones", labelEs: "Publicaciones", labelEn: "Publications" },
       { href: "/investigadores", labelEs: "Perfiles públicos", labelEn: "Public profiles" },
       { href: "/fuentes", labelEs: "Fuentes", labelEn: "Sources" },
+      { href: "/enciclopedia", labelEs: "Enciclopedia", labelEn: "Encyclopedia" },
       { href: "/soberania-digital", labelEs: "Soberanía digital e IA", labelEn: "Digital sovereignty and AI" },
     ],
   },
