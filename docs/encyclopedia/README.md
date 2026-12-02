@@ -2,7 +2,7 @@
 
 **Versión:** 4.0.0  
 **Fecha de corte:** 2026-12-01  
-**Snapshot de árbol contado:** `17de2e3e9c0848762a18487c4a0342c9d5076005`  
+**Snapshot de árbol de referencia (histórico):** `17de2e3e9c0848762a18487c4a0342c9d5076005`  
 **Rama de trabajo:** `chore/repository-sanitization-docs-dedup-2026-12`  
 **Base:** `main` en `10a9ef8618bfa43a68b8148e60eefd453bffe916`
 
@@ -23,6 +23,7 @@
 11. [Taxonomía heptafederada dual y matriz de correspondencia](10-taxonomia-heptafederada-y-matriz-correspondencia.md)
 12. [Doctrina de verificación operativa y defensa ante pares](11-doctrina-verificacion-operativa.md)
 13. [HCU: perfiles de grafo y reproducibilidad](12-hcu-perfiles-y-reproducibilidad.md)
+14. [Éxodo Brutal — Manifiesto de TAMV Online Network para Latinoamérica](13-exodo-brutal-manifiesto-latinoamericano.md)
 
 ## Regla de lectura
 
@@ -38,7 +39,11 @@ Una afirmación dentro de esta enciclopedia debe poder clasificarse por origen:
 
 Se incorpora como fuente interna el DOCX V3 recibido el 1 de diciembre de 2026, identificado por SHA-256 `d6318c4bc3c8a4849512802a98af9f8937a529df15b95ae74acd9b34fe076284`. El capítulo 09 conserva sus afirmaciones y métricas como declaraciones del documento, sin elevarlas a hechos actuales. Los capítulos 10–12 separan las dos taxonomías de federaciones, unifican la doctrina de cinco niveles de verificación y documentan el perfil HCU de siete dominios.
 
-**Snapshot de árbol contado:** 969 archivos; 140 rutas de archivo bajo `docs/`; 14 documentos bajo `docs/encyclopedia/`; 15 archivos SQL de migración; 87 archivos handler bajo `app/api/`; 52 archivos de página bajo `app/`. Son recuentos de paths del árbol Git consultado en `17de2e3e9c0848762a18487c4a0342c9d5076005`, no pruebas de calidad, cobertura o despliegue. Los cambios posteriores de contenido no alteran estos recuentos de rutas; repetirlos si se añaden/eliminan archivos.
+**Recuento histórico de paths:** 969 archivos; 140 rutas bajo `docs/`; 14 archivos bajo `docs/encyclopedia/`; 15 archivos SQL de migración; 87 handlers bajo `app/api/`; 52 páginas bajo `app/`. Estos valores pertenecen exclusivamente al snapshot `17de2e3e9c0848762a18487c4a0342c9d5076005`; no deben presentarse como un recuento actual de la rama después de nuevas incorporaciones. Recontar el árbol de la revisión final antes de publicar métricas. En ningún caso son pruebas de calidad, cobertura o despliegue.
+
+## Memoria cultural y manifiesto autoral
+
+El capítulo [13. Éxodo Brutal — Manifiesto de TAMV Online Network para Latinoamérica](13-exodo-brutal-manifiesto-latinoamericano.md) conserva el manifiesto como fuente histórico-cultural y testimonio programático, con hash del archivo recibido y notas de cautela para sus cifras externas. Es memoria de la motivación del proyecto, no evidencia de que un módulo técnico esté implementado o desplegado.
 
 ## Doctrina de verificación y estados técnicos
 
