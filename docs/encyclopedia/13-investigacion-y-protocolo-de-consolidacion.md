@@ -183,3 +183,14 @@ Mantener los capítulos de arquitectura y de historia; añadir una capa transver
 Esta pasada es una investigación exploratoria asistida por búsqueda web, repositorios y bases bibliográficas. No se inspeccionaron exhaustivamente todos los resultados de todos los registradores nombrados; algunos sitios restringen indexación o requieren consulta API directa. Los perfiles sociales y artículos de autor son fuentes primarias para declaraciones públicas, no pruebas independientes. La literatura listada requiere verificación bibliográfica final antes de publicación formal. El informe de búsqueda profunda de Undermind continúa como trabajo asíncrono; sus resultados deben incorporarse tras terminar y revisar las fuentes, no anticiparse como hallazgos concluidos.
 
 **Conclusión editorial:** la enciclopedia debe evolucionar de un catálogo de sistemas a un registro de conocimiento versionado y refutable: cada afirmación con procedencia, cada estado técnico con evidencia ligada a un corte, cada conflicto preservado y cada referencia externa limitada a lo que realmente demuestra.
+
+
+## 10. Auditoría editorial preliminar del corpus bibliográfico
+
+En una comprobación estática de la rama de trabajo, el archivo `public/research/soberania-digital/search-papers.bib` contiene 364 entradas y mide 99.957 caracteres. La herramienta de validación local de BibTeX señaló **34 incidencias de metadatos** en esta pasada, principalmente campos `journal` y `year` ausentes. Este resultado es un hallazgo de calidad de registro, no una comprobación de que las referencias sean inexistentes o falsas.
+
+La revisión automatizada es un filtro estructural: algunos registros válidos pueden usar tipos BibTeX que no requieren `journal`; por ello, cada incidencia debe evaluarse según el tipo de entrada, la fuente editorial y el esquema objetivo (BibTeX clásico, BibLaTeX o CSL JSON). No se deben rellenar campos por conjetura ni cambiar la fuente canónica sin registrar el metadato de origen.
+
+**Acción propuesta:** generar un reporte por clave BibTeX con campos faltantes, tipo de entrada, DOI y URL; clasificar las incidencias en (a) registro incompleto, (b) campo válido bajo otro tipo de entrada, (c) metadato que puede recuperarse del registrador/editor y (d) caso ambiguo que requiere revisión humana. Después validar lotes de referencias contra DOI/Crossref/DataCite/editoriales y guardar la fecha y resultado de cada cotejo.
+
+La revisión de lógica editorial del capítulo encontró una observación menor sobre un párrafo corto; no se detectó una contradicción lógica sustantiva en la comprobación realizada. La revisión de lógica no sustituye revisión por pares ni edición humana.
