@@ -122,18 +122,19 @@ El checkpoint local **no** implica:
 
 ## 3.6 HCU
 
-El HCU es un simulador/observatorio exploratorio, con una semilla declarada y un modelo de propagación propio.
+El HCU es un observatorio y simulador exploratorio con perfiles de grafo separados:
 
-Su documentación separa:
+- `public-graph-v1`: grafo público leído desde la base de datos y, en simulación autenticada, el modelo privado del usuario;
+- `federations-v1`: perfil de código `data/seed/hcu-federation-model.json`, validado por `lib/hcu/federation-model.ts`, con los siete dominios canónicos, 21 átomos provisionales y 21 relaciones sintéticas;
+- `data/seed/hcu-graph.json`: snapshot histórico independiente de seis dominios, 26 átomos y ocho hiperaristas.
 
-- el grafo histórico del hub;
-- el modelo matemático del repositorio;
-- las hipótesis;
-- las salidas simuladas.
+La federación **Economía y participación** tiene tres átomos de simulación dedicados: canales de participación económica, distribución trazable de valor y sostenibilidad de aportaciones. Las relaciones, X/Y/Z y los coeficientes del perfil nuevo son supuestos sintéticos de instrumentación, no valores observados, métricas financieras, calibración científica ni prueba de integración operativa.
 
-No es un sistema de predicción causal validado.
+El perfil `federations-v1` puede seleccionarse en el simulador y consultarse mediante `/api/v1/hcu/graph?profile=federations-v1`. La entrada del modelo y la huella del grafo identifican el perfil. El archivo es de solo lectura y **no se ha aplicado a la base de datos** mediante este cambio.
 
-[INTERNO, I-06]
+La correspondencia semántica entre los seis dominios históricos y las siete federaciones sigue abierta; no se realiza una falsa expansión de la semilla histórica. HCU no es un sistema de predicción causal validado.
+
+[INTERNO, I-06; `docs/architecture/hcu-reconciliation.md`]
 
 ## 3.7 Gobernanza y runtime de agentes
 
