@@ -28,6 +28,7 @@ export function HcuFederationModel({ graph, locale, onUseAtom, selectedProfile }
         <h2 id="hcu-federation-model-heading">{english ? "Seven federations, seven simulation domains" : "Siete federaciones, siete dominios de simulación"}</h2>
       </div>
       <p>{english ? "This is a dedicated simulation profile. All X/Y/Z values and connections are synthetic, provisional model inputs—not observed evidence, calibrated measurements or claims of production integration." : "Este es un perfil de simulación dedicado. Todos los valores X/Y/Z y las conexiones son parámetros sintéticos y provisionales; no son evidencia observada, mediciones calibradas ni afirmaciones de integración en producción."}</p>
+      <p className={styles.apiLink}><a href="/api/v1/hcu/graph?profile=federations-v1" target="_blank" rel="noopener noreferrer">{english ? "Open versioned federation graph JSON" : "Abrir JSON versionado del grafo federativo"} <span aria-hidden="true">↗</span></a></p>
     </div>
     <div className={styles.meta}>
       <span><strong>7</strong> {english ? "domains" : "dominios"}</span>
