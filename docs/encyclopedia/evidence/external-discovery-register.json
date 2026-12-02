@@ -461,6 +461,56 @@
       ],
       "snapshot": "docs/encyclopedia/evidence/orcid-profile-snapshot-2026-12-01.md",
       "snapshot_date": "2026-12-01"
+    },
+    {
+      "id": "EXT-043",
+      "kind": "official project website / author-published article",
+      "platform": "TAMV Online Odoo",
+      "url": "https://tamvonline-oficial.odoo.com/blog/noticias-2/rdm-digital-21-600-horas-de-investigacion-ignoradas-por-el-sistema-seran-puestas-al-servicio-de-un-pueblo-magico-en-hidalgo-6",
+      "title": "RDM DIGITAL — dossier de visión integral",
+      "status": "public page located by web search; self-published source",
+      "supports": "Publicly published project narrative, author attribution, stated architecture and research-hour totals at publication time",
+      "limitations": [
+        "Self-published project narrative; hour totals and technical capabilities are not independently audited by this page",
+        "Claims about standards, resilience or operational status require source-code, test and deployment evidence"
+      ]
+    },
+    {
+      "id": "EXT-044",
+      "kind": "official project website",
+      "platform": "TAMV Online Odoo",
+      "url": "https://tamvonline-oficial.odoo.com/",
+      "title": "TAMV Online — public project site",
+      "status": "public page located by web search; self-published source",
+      "supports": "Public project description and declared RDM Digital/TAMV architecture and maturity narrative",
+      "limitations": [
+        "Website copy is not independent implementation evidence",
+        "Displayed progress percentages are project-declared unless backed by reproducible measurement"
+      ]
+    },
+    {
+      "id": "EXT-045",
+      "kind": "code-hosting profile",
+      "platform": "GitHub",
+      "url": "https://github.com/OsoPanda1",
+      "title": "OsoPanda1 public GitHub profile",
+      "status": "public profile located by web search",
+      "supports": "Public profile metadata, linked websites and public repository discovery",
+      "limitations": [
+        "Profile metadata does not establish legal identity, repository quality, release status or operational integration"
+      ]
+    },
+    {
+      "id": "EXT-046",
+      "kind": "community mailing-list post",
+      "platform": "Groups.io / TAMVONLINE-ECOSISTEM-LATAM",
+      "url": "https://groups.io/g/TAMVONLINE-ECOSISTEM-LATAM/topic/official_canon_lanzamiento/118818168",
+      "title": "[OFFICIAL CANON] Lanzamiento del Libro Blanco UTAMV",
+      "status": "publicly indexed community post located by web search; author/community statement",
+      "supports": "Existence of a public post announcing a UTAMV white paper and linking Zenodo/GitHub resources",
+      "limitations": [
+        "Post is not proof of institutional accreditation, external funding, partnership, peer review or production capability"
+      ]
     }
   ],
   "researchContext": {
