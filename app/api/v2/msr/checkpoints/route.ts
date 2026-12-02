@@ -99,10 +99,11 @@ export async function POST(request: Request): Promise<Response> {
     const checkpointId = `MSR-CP-V1-${randomUUID()}`;
     const receiptIds = checkpoint.leaves.map((leaf) => leaf.receiptId);
 
-    await client.query(
-      `INSERT INTO public.msr_checkpoint_batches
-       (id, tenant_id, merkle_root, hash_algorithm, tree_version, leaf_count, receipt_ids, leaves, status, created_by)
-       VALUES ($1, $2, $3, $4, $5, $6, $7::jsonb, $8::jsonb, 'PREPARED', $9)`,
+    const insertedCheckpoint = await client.query<{ created_at: Date | string }>(
+      "INSERT INTO public.msr_checkpoint_batches\n" +
+      "       (id, tenant_id, merkle_root, hash_algorithm, tree_version, leaf_count, receipt_ids, leaves, status, created_by)\n" +
+      "       VALUES ($1, $2, $3, $4, $5, $6, $7::jsonb, $8::jsonb, 'PREPARED', $9)\n" +
+      "       RETURNING created_at",
       [
         checkpointId,
         "default",
@@ -115,15 +116,36 @@ export async function POST(request: Request): Promise<Response> {
         moderator.user.id,
       ],
     );
+    const databaseCreatedAt = insertedCheckpoint.rows[0]?.created_at;
+    if (!databaseCreatedAt) throw new Error("CHECKPOINT_CREATED_AT_MISSING");
+    const createdAt = new Date(databaseCreatedAt).toISOString();
 
-    for (const leaf of checkpoint.leaves) {
-      const updated = await client.query(
-        `UPDATE public.msr_receipts
-         SET checkpoint_root = $1, merkle_leaf_index = $2
-         WHERE id = $3 AND tenant_id = $4 AND checkpoint_root IS NULL`,
-        [`sha256:${checkpoint.root}`, leaf.index, leaf.receiptId, "default"],
-      );
-      if (updated.rowCount !== 1) throw new Error("CHECKPOINT_RECEIPT_CONCURRENCY_CONFLICT");
+    // One set-based update replaces up to 500 sequential database round trips.
+    const updatedReceipts = await client.query(
+      "WITH requested AS (\n" +
+      "  SELECT receipt_id, leaf_index\n" +
+      "  FROM jsonb_to_recordset($1::jsonb) AS item(receipt_id text, leaf_index integer)\n" +
+      "), updated AS (\n" +
+      "  UPDATE public.msr_receipts AS receipt\n" +
+      "  SET checkpoint_root = $2, merkle_leaf_index = requested.leaf_index\n" +
+      "  FROM requested\n" +
+      "  WHERE receipt.id = requested.receipt_id\n" +
+      "    AND receipt.tenant_id = $3\n" +
+      "    AND receipt.checkpoint_root IS NULL\n" +
+      "  RETURNING receipt.id\n" +
+      ")\n" +
+      "SELECT id FROM updated",
+      [
+        JSON.stringify(checkpoint.leaves.map((leaf) => ({
+          receipt_id: leaf.receiptId,
+          leaf_index: leaf.index,
+        }))),
+        "sha256:" + checkpoint.root,
+        "default",
+      ],
+    );
+    if (updatedReceipts.rowCount !== checkpoint.leafCount) {
+      throw new Error("CHECKPOINT_RECEIPT_CONCURRENCY_CONFLICT");
     }
 
     await client.query("COMMIT");
@@ -139,7 +161,7 @@ export async function POST(request: Request): Promise<Response> {
         leafCount: checkpoint.leafCount,
         receiptIds,
         leaves: checkpoint.leaves,
-        createdAt: new Date().toISOString(),
+        createdAt,
         anchorStatus: "NOT_ANCHORED",
       },
       gasUsed: "0",
