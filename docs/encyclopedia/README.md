@@ -2,7 +2,7 @@
 
 **Versión:** 4.0.0  
 **Fecha de corte:** 2026-12-01  
-**Commit auditado:** `ecb94a013d954b6f6de5172cc940d9c004f9c181`  
+**Snapshot de árbol contado:** `17de2e3e9c0848762a18487c4a0342c9d5076005`  
 **Rama de trabajo:** `chore/repository-sanitization-docs-dedup-2026-12`  
 **Base:** `main` en `10a9ef8618bfa43a68b8148e60eefd453bffe916`
 
@@ -38,18 +38,11 @@ Una afirmación dentro de esta enciclopedia debe poder clasificarse por origen:
 
 Se incorpora como fuente interna el DOCX V3 recibido el 1 de diciembre de 2026, identificado por SHA-256 `d6318c4bc3c8a4849512802a98af9f8937a529df15b95ae74acd9b34fe076284`. El capítulo 09 conserva sus afirmaciones y métricas como declaraciones del documento, sin elevarlas a hechos actuales. Los capítulos 10–12 separan las dos taxonomías de federaciones, unifican la doctrina de cinco niveles de verificación y documentan el perfil HCU de siete dominios.
 
-**Corte de árbol de la rama de trabajo:** 969 archivos; 140 rutas de archivo bajo `docs/`; 14 documentos bajo `docs/encyclopedia/`; 15 archivos SQL de migración; 87 archivos `app/api/**/route.*`; 52 archivos `app/**/page.*`. Son recuentos de paths en el árbol Git consultado, no pruebas de calidad, cobertura o despliegue. El SHA se consigna en el registro de corte del PR; repetir los conteos para una publicación externa.
+**Snapshot de árbol contado:** 969 archivos; 140 rutas de archivo bajo `docs/`; 14 documentos bajo `docs/encyclopedia/`; 15 archivos SQL de migración; 87 archivos handler bajo `app/api/`; 52 archivos de página bajo `app/`. Son recuentos de paths del árbol Git consultado en `17de2e3e9c0848762a18487c4a0342c9d5076005`, no pruebas de calidad, cobertura o despliegue. Los cambios posteriores de contenido no alteran estos recuentos de rutas; repetirlos si se añaden/eliminan archivos.
 
-## Regla de madurez
+## Doctrina de verificación y estados técnicos
 
-La enciclopedia usa cuatro estados separados:
-
-| Estado | Significado |
-|---|---|
-| **ESPECIFICADO** | El comportamiento o arquitectura está documentado en un contrato, especificación o decisión. |
-| **IMPLEMENTADO** | Existe código o artefacto correspondiente en el commit auditado. |
-| **VALIDADO** | Existe una prueba, comprobación o ejecución concreta vinculada al comportamiento. |
-| **EN PRODUCCIÓN** | Existe evidencia del despliegue/entorno objetivo y de su funcionamiento en ese entorno. |
+La edición V4 adopta los cinco niveles de verificación operativa del capítulo 11: **DECLARADO → IMPLEMENTADO → PROBADO → DESPLEGADO → VERIFICADO EXTERNAMENTE**. Cada promoción exige evidencia propia vinculada al commit, entorno, método y alcance. La escala no sustituye los estados de artefacto **ESPECIFICADO**, **IMPLEMENTADO**, **VALIDADO**, **INTEGRADO**, **EN PRODUCCIÓN** y **EXTERNO-VERIFICADO** ni los estados del registro de federación. Son ejes separados y no se heredan automáticamente.
 
 **No se permite inferir un estado superior a partir de uno inferior.**
 
