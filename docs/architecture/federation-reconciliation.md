@@ -120,7 +120,7 @@ Este mapa es, en rigor, un séptimo mapa distinto de los seis de Drive (análisi
 - **Mapa canónico:** el del repositorio (§1). Es el único que se renderiza en la home y en el grafo público HCU.
 - **Variantes históricas:** los Mapas 1–6 (§2) se conservan únicamente en esta nota, como transcripción documental con su fuente y sección.
 - **Sin correspondencia:** no se establece mapeo entre mapas. Si en el futuro el mantenedor decide una correspondencia, debe documentarse aquí con su justificación y su fuente, no inferirse de la similitud de nombres.
-- **Pregunta abierta relacionada:** la correspondencia entre los 6 dominios HCU del hub y las 7 federaciones de gobernanza sigue abierta (ver `docs/architecture/hcu-reconciliation.md`, §2); esta nota no la resuelve.
+- **Pregunta abierta relacionada:** la correspondencia semántica entre los 6 dominios HCU históricos y las 7 federaciones sigue abierta (ver `docs/architecture/hcu-reconciliation.md`, §2). Para cobertura de simulación, el perfil independiente `federations-v1` ya proporciona 7 dominios, 21 átomos provisionales y 21 relaciones sintéticas; esto no mapea los seis dominios históricos ni implica integración productiva.
 
 ## 5. Referencias
 
