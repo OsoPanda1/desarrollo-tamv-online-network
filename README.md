@@ -97,11 +97,11 @@ Consulta [MSR v2](docs/architecture/msr-v2.md) y su [API transaccional](docs/arc
 
 ## Soberanía digital y gobernanza de IA
 
-Consulta [gobernanza](governance/) y [seguridad](security/).
+Consulta [gobernanza](docs/governance/) y [seguridad](docs/security/).
 
 ### Bibliografía y procedencia
 
-Consulta [investigación y evidencias](research/) y [estándares](standards/).
+Consulta [investigación y evidencias](docs/research/) y [estándares](docs/standards/).
 
 ### Auditoría externa: límite operativo
 
@@ -109,7 +109,7 @@ La existencia de un plan o solicitud de auditoría no demuestra una auditoría e
 
 ## Gobernanza, procedencia y evidencia
 
-Consulta [governance/](governance/), [evidence/](evidence/) y [specs/](specs/).
+Consulta [governance/](docs/governance/), [evidence/](docs/evidence/) y [specs/](docs/specs/).
 
 ### Unificación nativa
 
@@ -121,27 +121,27 @@ Consulta el código en `lib/governance/agent-runtime/` y su contrato en la [refe
 
 ### LATAMV 2.0
 
-Consulta [especificación LATAMV v2](governance/latamv-v2-specification.md).
+Consulta [especificación LATAMV v2](docs/governance/latamv-v2-specification.md).
 
 ### TPVA, CEV y estándar de integridad
 
-Consulta el [contrato TPVA Receipt v1](specs/tpva-receipt-v1.md) y sus [vectores](specs/tpva-test-vectors/README.md).
+Consulta el [contrato TPVA Receipt v1](docs/specs/tpva-receipt-v1.md) y sus [vectores](docs/specs/tpva-test-vectors/README.md).
 
 ### `govcard_unified`
 
-Consulta el [README del paquete](../govcard_unified/README.md) y ejecuta su suite Python por separado.
+Consulta el [README del paquete](govcard_unified/README.md) y ejecuta su suite Python por separado.
 
 ## API pública y federación
 
-Consulta el [contrato OpenAPI](api/openapi-v1-ecosystem.yaml), la [guía pública](api/public-api-quickstart.md) y la documentación de federación.
+Consulta el [contrato OpenAPI](docs/api/openapi-v1-ecosystem.yaml), la [guía pública](docs/api/public-api-quickstart.md) y la documentación de federación.
 
 ### Snapshots de Hugging Face
 
-Consulta los snapshots y sus límites en [evidence/](evidence/).
+Consulta los snapshots y sus límites en [evidence/](docs/evidence/).
 
 ## Base de datos y operaciones
 
-La secuencia de migraciones, el preflight y el mecanismo de confirmación están descritos en [database/migrations.md](database/migrations.md).
+La secuencia de migraciones, el preflight y el mecanismo de confirmación están descritos en [database/migrations.md](docs/database/migrations.md).
 
 ## Desarrollo local
 
@@ -161,11 +161,11 @@ Usa [.env.example](../.env.example) como inventario; nunca copies valores secret
 
 ## Colaboración gobernada
 
-Consulta [collaboration/](collaboration/) y las rutas API registradas bajo `app/api/v1/collaboration/`.
+Consulta [collaboration/](docs/collaboration/) y las rutas API registradas bajo `app/api/v1/collaboration/`.
 
 ## Seguridad y preparación para producción
 
-El estado solo es válido para el SHA, el entorno y las pruebas observadas. Consulta [release gates](security/release-gates.md), [verificación de despliegue](production/deployment-verification.md) y [readiness](production/readiness-scorecard.md).
+El estado solo es válido para el SHA, el entorno y las pruebas observadas. Consulta [release gates](docs/security/release-gates.md), [verificación de despliegue](docs/production/deployment-verification.md) y [readiness](docs/production/readiness-scorecard.md).
 
 ## Validación local histórica — no corresponde al head actual
 
@@ -173,11 +173,11 @@ Los resultados fechados que siguen en documentos históricos son evidencia del c
 
 ### Marcador de preparación
 
-Consulta el [marcador generado](production/readiness-scorecard.md) y la fecha/evidencia que lo acompaña.
+Consulta el [marcador generado](docs/production/readiness-scorecard.md) y la fecha/evidencia que lo acompaña.
 
 ### Verificación de despliegue
 
-Consulta [deployment-verification.md](production/deployment-verification.md).
+Consulta [deployment-verification.md](docs/production/deployment-verification.md).
 
 ### Capa nativa de skills
 
@@ -189,7 +189,7 @@ Consulta el inventario de rutas y módulos en la [referencia técnica](docs/over
 
 ## Membresías y pagos
 
-Consulta el [runbook de membresías y facturación](production/membership-billing-runbook.md). La existencia de rutas de checkout no demuestra que Stripe esté configurado ni que se hayan completado transacciones reales.
+Consulta el [runbook de membresías y facturación](docs/production/membership-billing-runbook.md). La existencia de rutas de checkout no demuestra que Stripe esté configurado ni que se hayan completado transacciones reales.
 
 ## Pruebas visuales
 
@@ -197,7 +197,7 @@ Las capturas y verificaciones visuales deben registrar navegador, viewport, fech
 
 ## Licenciamiento híbrido y derechos
 
-Consulta [LICENSES.md](LICENSES.md), [estado de licencias](governance/licensing-status.md) y [plan jurídico](legal/LICENSING-IMPLEMENTATION-PLAN.md). Las notas de trabajo no equivalen a una opinión legal.
+Consulta [LICENSES.md](LICENSES.md), [estado de licencias](docs/governance/licensing-status.md) y [plan jurídico](docs/legal/LICENSING-IMPLEMENTATION-PLAN.md). Las notas de trabajo no equivalen a una opinión legal.
 
 ## Limitaciones conocidas
 
