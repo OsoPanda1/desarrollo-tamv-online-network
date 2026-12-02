@@ -1,6 +1,6 @@
 # Enciclopedia de Conocimiento Nativo de TAMV Online Network
 
-**Versión editorial:** 0.3.0  
+**Versión editorial:** 0.4.0  
 **Corte de fuentes internas inicial:** commit `d600e3a77b233ac705329af850d347f31dd46fdf`  
 **Actualización de investigación y reconciliación:** 1 de diciembre de 2026  
 **Estado:** borrador curado y trazable; requiere revisión editorial y validación automatizada antes de declararse publicación canónica.
@@ -81,4 +81,4 @@ La navegación canónica es la tabla de capítulos anterior. Los archivos con no
 
 ## Control de versión editorial
 
-La versión editorial 0.2.0 identifica el corte documental inicial de la estructura nativa; la rama de reconciliación añade los capítulos 14–15, la integración del manifiesto histórico y fuentes públicas adicionales. La versión no implica revisión por pares, auditoría independiente ni release de producción.
+La versión editorial 0.2.0 identificó el corte inicial de la estructura nativa; 0.3.0 consolidó los capítulos 14–15, la navegación y los manifiestos de procedencia/respaldo; 0.4.0 añade la auditoría bibliográfica/DOI y fuentes editoriales/institucionales para corregir metadatos. Ninguna versión editorial implica revisión por pares, auditoría independiente ni release de producción.
