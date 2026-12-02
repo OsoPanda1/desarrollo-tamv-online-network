@@ -107,7 +107,7 @@ El Observatorio HCU usa un grafo público respaldado por PostgreSQL y ofrece vis
 - Corpus reproducible en `data/isabella/corpus.json` (12 documentos) generado con `pnpm isabella:corpus`; `pnpm isabella:corpus:check` falla si queda desactualizado.
 - Skills expuestas por `lib/skills/packs/isabella.ts` y cubiertas por `tests/isabella-skills.test.mjs`.
 
-Límites: la síntesis es extractiva y no sustituye revisión humana; MNEMOS no es duradero; la API no se ha ejercitado con tráfico real; el corpus sólo indexa documentos versionados.
+Límites de la ISA-API determinista: la síntesis es extractiva y no sustituye revisión humana; MNEMOS no es duradero; la API no se ha ejercitado con tráfico real; el corpus sólo indexa documentos versionados. Por separado, la guía web usa `lib/isabella-agent.ts`, un modelo generativo mediante Vercel AI Gateway y dos herramientas de solo lectura. Su modelo se configura con `TAMV_ISABELLA_MODEL`; la autenticación depende de `AI_GATEWAY_API_KEY` en entornos no-Vercel o de OIDC en despliegues configurados. Guía: [`docs/development/ai-gateway-coding-agents.md`](docs/development/ai-gateway-coding-agents.md). La configuración de entorno, el uso de claves y los requests efectivos deben comprobarse en el runtime que se quiera declarar operativo.
 
 ## MSR — recibos verificables y gobernanza ejecutable
 
@@ -337,7 +337,7 @@ No se declara que el sistema esté al 100 % en producción, ni seguridad absolut
 
 ## Validación local histórica — no corresponde al head actual
 
-Resultados registrados localmente el **30 de noviembre de 2026** sobre un commit anterior. No deben atribuirse a la rama `evolution/msr-production-hardening-2026-12-01` ni usarse como prueba de su estado actual:
+Resultados registrados localmente el **30 de noviembre de 2026** sobre un commit anterior. No deben atribuirse a commits posteriores ni usarse como prueba del estado actual:
 
 | Comprobación | Resultado |
 |---|---|
@@ -443,7 +443,7 @@ El registro inicial está `UNREVIEWED` y no prueba titularidad. La licencia priv
 - Migraciones, backup/restauración, rate limits y billing requieren staging y configuración autorizados.
 - HCU y Atlas no son modelos causales validados ni un gemelo territorial productivo.
 - TPVA Fase 1 no equivale a certificación externa.
-- MSR v2 no tiene endpoints HTTP, persistencia transaccional, outbox/inbox, testigos independientes, anclaje RFC 3161, PQC ni consenso.
+- MSR v2 sí incluye emisión/consulta/verificación de recibos, persistencia transaccional declarada en la migración 0013 y preparación/verificación local de checkpoints mediante la migración 0014. No hay evidencia de migraciones aplicadas o pruebas de integración con PostgreSQL para esta revisión; tampoco hay worker de outbox, firmas de checkpoint, testigos independientes verificados, anclaje RFC 3161, ML-DSA/SLH-DSA implementados ni consenso distribuido.
 - `lib/isabella/` es determinista y local; MNEMOS no es durable y la API no se ha probado con tráfico real.
 - Los listados de Hugging Face son descubrimiento: no evalúan, adoptan ni licencian repositorios.
 - Los patrones de terceros se implementan como módulos propios, no como productos adoptados.
