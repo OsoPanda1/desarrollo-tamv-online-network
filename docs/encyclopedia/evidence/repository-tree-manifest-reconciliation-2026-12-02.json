@@ -1,15 +1,15 @@
 {
   "schemaVersion": "1.0",
-  "title": "TAMV integration Git tree manifest — pre-manifest snapshot",
+  "title": "TAMV integration Git tree manifest — pre-manifest baseline",
   "snapshotDate": "2026-12-02",
   "sourceBranch": "docs/encyclopedia-canonical-reconciliation-2026-12",
-  "sourceCommit": "49869752b6f97ef61f64ca834b73dc2ef5ad90c4",
-  "sourceTreeSha": "f9f56d7625332e0965f3b60efca3ffb74ce902f3",
+  "sourceCommit": "23071c2524d08cedc050eab7ee7aab03ed5496fc",
+  "sourceTreeSha": "e06e5110e3d6299e3e86ac81fc10b8b3dddd188f",
   "recursiveTreeTruncated": false,
   "fileBlobCount": 995,
   "treeEntryCount": 1300,
   "manifestExcludesSelf": true,
-  "scope": "Complete recursive Git tree for sourceCommit; this file was added afterward and is intentionally not included in its own snapshot.",
+  "scope": "Complete recursive Git tree of the integration branch immediately before adding this manifest's index/source references. The manifest file is intentionally absent from this source commit.",
   "files": [
     {
       "path": ".cursor/mcp.json",
@@ -2732,8 +2732,8 @@
     {
       "path": "docs/encyclopedia/README.md",
       "mode": "100644",
-      "sha": "13fdc21599276f492312bc644034f8d666618ff7",
-      "size": 7568
+      "sha": "efd3f27b28de9ef2c6844644f4c0c32d0944a13a",
+      "size": 7416
     },
     {
       "path": "docs/encyclopedia/evidence/citation-corpus-summary.json",
@@ -2744,8 +2744,8 @@
     {
       "path": "docs/encyclopedia/evidence/claims-register.json",
       "mode": "100644",
-      "sha": "867c2e6ddfe3d297c6d308f199b3902e7543bb41",
-      "size": 11914
+      "sha": "478f4e45f9feb9775cc3c20d99cedd9f0eec9502",
+      "size": 11427
     },
     {
       "path": "docs/encyclopedia/evidence/external-discovery-register.json",
@@ -2786,8 +2786,8 @@
     {
       "path": "docs/encyclopedia/evidence/source-register.json",
       "mode": "100644",
-      "sha": "d91c348d593070493871c5d1040396d93c7413aa",
-      "size": 16406
+      "sha": "7f690dec6d83209a3fe577407a605f00cd91ce50",
+      "size": 16029
     },
     {
       "path": "docs/evidence/README.md",
