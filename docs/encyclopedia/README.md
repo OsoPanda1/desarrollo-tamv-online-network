@@ -1,6 +1,6 @@
 # Enciclopedia de Conocimiento Nativo — TAMV Online Network
 
-**Versión:** 1.0.0  
+**Versión:** 4.0.0  
 **Fecha de corte:** 2026-12-01  
 **Commit auditado:** `ecb94a013d954b6f6de5172cc940d9c004f9c181`  
 **Rama de trabajo:** `chore/repository-sanitization-docs-dedup-2026-12`  
@@ -19,6 +19,10 @@
 7. [Guía de consulta por perfil](06-guia-consulta-usuarios.md)
 8. [Estado de madurez, límites y registro de términos](07-estado-madurez-y-glosario.md)
 9. [Inventario físico del corpus y bibliografía](08-inventario-fisico-corpus.md)
+10. [Auditoría de la fuente V3 y registro de afirmaciones](09-auditoria-fuente-v3-y-registro-afirmaciones.md)
+11. [Taxonomía heptafederada dual y matriz de correspondencia](10-taxonomia-heptafederada-y-matriz-correspondencia.md)
+12. [Doctrina de verificación operativa y defensa ante pares](11-doctrina-verificacion-operativa.md)
+13. [HCU: perfiles de grafo y reproducibilidad](12-hcu-perfiles-y-reproducibilidad.md)
 
 ## Regla de lectura
 
@@ -29,6 +33,12 @@ Una afirmación dentro de esta enciclopedia debe poder clasificarse por origen:
 - **[DESARROLLO]**: corresponde a una decisión de implementación, iteración, experimento o propuesta.
 - **[DECLARADO]**: afirmación del propio proyecto que todavía no constituye verificación independiente.
 - **[NO CONSTA EN FUENTES]**: no existe evidencia suficiente en el corpus auditado para sostenerla.
+
+## Edición V4.0 y procedencia incorporada
+
+Se incorpora como fuente interna el DOCX V3 recibido el 1 de diciembre de 2026, identificado por SHA-256 `d6318c4bc3c8a4849512802a98af9f8937a529df15b95ae74acd9b34fe076284`. El capítulo 09 conserva sus afirmaciones y métricas como declaraciones del documento, sin elevarlas a hechos actuales. Los capítulos 10–12 separan las dos taxonomías de federaciones, unifican la doctrina de cinco niveles de verificación y documentan el perfil HCU de siete dominios.
+
+**Corte de árbol de la rama de trabajo:** 969 archivos; 140 rutas de archivo bajo `docs/`; 14 documentos bajo `docs/encyclopedia/`; 15 archivos SQL de migración; 87 archivos `app/api/**/route.*`; 52 archivos `app/**/page.*`. Son recuentos de paths en el árbol Git consultado, no pruebas de calidad, cobertura o despliegue. El SHA se consigna en el registro de corte del PR; repetir los conteos para una publicación externa.
 
 ## Regla de madurez
 
