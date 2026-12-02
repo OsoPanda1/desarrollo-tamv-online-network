@@ -1,0 +1,51 @@
+# Isabella Native ML Runtime — TAMV
+
+**Estado:** primera implementación ejecutable del núcleo supervisado; no equivale a una plataforma ML completa ni a producción habilitada.
+
+## Implementado en código
+
+- Clasificación binaria mediante regresión logística con normalización, gradiente descendente y regularización L2.
+- Validación de datos: límites de filas y características, esquema estable, valores finitos, etiquetas binarias y partición de validación reproducible.
+- Métricas de holdout: accuracy, precision, recall, F1 y log loss.
+- Huella SHA-256 del dataset y del artefacto del modelo.
+- Estado inicial PENDING_REVIEW; la inferencia de servicio rechaza modelos no aprobados.
+- Aprobación o rechazo explícito con identificador del revisor, justificación y hash de la decisión.
+- Detección básica de drift por desplazamiento de medias estandarizado.
+- Gate de entrenamiento que exige autorización explícita y referencia de consentimiento.
+
+## Contrato de seguridad y límites
+
+1. No se entrena con conversaciones de usuarios automáticamente.
+2. No se infiere consentimiento a partir de uso, sesión o términos generales: el llamador debe proporcionar trainingAuthorized=true y consentRef.
+3. La aprobación implementada es una atestación de revisión de aplicación, no una firma criptográfica ni un sustituto de CROWN.
+4. El registro PostgreSQL se incorpora mediante la migración 0014; debe aplicarse antes de usar las rutas. No hay todavía política RLS ni aislamiento de tenant en las consultas de administración, por lo que las rutas están diseñadas para uso interno con secretos dedicados y no deben abrirse a usuarios finales.
+5. Las rutas internas son POST /api/v1/isabella/ml/train, POST /api/v1/isabella/ml/models/:id/approve y POST /api/v1/isabella/ml/predict. Exigen tokens Bearer separados para entrenamiento, revisión e inferencia, cada uno con al menos 32 caracteres. Si faltan, responden 503. La referencia de consentimiento se registra pero no se verifica contra un registro de consentimiento; esto sigue siendo un bloqueo para producción.
+6. La función de drift es un detector estadístico elemental, no una evaluación de sesgo, seguridad, causalidad ni cumplimiento.
+7. El modelo no genera texto. Isabella sigue usando el proveedor generativo configurado en lib/isabella-agent.ts; este motor no reemplaza el LLM ni implica que el chat esté entrenado con datos TAMV.
+
+## Uso interno
+
+Importar trainBinaryClassifier, approveNativeMLModel y predictBinaryClassifier desde lib/isabella/native-ml.ts.
+
+1. Preparar un dataset autorizado con territorio, identificador, referencia de consentimiento, nombres de características, matriz numérica y etiquetas binarias.
+2. Ejecutar trainBinaryClassifier. La función produce un candidato y métricas de validación; nunca marca el modelo como desplegable.
+3. Revisar procedencia, métrica, riesgos y adecuación al uso previsto.
+4. Aprobar explícitamente con approveNativeMLModel y una identidad de revisor más una justificación sustantiva.
+5. Ejecutar predictBinaryClassifier únicamente con el artefacto aprobado.
+
+## Gates antes de producción
+
+- [x] Añadir registro de modelos PostgreSQL y migración 0014; falta completar aislamiento por tenant y controles de base de datos.
+- [ ] Pasar el entrenamiento por evaluación CROWN autenticada; no confiar en un booleano de autorización suministrado por un cliente HTTP.
+- [ ] Persistir eventos de entrenamiento, hashes, métricas, aprobaciones y revocaciones en BookPI o equivalente auditado; PostgreSQL guarda ahora artefactos y revisión, pero no demuestra integración BookPI.
+- [ ] Añadir verificación independiente de firma y distribución de claves públicas.
+- [ ] Añadir benchmarks reproducibles, prevención de fuga de datos, calibración, tratamiento del desbalance de clases y pruebas adversariales.
+- [ ] Incorporar evaluación de equidad cuando sea legal y pertinente.
+- [ ] Implementar regresión, clasificación multiclase, anomalías y series temporales con contratos y métricas propios.
+- [ ] Implementar un protocolo federado real con actualizaciones firmadas, agregación segura, defensas contra poisoning y opt-in explícito; el entrenamiento local no se denomina federado.
+- [ ] Ejecutar suite completa, typecheck, build, revisión de seguridad y staging en el mismo commit.
+- [ ] Integrar el router de modelos de Isabella solo después de verificar migración, aislamiento por tenant, credenciales, consentimiento verificable, health/readiness y pruebas de integración.
+
+## Política de evidencia
+
+Un archivo fuente o una prueba unitaria aprobada demuestra solo el comportamiento cubierto por esa prueba. No demuestra que haya un modelo entrenado con datos de producción, que exista una API accesible, que se haya aplicado una migración, que un proveedor esté configurado o que el despliegue esté activo.
