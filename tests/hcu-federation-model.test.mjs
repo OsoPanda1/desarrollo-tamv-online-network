@@ -78,6 +78,8 @@ test("the seven-federation profile is reachable from the HCU page and graph API"
   assert.match(simulator, /value=\{modelProfile\}/);
   assert.match(simulator, /body: JSON\.stringify\(\{ modelProfile,/);
   assert.match(simulator, /setQuarantine\(\[\]\)/);
+  assert.match(simulator, /onChange=\{\(event\) => changeModelProfile\(event\.target\.value as ModelProfile\)\}/);
+  assert.match(experience, /<HcuSimulator key=\{simulationProfile\}/);
   assert.match(experience, /HcuFederationModel graph=\{federationGraph\}/);
 });
 
