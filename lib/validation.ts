@@ -93,6 +93,7 @@ export const moderationSchema = z.object({
 })
 
 export const simulationSchema = z.object({
+  modelProfile: z.enum(["federations-v1", "public-graph-v1"]).default("federations-v1"),
   scenario: z.enum(["baseline", "conservative", "collaborative"]),
   startYear: z.number().int().min(2026).max(2050),
   endYear: z.number().int().min(2026).max(2050),
