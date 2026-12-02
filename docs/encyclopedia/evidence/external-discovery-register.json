@@ -334,6 +334,155 @@
       "limitations": [
         "Discovery and direct metadata verification are different stages"
       ]
+    },
+    {
+      "id": "EXT-031",
+      "kind": "peer-reviewed article",
+      "platform": "Scientific Data",
+      "url": "https://doi.org/10.5334/dsj-2020-043",
+      "status": "metadata retrieved from Undermind; publisher check recommended",
+      "supports": "CARE Principles for Indigenous Data Governance",
+      "limitations": [
+        "Does not establish any specific community governance arrangement in TAMV"
+      ]
+    },
+    {
+      "id": "EXT-032",
+      "kind": "peer-reviewed article",
+      "platform": "Scientific Data",
+      "url": "https://doi.org/10.1038/s41597-020-0486-7",
+      "status": "metadata retrieved from Undermind; publisher check recommended",
+      "supports": "TRUST principles for digital repositories",
+      "limitations": [
+        "Does not certify a TAMV repository"
+      ]
+    },
+    {
+      "id": "EXT-033",
+      "kind": "peer-reviewed article",
+      "platform": "Data Science Journal",
+      "url": "https://doi.org/10.5334/dsj-2024-033",
+      "status": "metadata retrieved from Undermind; publisher check recommended",
+      "supports": "Limitations and divergence in FAIR assessment tools and metrics",
+      "limitations": [
+        "Specific to FAIR assessment; no universal quality score"
+      ]
+    },
+    {
+      "id": "EXT-034",
+      "kind": "peer-reviewed article",
+      "platform": "Data Science Journal",
+      "url": "https://doi.org/10.5334/dsj-2020-043",
+      "status": "metadata retrieved from Undermind; publisher check recommended",
+      "supports": "CARE principles",
+      "limitations": [
+        "Community-specific implementation requires local authority and consent"
+      ]
+    },
+    {
+      "id": "EXT-035",
+      "kind": "peer-reviewed article",
+      "platform": "Scientific Data",
+      "url": "https://doi.org/10.1038/s41597-022-01710-x",
+      "status": "metadata retrieved from Undermind; publisher check recommended",
+      "supports": "FAIR principles for research software",
+      "limitations": [
+        "Principles do not prove software quality or reproducibility by themselves"
+      ]
+    },
+    {
+      "id": "EXT-036",
+      "kind": "peer-reviewed article",
+      "platform": "Chasqui",
+      "url": "https://doi.org/10.16921/chasqui.v1i149.4628",
+      "status": "metadata retrieved from Undermind; publisher check recommended",
+      "supports": "Analysis of four Latin American digital-sovereignty collectives",
+      "limitations": [
+        "Qualitative/case-based evidence; not a universal regional result"
+      ]
+    },
+    {
+      "id": "EXT-037",
+      "kind": "peer-reviewed article",
+      "platform": "International Review of Applied Economics",
+      "url": "https://doi.org/10.1080/02692171.2024.2433443",
+      "status": "metadata retrieved from Undermind; publisher check recommended",
+      "supports": "Social empowerment challenges in CoopCycle Argentina",
+      "limitations": [
+        "Case-specific; not evidence of TAMV governance outcomes"
+      ]
+    },
+    {
+      "id": "EXT-038",
+      "kind": "peer-reviewed article",
+      "platform": "Communication, Culture & Critique",
+      "url": "https://doi.org/10.1093/ccc/tcad036",
+      "status": "metadata retrieved from Undermind; publisher check recommended",
+      "supports": "Worker-owned technologies from below",
+      "limitations": [
+        "Conceptual/empirical transfer requires context"
+      ]
+    },
+    {
+      "id": "EXT-039",
+      "kind": "peer-reviewed article",
+      "platform": "Liinc em Revista",
+      "url": "https://doi.org/10.18617/liinc.v20i2.7294",
+      "status": "metadata retrieved from Undermind; publisher check recommended",
+      "supports": "Platform cooperativism and cooperative federations in North-South context",
+      "limitations": [
+        "Does not establish TAMV's legal or cooperative status"
+      ]
+    },
+    {
+      "id": "EXT-040",
+      "kind": "peer-reviewed article",
+      "platform": "Information, Communication & Society",
+      "url": "https://doi.org/10.1080/1369118X.2021.1928264",
+      "status": "metadata retrieved from Undermind; publisher check recommended",
+      "supports": "Network sovereignty in low-income rural communities in Mexico and Tanzania",
+      "limitations": [
+        "Specific settings; avoid broad causal generalization"
+      ]
+    },
+    {
+      "id": "EXT-041",
+      "kind": "peer-reviewed article",
+      "platform": "Internet Policy Review",
+      "url": "https://doi.org/10.14763/2026.1.2061",
+      "status": "metadata retrieved from Undermind; publisher check recommended",
+      "supports": "Digital solidarity economy and free-culture networks in Argentina and Brazil",
+      "limitations": [
+        "Does not prove TAMV impact or sustainability"
+      ]
     }
-  ]
+  ],
+  "researchContext": {
+    "workspaceTitle": "TAMV Online Network — Investigación científica aplicada y evolución de producción",
+    "priorDeepSearchesReviewed": [
+      {
+        "path": "/investigacion-abierta/TAMV web research evidence and source citations",
+        "status": "completed",
+        "finished": "2026-11-26",
+        "limitation": "Summary based on available abstracts and metadata, not full-text review of all papers"
+      },
+      {
+        "path": "/investigacion-abierta/Infraestructura científica abierta, procedencia y evaluación verificable",
+        "status": "completed",
+        "finished": "2026-11-23",
+        "limitation": "Summary based on available abstracts and metadata, not full-text review of all papers"
+      },
+      {
+        "path": "/gobernanza-comunitaria/Gobernanza de plataformas comunitarias y soberanía digital latinoamericana",
+        "status": "completed",
+        "finished": "2026-11-23",
+        "limitation": "Summary based on available abstracts and metadata, not full-text review of all papers"
+      }
+    ],
+    "newDeepSearch": {
+      "path": "/investigacion-abierta/Enciclopedia TAMV — trazabilidad académica y consolidación",
+      "status": "in_progress",
+      "url": "https://app.undermind.ai/projects/35383148-1cf7-4662-8e78-a2ce27051a53?path=/investigacion-abierta/Enciclopedia%20TAMV%20%E2%80%94%20trazabilidad%20acad%C3%A9mica%20y%20consolidaci%C3%B3n"
+    }
+  }
 }
