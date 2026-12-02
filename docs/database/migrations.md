@@ -8,6 +8,34 @@
 - The runner uses a PostgreSQL advisory lock and a transaction per migration. It logs filenames and safe status only; it does not print DATABASE_URL.
 - Keep a tested backup and a reviewed rollback/recovery plan before any production migration.
 
+## Inventario canónico de secuencias
+
+La secuencia actual del repositorio debe permanecer única y ordenada:
+
+| Secuencia | Archivo |
+|---|---|
+| 0001 | `0001_integrity_indexes.sql` |
+| 0002 | `0002_public_query_indexes.sql` |
+| 0003 | `0003_memberships_billing.sql` |
+| 0004 | `0004_public_rate_limits.sql` |
+| 0005 | `0005_lgs_audit_events.sql` |
+| 0006 | `0006_stripe_checkout_ordering.sql` |
+| 0007 | `0007_hcu_run_reservations.sql` |
+| 0008 | `0008_collaboration_governance.sql` |
+| 0009 | `0009_ambiguous_write_recovery.sql` |
+| 0010 | `0010_account_policy_consents.sql` |
+| 0011 | `0011_social_relay_publications.sql` |
+| 0012 | `0012_community_forum.sql` |
+| 0013 | `0013_msr_v2_transactional.sql` |
+| 0014 | `0014_isabella_native_ml_registry.sql` |
+| 0015 | `0015_msr_gasless_checkpoints.sql` |
+
+El contrato del migrador rechaza dos nombres con el mismo prefijo de cuatro cifras. Una colisión detectada en revisión se resolvió asignando la secuencia `0015` al archivo de checkpoints MSR antes de validación en esta rama; el archivo de Isabella conserva `0014`.
+
+**Precaución de compatibilidad:** antes de aplicar cualquier plan a una base compartida, inspecciona `public.tamv_schema_migrations`. Si un entorno externo registró manualmente el antiguo nombre `0014_msr_gasless_checkpoints.sql`, no elimines ni edites su registro para forzar una ejecución. Detén el despliegue y realiza una reconciliación de historial aprobada, respaldada y comprobada. No se ejecuta ni se recomienda ejecutar ninguna migración contra producción como parte de la sanitización documental.
+
+Se añadió una prueba de regresión para cargar el directorio real `migrations/` y comprobar que los identificadores numéricos sean únicos, además de las pruebas unitarias del contrato del plan.
+
 ## Read-only preflight
 
 Run `pnpm db:preflight` against the intended database before any migration. It verifies required table/column presence and reports orphan/duplicate counts without printing row contents or changing data. Use `pnpm db:preflight -- --strict` to return a failing exit code when integrity findings exist. A non-strict run is diagnostic only; warnings still require review.
