@@ -21,6 +21,7 @@ export async function GET(request: Request) {
       edges: edges.map(({ id, sourceAtomIds, targetAtomIds, weight, sign, delayYears, tqafLevel, evidenceStatus, sourceTitle, sourceUrl }) => ({ id, sourceAtomIds, targetAtomIds, weight, sign, delayYears, tqafLevel, evidenceStatus, sourceTitle, sourceUrl })),
     }
     const digest = sha3_512(canonicalJson({
+      modelProfile: useFederationProfile ? "federations-v1" : "public-graph-v1",
       domains: [...snapshot.domains].sort((left, right) => left.id.localeCompare(right.id)),
       atoms: [...snapshot.atoms].sort((left, right) => left.id.localeCompare(right.id)),
       edges: [...snapshot.edges].sort((left, right) => left.id.localeCompare(right.id)),
