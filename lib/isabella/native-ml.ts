@@ -42,10 +42,20 @@ export interface NativeMLTrainingResult {
 export interface NativeMLPrediction { probability: number; label: BinaryLabel; threshold: number; modelId: string; modelHash: string }
 
 export class NativeMLValidationError extends Error {
-  constructor(readonly code: string, message: string) { super(message); this.name = "NativeMLValidationError"; }
+  readonly code: string;
+  constructor(code: string, message: string) {
+    super(message);
+    this.name = "NativeMLValidationError";
+    this.code = code;
+  }
 }
 export class NativeMLPolicyError extends Error {
-  constructor(readonly code: string, message: string) { super(message); this.name = "NativeMLPolicyError"; }
+  readonly code: string;
+  constructor(code: string, message: string) {
+    super(message);
+    this.name = "NativeMLPolicyError";
+    this.code = code;
+  }
 }
 function sha256(value: string): string { return createHash("sha256").update(value, "utf8").digest("hex"); }
 function stable(value: unknown): string {
