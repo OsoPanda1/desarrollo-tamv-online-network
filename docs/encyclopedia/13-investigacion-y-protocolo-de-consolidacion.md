@@ -236,3 +236,15 @@ El perfil permite documentar el nombre, la asociación pública con Anubis Villa
 Se añade una regla de interpretación bibliográfica: los campos «DOI» y «Version of DOI» pueden describir la relación entre un DOI de versión y uno de concepto. La diferencia numérica no basta para declarar una contradicción. La relación debe resolverse mediante metadatos de Zenodo/DataCite. Los registros que comparten título también deben compararse por fecha, archivo, relaciones de versión y metadatos antes de clasificarlos como duplicados.
 
 La identidad pública del autor y la existencia de depósitos son afirmaciones distintas de la validez técnica de las arquitecturas descritas. Cada claim sobre TINA/Isabella, TAMV, criptografía poscuántica, gobernanza, soberanía digital o infraestructura debe vincularse a una versión concreta del artefacto y a evidencia específica de implementación y pruebas.
+
+
+## 13.8 Fuentes públicas adicionales localizadas en el corte de reconciliación
+
+La búsqueda web localizó páginas públicas de TAMV en Odoo, el perfil GitHub `OsoPanda1` y un anuncio de UTAMV en Groups.io. Se registran como fuentes primarias de publicaciones y autodescripción, no como validación independiente. En la página pública del proyecto aparecen cifras de horas y porcentajes de madurez; se conservan como declaraciones publicadas y no se promueven a métricas verificadas sin metodología reproducible y evidencia técnica del mismo corte.
+
+- [RDM DIGITAL — dossier de visión integral](https://tamvonline-oficial.odoo.com/blog/noticias-2/rdm-digital-21-600-horas-de-investigacion-ignoradas-por-el-sistema-seran-puestas-al-servicio-de-un-pueblo-magico-en-hidalgo-6) — EXT-043.
+- [TAMV Online — sitio público](https://tamvonline-oficial.odoo.com/) — EXT-044.
+- [Perfil público OsoPanda1](https://github.com/OsoPanda1) — EXT-045.
+- [Anuncio UTAMV en Groups.io](https://groups.io/g/TAMVONLINE-ECOSISTEM-LATAM/topic/official_canon_lanzamiento/118818168) — EXT-046.
+
+El capítulo [14. Éxodo Brutal](14-exodo-brutal-manifiesto-latinoamericano.md) conserva el testimonio programático sin tratar sus afirmaciones cuantitativas como datos independientes. El [capítulo 15 de reconciliación y respaldos](15-reconciliacion-versiones-y-respaldo.md) define la jerarquía de procedencia, las reglas de versión y las condiciones de cierre.
