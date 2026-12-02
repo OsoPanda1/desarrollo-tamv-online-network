@@ -3,9 +3,9 @@
 **Fecha:** 2026-11-23 · **Rama:** `unify/hub-tamv-v9` · **Alcance:** Fase 2 del portado de unificación del hub TAMV
 **Fuentes:** `tamv-online-network.html` (expediente v0.1.0, §8–§9 del documento maestro), `data/seed/hcu-graph.json`, `lib/hcu/model.ts`, `components/hcu/hcu-simulator.tsx`, `lib/validation.ts`, `docs/audit/2026-11-23-tamv-html-hub-audit.md`.
 
-> **Resumen / Summary.** El grafo HCU del hub (6 dominios, 26 átomos, 8 hiperaristas, escenarios A/B/C) se portó como **semilla declarada** en `data/seed/hcu-graph.json`, sin aplicar a la base de datos (no hay `DATABASE_URL` en este entorno). Los valores son **hipótesis declaradas** de los prototipos del autor, no mediciones independientes. Los escenarios A/B/C **no** son los escenarios del simulador del repo (`baseline` / `conservative` / `collaborative`): la §1 propone una correspondencia explícita, con lo que cada lado pierde y gana. El modelo del repo (`lib/hcu/model.ts`) **no** calcula Ω/Κ ni estados de error como el hub; es un simulador exploratorio distinto, y esta reconciliación no lo modifica.
+> **Resumen / Summary.** El grafo HCU del hub (6 dominios, 26 átomos, 8 hiperaristas, escenarios A/B/C) se portó como **semilla declarada** en `data/seed/hcu-graph.json`, sin aplicar a la base de datos (no hay `DATABASE_URL` en este entorno). Los valores son **hipótesis declaradas** de los prototipos del autor, no mediciones independientes. Los escenarios históricos A/B/C **no** son numérica ni semánticamente equivalentes a `baseline` / `conservative` / `collaborative` del motor v3. El perfil independiente `federations-v1` cubre por simulación las siete federaciones canónicas con 21 átomos provisionales y 21 relaciones sintéticas, sin alterar la semilla histórica de seis dominios. El modelo del repo (`lib/hcu/model.ts`) **no** calcula Ω/Κ ni estados de error como el hub; es un simulador exploratorio distinto, y esta reconciliación no lo modifica.
 >
-> **Summary.** The hub HCU graph (6 domains, 26 atoms, 8 hyperedges, scenarios A/B/C) was ported as a **declared seed** in `data/seed/hcu-graph.json`, not applied to the database (no `DATABASE_URL` in this environment). All values are **declared hypotheses** from the author's prototypes, not independent measurements. Scenarios A/B/C are **not** the repository simulator's scenarios (`baseline` / `conservative` / `collaborative`): §1 proposes an explicit mapping, with what each side loses and gains. The repository model (`lib/hcu/model.ts`) does **not** compute Ω/Κ or error states as the hub does; it is a different exploratory simulator, and this reconciliation does not change it.
+> **Summary.** The hub HCU graph (6 domains, 26 atoms, 8 hyperedges, scenarios A/B/C) was ported as a **declared seed** in `data/seed/hcu-graph.json`, not applied to the database (no `DATABASE_URL` in this environment). All values are **declared hypotheses** from the author's prototypes, not independent measurements. Historical scenarios A/B/C are **not** numerically or semantically equivalent to the engine v3 profiles `baseline` / `conservative` / `collaborative`. A separate `federations-v1` profile covers the seven canonical federations in simulation using 21 provisional atoms and 21 synthetic relationships, without changing the six-domain historical seed. The repository model (`lib/hcu/model.ts`) does **not** compute Ω/Κ or error states as the hub does; it is a different exploratory simulator, and this reconciliation does not change it.
 
 ## 1. Escenarios históricos del hub y perfiles actuales del simulador
 
@@ -119,15 +119,15 @@ El motor actual **no reproduce exactamente** las fórmulas Ω/κ, Q_i(t) por át
 
 ## 4. Casos preparados de fallas del hub ↔ choques del simulador
 
-Los 5 casos preparados del hub (`PRESETS` en el mapa) están en `preparedFailureCases` de la semilla. Su correspondencia con `SimulationInput.shocks` (`lib/validation.ts`: `{atomId, year, intensity}`, años 2026–2050) es estructural —mismo nodo, mismos años, misma intensidad— pero **las trayectorias resultantes no son comparables numéricamente** entre ambos modelos (véase §3.2: el repo multiplica el choque por 0,06 y no tiene acoplamiento de dominio ni persistencia δ).
+Los cinco casos preparados del hub (`PRESETS` en el mapa) están en `preparedFailureCases` de la semilla histórica. Su estructura puede expresarse como `SimulationInput.shocks` (`{atomId, year, intensity}`), pero eso **no** convierte sus resultados en comparables numéricamente. Los IDs de aquellos casos pertenecen a la semilla histórica; `federations-v1` tiene otro conjunto de IDs y requiere definir escenarios propios antes de afirmar equivalencia. Las ecuaciones, los parámetros y las escalas entre el hub y el motor v3 también difieren.
 
 | Caso del hub | Choques (nodo · años · intensidad) | Equivalente en el repo |
 |---|---|---|
-| Falla de ciberseguridad 2030–32 | `cib` · 2030, 2031, 2032 · −1 | `shocks: [{atomId: "cib", year: 2030..2032, intensity: -1}]` |
-| Escalada de guerra híbrida 2030–32 | `ghib` · 2030, 2031, 2032 · +1 | `shocks` con `atomId: "ghib"`, intensidad +1 |
-| Choque climático 2030–31 | `cc` · 2030, 2031 · +1 | `shocks` con `atomId: "cc"`, intensidad +1 |
-| Pérdida de confianza en gobernanza 2031–33 | `ggl` · 2031, 2032, 2033 · −1 | `shocks` con `atomId: "ggl"`, intensidad −1 |
-| Colapso de datos de salud 2032–34 | `sg` · 2032, 2033, 2034 · −1 | `shocks` con `atomId: "sg"`, intensidad −1 |
+| Falla de ciberseguridad 2030–32 | `cib` · 2030, 2031, 2032 · −1 | Solo como entrada del snapshot histórico si `cib` existe en el grafo elegido; no es un ID de `federations-v1` |
+| Escalada de guerra híbrida 2030–32 | `ghib` · 2030, 2031, 2032 · +1 | Sin mapeo directo al perfil federativo; diseñar choque propio antes de comparar |
+| Choque climático 2030–31 | `cc` · 2030, 2031 · +1 | Sin mapeo directo al perfil federativo; diseñar choque propio antes de comparar |
+| Pérdida de confianza en gobernanza 2031–33 | `ggl` · 2031, 2032, 2033 · −1 | Sin mapeo directo al perfil federativo; diseñar choque propio antes de comparar |
+| Colapso de datos de salud 2032–34 | `sg` · 2032, 2033, 2034 · −1 | Sin mapeo directo al perfil federativo; diseñar choque propio antes de comparar |
 
 **Caso de referencia verificado.** El caso demostrativo cargado por defecto en el hub es la falla de ciberseguridad con choque −1 en 2030, 2031 y 2032, escenario B, **más un choque inicial +1 en IA Generativa (`ia`) en 2026** que forma parte del estado por defecto del hub. Reejecutando la función `simulate()` del propio hub con esos choques, Ciberseguridad queda en **error en 2033 con A −0,58** (umbral: salud < −0,05). Sin el choque inicial de 2026 en `ia`, el mismo caso en B daría −0,73 en 2033; el valor −0,58 depende, por tanto, del estado demostrativo completo. En 2032 Ciberseguridad está saturada en −1,00 en A y B.
 
@@ -150,7 +150,7 @@ Los 5 casos preparados del hub (`PRESETS` en el mapa) están en `preparedFailure
 - `H2` (Resiliencia planetaria) declara como receptor al nodo de dominio `D5` (Seguridad), que no es un átomo. `getPublicHcuGraph()` filtra las aristas con extremos no atómicos, por lo que la semilla registra `D5` aparte en `targetDomainIds` y **no** lo expande silenciosamente a los 4 átomos de Seguridad.
 - `sign` es único por arista en el esquema (`smallint`): H1–H6 tienen signo +1 en todos sus receptores; H7 (→ `cc`) y H8 (→ `cdel`) tienen −1. Los signos por receptor se conservan literales en `hubTargetRefs`.
 - El esquema exige `name_en`/`description_en` NOT NULL en `hcu_atoms`, pero el hub no publica nombres ni descripciones en inglés: la semilla los deja en `null` y documenta el hueco. **No se inventaron traducciones.**
-- El cambio posterior creó un perfil de simulación independiente para las siete federaciones y versionó el motor a `tamv-hcu-exploratory-v3`. El snapshot histórico de seis dominios no se sobrescribió.
+- El perfil actual de simulación independiente cubre las siete federaciones y versiona el motor como `tamv-hcu-exploratory-v3`. El snapshot histórico de seis dominios no se sobrescribió.
 
 **Pendiente**
 
