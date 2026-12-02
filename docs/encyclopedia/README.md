@@ -1,8 +1,8 @@
 # Enciclopedia de Conocimiento Nativo de TAMV Online Network
 
-**Versión editorial:** 0.1.0  
-**Corte de fuentes:** commit d600e3a77b233ac705329af850d347f31dd46fdf  
-**Fecha editorial:** 1 de diciembre de 2026  
+**Versión editorial:** 0.2.0  
+**Corte de fuentes internas inicial:** commit `d600e3a77b233ac705329af850d347f31dd46fdf`  
+**Actualización de investigación externa:** 1 de diciembre de 2026  
 **Estado:** borrador curado y trazable; requiere revisión editorial y validación automatizada antes de declararse publicación canónica.
 
 ## Propósito
@@ -28,11 +28,13 @@ No otorga aprobación institucional, validez jurídica, acreditación académica
 | [10. Guía de consulta y glosario](10-guia-consulta-y-glosario.md) | Rutas por perfil, FAQs y vocabulario controlado. |
 | [11. Inventario y mantenimiento](11-inventario-y-mantenimiento.md) | Fuentes de verdad, actualizaciones y control de cambios. |
 | [12. Taxonomías alternativas](12-propuestas-documentales-no-canonicas.md) | Modelos propuestos externos a la taxonomía canónica y reglas de adopción. |
+| [13. Investigación externa y protocolo de consolidación](13-investigacion-y-protocolo-de-consolidacion.md) | Descubrimiento de fuentes públicas, estándares, literatura, estados de evidencia y procedimiento reproducible. |
 
 ## Registros legibles por máquina
 
-- [Registro de fuentes](evidence/source-register.json)
+- [Registro interno de fuentes](evidence/source-register.json)
 - [Registro de afirmaciones](evidence/claims-register.json)
+- [Registro de descubrimiento externo](evidence/external-discovery-register.json)
 - [Manifiesto del árbol Git del corte](evidence/repository-tree-manifest.json)
 - [Resumen del corpus bibliográfico](evidence/citation-corpus-summary.json)
 - [Repositorios públicos relacionados](evidence/related-public-repositories.json)
@@ -58,6 +60,6 @@ No otorga aprobación institucional, validez jurídica, acreditación académica
 
 El árbol fuente fijado por el manifiesto contiene 950 archivos. Se inspeccionó el árbol completo y se leyeron fuentes canónicas de alto impacto, pero no se leyó semánticamente cada archivo del árbol ni el código completo de todos los repositorios relacionados. El manifiesto fija el inventario y la matriz explica qué fuente respalda cada afirmación.
 
-Las bibliotecas externas de investigación no se consideran parte de Git; su consulta no prueba sincronización, licencia de redistribución ni revisión exhaustiva. El corpus bibliográfico local conserva 364 registros, con temas que el propio índice declara inferencias editoriales.
+La investigación externa añadida es exploratoria: distingue fuentes localizadas de destinos pendientes de verificación directa. Las bibliotecas externas de investigación no se consideran parte de Git; su consulta no prueba sincronización, licencia de redistribución ni revisión exhaustiva. El corpus bibliográfico local conserva 364 registros, con temas que el propio índice declara inferencias editoriales.
 
 La integración automática o bidireccional con LITLE [NO CONSTA EN FUENTES]. Para declararla pública y canónica se requieren revisión humana, revisión de derechos y privacidad, pruebas de datos/enlaces, aprobación editorial y release con SHA.
