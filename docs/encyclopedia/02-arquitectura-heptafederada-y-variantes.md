@@ -1,0 +1,182 @@
+# 02. Arquitectura heptafederada, genealogía de mapas y reconciliación
+
+## 2.1 El modelo heptafederado
+
+El corpus coincide en una propiedad general: TAMV se describe como **heptafederado**, es decir, organizado alrededor de siete federaciones o áreas. [INTERNO, I-03]
+
+Sin embargo, el mismo corpus demuestra que **los nombres y significados de esas siete federaciones no han sido estables históricamente**.
+
+Esto es una contradicción documental real y debe preservarse como tal.
+
+## 2.2 Mapa canónico vigente del repositorio
+
+El mapa adoptado para el portado actual es:
+
+| # | Área de referencia | Lectura |
+|---|---|---|
+| 1 | Identidad y confianza | identidad, confianza, PIDs y acceso |
+| 2 | Conocimiento e investigación | investigación, fuentes, evidencia y metadatos |
+| 3 | Gobernanza y responsabilidad | políticas, autoridad, auditoría y responsabilidad |
+| 4 | Inteligencia artificial | Isabella, agentes y capacidades cognitivas |
+| 5 | Aprendizaje y academia | formación, UTAMV y desarrollo de capacidades |
+| 6 | Economía y participación | membresías, cooperación, billing y participación |
+| 7 | Territorio y comunidad | HCU, memoria territorial y comunidad |
+
+**Fuente primaria:** `docs/architecture/federation-reconciliation.md`, que atribuye este mapa a `federationAreas` de `components/tamv-institutional-site.tsx`. [INTERNO]
+
+### Condición de canonicidad
+
+La documentación declara que este mapa fue elegido como canónico **por decisión de portado**, no porque sea el único mapa respaldado por todos los documentos históricos. [INTERNO]
+
+## 2.3 Seis mapas históricos conservados
+
+### Variante histórica 1 — Manifiesto de estructura final
+
+1. Capa Fundacional
+2. Capa Estructural
+3. Capa de Conocimiento
+4. Capa Narrativa
+5. Capa Económica
+6. Capa Técnica
+7. Capa de Alianza — Isabella
+
+[INTERNO, I-03]
+
+### Variante histórica 2 — Manual Maestro
+
+1. Mesh / CITEMESH
+2. Identidad
+3. Educación / UTAMV
+4. Transaccional / BookPI
+5. Cognitivo / Isabella + KEC + EOCT
+6. Cultural / DreamSpaces
+7. Logística / Turismo / Comercio
+
+[INTERNO, I-03]
+
+### Variante histórica 3 — Informe YUN
+
+1. Comercio local
+2. Turismo y cultura
+3. Academia
+4. Gobierno local
+5. Tecnología
+6. Comunidad
+7. Metaverso / XR
+
+[INTERNO, I-03]
+
+### Variante histórica 4 — OSF / RDM Digital Hub
+
+1. Identidad
+2. Memoria y Patrimonio
+3. Turismo
+4. Economía
+5. Gemelos Digitales
+6. IA Colectiva / C.R.O.W.N.
+7. Resiliencia PQC
+
+[INTERNO, I-03]
+
+### Variante histórica 5 — ROOT CANON
+
+1. Identidad
+2. Mentoría
+3. Economía
+4. Territorio
+5. Criptografía
+6. Ética
+7. Soberanía
+
+[INTERNO, I-03]
+
+### Variante histórica 6 — Soberanía TAMV / árbol de ISABELLA CERO
+
+| # | Federación | Capa técnica asociada |
+|---|---|---|
+| 1 | Ontológica | ISNI |
+| 2 | Constitucional | DOI |
+| 3 | Plataforma | PLAT / MD-X4 |
+| 4 | Económica y Ledger | DATA / BookPI & MSR |
+| 5 | Cognitiva | AI / Isabella & TINA |
+| 6 | Inmersiva | XR / HyperRender X4 & DreamSpaces |
+| 7 | Territorial | SOT / RDM Hub & LITLE |
+
+[INTERNO, I-03]
+
+## 2.4 Decisión de reconciliación
+
+La documentación prohíbe inferir equivalencias solo por similitud semántica.
+
+Ejemplo incorrecto:
+
+> “Identidad” del mapa histórico = “Identidad y confianza” del mapa actual.
+
+No es admisible salvo que exista una decisión de mapeo versionada, justificada y atribuida.
+
+## 2.5 HCU no equivale a las siete federaciones
+
+El HCU del hub histórico contiene **seis dominios** y 26 átomos, más el nodo agregado Ω Core. El área “Economía y participación” del mapa de siete áreas del repositorio es un placeholder documental sin átomos cuantificados y no entra en la simulación actual. [INTERNO, I-06]
+
+Por tanto:
+
+**6 dominios HCU ≠ 7 federaciones TAMV**
+
+La correspondencia entre ambos sigue abierta.
+
+## 2.6 Modelos HCU y estados epistemológicos
+
+El hub histórico define fórmulas de incertidumbre, potencial, coherencia, tensión y estados dinámicos. El modelo actual del repositorio usa una dinámica diferente y no reproduce Ω, κ ni las mismas reglas de error.
+
+La reconciliación documenta expresamente que:
+
+- los valores HCU son hipótesis declaradas de prototipos;
+- no constituyen mediciones independientes;
+- los escenarios A/B/C del hub y `baseline/conservative/collaborative` del repositorio no son equivalentes numéricamente.
+
+[INTERNO, I-06]
+
+## 2.7 MD-X4, BookPI, Isabella y RDM
+
+Las fuentes históricas vinculan:
+
+- MD-X4 con el kernel/plataforma;
+- BookPI con ledger/procedencia;
+- Isabella/TINA con la capa cognitiva;
+- RDM Hub con la capa territorial;
+- LITLE con la trazabilidad/literatura según el documento histórico.
+
+[INTERNO, I-03]
+
+Estas relaciones son **genealogía documental**. No deben transformarse en afirmaciones de despliegue integrado si el registro actual de integración no lo demuestra.
+
+## 2.8 Heptafederate Heart
+
+El registro de ecosistema cataloga `heptafederate-heart-3f66f855` como “Core Kodex/Heptafederate application shell and Atlas workspace”.
+
+Estado actual del core:
+
+**catalogued**
+
+No existe evidencia en el contrato de federación de una fusión de código ni de una interoperabilidad total validada.
+
+[INTERNO, I-04, I-17]
+
+## 2.9 C.R.O.W.N. y YUN
+
+C.R.O.W.N. y YUN aparecen en la documentación de gobernanza y en material histórico como conceptos de control/gobernanza.
+
+La enciclopedia no los trata como servicios independientes desplegados.
+
+**[NO CONSTA EN FUENTES]** una evidencia suficiente para afirmar un servicio productivo separado llamado “C.R.O.W.N.” o “YUN” dentro del entorno de producción actual.
+
+## 2.10 Regla editorial
+
+Toda futura documentación que cambie el nombre de una federación debe:
+
+1. indicar la fuente;
+2. declarar el corte temporal;
+3. indicar si reemplaza o coexiste con un mapa anterior;
+4. actualizar el registro de reconciliación;
+5. no borrar el mapa histórico.
+
