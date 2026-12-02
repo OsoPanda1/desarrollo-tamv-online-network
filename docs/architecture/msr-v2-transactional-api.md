@@ -59,7 +59,7 @@ The route returns HTTP 503 when signing configuration is absent or invalid. Do n
 
 The current `lib/msr/v2/canonical.ts` explicitly describes its implementation as an RFC 8785 JCS subset and says formal conformance has not been established. Therefore, the receipt's `RFC8785-JCS` label must not be treated as formal standards certification until official vectors, edge cases (including invalid Unicode and non-plain objects), and cross-runtime reproducibility have been tested. This is a release gate for external academic or audit claims.
 
-1. Run the repository migration plan and preflight; verify migrations 0013 and 0014 are pending and compatible with the target schema.
+1. Run the repository migration plan and preflight; verify migrations 0013 and 0015 are pending and compatible with the target schema.
 2. Apply only to a disposable/staging PostgreSQL database first.
 3. Run typecheck, all tests, production build, and the 50-request concurrent integration test against that database.
 4. Verify same-key/same-request replay, same-key/different-request conflict, rollback when outbox insertion fails, authenticated owner isolation, and key rotation.
