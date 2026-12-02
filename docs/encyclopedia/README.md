@@ -37,6 +37,7 @@ No otorga aprobación institucional, validez jurídica, acreditación académica
 - [Registro interno de fuentes](evidence/source-register.json)
 - [Registro de afirmaciones](evidence/claims-register.json)
 - [Registro de descubrimiento externo](evidence/external-discovery-register.json)
+- [Manifiesto de respaldo y procedencia de la reconciliación](evidence/reconciliation-backup-manifest.json)
 - [Manifiesto del árbol Git del corte](evidence/repository-tree-manifest.json)
 - [Resumen del corpus bibliográfico](evidence/citation-corpus-summary.json)
 - [Repositorios públicos relacionados](evidence/related-public-repositories.json)
