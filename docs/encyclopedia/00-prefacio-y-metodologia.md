@@ -19,19 +19,20 @@ El objetivo no es crear una narrativa publicitaria. El objetivo es permitir que 
 
 El corte anterior consignó 960 archivos y 136 bajo `docs/`. Tras añadir los capítulos de procedencia V3, taxonomía paralela, doctrina de verificación y HCU, el árbol Git consultado en la rama de trabajo contiene **969 archivos**, **140 paths bajo `docs/`** y **14 documentos en `docs/encyclopedia/`**. Estos números son recuentos de path en un SHA concreto; no representan madurez, cobertura ni calidad. [INTERNO]
 
-La estructura principal observada comprende:
+Conteo de rutas del árbol Git más reciente consultado (snapshot `17de2e3e9c0848762a18487c4a0342c9d5076005`):
 
 - `app/`: 152 archivos;
-- `lib/`: 156;
-- `components/`: 108;
-- `docs/`: 126;
-- `tests/`: 110;
+- `lib/`: 157;
+- `components/`: 110;
+- `docs/`: 140;
+- `tests/`: 111;
 - `public/`: 90;
 - `WEBINSTITUCIONAL-TAMVONLINE/`: 77;
 - `scripts/`: 28;
 - `tamv-msr/`: 23;
 - `govcard_unified/`: 16;
-- `migrations/`: 15 archivos SQL en el corte reciente.
+- `migrations/`: 15 archivos SQL;
+- `docs/encyclopedia/`: 14 archivos.
 
 Estos conteos son propiedades del árbol auditado, no indicadores de calidad ni de madurez. [INTERNO]
 
