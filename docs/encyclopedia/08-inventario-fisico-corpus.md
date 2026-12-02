@@ -1,14 +1,15 @@
 # 08. Inventario físico del corpus documental y bibliográfico
 
-**Corte:** `ecb94a013d954b6f6de5172cc940d9c004f9c181`
+**Corte histórico anterior:** `ecb94a013d954b6f6de5172cc940d9c004f9c181`  
+**Corte de árbol más reciente consultado para esta edición:** `a5810684824a6c854c8716e3a77894f2404eb0a3`
 
 Este capítulo no sustituye el contenido de los documentos. Su objetivo es demostrar que la consolidación de la enciclopedia parte de un inventario explícito y reproducible del corpus.
 
 ## 8.1 Inventario cuantitativo
 
-- Archivos totales del árbol auditado: **960**.
-- Artefactos documentales por extensión/nombre en la auditoría previa, más la presente enciclopedia: **131**.
-- Archivos bajo `docs/`: **136**.
+- Archivos totales del árbol Git más reciente consultado: **969**.
+- Artefactos documentales por extensión/nombre en el inventario anterior: **131**; el recuento debe regenerarse desde el nuevo árbol para actualizar esa categoría sin ambigüedad.
+- Archivos bajo `docs/`: **140**.
 - Entradas bibliográficas detectadas en `public/research/soberania-digital/search-papers.bib`: **364**.
 - Entradas con campo DOI detectado en ese BibTeX: **352**.
 
@@ -16,7 +17,22 @@ Este capítulo no sustituye el contenido de los documentos. Su objetivo es demos
 
 Las categorías se solapan deliberadamente: un archivo puede pertenecer simultáneamente al conjunto de documentación, configuración, evidencia o código.
 
-## 8.2 Fuentes documentales del repositorio
+## 8.2 Recuentos de ruta reproducibles en el árbol reciente
+
+Consulta del árbol Git recursivo del commit `a5810684824a6c854c8716e3a77894f2404eb0a3`, contando objetos de tipo `blob` y rutas por prefijo/patrón:
+
+| Recuento de rutas | Resultado | Interpretación |
+|---|---:|---|
+| Todos los blobs del árbol | 969 | Archivos registrados en Git, no archivos generados en ejecución |
+| Paths bajo `docs/` | 140 | Incluye documentación, auditorías, especificaciones y subcarpetas |
+| Paths bajo `docs/encyclopedia/` | 14 | Doce capítulos, índice README y los capítulos de procedencia/taxonomía/doctrina/HCU incluidos en este corte |
+| Archivos SQL bajo `migrations/` | 15 | Numeración del directorio llega a `0015`; verificar historial de cada base antes de aplicar migraciones |
+| Archivos `app/api/**/route.*` | 87 | Conteo de archivos handler, no número contractual de operaciones HTTP |
+| Archivos `app/**/page.*` | 52 | Conteo de archivos de página, no necesariamente número de rutas públicas únicas |
+
+Estos conteos reemplazan el snapshot anterior para describir el árbol de la rama de trabajo, pero no convierten el branch en producción ni sustituyen una nueva ejecución de tests. El SHA consignado corresponde al momento de consulta y debe actualizarse si el árbol cambia.
+
+## 8.3 Fuentes documentales del repositorio
 
 La siguiente lista es el inventario de archivos textuales/documentales localizado por extensión durante el corte. Se conserva como índice físico, no como clasificación de autoridad.
 
