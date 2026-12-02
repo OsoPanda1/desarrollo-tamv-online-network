@@ -189,7 +189,7 @@ No debe utilizarse esta enciclopedia para afirmar constitución jurídica, propi
 
 Una simulación, un hash, una prueba de software o un benchmark no convierten automáticamente una hipótesis en evidencia científica.
 
-En HCU, por ejemplo, los valores históricos están descritos como hipótesis y la correspondencia entre modelos está abierta.
+En HCU, la semilla histórica de seis dominios conserva valores declarados como hipótesis. El nuevo perfil `federations-v1` cubre en simulación las siete federaciones canónicas con 21 átomos provisionales y 21 relaciones sintéticas, sin aplicarse a la base de datos. La correspondencia semántica uno a uno entre los seis dominios históricos y las siete federaciones permanece abierta; cobertura operativa del nuevo perfil no significa equivalencia entre modelos.
 
 ## 7.5 Límite de producción
 
