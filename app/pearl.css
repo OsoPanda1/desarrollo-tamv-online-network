@@ -3141,3 +3141,345 @@ body:has(.tamv-origins-page) .isabella-launcher > svg {
   .hcu-3d-control-deck button { transition: none !important; }
   .hcu-map-preview:hover img { transform: none; }
 }
+
+
+/* =========================================================================
+   HCU LIVING OBSERVATORY — VISUAL QUALITY PASS
+   Scoped to the HCU instrument. This layer intentionally avoids global
+   selectors so other TAMV routes retain their existing visual contract.
+   ========================================================================= */
+.hcu-map-section {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background:
+    radial-gradient(ellipse at 8% 12%, rgba(12, 106, 95, .055), transparent 32%),
+    linear-gradient(180deg, #fbfaf6 0%, #f5f5f0 100%);
+}
+.hcu-map-section::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  opacity: .28;
+  background-image:
+    linear-gradient(rgba(23, 43, 61, .045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 43, 61, .045) 1px, transparent 1px);
+  background-size: 38px 38px;
+  mask-image: linear-gradient(180deg, #000 0%, transparent 76%);
+}
+.hcu-map-section > .container,
+.hcu-simulation-section > .container { position: relative; }
+.hcu-map-section .section-heading-row,
+.hcu-simulation-section .section-heading-row {
+  align-items: end;
+  gap: clamp(24px, 5vw, 76px);
+  margin-bottom: clamp(26px, 3.5vw, 44px);
+}
+.hcu-map-section .section-heading-row h2,
+.hcu-simulation-section .section-heading-row h2 {
+  max-width: 760px;
+  text-wrap: balance;
+}
+.hcu-map-section .section-heading-row > p,
+.hcu-simulation-section .section-heading-row > p {
+  max-width: 46ch;
+  font-size: 13px;
+  line-height: 1.85;
+}
+.hcu-graph {
+  --hcu-ink: #122c3d;
+  --hcu-muted: #596d79;
+  --hcu-line: rgba(18, 55, 72, .14);
+  --hcu-teal: #0c756d;
+  --hcu-gold: #9a6b2c;
+  color: var(--hcu-ink);
+}
+.hcu-graph > * + * { margin-top: 18px; }
+.hcu-graph .hcu-explorer-toolbar {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.3fr) minmax(190px, .75fr) auto;
+  align-items: end;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid var(--hcu-line);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .88);
+  box-shadow: 0 12px 34px rgba(19, 43, 58, .055), inset 0 1px 0 rgba(255,255,255,.95);
+}
+.hcu-graph .hcu-search-field,
+.hcu-graph .hcu-evidence-select {
+  min-width: 0;
+  min-height: 46px;
+  border: 1px solid #d8e0df;
+  border-radius: 10px;
+  background: #fbfcfa;
+  color: #506571;
+}
+.hcu-graph .hcu-search-field {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 13px;
+}
+.hcu-graph .hcu-search-field svg { width: 17px; height: 17px; color: var(--hcu-teal); }
+.hcu-graph .hcu-search-field input {
+  min-width: 0;
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--hcu-ink);
+  font-size: 12px;
+}
+.hcu-graph .hcu-search-field input::placeholder { color: #84929a; }
+.hcu-graph .hcu-evidence-select {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding: 5px 11px;
+}
+.hcu-graph .hcu-evidence-select > span {
+  color: #71818a;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.hcu-graph .hcu-evidence-select select {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--hcu-ink);
+  font-size: 11px;
+  font-weight: 600;
+}
+.hcu-graph .hcu-view-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 46px;
+  padding: 4px;
+  border: 1px solid #dce3e1;
+  border-radius: 11px;
+  background: #f0f4f2;
+}
+.hcu-graph .hcu-view-toggle button {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #536974;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .18s ease, color .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.hcu-graph .hcu-view-toggle button:hover { background: #fff; color: #123e4b; }
+.hcu-graph .hcu-view-toggle button.is-active {
+  border-color: rgba(12, 106, 95, .24);
+  background: linear-gradient(135deg, #174c58, #0c303e);
+  color: #f5fbfa;
+  box-shadow: 0 4px 10px rgba(9, 48, 62, .17), inset 0 1px 0 rgba(255,255,255,.12);
+}
+.hcu-graph .hcu-filter-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 15px 17px;
+  border: 1px solid var(--hcu-line);
+  border-radius: 14px;
+  background: rgba(255,255,255,.66);
+}
+.hcu-graph .hcu-domain-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+.hcu-graph .hcu-filter-chip {
+  min-height: 32px;
+  padding: 0 11px;
+  border: 1px solid #d8e2df;
+  border-radius: 999px;
+  background: #fff;
+  color: #506570;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color .18s ease, background .18s ease, color .18s ease, transform .18s ease;
+}
+.hcu-graph .hcu-filter-chip:hover { transform: translateY(-1px); border-color: #78aaa3; color: #0c574f; }
+.hcu-graph .hcu-filter-chip.is-active {
+  border-color: #174f58;
+  background: #173f4b;
+  color: #f6fbfa;
+  box-shadow: 0 3px 8px rgba(17, 62, 74, .13);
+}
+.hcu-graph .hcu-map-links {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 13px;
+  padding-top: 4px;
+}
+.hcu-graph .hcu-map-links a,
+.hcu-graph .hcu-reset-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: transparent;
+  color: #0d665f;
+  font-size: 10px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.hcu-graph .hcu-map-links a:hover,
+.hcu-graph .hcu-reset-button:hover { color: #8b5c25; text-decoration: underline; text-underline-offset: 4px; }
+.hcu-graph .hcu-map-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 22px;
+  padding: 2px 3px 0;
+  color: #60737d;
+  font: 10px/1.5 var(--mono);
+}
+.hcu-graph .hcu-map-status > span:not(.hcu-model-note) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.hcu-graph .hcu-map-status strong { color: #153d4c; font-size: 12px; }
+.hcu-graph .hcu-model-note {
+  margin-left: auto;
+  padding: 5px 9px;
+  border: 1px solid rgba(154, 107, 44, .22);
+  border-radius: 999px;
+  background: #fbf5e9;
+  color: #795523;
+  font: 9px/1.4 var(--sans);
+  font-weight: 700;
+}
+.hcu-graph .hcu-explorer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+.hcu-graph .hcu-map-column { min-width: 0; }
+.hcu-graph .hcu-3d-shell {
+  border: 1px solid rgba(20, 82, 94, .34);
+  border-radius: 18px;
+  background: #061522;
+  box-shadow: 0 30px 80px rgba(8, 28, 42, .18), 0 5px 18px rgba(8, 28, 42, .1);
+  transition: box-shadow .25s ease, border-color .25s ease;
+}
+.hcu-graph .hcu-3d-shell:hover {
+  border-color: rgba(30, 143, 137, .58);
+  box-shadow: 0 34px 88px rgba(8, 28, 42, .22), 0 0 0 1px rgba(35, 160, 149, .08);
+}
+.hcu-graph .hcu-3d-stage {
+  min-height: 560px;
+  background: #020914;
+}
+.hcu-graph .hcu-3d-shell.is-immersive .hcu-3d-stage { min-height: 620px; }
+.hcu-graph .hcu-3d-control-deck { gap: 14px; }
+.hcu-graph .hcu-3d-caveat {
+  border-top: 1px solid rgba(119, 203, 207, .13);
+  font-size: 11px;
+}
+.hcu-graph .hcu-integrity-link {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 17px 2px 0;
+  color: #657781;
+  font-size: 11px;
+}
+.hcu-graph .hcu-integrity-link a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #0c6a5f;
+  font-weight: 700;
+  text-decoration-color: rgba(12,106,95,.35);
+  text-underline-offset: 4px;
+}
+.hcu-graph .hcu-integrity-link a:hover { color: #8a5a1f; }
+.hcu-map-section .hcu-analytics-overview { margin-bottom: 22px; }
+.hcu-simulation-section {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 92% 14%, rgba(12, 106, 95, .06), transparent 34%),
+    linear-gradient(180deg, #f8f7f2 0%, #f1f3ef 100%);
+}
+.hcu-simulation-section::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  opacity: .18;
+  background-image: radial-gradient(rgba(22, 64, 78, .34) .7px, transparent .7px);
+  background-size: 18px 18px;
+  mask-image: linear-gradient(90deg, transparent, #000);
+}
+.hcu-simulation-section .hcu-simulator,
+.hcu-simulation-section [class*="simulator"] {
+  border-radius: 16px;
+}
+.hcu-spec-section { background: #f7f5ef; }
+.hcu-spec-section .hcu-spec-card {
+  border: 1px solid rgba(112, 167, 168, .23);
+  border-radius: 18px;
+  box-shadow: 0 24px 60px rgba(13, 39, 54, .08);
+}
+.hcu-map-section button:focus-visible,
+.hcu-map-section a:focus-visible,
+.hcu-map-section input:focus-visible,
+.hcu-map-section select:focus-visible,
+.hcu-simulation-section button:focus-visible,
+.hcu-simulation-section a:focus-visible,
+.hcu-simulation-section input:focus-visible,
+.hcu-simulation-section select:focus-visible {
+  outline: 3px solid #138c82;
+  outline-offset: 3px;
+}
+@media (max-width: 980px) {
+  .hcu-graph .hcu-explorer-toolbar { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .hcu-graph .hcu-view-toggle { grid-column: 1 / -1; justify-self: start; }
+  .hcu-graph .hcu-filter-row { flex-direction: column; }
+  .hcu-graph .hcu-map-links { justify-content: flex-start; }
+  .hcu-graph .hcu-model-note { margin-left: 0; }
+}
+@media (max-width: 640px) {
+  .hcu-map-section .section-heading-row,
+  .hcu-simulation-section .section-heading-row { grid-template-columns: 1fr; gap: 15px; }
+  .hcu-graph .hcu-explorer-toolbar { grid-template-columns: minmax(0, 1fr); padding: 12px; }
+  .hcu-graph .hcu-view-toggle { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hcu-graph .hcu-view-toggle button { padding-inline: 6px; white-space: normal; }
+  .hcu-graph .hcu-filter-row { padding: 12px; }
+  .hcu-graph .hcu-domain-filters { gap: 6px; }
+  .hcu-graph .hcu-filter-chip { min-height: 35px; }
+  .hcu-graph .hcu-map-status { gap: 7px 13px; }
+  .hcu-graph .hcu-model-note { border-radius: 8px; }
+  .hcu-graph .hcu-3d-stage { min-height: 450px; height: 65vh; max-height: 720px; }
+  .hcu-graph .hcu-3d-shell.is-immersive .hcu-3d-stage { min-height: 500px; height: 76vh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hcu-graph .hcu-3d-shell,
+  .hcu-graph .hcu-view-toggle button,
+  .hcu-graph .hcu-filter-chip { transition: none !important; }
+  .hcu-graph .hcu-filter-chip:hover { transform: none; }
+}
