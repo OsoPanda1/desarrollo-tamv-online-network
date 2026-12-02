@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { createMigrationPlan } from "../scripts/db-migration-contract.mjs";
+import { fileURLToPath } from "node:url";
+import { createMigrationPlan, loadMigrationFiles } from "../scripts/db-migration-contract.mjs";
 
 const identity = {
   database: "tamv_test",
@@ -156,4 +157,20 @@ test("duplicate numeric migration sequence numbers are rejected even when filena
     }),
     /Duplicate migration sequence number: 0009/,
   );
+});
+
+test("checked-in migration directory has unique sequence identifiers", async () => {
+  const directory = fileURLToPath(new URL("../migrations/", import.meta.url));
+  const files = await loadMigrationFiles(directory);
+  const seen = new Map();
+
+  for (const { name } of files) {
+    const sequence = name.slice(0, 4);
+    assert.equal(
+      seen.has(sequence),
+      false,
+      `duplicate migration sequence ${sequence}: ${seen.get(sequence)} and ${name}`,
+    );
+    seen.set(sequence, name);
+  }
 });
