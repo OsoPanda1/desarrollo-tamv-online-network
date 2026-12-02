@@ -10,6 +10,8 @@ test("checkpoint preparation is authenticated, same-origin, role-gated and rate-
   assert.match(route, /isSameOriginRequest/);
   assert.match(route, /requireModeratorRequest/);
   assert.match(route, /enforcePublicRateLimit/);
+  assert.match(route, /CHECKPOINT_DATABASE_UNAVAILABLE/);
+  assert.match(route, /requireModeratorRequest\(request\.headers, session\)/);
   assert.match(route, /FOR UPDATE SKIP LOCKED/);
   assert.match(route, /BEGIN/);
   assert.match(route, /COMMIT/);
@@ -54,6 +56,7 @@ test("Merkle inclusion proof endpoint is authenticated and verifies proof agains
   assert.match(route, /verifyReceiptInclusionProof/);
   assert.match(route, /CHECKPOINT_RECEIPT_DIGEST_MISMATCH/);
   assert.match(route, /storedReceiptDigest/);
+  assert.match(route, /requireModeratorRequest\(request\.headers, session\)/);
   assert.match(helper, /export function buildMerkleProof/);
   assert.match(helper, /export function verifyMerkleProof/);
 });
