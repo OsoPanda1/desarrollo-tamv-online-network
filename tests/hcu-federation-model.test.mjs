@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import test from "node:test";
 import { getHcuFederationModel, validateHcuFederationSeed } from "../lib/hcu/federation-model.ts";
+import { simulationSchema } from "../lib/validation.ts";
 
 const readJson = (path) => JSON.parse(readFileSync(resolve(process.cwd(), path), "utf8"));
 
@@ -15,6 +16,14 @@ const canonicalDomains = [
   "Economía y participación",
   "Territorio y comunidad",
 ];
+
+test("the simulation API keeps backward-compatible public-graph default when profile is omitted", () => {
+  const parsed = simulationSchema.parse({
+    scenario: "baseline", startYear: 2026, endYear: 2030, seed: 42, mcRuns: 20,
+    shocks: [], quarantine: [],
+  });
+  assert.equal(parsed.modelProfile, "public-graph-v1");
+});
 
 test("HCU exposes exactly seven canonical federation simulation domains", () => {
   const graph = getHcuFederationModel();
