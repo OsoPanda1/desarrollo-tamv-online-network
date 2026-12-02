@@ -63,7 +63,13 @@ export async function POST(request: Request): Promise<Response> {
   const parsed = prepareSchema.safeParse(body);
   if (!parsed.success) return problem(400, "VALIDATION_FAILED", "batchSize debe ser un entero entre 1 y 500.");
 
-  const client = await pool.connect();
+  let client: Awaited<ReturnType<typeof pool.connect>>;
+  try {
+    client = await pool.connect();
+  } catch {
+    return problem(503, "CHECKPOINT_DATABASE_UNAVAILABLE", "No fue posible obtener una conexión a PostgreSQL.");
+  }
+
   try {
     await client.query("BEGIN");
     await client.query("SET LOCAL statement_timeout = '15000ms'");
@@ -118,7 +124,9 @@ export async function POST(request: Request): Promise<Response> {
     );
     const databaseCreatedAt = insertedCheckpoint.rows[0]?.created_at;
     if (!databaseCreatedAt) throw new Error("CHECKPOINT_CREATED_AT_MISSING");
-    const createdAt = new Date(databaseCreatedAt).toISOString();
+    const createdAt = new Date(
+      databaseCreatedAt instanceof Date ? databaseCreatedAt.getTime() : databaseCreatedAt,
+    ).toISOString();
 
     // One set-based update replaces up to 500 sequential database round trips.
     const updatedReceipts = await client.query(
@@ -188,7 +196,7 @@ export async function GET(request: Request): Promise<Response> {
   }
   if (!session?.user) return problem(401, "AUTH_REQUIRED", "Inicia sesión para consultar checkpoints.");
 
-  const moderator = await requireModeratorRequest(request.headers).catch(() => null);
+  const moderator = await requireModeratorRequest(request.headers, session).catch(() => null);
   if (!moderator) return problem(403, "MODERATOR_REQUIRED", "Se requiere rol de moderación.");
 
   try {
