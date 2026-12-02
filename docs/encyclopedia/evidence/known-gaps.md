@@ -40,3 +40,13 @@
 **P2:** revisar metadata bibliográfica; comparar historia de Atlas; definir contrato de sincronización LITLE; completar revisión semántica de repositorios relacionados.
 
 Una brecha sólo se cierra añadiendo evidencia al registro, no reescribiendo su descripción.
+
+
+## C. Reconciliación editorial y fuentes públicas (corte 2026-12-01)
+
+11. PR #89 y PR #90 tenían bases y alcances distintos. La rama de reconciliación parte de la cabeza observada de #89 e incorpora selectivamente la enciclopedia nativa de #90; el resultado requiere comparación completa y pruebas sobre su SHA final.
+12. El snapshot ORCID es parcial y fue aportado por el titular. La cifra de 33 obras se conserva como declaración del perfil, no como recuento independiente de todos los registros.
+13. Las páginas públicas de Odoo, GitHub y Groups.io son fuentes de publicación y autodescripción. No prueban acreditación, alianzas, adjudicaciones de fondos, certificación ni estado de producción.
+14. Los capítulos V4 con nombres de archivo antiguos siguen presentes como legado. Antes de eliminarlos debe comprobarse si hay enlaces, pruebas, workflows o consumidores externos que dependan de sus rutas.
+15. El manifiesto de 950 blobs corresponde al corte de entrada `d600e3a77b233ac705329af850d347f31dd46fdf`; generar un manifiesto nuevo desde el commit de integración antes de publicar recuentos actuales.
+16. Los metadatos DOI, relaciones de versión y duplicados aparentes no se declaran resueltos hasta cotejar Zenodo/DataCite y los archivos exactos.
