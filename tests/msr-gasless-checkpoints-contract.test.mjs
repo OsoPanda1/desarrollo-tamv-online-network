@@ -14,6 +14,9 @@ test("checkpoint preparation is authenticated, same-origin, role-gated and rate-
   assert.match(route, /BEGIN/);
   assert.match(route, /COMMIT/);
   assert.match(route, /ROLLBACK/);
+  assert.match(route, /jsonb_to_recordset/);
+  assert.match(route, /updatedReceipts\.rowCount !== checkpoint\.leafCount/);
+  assert.doesNotMatch(route, /for\s*\(const leaf of checkpoint\.leaves\)/);
 });
 
 test("checkpoint preparation never claims or sends an on-chain transaction", async () => {
@@ -47,6 +50,9 @@ test("Merkle inclusion proof endpoint is authenticated and verifies proof agains
   assert.match(route, /buildMerkleProof/);
   assert.match(route, /verifyMerkleProof/);
   assert.match(route, /CHECKPOINT_PROOF_INVALID/);
+  assert.match(route, /verifyReceiptInclusionProof/);
+  assert.match(route, /CHECKPOINT_RECEIPT_DIGEST_MISMATCH/);
+  assert.match(route, /storedReceiptDigest/);
   assert.match(helper, /export function buildMerkleProof/);
   assert.match(helper, /export function verifyMerkleProof/);
 });
