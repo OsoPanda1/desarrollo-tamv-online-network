@@ -105,7 +105,7 @@ Consulta [investigación y evidencias](docs/research/) y [estándares](docs/stan
 
 ### Auditoría externa: límite operativo
 
-La existencia de un plan o solicitud de auditoría no demuestra una auditoría externa concluida. Ver [límites de liberación](security/release-gates.md).
+La existencia de un plan o solicitud de auditoría no demuestra una auditoría externa concluida. Ver [límites de liberación](docs/security/release-gates.md).
 
 ## Gobernanza, procedencia y evidencia
 
@@ -113,7 +113,7 @@ Consulta [governance/](docs/governance/), [evidence/](docs/evidence/) y [specs/]
 
 ### Unificación nativa
 
-Consulta la [documentación de evolución y unificación](governance/operational-unification.md).
+Consulta la [documentación de evolución y unificación](docs/governance/operational-unification.md).
 
 ### Runtime de agentes gobernados
 
@@ -145,7 +145,7 @@ La secuencia de migraciones, el preflight y el mecanismo de confirmación están
 
 ## Desarrollo local
 
-Sigue los comandos de inicio rápido al comienzo y el [runbook de producción](production/).
+Sigue los comandos de inicio rápido al comienzo y el [runbook de producción](docs/production/).
 
 ### Requisitos
 
@@ -157,7 +157,7 @@ Ejecuta la instalación bloqueada, después tests, typecheck y build; guarda los
 
 ### Variables de entorno
 
-Usa [.env.example](../.env.example) como inventario; nunca copies valores secretos de un entorno real a documentación o al repositorio.
+Usa [.env.example](.env.example) como inventario; nunca copies valores secretos de un entorno real a documentación o al repositorio.
 
 ## Colaboración gobernada
 
