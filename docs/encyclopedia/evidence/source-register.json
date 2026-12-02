@@ -186,6 +186,27 @@
       "kind": "external research search material",
       "reviewed": false,
       "limitation": "Outside Git; not exhaustively read or synchronized."
+    },
+    {
+      "id": "S-027",
+      "path": "docs/encyclopedia/evidence/orcid-profile-snapshot-2026-12-01.md",
+      "kind": "dated primary-source snapshot supplied by profile holder",
+      "reviewed": true,
+      "limitation": "Partial excerpt; no emails; not an authenticated ORCID API export."
+    },
+    {
+      "id": "S-028",
+      "path": "docs/encyclopedia/evidence/external-discovery-register.json (EXT-043 to EXT-046)",
+      "kind": "public web discovery records",
+      "reviewed": true,
+      "limitation": "Public project/community pages support publication and self-description, not independent technical claims."
+    },
+    {
+      "id": "S-029",
+      "path": "docs/encyclopedia/README.md; docs/encyclopedia/14-exodo-brutal-manifiesto-latinoamericano.md; docs/encyclopedia/15-reconciliacion-versiones-y-respaldo.md",
+      "kind": "canonical encyclopedia editorial structure",
+      "reviewed": true,
+      "limitation": "Editorial reconciliation branch; not yet merged or release-validated."
     }
   ],
   "externalReferences": [
@@ -404,6 +425,30 @@
       "url": "https://www.weforum.org/",
       "role": "policy/industry publications",
       "status": "reference_only"
+    },
+    {
+      "id": "R-028",
+      "title": "TAMV Online — public project site",
+      "publisher": "TAMV Online (author-published)",
+      "url": "https://tamvonline-oficial.odoo.com/",
+      "role": "Primary source for public project narrative",
+      "status": "located; not independent validation"
+    },
+    {
+      "id": "R-029",
+      "title": "OsoPanda1 public GitHub profile",
+      "publisher": "GitHub / profile holder",
+      "url": "https://github.com/OsoPanda1",
+      "role": "Public profile and repository discovery",
+      "status": "located; repository-level review required"
+    },
+    {
+      "id": "R-030",
+      "title": "TAMVONLINE-ECOSISTEM-LATAM UTAMV white-paper announcement",
+      "publisher": "Groups.io community post",
+      "url": "https://groups.io/g/TAMVONLINE-ECOSISTEM-LATAM/topic/official_canon_lanzamiento/118818168",
+      "role": "Primary source for existence of community announcement",
+      "status": "located; not institutional validation"
     }
   ]
 }
