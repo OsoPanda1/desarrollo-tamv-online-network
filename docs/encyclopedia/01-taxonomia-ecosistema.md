@@ -15,7 +15,11 @@ La enciclopedia utiliza “ecosistema TAMV” para designar el conjunto formado 
 
 La existencia de una relación en el catálogo no implica integración de runtime. [INTERNO, I-04, I-17]
 
-## 1.2 Taxonomía funcional
+## 1.2 Arquitectura tripartita declarada por la fuente V3
+
+La fuente V3 formula el ecosistema en tres planos conceptuales: (1) discurso e investigación/ciencia abierta; (2) infraestructura criptográfica; (3) metaverso XR y economía territorial. Esta tripartición es un marco de organización declarado por la fuente, no una afirmación de que cada plano esté conectado o desplegado como unidad operativa. Los componentes y sus límites verificables se registran individualmente en los capítulos 03, 09 y 12.
+
+## 1.3 Taxonomía funcional
 
 | Dominio | Núcleo actual | Responsabilidad documentada |
 |---|---|---|
