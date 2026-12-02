@@ -66,6 +66,11 @@ test("federation seed rejects a removed domain or a non-provisional atom", () =>
   missingCrossDomainLink.hyperedges = missingCrossDomainLink.hyperedges.filter((edge) => edge.id !== "fed-edge-21");
   // Removing a cross-domain link must fail even if its atom endpoints remain present.
   assert.throws(() => validateHcuFederationSeed(missingCrossDomainLink), /exactly 21 relationships/);
+  const internalizedCrossLink = structuredClone(original);
+  const edge = internalizedCrossLink.hyperedges.find((item) => item.id === "fed-edge-21");
+  edge.sourceAtomIds = ["fed-id-verifiable-credentials"];
+  edge.targetAtomIds = ["fed-id-identity-recovery"];
+  assert.throws(() => validateHcuFederationSeed(internalizedCrossLink), /seven cross-federation relationships/);
 });
 
 test("the seven-federation profile is reachable from the HCU page and graph API", () => {
