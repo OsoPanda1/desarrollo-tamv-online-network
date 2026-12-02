@@ -71,7 +71,7 @@ export function validateHcuFederationSeed(input: unknown): HcuFederationGraph {
   const { domains, atoms, hyperedges } = input
   if (!Array.isArray(domains) || domains.length !== 7) throw new TypeError("HCU federation seed must contain exactly seven domains.")
   if (!Array.isArray(atoms) || atoms.length !== 21) throw new TypeError("HCU federation seed must contain exactly 21 atoms.")
-  if (!Array.isArray(hyperedges) || hyperedges.length < 7) throw new TypeError("HCU federation seed must contain relationships across the canonical domains.")
+  if (!Array.isArray(hyperedges) || hyperedges.length !== 21) throw new TypeError("HCU federation seed must contain exactly 21 relationships.")
 
   const parsedDomains = domains as HcuFederationDomain[]
   const domainIds = new Set<string>()
@@ -111,6 +111,10 @@ export function validateHcuFederationSeed(input: unknown): HcuFederationGraph {
 
   const parsedEdges = hyperedges as HcuFederationEdge[]
   const edgeIds = new Set<string>()
+  const atomDomainById = new Map(parsedAtoms.map((atom) => [atom.id, atom.domainId]))
+  const crossDomainIds = new Set<string>()
+  const internalEdgeCountByDomain = new Map<string, number>()
+  let crossDomainEdgeCount = 0
   for (const edge of parsedEdges) {
     if (!isRecord(edge) || typeof edge.id !== "string" || edgeIds.has(edge.id)) throw new TypeError("HCU federation relationship ids must be present and unique.")
     if (!Array.isArray(edge.sourceAtomIds) || !edge.sourceAtomIds.length || !Array.isArray(edge.targetAtomIds) || !edge.targetAtomIds.length) {
@@ -119,13 +123,29 @@ export function validateHcuFederationSeed(input: unknown): HcuFederationGraph {
     if (![...edge.sourceAtomIds, ...edge.targetAtomIds].every((atomId) => typeof atomId === "string" && atomIds.has(atomId))) {
       throw new TypeError("HCU federation relationship references an unknown atom.")
     }
-    if (typeof edge.weight !== "number" || edge.weight < 0 || edge.weight > 1 || ![1, -1].includes(edge.sign) || typeof edge.delayYears !== "number" || edge.delayYears < 1) {
+    if (typeof edge.weight !== "number" || !Number.isFinite(edge.weight) || edge.weight < 0 || edge.weight > 1 || ![1, -1].includes(edge.sign) || typeof edge.delayYears !== "number" || !Number.isInteger(edge.delayYears) || edge.delayYears < 1) {
       throw new TypeError("HCU federation relationship parameters are outside allowed model bounds.")
     }
     if (typeof edge.evidenceStatus !== "string" || !/synthetic|hypothesis/i.test(edge.evidenceStatus)) {
       throw new TypeError("HCU federation relationships must be explicitly labeled as synthetic hypotheses.")
     }
+    const sourceDomainIds = new Set(edge.sourceAtomIds.map((atomId) => atomDomainById.get(atomId)).filter((id): id is string => typeof id === "string"))
+    const targetDomainIds = new Set(edge.targetAtomIds.map((atomId) => atomDomainById.get(atomId)).filter((id): id is string => typeof id === "string"))
+    const isCrossDomain = [...sourceDomainIds].some((sourceId) => [...targetDomainIds].some((targetId) => sourceId !== targetId))
+    if (isCrossDomain) {
+      crossDomainEdgeCount += 1
+      for (const domainId of [...sourceDomainIds, ...targetDomainIds]) crossDomainIds.add(domainId)
+    } else {
+      const involvedDomainIds = new Set([...sourceDomainIds, ...targetDomainIds])
+      if (involvedDomainIds.size !== 1) throw new TypeError("Each internal relationship must remain within one federation domain.")
+      const domainId = [...involvedDomainIds][0]
+      internalEdgeCountByDomain.set(domainId, (internalEdgeCountByDomain.get(domainId) ?? 0) + 1)
+    }
     edgeIds.add(edge.id)
+  }
+  if (crossDomainEdgeCount !== 7 || crossDomainIds.size !== 7) throw new TypeError("HCU federation seed must contain seven cross-federation relationships covering all seven domains.")
+  for (const domainId of domainIds) {
+    if (internalEdgeCountByDomain.get(domainId) !== 2) throw new TypeError("Each HCU federation domain must contain exactly two internal relationships.")
   }
   return { domains: parsedDomains, atoms: parsedAtoms, edges: parsedEdges }
 }
