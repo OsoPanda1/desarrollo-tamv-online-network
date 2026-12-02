@@ -27,6 +27,7 @@ No se ha de interpretar un comando listado aquí como resultado de una ejecució
 ## Navegación oficial
 
 - [Índice canónico de toda la documentación](docs/README.md).
+- [Enciclopedia de Conocimiento Nativo](docs/encyclopedia/README.md): taxonomía, módulos, referencias y matriz de trazabilidad.
 - [Referencia técnica detallada](docs/overview/technical-reference.md): capítulos íntegros de arquitectura, módulos, APIs, seguridad, operaciones y limitaciones.
 - [Auditoría de repositorio — corte 2026-12-01](docs/audits/repository-audit-2026-12-01.md).
 - [Documentación de base de datos y migraciones](docs/database/migrations.md).

@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0",
+  "sourceCommit": "d600e3a77b233ac705329af850d347f31dd46fdf",
+  "sourceBibTeX": "public/research/soberania-digital/search-papers.bib",
+  "sourceIndex": "data/governance/digital-sovereignty-bibliography.json",
+  "sourceBibTeXBlobSha": "2bcc6f4de3a0a5a5e1c782798866814b10948beb",
+  "recordCount": 364,
+  "withDOI": 352,
+  "withoutDOI": 12,
+  "withYear": 359,
+  "withoutYear": 5,
+  "withJournal": 335,
+  "withoutJournal": 29,
+  "records2024to2026": 212,
+  "years": {
+    "first": 2014,
+    "last": 2026
+  },
+  "interpretation": "The source JSON states that thematic tags are editorial inference from titles and a curated key map. Abstracts and full texts were not supplied to create those tags.",
+  "limitations": [
+    "Not claimed exhaustive, systematic, representative or fully peer reviewed.",
+    "DOI presence does not prove resolution, authorship, publication status, quality or licence.",
+    "Thematic tags are not author keywords or independent scientific validation.",
+    "Each record needs record-level metadata verification before definitive academic use."
+  ],
+  "selectedExternalReferences": [
+    {
+      "citation": "Wilkinson MD et al. The FAIR Guiding Principles for scientific data management and stewardship. Scientific Data. 2016;3:160018.",
+      "doi": "10.1038/sdata.2016.18",
+      "url": "https://doi.org/10.1038/sdata.2016.18"
+    },
+    {
+      "citation": "SoK: Security and Privacy of Blockchain Interoperability. IEEE Symposium on Security and Privacy. 2024;3840–3865.",
+      "doi": "10.1109/SP54263.2024.00255",
+      "url": "https://doi.org/10.1109/SP54263.2024.00255"
+    },
+    {
+      "citation": "Goes C. The Interblockchain Communication Protocol: An Overview. arXiv. 2020.",
+      "doi": "10.48550/arXiv.2006.15918",
+      "url": "https://doi.org/10.48550/arXiv.2006.15918"
+    },
+    {
+      "citation": "Xie T et al. zkBridge: Trustless Cross-chain Bridges Made Practical. ACM CCS. 2022.",
+      "doi": "10.1145/3548606.3560652",
+      "url": "https://doi.org/10.1145/3548606.3560652"
+    },
+    {
+      "citation": "Torres-Arias S et al. in-toto: Providing farm-to-table guarantees for bits and bytes. USENIX Security. 2019.",
+      "doi": null,
+      "url": "https://www.usenix.org/conference/usenixsecurity19/presentation/torres-arias"
+    },
+    {
+      "citation": "Newman Z, Meyers J, Torres-Arias S. Sigstore: Software Signing for Everybody. ACM CCS. 2022.",
+      "doi": "10.1145/3548606.3560596",
+      "url": "https://doi.org/10.1145/3548606.3560596"
+    },
+    {
+      "citation": "Zahan N et al. OpenSSF Scorecard: On the Path Toward Ecosystem-Wide Automated Security Metrics. IEEE Security & Privacy. 2022.",
+      "doi": "10.1109/MSEC.2023.3279773",
+      "url": "https://doi.org/10.1109/MSEC.2023.3279773"
+    },
+    {
+      "citation": "Bowe S et al. ZEXE: Enabling Decentralized Private Computation. IEEE S&P. 2020;947–964.",
+      "doi": "10.1109/SP40000.2020.00050",
+      "url": "https://doi.org/10.1109/SP40000.2020.00050"
+    },
+    {
+      "citation": "Ouadrassi NL et al. Toward Quantum-Safe Permissioned Blockchains: Evaluating Hybrid ML-DSA-65/ECDSA Signatures on Hyperledger Fabric. IEEE Access. 2026.",
+      "doi": "10.1109/ACCESS.2026.3735938",
+      "url": "https://doi.org/10.1109/ACCESS.2026.3735938"
+    },
+    {
+      "citation": "IETF RFC 8785: JSON Canonicalization Scheme. 2020.",
+      "doi": null,
+      "url": "https://www.rfc-editor.org/info/rfc8785/"
+    },
+    {
+      "citation": "IETF RFC 9457: Problem Details for HTTP APIs. 2023.",
+      "doi": null,
+      "url": "https://www.rfc-editor.org/info/rfc9457/"
+    },
+    {
+      "citation": "IETF RFC 3161: Time-Stamp Protocol. 2001.",
+      "doi": null,
+      "url": "https://www.rfc-editor.org/info/rfc3161/"
+    },
+    {
+      "citation": "NIST FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard. 2024.",
+      "doi": null,
+      "url": "https://csrc.nist.gov/pubs/fips/203/final"
+    },
+    {
+      "citation": "NIST FIPS 204: Module-Lattice-Based Digital Signature Standard. 2024.",
+      "doi": null,
+      "url": "https://csrc.nist.gov/pubs/fips/204/final"
+    },
+    {
+      "citation": "NIST FIPS 205: Stateless Hash-Based Digital Signature Standard. 2024.",
+      "doi": null,
+      "url": "https://csrc.nist.gov/pubs/fips/205/final"
+    },
+    {
+      "citation": "W3C Decentralized Identifiers (DIDs) v1.0. 2022.",
+      "doi": null,
+      "url": "https://www.w3.org/TR/did/"
+    },
+    {
+      "citation": "W3C Verifiable Credentials Data Model v2.0. 2025.",
+      "doi": null,
+      "url": "https://www.w3.org/TR/vc-data-model/"
+    },
+    {
+      "citation": "NIST AI RMF Generative AI Profile, NIST AI 600-1. 2024.",
+      "doi": "10.6028/NIST.AI.600-1",
+      "url": "https://doi.org/10.6028/NIST.AI.600-1"
+    }
+  ]
+}

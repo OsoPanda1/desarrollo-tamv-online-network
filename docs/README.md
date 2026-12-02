@@ -10,9 +10,14 @@ Este índice organiza las fuentes del repositorio. La documentación describe co
 4. **Auditorías fechadas:** cada archivo registra un corte temporal. No tratar capturas antiguas como estado actual; para una decisión de despliegue, revisar la auditoría más reciente y las comprobaciones del commit candidato.
 5. **Roadmaps, investigación y estrategia:** objetivos y propuestas, no capacidades implementadas salvo que se señalen pruebas y rutas verificables.
 
+## Enciclopedia de Conocimiento Nativo
+
+La [Enciclopedia de Conocimiento Nativo](encyclopedia/README.md) es la capa consolidada de consulta para usuarios, investigadores y desarrolladores. Mantiene trazabilidad entre fuentes internas, código, pruebas, investigación externa, decisiones de desarrollo y límites de evidencia.
+
 ## Entradas principales
 
 - [README y arranque rápido](../README.md): objetivo del repositorio, comandos base y estado declarado.
+- [Enciclopedia de Conocimiento Nativo](encyclopedia/README.md): catálogo modular de sistemas, módulos, bibliografía, estándares y trazabilidad de evidencia.
 - [Referencia técnica detallada](overview/technical-reference.md): capítulos completos de arquitectura, módulos, APIs, seguridad, datos y operaciones.
 - [Unificación del hub — informe histórico del 23 de noviembre de 2026](history/unificacion-hub-2026-11-23.md): registro del portado, no estado vigente de despliegue.
 - [Auditoría de repositorio — corte 1 de diciembre de 2026](audits/repository-audit-2026-12-01.md): hallazgos y gates del corte auditado.

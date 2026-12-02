@@ -1,0 +1,479 @@
+{
+  "schemaVersion": "1.0",
+  "snapshotDate": "2026-12-01",
+  "ownerQuery": "user:OsoPanda1 TAMV",
+  "searchResultCount": 86,
+  "privateResultsExcluded": true,
+  "privateContentIncluded": false,
+  "scope": "Search-discovery snapshot of public repository metadata. The query may omit relevant repositories and may surface unrelated names. Each candidate is catalogued, not audited; no integration, ownership of specific assets, licence compatibility or deployment is inferred.",
+  "formalFederationRepositories": [
+    {
+      "repository": "OsoPanda1/desarrollo-tamv-online-network",
+      "url": "https://github.com/OsoPanda1/desarrollo-tamv-online-network",
+      "catalogStatus": "named_in_ecosystem_federation_contract",
+      "auditStatus": "not_full_source_audit"
+    },
+    {
+      "repository": "OsoPanda1/tamvonline-weboficial.com",
+      "url": "https://github.com/OsoPanda1/tamvonline-weboficial.com",
+      "catalogStatus": "named_in_ecosystem_federation_contract",
+      "auditStatus": "not_full_source_audit"
+    },
+    {
+      "repository": "OsoPanda1/WEBINSTITUCIONAL-TAMVONLINE",
+      "url": "https://github.com/OsoPanda1/WEBINSTITUCIONAL-TAMVONLINE",
+      "catalogStatus": "named_in_ecosystem_federation_contract",
+      "auditStatus": "not_full_source_audit"
+    },
+    {
+      "repository": "OsoPanda1/tamv-core-atlas",
+      "url": "https://github.com/OsoPanda1/tamv-core-atlas",
+      "catalogStatus": "named_in_ecosystem_federation_contract",
+      "auditStatus": "not_full_source_audit"
+    },
+    {
+      "repository": "OsoPanda1/heptafederate-heart-3f66f855",
+      "url": "https://github.com/OsoPanda1/heptafederate-heart-3f66f855",
+      "catalogStatus": "named_in_ecosystem_federation_contract",
+      "auditStatus": "not_full_source_audit"
+    },
+    {
+      "repository": "OsoPanda1/metodo4l",
+      "url": "https://github.com/OsoPanda1/metodo4l",
+      "catalogStatus": "named_in_ecosystem_federation_contract",
+      "auditStatus": "not_full_source_audit"
+    },
+    {
+      "repository": "OsoPanda1/litle-atlas-suite",
+      "url": "https://github.com/OsoPanda1/litle-atlas-suite",
+      "catalogStatus": "named_in_ecosystem_federation_contract",
+      "auditStatus": "not_full_source_audit"
+    },
+    {
+      "repository": "OsoPanda1/litle-verified-trust",
+      "url": "https://github.com/OsoPanda1/litle-verified-trust",
+      "catalogStatus": "named_in_ecosystem_federation_contract",
+      "auditStatus": "not_full_source_audit"
+    }
+  ],
+  "publicDiscoveryCandidates": [
+    {
+      "repository": "OsoPanda1/analiza-este-lovable-tamv",
+      "url": "https://github.com/OsoPanda1/analiza-este-lovable-tamv",
+      "visibility": "public",
+      "defaultBranch": "main",
+      "sizeKiB": 35917,
+      "catalogStatus": "discovered_by_public_search",
+      "auditStatus": "catalogued_not_audited",
+      "licenseAudit": "not_complete",
+      "runtimeIntegration": "not_assumed"
+    },
+    {
+      "repository": "OsoPanda1/curso-musica-tamvonline",
+      "url": "https://github.com/OsoPanda1/curso-musica-tamvonline",
+      "visibility": "public",
+      "defaultBranch": "main",
+      "sizeKiB": 614,
+      "catalogStatus": "discovered_by_public_search",
+      "auditStatus": "catalogued_not_audited",
+      "licenseAudit": "not_complete",
+      "runtimeIntegration": "not_assumed"
+    },
+    {
+      "repository": "OsoPanda1/datostamv",
+      "url": "https://github.com/OsoPanda1/datostamv",
+      "visibility": "public",
+      "defaultBranch": "main",
+      "sizeKiB": 2,
+      "catalogStatus": "discovered_by_public_search",
+      "auditStatus": "catalogued_not_audited",
+      "licenseAudit": "not_complete",
+      "runtimeIntegration": "not_assumed"
+    },
+    {
+      "repository": "OsoPanda1/desarrollo-tamv-online-network",
+      "url": "https://github.com/OsoPanda1/desarrollo-tamv-online-network",
+      "visibility": "public",
+      "defaultBranch": "main",
+      "sizeKiB": 13492,
+      "catalogStatus": "formal_contract_member_and_discovered",
+      "auditStatus": "catalogued_not_audited",
+      "licenseAudit": "not_complete",
+      "runtimeIntegration": "not_assumed"
+    },
+    {
+      "repository": "OsoPanda1/DOCUMENTACION-TAMV-DM-X4-e-ISABELLA-AI",
+      "url": "https://github.com/OsoPanda1/DOCUMENTACION-TAMV-DM-X4-e-ISABELLA-AI",
+      "visibility": "public",
+      "defaultBranch": "main",
+      "sizeKiB": 84415,
+      "catalogStatus": "discovered_by_public_search",
+      "auditStatus": "catalogued_not_audited",
+      "licenseAudit": "not_complete",
+      "runtimeIntegration": "not_assumed"
+    },
+    {
+      "repository": "OsoPanda1/documentacion-total-tamv-online",
+      "url": "https://github.com/OsoPanda1/documentacion-total-tamv-online",
+      "visibility": "public",
+      "defaultBranch": "main",
+      "sizeKiB": 71672,
+      "catalogStatus": "discovered_by_public_search",
+      "auditStatus": "catalogued_not_audited",
+      "licenseAudit": "not_complete",
+      "runtimeIntegration": "not_assumed"
+    },
+    {
+      "repository": "OsoPanda1/ecosistema-nextgen-tamv",
+      "url": "https://github.com/OsoPanda1/ecosistema-nextgen-tamv",
+      "visibility": "public",
+      "defaultBranch": "main",
+      "sizeKiB": 1962,
+      "catalogStatus": "discovered_by_public_search",
+      "auditStatus": "catalogued_not_audited",
+      "licenseAudit": "not_complete",
+      "runtimeIntegration": "not_assumed"
+    },
+    {
+      "repository": "OsoPanda1/ECOSISTEMA-TAMVONLINE",
+      "url": "https://github.com/OsoPanda1/ECOSISTEMA-TAMVONLINE",
+      "visibility": "public",
+      "defaultBranch": "main",
+      "sizeKiB": 106324,
+      "catalogStatus": "discovered_by_public_search",
+      "auditStatus": "catalogued_not_audited",
+      "licenseAudit": "not_complete",
+      "runtimeIntegration": "not_assumed"
+    },
+    {
+      "repository": "OsoPanda1/federacion-tamv",
+      "url": "https://github.com/OsoPanda1/federacion-tamv",
+      "visibility": "public",
+      "defaultBranch": "main",
+      "sizeKiB": 378,
+      "catalogStatus": "discovered_by_public_search",
+      "auditStatus": "catalogued_not_audited",
+      "licenseAudit": "not_complete",
+      "runtimeIntegration": "not_assumed"
+    },
+    {
+      "repository": "OsoPanda1/heptafederate-heart-3f66f855",
+      "url": "https://github.com/OsoPanda1/heptafederate-heart-3f66f855",
+      "visibility": "public",
+      "defaultBranch": null,
+      "sizeKiB": null,
+      "catalogStatus": "formal_contract_member_and_discovered",
+      "auditStatus": "catalogued_not_audited",
+      "licenseAudit": "not_complete",
+      "runtimeIntegration": "not_assumed"
+    },
+    {
+      "repository": "OsoPanda1/Isabella-V6-TINA",
+      "url": "https://github.com/OsoPanda1/Isabella-V6-TINA",
+      "visibility": "public",
+      "defaultBranch": "main",
+      "sizeKiB": 1144,
+      "catalogStatus": "discovered_by_public_search",
+      "auditStatus": "catalogued_not_audited",
+      "licenseAudit": "not_complete",
+      "runtimeIntegration": "not_assumed"
+    },
+    {
+      "repository": "OsoPanda1/litle-atlas-suite",
+      "url": "https://github.com/OsoPanda1/litle-atlas-suite",
+      "visibility": "public",
+      "defaultBranch": null,
+      "sizeKiB": null,
+      "catalogStatus": "formal_contract_member_and_discovered",
+      "auditStatus": "catalogued_not_audited",
+      "licenseAudit": "not_complete",
+      "runtimeIntegration": "not_assumed"
+    },
+    {
+      "repository": "OsoPanda1/litle-verified-trust",
+      "url": "https://github.com/OsoPanda1/litle-verified-trust",
+      "visibility": "public",
+      "defaultBranch": null,
+      "sizeKiB": null,
+      "catalogStatus": "formal_contract_member_and_discovered",
+      "auditStatus": "catalogued_not_audited",
+      "licenseAudit": "not_complete",
+      "runtimeIntegration": "not_assumed"
+    },
+    {
+      "repository": "OsoPanda1/metaverso-latino-tamv-online",
+      "url": "https://github.com/OsoPanda1/metaverso-latino-tamv-online",
+      "visibility": "public",
+      "defaultBranch": "main",
+      "sizeKiB": 16295,
+      "catalogStatus": "discovered_by_public_search",
+      "auditStatus": "catalogued_not_audited",
+      "licenseAudit": "not_complete",
+      "runtimeIntegration": "not_assumed"
+    },
+    {
+      "repository": "OsoPanda1/metaverso-tamv-md-x4",
+      "url": "https://github.com/OsoPanda1/metaverso-tamv-md-x4",
+      "visibility": "public",
+      "defaultBranch": "main",
+      "sizeKiB": 664,
+      "catalogStatus": "discovered_by_public_search",
+      "auditStatus": "catalogued_not_audited",
+      "licenseAudit": "not_complete",
+      "runtimeIntegration": "not_assumed"
+    },
+    {
+      "repository": "OsoPanda1/metodo4l",
+      "url": "https://github.com/OsoPanda1/metodo4l",
+      "visibility": "public",
+      "defaultBranch": null,
+      "sizeKiB": null,
+      "catalogStatus": "formal_contract_member_and_discovered",
+      "auditStatus": "catalogued_not_audited",
+      "licenseAudit": "not_complete",
+      "runtimeIntegration": "not_assumed"
+    },
+    {
+      "repository": "OsoPanda1/multiverso-tamvonline",
+      "url": "https://github.com/OsoPanda1/multiverso-tamvonline",
+      "visibility": "public",
+      "defaultBranch": "main",
+      "sizeKiB": 86046,
+      "catalogStatus": "discovered_by_public_search",
+      "auditStatus": "catalogued_not_audited",
+      "licenseAudit": "not_complete",
+      "runtimeIntegration": "not_assumed"
+    },
+    {
+      "repository": "OsoPanda1/Plataforma-tamv-md-x4",
+      "url": "https://github.com/OsoPanda1/Plataforma-tamv-md-x4",
+      "visibility": "public",
+      "defaultBranch": "main",
+      "sizeKiB": 20036,
+      "catalogStatus": "discovered_by_public_search",
+      "auditStatus": "catalogued_not_audited",
+      "licenseAudit": "not_complete",
+      "runtimeIntegration": "not_assumed"
+    },
+    {
+      "repository": "OsoPanda1/quantum-system-tamv",
+      "url": "https://github.com/OsoPanda1/quantum-system-tamv",
+      "visibility": "public",
+      "defaultBranch": "main",
+      "sizeKiB": 1438,
+      "catalogStatus": "discovered_by_public_search",
+      "auditStatus": "catalogued_not_audited",
+      "licenseAudit": "not_complete",
+      "runtimeIntegration": "not_assumed"
+    },
+    {
+      "repository": "OsoPanda1/tamv-atlas",
+      "url": "https://github.com/OsoPanda1/tamv-atlas",
+      "visibility": "public",
+      "defaultBranch": "main",
+      "sizeKiB": 2918,
+      "catalogStatus": "discovered_by_public_search",
+      "auditStatus": "catalogued_not_audited",
+      "licenseAudit": "not_complete",
+      "runtimeIntegration": "not_assumed"
+    },
+    {
+      "repository": "OsoPanda1/tamv-civilized",
+      "url": "https://github.com/OsoPanda1/tamv-civilized",
+      "visibility": "public",
+      "defaultBranch": "main",
+      "sizeKiB": 784,
+      "catalogStatus": "discovered_by_public_search",
+      "auditStatus": "catalogued_not_audited",
+      "licenseAudit": "not_complete",
+      "runtimeIntegration": "not_assumed"
+    },
+    {
+      "repository": "OsoPanda1/tamv-core-atlas",
+      "url": "https://github.com/OsoPanda1/tamv-core-atlas",
+      "visibility": "public",
+      "defaultBranch": "main",
+      "sizeKiB": 3032,
+      "catalogStatus": "formal_contract_member_and_discovered",
+      "auditStatus": "catalogued_not_audited",
+      "licenseAudit": "not_complete",
+      "runtimeIntegration": "not_assumed"
+    },
+    {
+      "repository": "OsoPanda1/tamv-digital-nexus",
+      "url": "https://github.com/OsoPanda1/tamv-digital-nexus",
+      "visibility": "public",
+      "defaultBranch": "main",
+      "sizeKiB": 8903,
+      "catalogStatus": "discovered_by_public_search",
+      "auditStatus": "catalogued_not_audited",
+      "licenseAudit": "not_complete",
+      "runtimeIntegration": "not_assumed"
+    },
+    {
+      "repository": "OsoPanda1/tamv-documentacion",
+      "url": "https://github.com/OsoPanda1/tamv-documentacion",
+      "visibility": "public",
+      "defaultBranch": "main",
+      "sizeKiB": 36,
+      "catalogStatus": "discovered_by_public_search",
+      "auditStatus": "catalogued_not_audited",
+      "licenseAudit": "not_complete",
+      "runtimeIntegration": "not_assumed"
+    },
+    {
+      "repository": "OsoPanda1/tamv-horizon",
+      "url": "https://github.com/OsoPanda1/tamv-horizon",
+      "visibility": "public",
+      "defaultBranch": "main",
+      "sizeKiB": 11249,
+      "catalogStatus": "discovered_by_public_search",
+      "auditStatus": "catalogued_not_audited",
+      "licenseAudit": "not_complete",
+      "runtimeIntegration": "not_assumed"
+    },
+    {
+      "repository": "OsoPanda1/tamv-nexus-c449e2b2",
+      "url": "https://github.com/OsoPanda1/tamv-nexus-c449e2b2",
+      "visibility": "public",
+      "defaultBranch": "main",
+      "sizeKiB": 348,
+      "catalogStatus": "discovered_by_public_search",
+      "auditStatus": "catalogued_not_audited",
+      "licenseAudit": "not_complete",
+      "runtimeIntegration": "not_assumed"
+    },
+    {
+      "repository": "OsoPanda1/tamv-nexus-verse",
+      "url": "https://github.com/OsoPanda1/tamv-nexus-verse",
+      "visibility": "public",
+      "defaultBranch": "main",
+      "sizeKiB": 9908,
+      "catalogStatus": "discovered_by_public_search",
+      "auditStatus": "catalogued_not_audited",
+      "licenseAudit": "not_complete",
+      "runtimeIntegration": "not_assumed"
+    },
+    {
+      "repository": "OsoPanda1/TAMV-ONLINE-NEXTGEN-1.0",
+      "url": "https://github.com/OsoPanda1/TAMV-ONLINE-NEXTGEN-1.0",
+      "visibility": "public",
+      "defaultBranch": "main",
+      "sizeKiB": 474,
+      "catalogStatus": "discovered_by_public_search",
+      "auditStatus": "catalogued_not_audited",
+      "licenseAudit": "not_complete",
+      "runtimeIntegration": "not_assumed"
+    },
+    {
+      "repository": "OsoPanda1/tamv-orchestrator",
+      "url": "https://github.com/OsoPanda1/tamv-orchestrator",
+      "visibility": "public",
+      "defaultBranch": "main",
+      "sizeKiB": 405,
+      "catalogStatus": "discovered_by_public_search",
+      "auditStatus": "catalogued_not_audited",
+      "licenseAudit": "not_complete",
+      "runtimeIntegration": "not_assumed"
+    },
+    {
+      "repository": "OsoPanda1/tamv-sentient-digital-nexus",
+      "url": "https://github.com/OsoPanda1/tamv-sentient-digital-nexus",
+      "visibility": "public",
+      "defaultBranch": "main",
+      "sizeKiB": 2885,
+      "catalogStatus": "discovered_by_public_search",
+      "auditStatus": "catalogued_not_audited",
+      "licenseAudit": "not_complete",
+      "runtimeIntegration": "not_assumed"
+    },
+    {
+      "repository": "OsoPanda1/tamv-sovereign-hub",
+      "url": "https://github.com/OsoPanda1/tamv-sovereign-hub",
+      "visibility": "public",
+      "defaultBranch": "main",
+      "sizeKiB": 1469,
+      "catalogStatus": "discovered_by_public_search",
+      "auditStatus": "catalogued_not_audited",
+      "licenseAudit": "not_complete",
+      "runtimeIntegration": "not_assumed"
+    },
+    {
+      "repository": "OsoPanda1/tamv-the-federated-frontier",
+      "url": "https://github.com/OsoPanda1/tamv-the-federated-frontier",
+      "visibility": "public",
+      "defaultBranch": "main",
+      "sizeKiB": 15383,
+      "catalogStatus": "discovered_by_public_search",
+      "auditStatus": "catalogued_not_audited",
+      "licenseAudit": "not_complete",
+      "runtimeIntegration": "not_assumed"
+    },
+    {
+      "repository": "OsoPanda1/tamv-universe-online",
+      "url": "https://github.com/OsoPanda1/tamv-universe-online",
+      "visibility": "public",
+      "defaultBranch": "main",
+      "sizeKiB": 9384,
+      "catalogStatus": "discovered_by_public_search",
+      "auditStatus": "catalogued_not_audited",
+      "licenseAudit": "not_complete",
+      "runtimeIntegration": "not_assumed"
+    },
+    {
+      "repository": "OsoPanda1/tamvonline",
+      "url": "https://github.com/OsoPanda1/tamvonline",
+      "visibility": "public",
+      "defaultBranch": "main",
+      "sizeKiB": 512,
+      "catalogStatus": "discovered_by_public_search",
+      "auditStatus": "catalogued_not_audited",
+      "licenseAudit": "not_complete",
+      "runtimeIntegration": "not_assumed"
+    },
+    {
+      "repository": "OsoPanda1/tamvonline-metanextgen",
+      "url": "https://github.com/OsoPanda1/tamvonline-metanextgen",
+      "visibility": "public",
+      "defaultBranch": "main",
+      "sizeKiB": 5847,
+      "catalogStatus": "discovered_by_public_search",
+      "auditStatus": "catalogued_not_audited",
+      "licenseAudit": "not_complete",
+      "runtimeIntegration": "not_assumed"
+    },
+    {
+      "repository": "OsoPanda1/tamvonline-weboficial.com",
+      "url": "https://github.com/OsoPanda1/tamvonline-weboficial.com",
+      "visibility": "public",
+      "defaultBranch": "main",
+      "sizeKiB": 1143,
+      "catalogStatus": "formal_contract_member_and_discovered",
+      "auditStatus": "catalogued_not_audited",
+      "licenseAudit": "not_complete",
+      "runtimeIntegration": "not_assumed"
+    },
+    {
+      "repository": "OsoPanda1/tamvweb",
+      "url": "https://github.com/OsoPanda1/tamvweb",
+      "visibility": "public",
+      "defaultBranch": "main",
+      "sizeKiB": 45701,
+      "catalogStatus": "discovered_by_public_search",
+      "auditStatus": "catalogued_not_audited",
+      "licenseAudit": "not_complete",
+      "runtimeIntegration": "not_assumed"
+    },
+    {
+      "repository": "OsoPanda1/WEBINSTITUCIONAL-TAMVONLINE",
+      "url": "https://github.com/OsoPanda1/WEBINSTITUCIONAL-TAMVONLINE",
+      "visibility": "public",
+      "defaultBranch": "main",
+      "sizeKiB": 1461,
+      "catalogStatus": "formal_contract_member_and_discovered",
+      "auditStatus": "catalogued_not_audited",
+      "licenseAudit": "not_complete",
+      "runtimeIntegration": "not_assumed"
+    }
+  ]
+}

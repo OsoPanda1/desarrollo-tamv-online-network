@@ -1,0 +1,63 @@
+# Enciclopedia de Conocimiento Nativo de TAMV Online Network
+
+**Versión editorial:** 0.1.0  
+**Corte de fuentes:** commit d600e3a77b233ac705329af850d347f31dd46fdf  
+**Fecha editorial:** 1 de diciembre de 2026  
+**Estado:** borrador curado y trazable; requiere revisión editorial y validación automatizada antes de declararse publicación canónica.
+
+## Propósito
+
+Esta enciclopedia organiza definiciones, diseños, contratos, implementaciones observables, pruebas, referencias, decisiones y asuntos abiertos de TAMV Online Network y sus proyectos vinculados. Su propósito es permitir que usuarios, autores, investigadores, evaluadores y desarrolladores rastreen el origen de cada afirmación y distingan la visión del proyecto de una capacidad demostrada.
+
+No otorga aprobación institucional, validez jurídica, acreditación académica, revisión por pares, titularidad intelectual ni garantía de seguridad.
+
+## Navegación principal
+
+| Capítulo | Contenido |
+|---|---|
+| [00. Prefacio y metodología](00-prefacio-metodologia.md) | Alcance del corpus, atribución, taxonomía de evidencia y límites. |
+| [01. Taxonomía general](01-taxonomia-del-ecosistema.md) | Núcleo, áreas funcionales, relaciones entre sistemas. |
+| [02. Federaciones y mapas históricos](02-federaciones-y-modelos-historicos.md) | Mapa de siete áreas, seis variantes históricas y brecha con HCU. |
+| [03. Proyectos y subproyectos](03-proyectos-y-subproyectos.md) | Ocho repositorios del contrato de federación y módulos vinculados. |
+| [04. Módulos técnicos](04-modulos-tecnicos.md) | Aplicación, APIs, HCU, Isabella, MSR, CEV, TPVA y migraciones. |
+| [05. Gobernanza, identidad y seguridad](05-gobernanza-identidad-seguridad.md) | LATAMV, CROWN, LGS, identidad, criptografía y privacidad. |
+| [06. Ciencia abierta y evidencia](06-ciencia-abierta-evidencia.md) | DOI, ORCID, ROR, repositorios de investigación, recibos y provenance. |
+| [07. Librerías, estándares y plataformas](07-librerias-estandares-plataformas.md) | Dependencias versionadas, normas externas y servicios de investigación. |
+| [08. Registro bibliográfico](08-registro-bibliografico.md) | Corpus BibTeX de 364 registros y referencias seleccionadas. |
+| [09. Matriz de trazabilidad](09-matriz-trazabilidad.md) | Afirmaciones, fuentes, estado, límites y tareas de cierre. |
+| [10. Guía de consulta y glosario](10-guia-consulta-y-glosario.md) | Rutas por perfil, FAQs y vocabulario controlado. |
+| [11. Inventario y mantenimiento](11-inventario-y-mantenimiento.md) | Fuentes de verdad, actualizaciones y control de cambios. |
+| [12. Taxonomías alternativas](12-propuestas-documentales-no-canonicas.md) | Modelos propuestos externos a la taxonomía canónica y reglas de adopción. |
+
+## Registros legibles por máquina
+
+- [Registro de fuentes](evidence/source-register.json)
+- [Registro de afirmaciones](evidence/claims-register.json)
+- [Manifiesto del árbol Git del corte](evidence/repository-tree-manifest.json)
+- [Resumen del corpus bibliográfico](evidence/citation-corpus-summary.json)
+- [Repositorios públicos relacionados](evidence/related-public-repositories.json)
+- [Brechas conocidas](evidence/known-gaps.md)
+
+## Convenciones de evidencia
+
+| Etiqueta | Significado |
+|---|---|
+| **DECLARADO** | Una fuente del proyecto afirma una capacidad o intención. |
+| **ESPECIFICADO** | Existe un contrato, esquema, procedimiento o diseño. |
+| **CÓDIGO OBSERVADO** | Se localizó código relacionado; no implica ejecución. |
+| **PRUEBA DOCUMENTADA** | Existe un test/vector; no implica que se haya ejecutado en este corte. |
+| **PRUEBA REPRODUCIDA** | Ejecución real ligada a SHA, entorno, comando y resultado. |
+| **INTEGRACIÓN DEMOSTRADA** | Un flujo entre componentes pasó pruebas explícitas. |
+| **DESPLIEGUE OBSERVADO** | Un servicio se vinculó a un commit y un entorno mediante evidencia. |
+| **VERIFICADO EXTERNAMENTE** | Un tercero independiente evaluó una propiedad delimitada. |
+| **PENDIENTE / NO IMPLEMENTADO** | La fuente lo declara pendiente o falta evidencia para cerrarlo. |
+| **[NO CONSTA EN FUENTES]** | El corpus revisado no respalda el dato. |
+| **EN CONFLICTO** | Hay atribuciones incompatibles; ambas procedencias se preservan. |
+
+## Estado de publicación y límites
+
+El árbol fuente fijado por el manifiesto contiene 950 archivos. Se inspeccionó el árbol completo y se leyeron fuentes canónicas de alto impacto, pero no se leyó semánticamente cada archivo del árbol ni el código completo de todos los repositorios relacionados. El manifiesto fija el inventario y la matriz explica qué fuente respalda cada afirmación.
+
+Las bibliotecas externas de investigación no se consideran parte de Git; su consulta no prueba sincronización, licencia de redistribución ni revisión exhaustiva. El corpus bibliográfico local conserva 364 registros, con temas que el propio índice declara inferencias editoriales.
+
+La integración automática o bidireccional con LITLE [NO CONSTA EN FUENTES]. Para declararla pública y canónica se requieren revisión humana, revisión de derechos y privacidad, pruebas de datos/enlaces, aprobación editorial y release con SHA.
