@@ -28,6 +28,8 @@ Existe revisión o evidencia independiente atribuible a un tercero.
 
 Estos estados no son acumulativos automáticamente: una implementación puede no estar integrada; una integración puede no estar desplegada; un despliegue puede no tener evaluación externa.
 
+## 7.2.1 Vocabulario de la integración V3/HCU
+
 ### Correspondencia candidata
 
 Relación funcional propuesta entre términos de taxonomías diferentes. No debe usarse como equivalencia canónica ni integrarse a contratos sin decisión versionada y aprobada.
@@ -44,7 +46,7 @@ Modelo sintético con siete dominios, 21 átomos provisionales y 21 relaciones s
 
 Uno de cinco niveles definidos en el capítulo 11: declarado, implementado, probado, desplegado y verificado externamente. Debe asignarse a una afirmación y alcance concretos, no al proyecto en bloque.
 
-## 7.2 Términos maestros
+## 7.3 Términos maestros
 
 ### TAMV Online Network
 
