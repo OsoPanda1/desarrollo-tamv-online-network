@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, extname, join, relative, resolve, sep } from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -11,7 +11,6 @@ const RUNTIME_ENV = new Set([
   "GITHUB_REPOSITORY_OWNER", "GITHUB_SHA", "GITHUB_REF_NAME",
   "VERCEL_GIT_COMMIT_SHA", "VERCEL_GIT_COMMIT_REF", "VERCEL_PROJECT_PRODUCTION_URL",
 ]);
-const ASSET_EXTENSIONS = new Set([".svg", ".png", ".jpg", ".jpeg", ".webp", ".gif", ".ico", ".json", ".bib", ".css", ".js", ".mjs", ".woff", ".woff2", ".mp4", ".pdf", ".csv"]);
 
 function walk(directory, found = []) {
   for (const entry of readdirSync(directory, { withFileTypes: true })) {
