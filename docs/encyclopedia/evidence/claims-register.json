@@ -2,7 +2,7 @@
   "schemaVersion": "1.0",
   "title": "TAMV claim evidence register",
   "sourceCommit": "d600e3a77b233ac705329af850d347f31dd46fdf",
-  "claimCount": 30,
+  "claimCount": 33,
   "claims": [
     {
       "id": "C-001",
@@ -309,6 +309,36 @@
       "status": "not_in_sources",
       "limitation": "Contrato, licencia, provenance y tests pendientes.",
       "sourceCommit": "d600e3a77b233ac705329af850d347f31dd46fdf"
+    },
+    {
+      "id": "C-031",
+      "claim": "El fragmento ORCID aportado por el titular declara 33 obras, pero no contiene la exportación completa.",
+      "sourceIds": [
+        "S-027"
+      ],
+      "status": "primary_source_snapshot",
+      "limitation": "No equivale a una exportación autenticada ni a verificación obra por obra.",
+      "sourceCommit": "ce5bfb96a18fd9edeb900d58af654a728e0d96e8"
+    },
+    {
+      "id": "C-032",
+      "claim": "Las páginas públicas de TAMV y el perfil GitHub documentan declaraciones publicadas y presencia pública, no validación independiente de capacidades.",
+      "sourceIds": [
+        "S-028"
+      ],
+      "status": "public_source_observed",
+      "limitation": "Cada capacidad debe vincularse a código, prueba, release o evaluación externa específica.",
+      "sourceCommit": "ce5bfb96a18fd9edeb900d58af654a728e0d96e8"
+    },
+    {
+      "id": "C-033",
+      "claim": "La navegación editorial de reconciliación separa investigación (capítulo 13), manifiesto (capítulo 14) y protocolo de versiones/respaldo (capítulo 15).",
+      "sourceIds": [
+        "S-029"
+      ],
+      "status": "editorial_change",
+      "limitation": "La integridad de enlaces y pruebas debe verificarse contra el SHA final de integración.",
+      "sourceCommit": "ce5bfb96a18fd9edeb900d58af654a728e0d96e8"
     }
   ]
 }
