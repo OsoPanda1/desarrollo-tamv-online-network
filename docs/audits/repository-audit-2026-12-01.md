@@ -110,3 +110,12 @@ En `WEBINSTITUCIONAL-TAMVONLINE/web/assets/fonts.css`, las tres rutas `ibm-plex-
 - No se afirma aquí ejecución completa de `pnpm install --frozen-lockfile`, `pnpm test`, `pnpm typecheck`, `pnpm build`, regeneración con el binario Node del corpus ni validación en PostgreSQL/Vercel. Esos resultados deben venir de CI con logs y del entorno real sobre el SHA de la rama.
 - No se eliminó documentación histórica por similitud textual ni se declaró muerto un archivo basándose solo en su nombre. La revisión estática no equivale todavía a un análisis completo del grafo de dependencias en runtime.
 
+
+
+## 7. Enciclopedia de conocimiento nativo — consolidación documental
+
+Como resultado de la fase de saneamiento se añadió `docs/encyclopedia/`, con 10 documentos canónicos: prefacio/metodología, taxonomía, reconciliación heptafederada, catálogo de entidades y módulos, librerías/estándares/referencias, matriz de trazabilidad, guía de consulta, glosario/madurez, e inventario físico del corpus.
+
+El corte posterior a esta incorporación contiene **960 archivos** totales y **136 archivos bajo `docs/`**. El inventario bibliográfico estructurado `public/research/soberania-digital/search-papers.bib` contiene 364 cite keys y 352 entradas con campo DOI detectado en el corte. Se verificaron los enlaces locales de los 10 documentos de la enciclopedia y del índice documental: **0 rutas rotas**. También se comprobó que no quedaron marcadores internos de citación del asistente en esos documentos.
+
+La enciclopedia mantiene como regla explícita que código, catálogo, simulación, hash, prueba interna o documentación del propio proyecto no se convierten automáticamente en evidencia de producción, certificación independiente, legalidad, impacto o interoperabilidad total.
