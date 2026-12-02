@@ -13,7 +13,7 @@ Una cadena incompleta no debe presentarse como validación completa.
 | Entidad / afirmación | Fuente interna principal | Código asociado | Prueba/evidencia | Estado máximo sustentado |
 |---|---|---|---|---|
 | Modelo heptafederado | `docs/architecture/federation-reconciliation.md` | componentes de atlas/sovereign console | contratos de UI | IMPLEMENTADO como modelo documental/visual |
-| Mapa HCU | `docs/architecture/hcu-reconciliation.md` | `lib/hcu`, `data/seed/hcu-graph.json` | tests HCU | VALIDADO en el comportamiento cubierto; no ciencia experimental |
+| HCU histórico + perfil federativo | `docs/architecture/hcu-reconciliation.md` | `lib/hcu/model.ts`, `lib/hcu/federation-model.ts`, `data/seed/hcu-graph.json`, `data/seed/hcu-federation-model.json`, `/api/v1/hcu/graph?profile=federations-v1` | `tests/hcu-federation-model.test.mjs` y pruebas HCU | Cobertura de 7 dominios protegida por contratos; parámetros sintéticos, no calibración científica |
 | Isabella | `docs/architecture/isabella-native-ml-runtime.md` | `lib/isabella` | tests Isabella | IMPLEMENTADO; producción depende de entorno |
 | Isabella Gateway | `docs/development/ai-gateway-coding-agents.md` | `lib/isabella-agent.ts` | contrato de configuración | IMPLEMENTADO en código |
 | MSR v2 | `docs/architecture/msr-v2.md` | `lib/msr/v2` | tests MSR | IMPLEMENTADO + validación acotada |
