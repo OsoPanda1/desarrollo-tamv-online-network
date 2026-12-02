@@ -1,6 +1,6 @@
 # Enciclopedia de Conocimiento Nativo de TAMV Online Network
 
-**Versión editorial:** 0.3.0  
+**Versión editorial:** 0.4.0  
 **Corte de fuentes internas inicial:** commit `d600e3a77b233ac705329af850d347f31dd46fdf`  
 **Actualización de investigación y reconciliación:** 1 de diciembre de 2026  
 **Estado:** borrador curado y trazable; requiere revisión editorial y validación automatizada antes de declararse publicación canónica.
@@ -42,6 +42,7 @@ No otorga aprobación institucional, validez jurídica, acreditación académica
 - [Registro de afirmaciones](evidence/claims-register.json)
 - [Registro de descubrimiento externo](evidence/external-discovery-register.json)
 - [Manifiesto de respaldo y procedencia de la reconciliación](evidence/reconciliation-backup-manifest.json)
+- [Auditoría bibliográfica y reconciliación DOI](evidence/doi-reconciliation-audit-2026-12-02.md)
 - [Manifiesto histórico del árbol Git de origen](evidence/repository-tree-manifest.json)
 - [Manifiesto del árbol de integración — corte 2 de diciembre de 2026](evidence/repository-tree-manifest-reconciliation-2026-12-02.json)
 - [Resumen del corpus bibliográfico](evidence/citation-corpus-summary.json)
@@ -84,4 +85,4 @@ La navegación canónica es la tabla de capítulos anterior. Los archivos con no
 
 ## Control de versión editorial
 
-La versión editorial 0.2.0 identifica el corte documental inicial de la estructura nativa; la rama de reconciliación añade los capítulos 14–15, la integración del manifiesto histórico y fuentes públicas adicionales. La versión no implica revisión por pares, auditoría independiente ni release de producción.
+La versión editorial 0.2.0 identificó el corte inicial de la estructura nativa; 0.3.0 consolidó los capítulos 14–15, la navegación y los manifiestos de procedencia/respaldo; 0.4.0 añade la auditoría bibliográfica/DOI y fuentes editoriales/institucionales para corregir metadatos. Ninguna versión editorial implica revisión por pares, auditoría independiente ni release de producción.

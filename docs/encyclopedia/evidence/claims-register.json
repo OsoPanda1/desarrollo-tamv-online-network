@@ -2,7 +2,7 @@
   "schemaVersion": "1.0",
   "title": "TAMV claim evidence register",
   "sourceCommit": "d600e3a77b233ac705329af850d347f31dd46fdf",
-  "claimCount": 35,
+  "claimCount": 37,
   "claims": [
     {
       "id": "C-001",
@@ -359,6 +359,26 @@
       "status": "git_tree_snapshot",
       "limitation": "Snapshot reproducible del commit fuente indicado; no es un hash criptográfico del contenido completo ni incluye el propio archivo manifiesto.",
       "sourceCommit": "23071c2524d08cedc050eab7ee7aab03ed5496fc"
+    },
+    {
+      "id": "C-036",
+      "claim": "La auditoría bibliográfica comprobó 50 cadenas: 13 coincidencias verificadas por CitedEvidence, 6 alertas de diferencia DOI/título y 31 sin coincidencia en ese índice.",
+      "sourceIds": [
+        "S-032"
+      ],
+      "status": "verification_tool_result",
+      "limitation": "Los resultados del índice no equivalen a resolución directa del registrador; ‘not found’ no demuestra inexistencia.",
+      "sourceCommit": "daa0efb6a138e774ecdbf639ef7e8faf6f9fb77c"
+    },
+    {
+      "id": "C-037",
+      "claim": "Las referencias académicas con DOI 10.1002/sys.21681, 10.1016/j.jss.2022.111483, 10.3724/2096-7004.di.2024.0061 y 10.16921/chasqui.v1i149.4628 corresponden a títulos publicados distintos de los títulos abreviados utilizados en la lista preliminar.",
+      "sourceIds": [
+        "S-032"
+      ],
+      "status": "publisher_or_institutional_metadata_crosscheck",
+      "limitation": "Aplicar los títulos normalizados de la auditoría; las demás obras TAMV pendientes requieren cotejo directo.",
+      "sourceCommit": "daa0efb6a138e774ecdbf639ef7e8faf6f9fb77c"
     }
   ]
 }

@@ -50,3 +50,11 @@ Una brecha sólo se cierra añadiendo evidencia al registro, no reescribiendo su
 14. Los capítulos V4 con nombres de archivo antiguos siguen presentes como legado. Antes de eliminarlos debe comprobarse si hay enlaces, pruebas, workflows o consumidores externos que dependan de sus rutas.
 15. El manifiesto de 950 blobs corresponde al corte de entrada `d600e3a77b233ac705329af850d347f31dd46fdf`; generar un manifiesto nuevo desde el commit de integración antes de publicar recuentos actuales.
 16. Los metadatos DOI, relaciones de versión y duplicados aparentes no se declaran resueltos hasta cotejar Zenodo/DataCite y los archivos exactos.
+
+
+## D. Auditoría bibliográfica/DOI (corte 2026-12-02)
+
+17. Se comprobaron 50 cadenas en CitedEvidence Scholar: 13 resultados “verified”, 6 señalados como “DOI mismatch” y 31 “not found”. El cotejo manual de las fuentes editoriales muestra que varias alertas eran títulos abreviados o un fallo de coincidencia; no se debe copiar una corrección del índice sin verificarla.
+18. Las nueve referencias académicas principales cuentan con DOI identificable; deben normalizarse los títulos exactos de Kleinwaks et al. (2023), Melo et al. (2022), Barzaghi et al. (2024) y Guerra González et al. (2022), y aclarar el año de la referencia RO-Crate.
+19. Los 31 identificadores de obras/versiones TAMV no encontrados en CitedEvidence no han sido declarados inexistentes. Requieren consulta directa de DataCite/Crossref y de las APIs de Zenodo, Figshare y OSF.
+20. La auditoría es parcial: no descarga todos los depósitos ni autentica una exportación ORCID completa.
