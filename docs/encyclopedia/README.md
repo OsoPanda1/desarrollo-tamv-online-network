@@ -63,3 +63,8 @@ El árbol fuente fijado por el manifiesto contiene 950 archivos. Se inspeccionó
 La investigación externa añadida es exploratoria: distingue fuentes localizadas de destinos pendientes de verificación directa. Las bibliotecas externas de investigación no se consideran parte de Git; su consulta no prueba sincronización, licencia de redistribución ni revisión exhaustiva. El corpus bibliográfico local conserva 364 registros, con temas que el propio índice declara inferencias editoriales.
 
 La integración automática o bidireccional con LITLE [NO CONSTA EN FUENTES]. Para declararla pública y canónica se requieren revisión humana, revisión de derechos y privacidad, pruebas de datos/enlaces, aprobación editorial y release con SHA.
+
+
+### Evidencia primaria del perfil ORCID
+
+El fragmento de ORCID aportado por el titular se conserva como fotografía documental fechada, sin reproducir correos personales: [registro ORCID y obras visibles](./evidence/orcid-profile-snapshot-2026-12-01.md). La transcripción declara 33 obras, pero no representa una exportación completa ni valida de forma independiente la calidad, revisión por pares o estado de implementación de cada trabajo.
