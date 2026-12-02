@@ -369,17 +369,6 @@
       ]
     },
     {
-      "id": "EXT-034",
-      "kind": "peer-reviewed article",
-      "platform": "Data Science Journal",
-      "url": "https://doi.org/10.5334/dsj-2020-043",
-      "status": "metadata retrieved from Undermind; publisher check recommended",
-      "supports": "CARE principles",
-      "limitations": [
-        "Community-specific implementation requires local authority and consent"
-      ]
-    },
-    {
       "id": "EXT-035",
       "kind": "peer-reviewed article",
       "platform": "Scientific Data",
