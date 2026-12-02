@@ -3,7 +3,7 @@ import { isabellaTools } from "@/lib/isabella-tools"
 import { TAMV_LEARNING_CONTEXT } from "@/lib/tamv-learning-curriculum"
 
 const configuredModel = process.env.TAMV_ISABELLA_MODEL?.trim()
-if (configuredModel && (configuredModel.length > 200 || /[\\u0000-\\u001f\\u007f]/u.test(configuredModel))) {
+if (configuredModel && (configuredModel.length > 200 || /[\u0000-\u001f\u007f]/u.test(configuredModel))) {
   throw new Error("TAMV_ISABELLA_MODEL must be a valid, single-line AI Gateway model ID.")
 }
 export const ISABELLA_MODEL_ID = configuredModel || "openai/gpt-5-mini"
