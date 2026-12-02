@@ -59,6 +59,13 @@ test("federation seed rejects a removed domain or a non-provisional atom", () =>
   const invalidAtom = structuredClone(original);
   invalidAtom.atoms[0].isProvisional = false;
   assert.throws(() => validateHcuFederationSeed(invalidAtom), /marked provisional/);
+  const incompleteRelationships = structuredClone(original);
+  incompleteRelationships.hyperedges.pop();
+  assert.throws(() => validateHcuFederationSeed(incompleteRelationships), /exactly 21 relationships/);
+  const missingCrossDomainLink = structuredClone(original);
+  missingCrossDomainLink.hyperedges = missingCrossDomainLink.hyperedges.filter((edge) => edge.id !== "fed-edge-21");
+  // Removing a cross-domain link must fail even if its atom endpoints remain present.
+  assert.throws(() => validateHcuFederationSeed(missingCrossDomainLink), /exactly 21 relationships/);
 });
 
 test("the seven-federation profile is reachable from the HCU page and graph API", () => {
