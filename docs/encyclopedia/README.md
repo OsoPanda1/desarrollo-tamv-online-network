@@ -32,6 +32,10 @@ No otorga aprobación institucional, validez jurídica, acreditación académica
 | [14. Éxodo Brutal — manifiesto latinoamericano](14-exodo-brutal-manifiesto-latinoamericano.md) | Testimonio programático y memoria cultural; las afirmaciones cuantitativas conservan su estado declarado. |
 | [15. Reconciliación, versiones y respaldos](15-reconciliacion-versiones-y-respaldo.md) | Gobernanza editorial, procedencia, estados de evidencia, conflictos, versiones y cierre verificable. |
 
+## Acceso público y sostenibilidad
+
+- [Portal público de la enciclopedia y modelo de membresías](public-access-and-sustainability.md). El portal web está en `/enciclopedia`; los capítulos actualmente públicos no se consideran contenido premium protegido.
+
 ## Registros legibles por máquina
 
 - [Registro interno de fuentes](evidence/source-register.json)
