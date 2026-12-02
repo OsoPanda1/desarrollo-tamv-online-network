@@ -162,10 +162,25 @@ export function auditRepositoryGaps() {
   }
 
   const migrations = existsSync(resolve(ROOT, "migrations")) ? readdirSync(resolve(ROOT, "migrations")).filter((name) => name.endsWith(".sql")) : [];
-  const sequence = migrations.map((name) => Number(name.match(/^(\d+)_/u)?.[1] ?? NaN)).filter(Number.isFinite).sort((a, b) => a - b);
+  const sequenceOwners = new Map();
+  for (const name of migrations) {
+    const match = name.match(/^(\d{4})_[a-z0-9_-]+\.sql$/iu);
+    if (!match) {
+      add("high", "invalid-migration-filename", `migration filename does not match NNNN_description.sql: ${name}`);
+      continue;
+    }
+    const identifier = Number(match[1]);
+    const previousName = sequenceOwners.get(identifier);
+    if (previousName) {
+      add("critical", "duplicate-migration-sequence", `migration sequence ${match[1]} is used by both ${previousName} and ${name}`);
+      continue;
+    }
+    sequenceOwners.set(identifier, name);
+  }
+  const sequence = [...sequenceOwners.keys()].sort((a, b) => a - b);
   for (let index = 0; index < sequence.length; index += 1) {
     if (sequence[index] !== index + 1) {
-      add("high", "migration-sequence-gap", `migration sequence breaks at ${sequence[index]} (expected ${index + 1})`);
+      add("high", "migration-sequence-gap", `migration sequence is missing ${String(index + 1).padStart(4, "0")} before ${String(sequence[index]).padStart(4, "0")}`);
       break;
     }
   }
