@@ -207,6 +207,13 @@
       "kind": "canonical encyclopedia editorial structure",
       "reviewed": true,
       "limitation": "Editorial reconciliation branch; not yet merged or release-validated."
+    },
+    {
+      "id": "S-030",
+      "path": "docs/encyclopedia/evidence/reconciliation-backup-manifest.json",
+      "kind": "reconciliation provenance and backup manifest",
+      "reviewed": true,
+      "limitation": "Records source heads and artifact provenance; not a binary backup of the full repository or a release attestation."
     }
   ],
   "externalReferences": [
