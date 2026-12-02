@@ -352,7 +352,7 @@
     },
     {
       "id": "C-035",
-      "claim": "El manifiesto de árbol de integración registra rutas, blobs y tamaños del commit padre identificado en sus metadatos.",
+      "claim": "El manifiesto de árbol de integración registra rutas, blobs y tamaños del commit fuente identificado en sus metadatos.",
       "sourceIds": [
         "S-031"
       ],
