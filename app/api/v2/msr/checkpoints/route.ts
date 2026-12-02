@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
+import type { PoolClient } from "pg";
 import { z } from "zod";
 import { auth } from "@/lib/auth";
 import { pool } from "@/lib/db";
@@ -63,7 +64,7 @@ export async function POST(request: Request): Promise<Response> {
   const parsed = prepareSchema.safeParse(body);
   if (!parsed.success) return problem(400, "VALIDATION_FAILED", "batchSize debe ser un entero entre 1 y 500.");
 
-  let client: Awaited<ReturnType<typeof pool.connect>>;
+  let client: PoolClient;
   try {
     client = await pool.connect();
   } catch {
