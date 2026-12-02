@@ -30,7 +30,7 @@ Una plataforma Next.js bilingüe (ES/EN) con navegación por audiencias y un con
 - **Experiencia institucional:** portada, guía de inicio, investigación, atlas territorial, HCU, portal de propuestas, gobernanza, formación, membresías y hub de soberanía digital.
 - **Investigación y participación:** proyectos, publicaciones, perfiles opt-in, propuestas, consentimiento, evidencias, apelaciones y moderación con controles de servidor.
 - **Gobernanza ejecutable:** LATAMV 2.0, runtime de agentes gobernados, guardia de afirmaciones, ledger LGS y recibos internos.
-- **Evidencia verificable (MSR v2):** biblioteca de recibos firmados, verificador determinista, gobernanza versionada y máquina de estados. Esta rama añade endpoints HTTP de verificación, emisión autenticada y consulta de recibos con persistencia transaccional. La rama no está fusionada ni desplegada; la migración 0013 y las pruebas de integración siguen pendientes. **No** es una red descentralizada ni producción.
+- **Evidencia verificable (MSR v2):** biblioteca de recibos Ed25519, verificador determinista, emisión autenticada, consulta del propietario, idempotencia y persistencia de recibo/outbox en una transacción. También existen endpoints de checkpoint Merkle local y prueba de inclusión. Las migraciones 0013 y 0014 están versionadas, pero su aplicación en un entorno de staging/producción no está verificada. No hay evidencia de anclaje EVM patrocinado, testigos independientes, consenso distribuido ni despliegue de producción de esta revisión. **No** se presenta como una blockchain descentralizada.
 - **Capa cognitiva local (ISA-API v.GENESIS):** ORION, SOPHIA, ARGUS, MNEMOS y LUMEN como módulos deterministas, sin LLM externo ni red.
 - **API pública y federación:** salud, investigación, HCU, exportaciones, ecosistema, procedencia, evidencia y metadatos, con contrato OpenAPI.
 
@@ -54,7 +54,7 @@ La presencia de una superficie no demuestra que sus proveedores, secretos, migra
 | Observabilidad web | Vercel Analytics y Speed Insights, sólo en producción |
 | Estilos | CSS por superficie, PostCSS y Tailwind 4 |
 
-Los conteos de páginas, rutas, pruebas y migraciones deben generarse desde el commit auditado; no se mantienen aquí como cifras permanentes. La cifra histórica de 668 pruebas aprobadas corresponde a una ejecución local anterior y no demuestra que la suite actual pase. En esta rama existe la migración `0013_msr_v2_transactional.sql`; no debe aplicarse a producción antes de validar la suite, el plan de migración y la integración contra PostgreSQL de staging.
+Los conteos de páginas, rutas, pruebas y migraciones deben generarse desde el commit auditado; no se mantienen aquí como cifras permanentes. La cifra histórica de 668 pruebas aprobadas corresponde a una ejecución local anterior y no demuestra que la suite actual pase. Las migraciones `0013_msr_v2_transactional.sql` y `0014_msr_gasless_checkpoints.sql` requieren revisión del plan y pruebas contra PostgreSQL de staging antes de cualquier promoción.
 
 ### Organización del código
 
@@ -117,7 +117,7 @@ Nodo de un solo operador con cadena de hashes SHA-256, reloj de Lamport, firmas 
 
 ### MSR v2 (`lib/msr/v2/`)
 
-Biblioteca de evidencia verificable. La especificación de la biblioteca está en [`docs/architecture/msr-v2.md`](docs/architecture/msr-v2.md). La rama `evolution/msr-production-hardening-2026-12-01` añade las rutas HTTP descritas en [`docs/architecture/msr-v2-transactional-api.md`](docs/architecture/msr-v2-transactional-api.md): `POST /api/v2/msr/receipts/verify`, `POST /api/v2/msr/receipts/issue` y `GET /api/v2/msr/receipts/:id`. Su estado es implementado en la rama, pero **no fusionado ni desplegado**. El endpoint de emisión exige claves de servidor y deja el recibo en `MANUAL_REVIEW`; el endpoint de verificación no certifica identidad institucional.
+Biblioteca y superficie HTTP de evidencia verificable. La implementación incluye `POST /api/v2/msr/receipts/issue`, `GET /api/v2/msr/receipts/:id`, `POST /api/v2/msr/receipts/verify`, `POST/GET /api/v2/msr/checkpoints` y `GET /api/v2/msr/checkpoints/:id/proof`. La emisión exige claves Ed25519 de servidor, conserva el estado `MANUAL_REVIEW` y declara que no evalúa la política. La verificación con manifiesto de claves aportado por el solicitante no equivale a identidad institucional autoritativa. Los checkpoints son locales: no crean transacciones EVM ni afirman finalidad externa. La ruta, la migración y los tests que existen en Git no sustituyen pruebas de integración ni evidencia de despliegue.
 
 | Capacidad | Archivo | Prueba |
 |---|---|---|
@@ -131,6 +131,7 @@ Biblioteca de evidencia verificable. La especificación de la biblioteca está e
 | Idempotencia single-process | `lib/msr/v2/idempotency.ts` | `tests/msr-v2-governance.test.mjs` |
 | Errores RFC 9457 | `lib/msr/v2/errors.ts` | `tests/msr-v2-primitives.test.mjs` |
 | Vectores reproducibles | `docs/specs/msr-v2-test-vectors/` | `tests/msr-v2-vectors.test.mjs` |
+| Checkpoints Merkle locales y pruebas de inclusión | `lib/msr/v2/checkpoints.ts`, `app/api/v2/msr/checkpoints/` | `tests/msr-gasless-checkpoints.test.mjs` y `tests/msr-gasless-checkpoints-contract.test.mjs` |
 
 ```bash
 pnpm msr:v2:vectors        # regenera los vectores
@@ -140,7 +141,7 @@ pnpm msr:v2:verify docs/specs/msr-v2-test-vectors/valid.json
 
 Un recibo declara operación, política, checkpoint, estado y finalidad, y permite que un tercero verifique digest, firmas y prueba Merkle sin consultar la base de datos. Las claves de los vectores se derivan de semillas públicas y son sólo de prueba.
 
-**Lo que MSR v2 no es todavía:** no hay endpoints `/api/v2/msr/*`, ni persistencia transaccional con restricción `UNIQUE`, ni outbox/inbox durable, ni testigos independientes con firma, ni anclaje RFC 3161, ni ML-DSA/SLH-DSA, ni consenso distribuido. La idempotencia actual es de un solo proceso; la garantía institucional exige `UNIQUE (tenant_id, principal_id, idempotency_scope, idempotency_key)` en base de datos. Sin esa restricción, dos procesos pueden crear dos operaciones válidas a la vez.
+**Límites actuales:** los endpoints de emisión/consulta/checkpoints existen en el árbol y las migraciones definen idempotencia durable por clave compuesta y outbox transaccional; su garantía real en concurrencia depende de aplicar el esquema y ejecutar pruebas contra PostgreSQL. `lib/msr/v2/idempotency.ts` sigue siendo un helper en memoria, distinto del endpoint transaccional. No existe todavía un worker operacional de outbox, una API completa de operaciones con reconciliación de proveedor, testigos con firmas verificadas, anclaje RFC 3161, soporte implementado de ML-DSA/SLH-DSA ni consenso distribuido. No se afirma despliegue ni aprobación de producción sin evidencias del commit, entorno, pruebas y revisión independiente.
 
 ## Soberanía digital y gobernanza de IA
 
