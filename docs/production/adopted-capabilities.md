@@ -148,10 +148,7 @@ Capa nueva de evidencia verificable:
 | Vectores reproducibles | `docs/specs/msr-v2-test-vectors/` | `tests/msr-v2-vectors.test.mjs` |
 | Verificador CLI | `scripts/msr-v2-verify.mjs` | `pnpm msr:v2:verify` |
 
-Límites: no hay endpoints `/api/v2/msr/*`, ni persistencia transaccional con
-restricción `UNIQUE`, ni outbox/inbox, ni testigos independientes, ni anclaje
-RFC 3161, ni ML-DSA/SLH-DSA, ni consenso. La especificación completa está en
-[`docs/architecture/msr-v2.md`](../architecture/msr-v2.md).
+Límites actuales: ya existen endpoints de emisión, consulta, verificación y preparación de checkpoints locales. La migración 0013 define una restricción `UNIQUE` para idempotencia y una tabla outbox escrita en la transacción de emisión; la migración 0014 define checkpoints locales. No se verificó que dichas migraciones estén aplicadas en el entorno de producción ni que la concurrencia haya pasado pruebas de integración contra PostgreSQL. No existe aún un worker de outbox operativo, testigos independientes con firmas verificadas, anclaje RFC 3161, ML-DSA/SLH-DSA implementados ni consenso distribuido. La especificación completa está en [`docs/architecture/msr-v2.md`](../architecture/msr-v2.md).
 
 ### Decisión sobre madurez
 
