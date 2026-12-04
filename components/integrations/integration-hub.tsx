@@ -1,5 +1,6 @@
 "use client"
 
+import Link from "next/link"
 import { ArrowUpRight, CheckCircle2, CircleAlert, Clock3, Database, GitBranch, Globe2, ShieldCheck, Share2 } from "lucide-react"
 import type { IntegrationRecord, IntegrationState } from "@/lib/integrations/registry"
 
@@ -63,9 +64,9 @@ export function IntegrationHub({ integrations }: { integrations: IntegrationReco
               <p className="integration-category">{item.category}</p><h3>{item.name}</h3>
               <p className="integration-summary-copy">{item.summary}</p>
               <div className="integration-detail"><strong>Alcance y límite</strong><p>{item.detail}</p></div>
-              <a className="integration-action" href={item.href} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined}>
+              <Link className="integration-action" href={item.href} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined}>
                 {item.actionLabel}<ArrowUpRight aria-hidden="true" />
-              </a>
+              </Link>
             </article>
           )
         })}
