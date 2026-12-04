@@ -670,6 +670,14 @@
       "url": "https://doi.org/10.1109/COMST.2025.3543197",
       "role": "Survey of DID and verifiable credential designs and tradeoffs",
       "status": "verified by DOI/title in CitedEvidence; metadata checked; full text not read in this turn"
+    },
+    {
+      "id": "R-049",
+      "title": "The PRISMA 2020 statement: an updated guideline for reporting systematic reviews",
+      "publisher": "BMJ",
+      "url": "https://doi.org/10.1136/bmj.n71",
+      "role": "Reporting guideline referenced for the explicit distinction between a literature-informed synthesis and a systematic review",
+      "status": "verified by CitedEvidence; title, year and DOI match"
     }
   ]
 }
