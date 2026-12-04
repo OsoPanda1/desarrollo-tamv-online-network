@@ -57,12 +57,12 @@
       "itemsRightsCleared": 0,
       "itemsReviewed": 0,
       "itemsIndexed": 0,
-      "lastHttpStatus": 200,
+      "lastHttpStatus": null,
       "lastContentHashSha256": null,
       "knownGaps": [
         "repository source inspected through GitHub connector, but no raw source snapshot stored in this knowledge corpus"
       ],
-      "state": "metadata-inspected"
+      "state": "repository-inspected-no-snapshot"
     },
     "tamv-linkedin": {
       "lastAttemptAt": "2026-12-04",
@@ -166,7 +166,6 @@
   },
   "summary": {
     "registeredSources": 27,
-    "successfullyRetrievedSources": 0,
     "capturedItems": 0,
     "rightsClearedItems": 0,
     "reviewedItems": 0,
@@ -176,10 +175,12 @@
       "tamv-figshare-32098846"
     ],
     "knownLimitations": [
-      "No automated crawl has been run by this baseline.",
+      "No item-level source snapshots have been created in this baseline; repository files were inspected through the GitHub connector but not copied into the knowledge/snapshots corpus.",
       "Search engine snippets are discovery evidence only and are not repository snapshots.",
       "Source inventory is not guaranteed exhaustive.",
       "Additional sources found during follow-up reconnaissance are registered but not captured: TAMV MD-X4 Blogspot, public LinkedIn profile, Odoo RDM Digital article, Zenodo records 19764563 and 22996122."
-    ]
+    ],
+    "sourcesWithFullCapture": 0,
+    "sourcesInspectedWithoutSnapshot": 1
   }
 }
