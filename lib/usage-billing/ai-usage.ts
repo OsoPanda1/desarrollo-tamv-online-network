@@ -140,6 +140,19 @@ export async function completeAiUsage(
   );
 }
 
+export async function recordAiUsageDenial(input: AiUsageInput, code: string): Promise<void> {
+  const estimatedCost = calculateAiCostUsd(input.promptTokens, input.completionTokens);
+  await pool.query(
+    `INSERT INTO public.ai_usage_events
+     (id, actor_user_id, scope_type, scope_id, provider, model, prompt_tokens,
+      completion_tokens, total_tokens, estimated_cost_usd, status, denial_code, completed_at)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $7 + $8, $9, 'denied', $10, now())`,
+    [randomUUID(), input.actorUserId ?? null, input.scopeType ?? "organization",
+     input.scopeId ?? "tamv", input.provider, input.model, input.promptTokens,
+     input.completionTokens, estimatedCost, code.slice(0, 100)],
+  );
+}
+
 export async function getAiUsageSnapshot() {
   const [budgets, totals, recent] = await Promise.all([
     pool.query(`SELECT id, scope_type, scope_id, period, limit_usd, hard_limit, active, updated_at
@@ -149,7 +162,7 @@ export async function getAiUsageSnapshot() {
       SUM(COALESCE(actual_cost_usd, estimated_cost_usd))::numeric(18,8) AS cost_usd,
       COUNT(*) FILTER (WHERE status = 'denied')::int AS denied
       FROM public.ai_usage_events WHERE created_at >= date_trunc('month', now() AT TIME ZONE 'UTC') AT TIME ZONE 'UTC'`),
-    pool.query(`SELECT id, actor_user_id, provider, model, prompt_tokens, completion_tokens,
+    pool.query(`SELECT id, provider, model, prompt_tokens, completion_tokens,
       total_tokens, actual_cost_usd, estimated_cost_usd, status, denial_code, created_at
       FROM public.ai_usage_events ORDER BY created_at DESC LIMIT 50`),
   ]);
