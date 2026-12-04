@@ -20,10 +20,10 @@ export type PublicGraphSupplements = { repositories?: RepositoryCatalogInput; di
 type JsonLdNode = Record<string, unknown> & { "@id": string; "@type": string }
 const BASE = "https://tamv.online/knowledge/"
 const CONTEXT = {
-  schema: "https://schema.org/", tamv: "https://tamv.online/vocab#",
+  schema: "https://schema.org/", xsd: "http://www.w3.org/2001/XMLSchema#", tamv: "https://tamv.online/vocab#",
   name: "schema:name", nameEn: "tamv:nameEn", description: "schema:description", descriptionEn: "tamv:descriptionEn", url: { "@id": "schema:url", "@type": "@id" },
   publisher: "schema:publisher", authors: "schema:author", journal: "schema:isPartOf",
-  year: { "@id": "schema:datePublished", "@type": "schema:gYear" }, doi: "tamv:doi", themes: "schema:keywords",
+  year: { "@id": "schema:datePublished", "@type": "xsd:gYear" }, doi: "tamv:doi", themes: "schema:keywords",
   metadataFlags: "tamv:metadataFlags", status: "tamv:evidenceStatus", limitation: "tamv:limitation",
   sourcePath: "tamv:sourcePath", kind: "tamv:sourceKind", role: "tamv:sourceRole", reviewed: "tamv:reviewed",
   sourceCommit: "tamv:sourceCommit", platform: "tamv:platform", supports: "tamv:supports", limitations: "tamv:limitations",
@@ -34,7 +34,7 @@ const CONTEXT = {
   evidenceZ: "tamv:evidenceZ", isProvisional: "tamv:isProvisional", isQuarantined: "tamv:isQuarantined",
   tri: "tamv:tri", roleCode: "tamv:roleCode", weight: "tamv:weight", sign: "tamv:sign", delayYears: "tamv:delayYears",
   tqafLevel: "tamv:tqafLevel", evidenceStatus: "tamv:evidenceStatus", sourceTitle: "tamv:sourceTitle", isActive: "tamv:isActive",
-  snapshotDate: { "@id": "tamv:snapshotDate", "@type": "schema:Date" },
+  snapshotDate: { "@id": "tamv:snapshotDate", "@type": "xsd:date" },
   subject: { "@id": "tamv:subject", "@type": "@id" }, predicate: { "@id": "tamv:predicate", "@type": "@id" },
   object: { "@id": "tamv:object", "@type": "@id" }, belongsToDomain: { "@id": "tamv:belongsToDomain", "@type": "@id" },
 } as const
