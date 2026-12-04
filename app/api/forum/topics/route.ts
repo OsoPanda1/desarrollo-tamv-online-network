@@ -21,7 +21,9 @@ export async function GET(request: Request) {
               u.name AS "authorName", COUNT(r.id)::int AS "replyCount"
          FROM public.forum_topics t
          JOIN public."user" u ON u.id = t.user_id
-         LEFT JOIN public.forum_replies r ON r.topic_id = t.id
+         LEFT JOIN public.forum_replies r
+           ON r.topic_id = t.id AND r.moderation_status = 'visible'
+        WHERE t.moderation_status = 'visible'
         GROUP BY t.id, u.name
         ORDER BY t.last_activity_at DESC, t.id DESC
         LIMIT 51 OFFSET $1`,
