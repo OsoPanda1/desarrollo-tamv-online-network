@@ -6,10 +6,10 @@ import { BookOpen, CheckCircle2, FilePlus2, RefreshCw, ShieldCheck } from "lucid
 import type { Locale } from "@/lib/i18n"
 
 type EditorialStatus = "draft" | "published" | "withdrawn"
-type ChapterSummary = { slug: string; title: string; summary: string; status: EditorialStatus; accessTier: string; version: number; license: string; updatedAt: string }
+type ChapterSummary = { slug: string; title: string; summary: string; status: EditorialStatus; accessTier: string; version: number; license: string; rightsConfirmed: boolean; updatedAt: string }
 type ChapterRecord = ChapterSummary & { contentMarkdown: string; sourceUrl: string | null }
 type EditorForm = { slug: string; title: string; summary: string; contentMarkdown: string; status: EditorialStatus; sourceUrl: string; license: string }
-const emptyForm: EditorForm = { slug: "", title: "", summary: "", contentMarkdown: "", status: "draft", sourceUrl: "", license: "TAMV-PRIVATE-CONTENT-DRAFT" }
+const emptyForm: EditorForm = { slug: "", title: "", summary: "", contentMarkdown: "", status: "draft", sourceUrl: "", license: "TAMV-PRIVATE-CONTENT-DRAFT", rightsConfirmed: false }
 
 export function PrivateChapterEditor({ locale }: { locale: Locale }) {
   const english = locale === "en"
@@ -45,7 +45,7 @@ export function PrivateChapterEditor({ locale }: { locale: Locale }) {
       const body = await response.json() as { chapter?: ChapterRecord; error?: string }
       if (!response.ok || !body.chapter) throw new Error(body.error || "not_found")
       const chapter = body.chapter
-      setForm({ slug: chapter.slug, title: chapter.title, summary: chapter.summary, contentMarkdown: chapter.contentMarkdown, status: chapter.status, sourceUrl: chapter.sourceUrl ?? "", license: chapter.license })
+      setForm({ slug: chapter.slug, title: chapter.title, summary: chapter.summary, contentMarkdown: chapter.contentMarkdown, status: chapter.status, sourceUrl: chapter.sourceUrl ?? "", license: chapter.license, rightsConfirmed: chapter.rightsConfirmed })
     } catch {
       setError(english ? "Could not load that chapter." : "No fue posible cargar ese capítulo.")
     }
@@ -88,6 +88,7 @@ export function PrivateChapterEditor({ locale }: { locale: Locale }) {
         <label>{english ? "Summary" : "Resumen"}<textarea required minLength={12} maxLength={1200} rows={2} value={form.summary} onChange={(event) => setForm((current) => ({ ...current, summary: event.target.value }))} /></label>
         <label>{english ? "Markdown content" : "Contenido Markdown"}<textarea required minLength={50} maxLength={180000} rows={18} value={form.contentMarkdown} onChange={(event) => setForm((current) => ({ ...current, contentMarkdown: event.target.value }))} placeholder={english ? "Use headings, sections, references, source links and explicit evidence status." : "Usa encabezados, secciones, referencias, enlaces fuente y estado explícito de evidencia."} /></label>
         <div className="encyclopedia-editor__row"><label>{english ? "Editorial status" : "Estado editorial"}<select value={form.status} onChange={(event) => setForm((current) => ({ ...current, status: event.target.value as EditorialStatus }))}><option value="draft">{english ? "Draft" : "Borrador"}</option><option value="published">{english ? "Publish to members" : "Publicar para miembros"}</option><option value="withdrawn">{english ? "Withdraw" : "Retirar"}</option></select></label><label>{english ? "License / authorization" : "Licencia / autorización"}<input required minLength={3} maxLength={160} value={form.license} onChange={(event) => setForm((current) => ({ ...current, license: event.target.value }))} /></label></div>
+        <label className="encyclopedia-editor__rights-check"><input type="checkbox" checked={form.rightsConfirmed} onChange={(event) => setForm((current) => ({ ...current, rightsConfirmed: event.target.checked }))} /><span>{english ? "I confirm that TAMV has the right or authorization to publish this content to members, and the stated license/terms are accurate." : "Confirmo que TAMV tiene derecho o autorización para publicar este contenido a sus miembros y que la licencia/condiciones declaradas son correctas."}</span></label>
         <label>{english ? "Source URL (HTTPS)" : "URL de fuente (HTTPS)"}<input type="url" value={form.sourceUrl} onChange={(event) => setForm((current) => ({ ...current, sourceUrl: event.target.value }))} placeholder="https://…" /></label>
         <div className="encyclopedia-editor__actions"><button className="knowledge-action knowledge-action--dark" type="submit" disabled={saving}>{saving ? (english ? "Saving…" : "Guardando…") : (english ? "Save version" : "Guardar versión")}</button><button className="knowledge-action knowledge-action--light" type="button" onClick={() => { setForm(emptyForm); setError(""); setMessage("") }}><BookOpen size={15} aria-hidden="true" /> {english ? "New chapter" : "Nuevo capítulo"}</button></div>
         {error && <p className="encyclopedia-editor__error" role="alert">{error}</p>}
