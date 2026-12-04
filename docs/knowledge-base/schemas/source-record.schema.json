@@ -1,0 +1,223 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tamv.online/schemas/tamv-source-record-1.0.0.json",
+  "title": "TAMV Knowledge Source Record",
+  "description": "Provenance record for an individual public-web or repository artifact acquired under the TAMV knowledge-ingestion policy.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "sourceId",
+    "canonicalUrl",
+    "sourceType",
+    "retrievedAt",
+    "httpStatus",
+    "contentType",
+    "contentHashSha256",
+    "license",
+    "captureMode",
+    "provenance",
+    "reviewStatus"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._:-]{2,159}$"
+    },
+    "sourceId": {
+      "type": "string",
+      "minLength": 3
+    },
+    "canonicalUrl": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "finalUrl": {
+      "type": ["string", "null"],
+      "format": "uri"
+    },
+    "sourceType": {
+      "type": "string",
+      "enum": [
+        "official-website",
+        "official-blog",
+        "source-code",
+        "research-profile",
+        "research-artifact",
+        "research-project",
+        "research-topic",
+        "community-profile",
+        "professional-social",
+        "video-channel",
+        "skill-catalog",
+        "external-commentary",
+        "other"
+      ]
+    },
+    "retrievedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "publishedAt": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "modifiedAt": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "httpStatus": {
+      "type": ["integer", "null"],
+      "minimum": 100,
+      "maximum": 599
+    },
+    "contentType": {
+      "type": ["string", "null"],
+      "maxLength": 256
+    },
+    "contentHashSha256": {
+      "type": ["string", "null"],
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "normalizedTextHashSha256": {
+      "type": ["string", "null"],
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "license": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "owned",
+            "explicit-license",
+            "public-domain",
+            "permission-granted",
+            "metadata-only",
+            "unclear",
+            "prohibited",
+            "not-reviewed"
+          ]
+        },
+        "name": {
+          "type": ["string", "null"]
+        },
+        "url": {
+          "type": ["string", "null"],
+          "format": "uri"
+        },
+        "evidence": {
+          "type": ["string", "null"]
+        },
+        "attribution": {
+          "type": ["string", "null"]
+        },
+        "reviewedAt": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        }
+      }
+    },
+    "captureMode": {
+      "type": "string",
+      "enum": [
+        "metadata-only",
+        "metadata-and-summary",
+        "permitted-text-snapshot",
+        "authorized-file-snapshot",
+        "git-native-evidence",
+        "blocked"
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method", "toolVersion"],
+      "properties": {
+        "method": {
+          "type": "string",
+          "minLength": 1
+        },
+        "toolVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "userAgent": {
+          "type": ["string", "null"]
+        },
+        "redirectChain": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "claimClassification": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "SOURCE_STATEMENT",
+          "PROJECT_ASSERTION",
+          "FORECAST_OR_SCENARIO",
+          "IMPLEMENTATION_EVIDENCE",
+          "INDEPENDENTLY_CORROBORATED",
+          "CONFLICTED",
+          "SUPERSEDED",
+          "UNVERIFIED"
+        ]
+      }
+    },
+    "reviewStatus": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "metadata-reviewed",
+        "rights-cleared",
+        "human-reviewed",
+        "verified",
+        "rejected",
+        "superseded"
+      ]
+    },
+    "reviewedBy": {
+      "type": ["string", "null"]
+    },
+    "reviewedAt": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "targetId"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["duplicate-of", "supersedes", "conflicts-with", "references", "derived-from"]
+          },
+          "targetId": {
+            "type": "string"
+          },
+          "note": {
+            "type": ["string", "null"]
+          }
+        }
+      }
+    }
+  }
+}
