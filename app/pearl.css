@@ -3794,3 +3794,40 @@ body:has(.tamv-origins-page) .isabella-launcher > svg {
 .encyclopedia-chapter-card:has(.encyclopedia-chapter-number:first-child) { position:relative; }
 @media (max-width:900px) { .encyclopedia-reader-layout { grid-template-columns:minmax(0,1fr); } .encyclopedia-reader-toc { position:relative; top:auto; max-height:none; } .encyclopedia-reader-toc nav ol { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.15rem .6rem; } }
 @media (max-width:560px) { .encyclopedia-reader-toc nav ol { grid-template-columns:minmax(0,1fr); } }
+
+/* Encyclopedia thematic index and private library */
+.encyclopedia-chapter-group { margin:2.25rem 0 2.75rem; }
+.encyclopedia-chapter-group__heading { max-width:780px; margin:0 0 1.1rem; }
+.encyclopedia-chapter-group__heading h3 { margin:.25rem 0 .5rem; color:#122f49; font-size:clamp(1.3rem,2vw,1.8rem); letter-spacing:-.03em; }
+.encyclopedia-chapter-group__heading > p:last-child { color:#62778a; line-height:1.65; }
+.encyclopedia-chapter-card--featured { border-color:#c3dce4; background:linear-gradient(160deg,#f3fbfc,#fff 70%); }
+.encyclopedia-chapter-card--featured .encyclopedia-chapter-number { background:#123b57; color:#fff; }
+.encyclopedia-exodo-note { padding:.75rem .85rem; border-left:3px solid #17848c; background:#f1f8fa; color:#4b6578; font-size:.8rem; line-height:1.55; }
+.encyclopedia-private-cta { display:flex; align-items:center; justify-content:space-between; gap:1.5rem; margin:2rem 0 2.75rem; padding:1.35rem 1.5rem; border:1px solid #d4e2eb; border-radius:16px; background:linear-gradient(110deg,#f3f8fb,#fff); }
+.encyclopedia-private-cta > div { max-width:720px; }
+.encyclopedia-private-cta h3 { margin:.25rem 0 .45rem; color:#15344e; }
+.encyclopedia-private-cta p:not(.eyebrow) { margin:0; color:#5c7184; font-size:.88rem; line-height:1.6; }
+.encyclopedia-private-cta > a { flex:0 0 auto; }
+.encyclopedia-private-library { display:flex; flex-direction:column; gap:1rem; }
+.encyclopedia-private-library__header { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1.15rem 1.25rem; border:1px solid #dce6ee; border-radius:14px; background:#fff; }
+.encyclopedia-private-library__header h2 { margin:.2rem 0 0; color:#13334d; }
+.encyclopedia-private-library__actions { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:.5rem; }
+.encyclopedia-private-state { padding:1.5rem; border:1px solid #dce6ee; border-radius:14px; color:#51697d; background:#fff; }
+.encyclopedia-private-state > svg { color:#13818a; }
+.encyclopedia-private-state h3 { margin:.7rem 0 .4rem; color:#173750; }
+.encyclopedia-private-state p { max-width:760px; line-height:1.7; }
+.encyclopedia-private-layout { display:grid; grid-template-columns:minmax(250px,.36fr) minmax(0,.64fr); gap:1rem; align-items:start; }
+.encyclopedia-private-chapters { display:flex; flex-direction:column; gap:.45rem; padding:.55rem; border:1px solid #dce6ee; border-radius:15px; background:#fff; }
+.encyclopedia-private-chapters button { display:flex; flex-direction:column; align-items:flex-start; gap:.35rem; padding:.85rem; border:1px solid transparent; border-radius:10px; text-align:left; color:#25435c; background:#fff; cursor:pointer; }
+.encyclopedia-private-chapters button:hover,.encyclopedia-private-chapters button.is-selected { border-color:#9acbd1; background:#edf9fa; }
+.encyclopedia-private-chapters button span { color:#0f7d86; font-size:.65rem; font-weight:800; letter-spacing:.08em; }
+.encyclopedia-private-chapters button strong { line-height:1.4; }
+.encyclopedia-private-chapters button small { color:#6b7e8f; font-size:.75rem; line-height:1.5; }
+.encyclopedia-private-document { min-width:0; padding:clamp(1.1rem,3vw,2rem); border:1px solid #dce6ee; border-radius:15px; color:#253e54; background:#fff; overflow-wrap:anywhere; }
+.encyclopedia-private-document h2 { margin:.5rem 0; color:#12324c; }
+.encyclopedia-private-document__body { margin:1.25rem 0; padding:1rem; border:1px solid #e4edf2; border-radius:10px; color:#263f55; background:#fbfdfe; font-family:inherit; font-size:.9rem; line-height:1.8; white-space:pre-wrap; overflow-wrap:anywhere; }
+.encyclopedia-private-document dl { display:grid; gap:.4rem; margin:1rem 0; }
+.encyclopedia-private-document dl > div { display:grid; grid-template-columns:100px minmax(0,1fr); gap:.75rem; }
+.encyclopedia-private-document dt { color:#6a7d8e; font-size:.78rem; }
+.encyclopedia-private-document dd { margin:0; color:#314e65; font-size:.8rem; }
+@media(max-width:760px) { .encyclopedia-private-cta { flex-direction:column; align-items:flex-start; } .encyclopedia-private-layout { grid-template-columns:minmax(0,1fr); } }
