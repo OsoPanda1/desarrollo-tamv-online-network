@@ -12,6 +12,7 @@ import { redactSecrets, scanForSecrets } from "../../skills/output-gate.ts";
 import type { DataClass, RiskLevel } from "../types.ts";
 import { DEFAULT_ALLOWED_MODELS } from "./config.ts";
 import { callDeepSeek } from "./deepseek.ts";
+import { completeAiUsage, isAiBudgetEnforcementEnabled, recordAiUsageDenial, reserveAiUsage } from "@/lib/usage-billing/ai-usage";
 import type {
   DeepSeekConfig,
   DeepSeekModel,
@@ -396,6 +397,46 @@ export async function chatWithDeepSeek(
     }),
   )}`;
 
+  const estimatedPromptTokens = Math.ceil(messages.reduce((total, item) => total + item.content.length, 0) / 4);
+  const usageInput = {
+    provider: "deepseek",
+    model,
+    promptTokens: estimatedPromptTokens,
+    completionTokens: options.config.maxTokens,
+  };
+  let reservation: Awaited<ReturnType<typeof reserveAiUsage>>;
+  try {
+    reservation = await reserveAiUsage(usageInput);
+  } catch {
+    reservation = { allowed: false, code: "database_unavailable" };
+  }
+  if (!reservation.allowed) {
+    const denialCode = reservation.code ?? "database_unavailable";
+    try {
+      await recordAiUsageDenial(usageInput, denialCode);
+    } catch {
+      // A denial must still be enforced even if the audit insert is unavailable.
+    }
+    const code = reservation.code === "pricing_not_configured"
+      ? "AI_PRICING_NOT_CONFIGURED"
+      : reservation.code === "budget_exceeded"
+        ? "AI_BUDGET_EXCEEDED"
+        : reservation.code === "budget_not_configured"
+          ? "AI_BUDGET_NOT_CONFIGURED"
+          : reservation.code === "credit_pool_not_configured"
+            ? "AI_CREDIT_POOL_NOT_CONFIGURED"
+            : reservation.code === "credit_pool_exhausted"
+              ? "AI_CREDIT_POOL_EXHAUSTED"
+              : "AI_BILLING_UNAVAILABLE";
+    return {
+      ok: false,
+      status: code === "AI_BUDGET_EXCEEDED" || code === "AI_CREDIT_POOL_EXHAUSTED" ? 429 : 503,
+      code,
+      detail: "La gobernanza de uso de IA bloqueó la solicitud antes de contactar al proveedor.",
+      governance,
+    };
+  }
+
   const result = await callDeepSeek(
     {
       model,
@@ -406,6 +447,31 @@ export async function chatWithDeepSeek(
     },
     { config: options.config, fetchImpl: options.fetchImpl },
   );
+
+  try {
+    await completeAiUsage(
+      reservation.reservationId,
+      {
+        provider: "deepseek",
+        model,
+        promptTokens: result.ok && result.usage ? result.usage.prompt_tokens : estimatedPromptTokens,
+        completionTokens: result.ok && result.usage ? result.usage.completion_tokens : 0,
+      },
+      result.ok ? "succeeded" : "failed",
+    );
+  } catch {
+    // Provider inference already occurred; never expose database details in the response.
+    // When enforcement is enabled, the reservation remains visible as reserved for reconciliation.
+    if (isAiBudgetEnforcementEnabled() && reservation.reservationId) {
+      return {
+        ok: false,
+        status: 503,
+        code: "AI_USAGE_RECONCILIATION_REQUIRED",
+        detail: "La inferencia terminó, pero no se pudo reconciliar el registro de uso. Requiere revisión administrativa.",
+        governance,
+      };
+    }
+  }
 
   if (!result.ok || result.content === undefined) {
     return {
