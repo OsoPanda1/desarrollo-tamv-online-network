@@ -8,7 +8,7 @@ import type { Locale } from "@/lib/i18n"
 type EditorialStatus = "draft" | "published" | "withdrawn"
 type ChapterSummary = { slug: string; title: string; summary: string; status: EditorialStatus; accessTier: string; version: number; license: string; rightsConfirmed: boolean; updatedAt: string }
 type ChapterRecord = ChapterSummary & { contentMarkdown: string; sourceUrl: string | null }
-type EditorForm = { slug: string; title: string; summary: string; contentMarkdown: string; status: EditorialStatus; sourceUrl: string; license: string }
+type EditorForm = { slug: string; title: string; summary: string; contentMarkdown: string; status: EditorialStatus; sourceUrl: string; license: string; rightsConfirmed: boolean }
 const emptyForm: EditorForm = { slug: "", title: "", summary: "", contentMarkdown: "", status: "draft", sourceUrl: "", license: "TAMV-PRIVATE-CONTENT-DRAFT", rightsConfirmed: false }
 
 export function PrivateChapterEditor({ locale }: { locale: Locale }) {

@@ -16,6 +16,7 @@ type GraphNode = {
   [key: string]: unknown
 }
 type GraphRelation = GraphNode & { subject?: string; predicate?: string; object?: string }
+type RelatedGraphRecord = { relation: GraphRelation; target: GraphNode; direction: "out" | "in" }
 type PublicGraph = { snapshotDate?: string | null; nodeCount: number; relationCount: number; "@graph": GraphNode[] }
 type Layer = { type: string; labelEs: string; labelEn: string; detailEs: string; detailEn: string }
 
@@ -117,7 +118,7 @@ export function PublicKnowledgeExplorer({ locale }: { locale: Locale }) {
   const visibleNodes = filtered.slice(0, 120)
   const related = useMemo(() => {
     if (!selected) return []
-    return relations.flatMap((relation) => {
+    return relations.flatMap<RelatedGraphRecord>((relation) => {
       if (relation.subject === selected["@id"] && relation.object) {
         const target = nodeById.get(relation.object)
         return target ? [{ relation, target, direction: "out" as const }] : []

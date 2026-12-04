@@ -30,10 +30,13 @@ const inputSchema = z.object({
 
 async function authorizeEditor(request: Request) {
   const session = await auth.api.getSession({ headers: request.headers })
-  if (!session?.user) return { error: "authentication_required" as const }
-  const role = await getAppRole(session.user.id)
+  const user = session?.user
+  if (!user || typeof user.id !== "string" || user.id.length === 0) {
+    return { error: "authentication_required" as const }
+  }
+  const role = await getAppRole(user.id)
   if (role !== "admin" && role !== "editor") return { error: "editor_role_required" as const }
-  return { user: session.user }
+  return { user }
 }
 
 export async function GET(request: Request) {
