@@ -125,7 +125,7 @@ test("deployed encyclopedia reader whitelists and resolves every canonical chapt
   assert.match(route, /generateStaticParams/);
   assert.match(route, /join\(process\.cwd\(\), "docs", "encyclopedia", chapter\.file\)/);
   assert.doesNotMatch(route, /dangerouslySetInnerHTML/);
-  for (let number = 0; number <= 15; number++) {
+  for (let number = 0; number <= 16; number++) {
     const id = String(number).padStart(2, "0");
     const filenameMatch = index.match(new RegExp("\\[" + id + "\\.[^\\]]*\\]\\(([^)]+\\.md)\\)"));
     assert.ok(filenameMatch, "chapter " + id + " must exist in the canonical index");
@@ -134,4 +134,17 @@ test("deployed encyclopedia reader whitelists and resolves every canonical chapt
     assert.ok(library.includes('id: "' + id + '"'), "chapter " + id + " must appear in the searchable library");
     assert.ok(route.includes('id: "' + id + '"'), "chapter " + id + " must be whitelisted for the deployed reader");
   }
+});
+
+
+test("multi-universe chapter exposes scientific foundations, implementation stages, and epistemic limits", () => {
+  const chapter = readFileSync(resolve(encyclopediaRoot, "16-arquitectura-multiuniverso-conocimiento-abierto.md"), "utf8");
+  assert.match(chapter, /FAIR/);
+  assert.match(chapter, /CARE/);
+  assert.match(chapter, /RO-Crate/);
+  assert.match(chapter, /validaci[oó]n/);
+  assert.match(chapter, /Fase 0/);
+  assert.match(chapter, /no constituye evidencia de que todas las capas est[eé]n desplegadas/);
+  assert.match(chapter, /10\\.1038\\/sdata\\.2016\\.18/);
+  assert.match(chapter, /10\\.18564\\/jasss\\.5258/);
 });
