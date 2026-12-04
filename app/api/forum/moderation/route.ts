@@ -78,9 +78,11 @@ export async function POST(request: Request) {
       await client.query("UPDATE public.forum_replies SET moderation_status=$2, moderated_by=$3, moderated_at=now(), moderation_reason=$4 WHERE id=$1",
         [entityId, nextVisibility, moderator.user.id, reason]);
     }
-    const action = changedLock
-      ? nextLockStatus === "locked" ? "locked" : "unlocked"
-      : nextVisibility === "hidden" ? "hidden" : nextVisibility === "removed" ? "removed" : "restored";
+    const action = changedLock && changedVisibility
+      ? "state_changed"
+      : changedLock
+        ? nextLockStatus === "locked" ? "locked" : "unlocked"
+        : nextVisibility === "hidden" ? "hidden" : nextVisibility === "removed" ? "removed" : "restored";
     const nextState = { ...(nextLockStatus ? { lockStatus: nextLockStatus } : {}), visibility: nextVisibility };
     await client.query(
       `INSERT INTO public.forum_moderation_events
