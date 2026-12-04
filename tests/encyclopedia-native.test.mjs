@@ -145,6 +145,6 @@ test("multi-universe chapter exposes scientific foundations, implementation stag
   assert.match(chapter, /validaci[oó]n/);
   assert.match(chapter, /Fase 0/);
   assert.match(chapter, /no constituye evidencia de que todas las capas est[eé]n desplegadas/);
-  assert.match(chapter, /10\\.1038\\/sdata\\.2016\\.18/);
-  assert.match(chapter, /10\\.18564\\/jasss\\.5258/);
+  assert.ok(chapter.includes("https://doi.org/10.1038/sdata.2016.18"));
+  assert.ok(chapter.includes("https://doi.org/10.18564/jasss.5258"));
 });
