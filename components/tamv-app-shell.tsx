@@ -29,6 +29,7 @@ export function TamvAppShell({ children, locale = "es" }: { children: React.Reac
           <Link href={localizedPath("/proyectos", locale)}>{english ? "Projects" : "Proyectos"}</Link>
           <Link href={localizedPath("/hcu", locale)}>{english ? "HCU map" : "Mapa HCU"}</Link>
           <Link href={localizedPath("/fuentes", locale)}>{english ? "Sources" : "Fuentes"}</Link>
+          <Link href={localizedPath("/enciclopedia", locale)}>{english ? "Knowledge encyclopedia" : "Enciclopedia de conocimiento"}</Link>
           <Link href={localizedPath("/gobernanza", locale)}>{english ? "Governance" : "Gobernanza"}</Link>
           <Link href={localizedPath("/soberania-digital", locale)}>{english ? "Digital sovereignty and AI" : "Soberanía digital e IA"}</Link>
           <Link href={localizedPath("/atlas", locale)}>{english ? "Visual atlas" : "Atlas visual"}</Link>
