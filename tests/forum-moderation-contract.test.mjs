@@ -28,8 +28,8 @@ test("moderation queue and writes require server-verified editorial roles", () =
   assert.match(moderation, /BEGIN/);
   assert.match(moderation, /INSERT INTO public\.forum_moderation_events/);
   assert.match(moderation, /previous_status, new_status/);
-  assert.match(moderation, /changedLock \\? current\\.status/);
-  assert.match(moderation, /changedLock \\? nextLockStatus/);
+  assert.match(moderation, /changedLock \? current\.status/);
+  assert.match(moderation, /changedLock \? nextLockStatus/);
   assert.match(moderation, /COMMIT/);
   assert.match(moderation, /ROLLBACK/);
 });
