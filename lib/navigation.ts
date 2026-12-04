@@ -24,6 +24,7 @@ export const primaryNavigation: NavigationLink[] = [
 
 export const discoveryNavigation: NavigationLink[] = [
   { href: "/investigacion", labelEs: "Investigación", labelEn: "Research" },
+  { href: "/multiverso", labelEs: "Grafo de conocimiento", labelEn: "Knowledge graph" },
   { href: "/investigadores", labelEs: "Perfiles", labelEn: "Profiles" },
   { href: "/ecosistema", labelEs: "Ecosistema", labelEn: "Ecosystem" },
   { href: "/desarrolladores", labelEs: "Desarrolladores", labelEn: "Developers" },
@@ -53,6 +54,7 @@ export const userNavigation: NavigationGroup[] = [
       { href: "/investigadores", labelEs: "Perfiles públicos", labelEn: "Public profiles" },
       { href: "/fuentes", labelEs: "Fuentes", labelEn: "Sources" },
       { href: "/enciclopedia", labelEs: "Enciclopedia", labelEn: "Encyclopedia" },
+      { href: "/multiverso", labelEs: "Multiuniverso de conocimiento", labelEn: "Knowledge multiverse" },
       { href: "/soberania-digital", labelEs: "Soberanía digital e IA", labelEn: "Digital sovereignty and AI" },
     ],
   },
