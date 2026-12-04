@@ -12,7 +12,7 @@ import { redactSecrets, scanForSecrets } from "../../skills/output-gate.ts";
 import type { DataClass, RiskLevel } from "../types.ts";
 import { DEFAULT_ALLOWED_MODELS } from "./config.ts";
 import { callDeepSeek } from "./deepseek.ts";
-import { completeAiUsage, isAiBudgetEnforcementEnabled, reserveAiUsage } from "@/lib/usage-billing/ai-usage";
+import { completeAiUsage, isAiBudgetEnforcementEnabled, recordAiUsageDenial, reserveAiUsage } from "@/lib/usage-billing/ai-usage";
 import type {
   DeepSeekConfig,
   DeepSeekModel,
@@ -411,6 +411,12 @@ export async function chatWithDeepSeek(
     reservation = { allowed: false, code: "database_unavailable" };
   }
   if (!reservation.allowed) {
+    const denialCode = reservation.code ?? "database_unavailable";
+    try {
+      await recordAiUsageDenial(usageInput, denialCode);
+    } catch {
+      // A denial must still be enforced even if the audit insert is unavailable.
+    }
     const code = reservation.code === "pricing_not_configured"
       ? "AI_PRICING_NOT_CONFIGURED"
       : reservation.code === "budget_exceeded"
