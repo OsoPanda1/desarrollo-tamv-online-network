@@ -1,0 +1,166 @@
+import { readFile } from "node:fs/promises"
+import { join } from "node:path"
+import type { Metadata } from "next"
+import Link from "next/link"
+import { notFound } from "next/navigation"
+import type { ReactNode } from "react"
+import { ArrowLeft, ArrowUpRight, BookOpen, FileText } from "lucide-react"
+import { TamvAppShell } from "@/components/tamv-app-shell"
+import { LanguageSwitch } from "@/components/shared/language-switch"
+import { resolveLocale } from "@/lib/i18n"
+
+type Chapter = { slug: string; file: string; id: string; title: string; titleEn: string; description: string }
+const chapters: Chapter[] = [
+  { slug: "00-prefacio-metodologia", file: "00-prefacio-metodologia.md", id: "00", title: "Prefacio y metodología", titleEn: "Preface and methodology", description: "Alcance, atribución, clasificación de evidencia y límites de las afirmaciones." },
+  { slug: "01-taxonomia-del-ecosistema", file: "01-taxonomia-del-ecosistema.md", id: "01", title: "Taxonomía del ecosistema", titleEn: "Ecosystem taxonomy", description: "Mapa conceptual de áreas, componentes y relaciones documentadas." },
+  { slug: "02-federaciones-y-modelos-historicos", file: "02-federaciones-y-modelos-historicos.md", id: "02", title: "Federaciones y mapas históricos", titleEn: "Federations and historical maps", description: "Ámbitos federativos, variantes históricas y reconciliación del HCU." },
+  { slug: "03-proyectos-y-subproyectos", file: "03-proyectos-y-subproyectos.md", id: "03", title: "Proyectos y subproyectos", titleEn: "Projects and subprojects", description: "Repositorios, módulos relacionados y límites de integración." },
+  { slug: "04-modulos-tecnicos", file: "04-modulos-tecnicos.md", id: "04", title: "Módulos técnicos", titleEn: "Technical modules", description: "Aplicación, APIs, HCU, Isabella, MSR y contratos técnicos." },
+  { slug: "05-gobernanza-identidad-seguridad", file: "05-gobernanza-identidad-seguridad.md", id: "05", title: "Gobernanza, identidad y seguridad", titleEn: "Governance, identity and security", description: "Principios, controles propuestos, privacidad y límites de madurez." },
+  { slug: "06-ciencia-abierta-evidencia", file: "06-ciencia-abierta-evidencia.md", id: "06", title: "Ciencia abierta y evidencia", titleEn: "Open science and evidence", description: "Procedencia, identificadores académicos, datos y evidencia verificable." },
+  { slug: "07-librerias-estandares-plataformas", file: "07-librerias-estandares-plataformas.md", id: "07", title: "Librerías, estándares y plataformas", titleEn: "Libraries, standards and platforms", description: "Dependencias, normas externas y servicios de investigación." },
+  { slug: "08-registro-bibliografico", file: "08-registro-bibliografico.md", id: "08", title: "Registro bibliográfico", titleEn: "Bibliographic register", description: "Corpus BibTeX y referencias seleccionadas con sus límites." },
+  { slug: "09-matriz-trazabilidad", file: "09-matriz-trazabilidad.md", id: "09", title: "Matriz de trazabilidad", titleEn: "Traceability matrix", description: "Afirmaciones, fuentes, estado, límites y tareas de cierre." },
+  { slug: "10-guia-consulta-glosario", file: "10-guia-consulta-y-glosario.md", id: "10", title: "Guía de consulta y glosario", titleEn: "Reader guide and glossary", description: "Rutas por perfil, preguntas frecuentes y vocabulario controlado." },
+  { slug: "11-inventario-mantenimiento", file: "11-inventario-y-mantenimiento.md", id: "11", title: "Inventario y mantenimiento", titleEn: "Inventory and maintenance", description: "Fuentes de verdad, actualización y control de cambios." },
+  { slug: "12-taxonomias-alternativas", file: "12-propuestas-documentales-no-canonicas.md", id: "12", title: "Taxonomías alternativas", titleEn: "Alternative taxonomies", description: "Modelos no canónicos y reglas de adopción." },
+  { slug: "13-investigacion-consolidacion", file: "13-investigacion-y-protocolo-de-consolidacion.md", id: "13", title: "Investigación y consolidación", titleEn: "Research and consolidation", description: "Método para incorporar literatura, estándares y fuentes externas." },
+  { slug: "14-exodo-brutal", file: "14-exodo-brutal-manifiesto-latinoamericano.md", id: "14", title: "Éxodo Brutal — manifiesto latinoamericano", titleEn: "Éxodo Brutal — Latin American manifesto", description: "Memoria cultural y testimonio programático con límites explícitos." },
+  { slug: "15-reconciliacion-versiones-respaldo", file: "15-reconciliacion-versiones-y-respaldo.md", id: "15", title: "Reconciliación, versiones y respaldos", titleEn: "Reconciliation, versions and backups", description: "Procedencia, conflictos, versiones y cierre verificable." },
+]
+const GITHUB_DOCS = "https://github.com/OsoPanda1/desarrollo-tamv-online-network/blob/main/docs/encyclopedia/"
+
+export async function generateStaticParams() {
+  return chapters.map(({ slug }) => ({ slug }))
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params
+  const chapter = chapters.find((item) => item.slug === slug)
+  if (!chapter) return { title: "Capítulo no encontrado | Enciclopedia TAMV" }
+  return { title: chapter.title, description: chapter.description, openGraph: { title: chapter.title, description: chapter.description, type: "article" } }
+}
+
+function inlineMarkdown(source: string): ReactNode[] {
+  const token = /(\*\*[^*]+\*\*|`[^`]+`|\*[^*]+\*|\[[^\]]+\]\([^)]+\))/g
+  return source.split(token).filter(Boolean).map((part, index) => {
+    if (part.startsWith("**") && part.endsWith("**")) return <strong key={index}>{part.slice(2, -2)}</strong>
+    if (part.startsWith("`") && part.endsWith("`")) return <code key={index}>{part.slice(1, -1)}</code>
+    if (part.startsWith("*") && part.endsWith("*")) return <em key={index}>{part.slice(1, -1)}</em>
+    const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/)
+    if (link) {
+      const [, label, rawHref] = link
+      const href = rawHref.trim()
+      if (href.startsWith("#")) return <a key={index} href={href}>{label}</a>
+      if (/^https?:\/\//i.test(href)) return <a key={index} href={href} target="_blank" rel="noopener noreferrer">{label}<ArrowUpRight aria-hidden="true" /></a>
+      if (!/^[a-z][a-z\d+.-]*:/i.test(href) && !href.startsWith("//")) {
+        const path = href.replace(/^\.\//, "").replace(/^\//, "")
+        return <a key={index} href={GITHUB_DOCS + path} target="_blank" rel="noopener noreferrer">{label}<ArrowUpRight aria-hidden="true" /></a>
+      }
+      return <span key={index}>{label}</span>
+    }
+    return part
+  })
+}
+
+function MarkdownDocument({ source }: { source: string }) {
+  const lines = source.replace(/\r\n/g, "\n").split("\n")
+  const blocks: ReactNode[] = []
+  let index = 0
+  while (index < lines.length) {
+    const line = lines[index]
+    if (!line.trim()) { index++; continue }
+    if (line.startsWith("```")) {
+      const language = line.slice(3).trim()
+      const code: string[] = []
+      index++
+      while (index < lines.length && !lines[index].startsWith("```")) code.push(lines[index++])
+      if (index < lines.length) index++
+      blocks.push(<pre key={blocks.length} data-language={language || undefined}><code>{code.join("\n")}</code></pre>)
+      continue
+    }
+    if (/^---+\s*$/.test(line)) { blocks.push(<hr key={blocks.length} />); index++; continue }
+    if (/^#{1,6}\s/.test(line)) {
+      const level = line.match(/^#+/)?.[0].length ?? 2
+      const text = line.replace(/^#{1,6}\s+/, "")
+      const content = inlineMarkdown(text)
+      if (level === 1) blocks.push(<h1 key={blocks.length}>{content}</h1>)
+      else if (level === 2) blocks.push(<h2 key={blocks.length}>{content}</h2>)
+      else if (level === 3) blocks.push(<h3 key={blocks.length}>{content}</h3>)
+      else blocks.push(<h4 key={blocks.length}>{content}</h4>)
+      index++
+      continue
+    }
+    if (line.startsWith("|") && index + 1 < lines.length && /^\s*\|?\s*:?-{3,}/.test(lines[index + 1])) {
+      const parseCells = (row: string) => row.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((cell) => cell.trim())
+      const headers = parseCells(line)
+      index += 2
+      const rows: string[][] = []
+      while (index < lines.length && lines[index].trim().startsWith("|")) rows.push(parseCells(lines[index++]))
+      blocks.push(<div className="encyclopedia-table-scroll" key={blocks.length}><table><thead><tr>{headers.map((cell, i) => <th key={i}>{inlineMarkdown(cell)}</th>)}</tr></thead><tbody>{rows.map((row, r) => <tr key={r}>{headers.map((_, c) => <td key={c}>{inlineMarkdown(row[c] ?? "")}</td>)}</tr>)}</tbody></table></div>)
+      continue
+    }
+    if (/^\s*[-*+]\s+/.test(line)) {
+      const items: string[] = []
+      while (index < lines.length && /^\s*[-*+]\s+/.test(lines[index])) items.push(lines[index++].replace(/^\s*[-*+]\s+/, ""))
+      blocks.push(<ul key={blocks.length}>{items.map((item, i) => <li key={i}>{inlineMarkdown(item)}</li>)}</ul>)
+      continue
+    }
+    if (/^\s*\d+\.\s+/.test(line)) {
+      const items: string[] = []
+      while (index < lines.length && /^\s*\d+\.\s+/.test(lines[index])) items.push(lines[index++].replace(/^\s*\d+\.\s+/, ""))
+      blocks.push(<ol key={blocks.length}>{items.map((item, i) => <li key={i}>{inlineMarkdown(item)}</li>)}</ol>)
+      continue
+    }
+    if (line.startsWith(">")) {
+      const quote: string[] = []
+      while (index < lines.length && lines[index].startsWith(">")) quote.push(lines[index++].replace(/^>\s?/, ""))
+      blocks.push(<blockquote key={blocks.length}>{quote.map((part, i) => <p key={i}>{inlineMarkdown(part)}</p>)}</blockquote>)
+      continue
+    }
+    const paragraph = [line.trim()]
+    index++
+    while (index < lines.length && lines[index].trim() && !/^(#{1,6}\s|\`\`\`|---+\s*$|\s*[-*+]\s+|\s*\d+\.\s+|>)/.test(lines[index]) && !(lines[index].startsWith("|") && index + 1 < lines.length && /^\s*\|?\s*:?-{3,}/.test(lines[index + 1]))) paragraph.push(lines[index++].trim())
+    blocks.push(<p key={blocks.length}>{inlineMarkdown(paragraph.join(" "))}</p>)
+  }
+  return <div className="encyclopedia-prose">{blocks}</div>
+}
+
+export default async function EncyclopediaChapterPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ lang?: string }> }) {
+  const [{ slug }, search] = await Promise.all([params, searchParams])
+  const chapterIndex = chapters.findIndex((item) => item.slug === slug)
+  const chapter = chapters[chapterIndex]
+  if (!chapter) notFound()
+  let source: string
+  try {
+    source = await readFile(join(process.cwd(), "docs", "encyclopedia", chapter.file), "utf8")
+  } catch {
+    notFound()
+  }
+  const locale = resolveLocale(search.lang)
+  const english = locale === "en"
+  const title = english ? chapter.titleEn : chapter.title
+  const previous = chapters[chapterIndex - 1]
+  const next = chapters[chapterIndex + 1]
+  return <TamvAppShell locale={locale}>
+    <main className="encyclopedia-reader">
+      <div className="container">
+        <nav className="encyclopedia-reader-topbar" aria-label={english ? "Encyclopedia navigation" : "Navegación de la enciclopedia"}>
+          <Link href="/enciclopedia" className="encyclopedia-back-link"><ArrowLeft aria-hidden="true" /> {english ? "All chapters" : "Todos los capítulos"}</Link>
+          <LanguageSwitch pathname={`/enciclopedia/${slug}`} locale={locale} />
+        </nav>
+        <header className="encyclopedia-reader-header">
+          <p className="eyebrow"><BookOpen aria-hidden="true" /> {english ? "TAMV KNOWLEDGE ENCYCLOPEDIA" : "ENCICLOPEDIA DE CONOCIMIENTO TAMV"} / {chapter.id}</p>
+          <h1>{title}</h1>
+          <p>{chapter.description}</p>
+          <div className="encyclopedia-reader-meta"><span><FileText aria-hidden="true" /> Markdown versioned with the repository</span><a href={GITHUB_DOCS + chapter.file} target="_blank" rel="noopener noreferrer">{english ? "Inspect source file" : "Inspeccionar archivo fuente"} <ArrowUpRight aria-hidden="true" /></a></div>
+        </header>
+        <article className="encyclopedia-reader-document"><MarkdownDocument source={source!} /></article>
+        <nav className="encyclopedia-chapter-pagination" aria-label={english ? "Adjacent chapters" : "Capítulos adyacentes"}>
+          {previous ? <Link href={`/enciclopedia/${previous.slug}`} className="encyclopedia-page-step"><span>{english ? "PREVIOUS CHAPTER" : "CAPÍTULO ANTERIOR"}</span><strong>{previous.id} · {english ? previous.titleEn : previous.title}</strong></Link> : <span />}
+          {next ? <Link href={`/enciclopedia/${next.slug}`} className="encyclopedia-page-step is-next"><span>{english ? "NEXT CHAPTER" : "SIGUIENTE CAPÍTULO"}</span><strong>{next.id} · {english ? next.titleEn : next.title}</strong></Link> : <Link href="/enciclopedia" className="encyclopedia-page-step is-next"><span>{english ? "END OF CONTENTS" : "FIN DEL ÍNDICE"}</span><strong>{english ? "Return to library" : "Volver a la biblioteca"}</strong></Link>}
+        </nav>
+      </div>
+    </main>
+  </TamvAppShell>
+}
