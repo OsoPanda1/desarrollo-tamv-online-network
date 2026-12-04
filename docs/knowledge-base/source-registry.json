@@ -388,6 +388,93 @@
       "cadence": "monthly",
       "status": "public-source-discovered",
       "notes": "Do not download or redistribute media without rights; preserve source URL and metadata."
+    },
+    {
+      "id": "tamv-mdx4-blogspot",
+      "name": "TAMV MD-X4 historical blog",
+      "url": "https://tamv-mdx4.blogspot.com/",
+      "kind": "official-blog",
+      "authority": "primary-historical",
+      "scope": [
+        "historical project descriptions",
+        "product vision",
+        "public announcements"
+      ],
+      "capture": "metadata-and-permitted-text",
+      "licenseStatus": "must-be-verified-per-asset",
+      "cadence": "weekly",
+      "status": "public-source-discovered",
+      "notes": "Discovered through public LinkedIn references. Treat historical claims and product language as attributed statements."
+    },
+    {
+      "id": "tamv-linkedin-profile",
+      "name": "Founder public LinkedIn profile",
+      "url": "https://mx.linkedin.com/in/edwin-oswaldo-castillo-aka-anubis-villase%C3%B1or-69a847376",
+      "kind": "professional-social",
+      "authority": "first-party-social",
+      "scope": [
+        "public professional profile",
+        "public project posts",
+        "public article links"
+      ],
+      "capture": "permalink-metadata-and-owned-content-only",
+      "licenseStatus": "platform-terms-and-author-permissions",
+      "cadence": "weekly",
+      "status": "public-source-discovered",
+      "notes": "Do not capture login-gated data or private messages; public profile claims remain source statements unless corroborated."
+    },
+    {
+      "id": "tamv-odoo-rdm-post",
+      "name": "Odoo article — Nodo Cero camino a Ecuador",
+      "url": "https://tamvonline-oficial.odoo.com/blog/noticias-2/nodo-cero-camino-a-ecuador-11",
+      "kind": "official-blog",
+      "authority": "primary-with-conflict-review",
+      "scope": [
+        "RDM Digital Hub narrative",
+        "CITIS 2026 claims",
+        "Zenodo and Figshare references"
+      ],
+      "capture": "metadata-and-permitted-text",
+      "licenseStatus": "must-be-verified-per-asset",
+      "cadence": "monthly",
+      "status": "public-source-discovered",
+      "notes": "Contains claims about event participation, affiliations and academic recognition; retain as attributed claims until independently verified."
+    },
+    {
+      "id": "tamv-zenodo-record-19764563",
+      "name": "Zenodo record 19764563",
+      "url": "https://zenodo.org/records/19764563",
+      "kind": "research-artifact",
+      "authority": "published-artifact-metadata",
+      "scope": [
+        "record metadata",
+        "DOI",
+        "version dates",
+        "license-aware files"
+      ],
+      "capture": "api-metadata-and-license-aware-files",
+      "licenseStatus": "read-record-license-before-copying-files",
+      "cadence": "monthly",
+      "status": "registered-not-crawled",
+      "notes": "Referenced by a public first-party article; verify exact record metadata and relevance before indexing."
+    },
+    {
+      "id": "tamv-zenodo-record-22996122",
+      "name": "Zenodo record 22996122",
+      "url": "https://zenodo.org/records/22996122",
+      "kind": "research-artifact",
+      "authority": "published-artifact-metadata",
+      "scope": [
+        "record metadata",
+        "DOI",
+        "version dates",
+        "license-aware files"
+      ],
+      "capture": "api-metadata-and-license-aware-files",
+      "licenseStatus": "read-record-license-before-copying-files",
+      "cadence": "monthly",
+      "status": "registered-not-crawled",
+      "notes": "A public profile post referenced this record using a signed/tokenized URL. Only the canonical public record URL is retained; never store access tokens or signed query parameters."
     }
   ],
   "requiredRecordFields": [
