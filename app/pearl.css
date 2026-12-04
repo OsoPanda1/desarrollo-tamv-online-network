@@ -4097,3 +4097,86 @@ body:has(.tamv-origins-page) .isabella-launcher > svg {
   .study-federation-grid { grid-template-columns: 1fr; }
   .study-federations { padding: 1rem; }
 }
+
+
+/* --- Persistent TAMV vertical switch on application pages --- */
+.tamv-vertical-switch {
+  position: relative;
+  z-index: 20;
+  border-bottom: 1px solid var(--pearl-line);
+  background: #F7F5EF;
+  color: var(--pearl-ink);
+}
+.tamv-vertical-switch-inner {
+  display: flex;
+  align-items: stretch;
+  gap: .65rem;
+  min-height: 76px;
+  padding-top: .65rem;
+  padding-bottom: .65rem;
+}
+.tamv-vertical-switch-label {
+  align-self: center;
+  flex: 0 0 auto;
+  padding-right: .85rem;
+  color: var(--pearl-muted);
+  font: 700 .68rem/1.35 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: .08em;
+}
+.tamv-vertical-switch-link {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: .2rem;
+  padding: .65rem 1rem;
+  border: 1px solid transparent;
+  border-radius: .7rem;
+  color: var(--pearl-ink-soft);
+  text-decoration: none;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+.tamv-vertical-switch-link strong {
+  font-size: .9rem;
+  line-height: 1.3;
+}
+.tamv-vertical-switch-link small {
+  color: var(--pearl-muted);
+  font-size: .75rem;
+  line-height: 1.35;
+}
+.tamv-vertical-switch-link:hover {
+  border-color: var(--pearl-line-strong);
+  background: #fff;
+}
+.tamv-vertical-switch-link.is-active {
+  border-color: rgba(12, 106, 95, .3);
+  background: #E8F3F0;
+  color: var(--pearl-teal-strong);
+}
+.tamv-vertical-switch-link.is-active small { color: var(--pearl-teal-strong); }
+.tamv-vertical-switch-link:focus-visible {
+  outline: 3px solid var(--pearl-teal);
+  outline-offset: 3px;
+}
+@media (max-width: 680px) {
+  .tamv-vertical-switch-inner {
+    flex-wrap: wrap;
+    gap: .4rem;
+    padding-top: .55rem;
+    padding-bottom: .55rem;
+  }
+  .tamv-vertical-switch-label {
+    flex-basis: 100%;
+    padding: 0 .35rem;
+  }
+  .tamv-vertical-switch-link {
+    padding: .6rem .7rem;
+  }
+  .tamv-vertical-switch-link strong { font-size: .8rem; }
+  .tamv-vertical-switch-link small { font-size: .68rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tamv-vertical-switch-link { transition: none; }
+}
