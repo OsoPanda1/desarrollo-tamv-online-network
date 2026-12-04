@@ -414,3 +414,23 @@ TAMV no pide que se crea en su narrativa. Pide que se inspeccione su evidencia.
 La ambición es global: demostrar que una iniciativa latinoamericana puede construir infraestructura de investigación, gobernanza y evidencia con estándares comparables a los mejores proyectos internacionales. La disciplina es local: cada afirmación debe poder ejecutarse, rastrearse o corregirse.
 
 **Proyecto impulsado con colaboración de tecnología latinoamericana TAMV ONLINE NETWORK. Orgullosamente Realmontenses.**
+
+---
+
+## Knowledge base and public-source provenance
+
+The repository includes a governed knowledge base for public information about TAMV: [source registry](docs/knowledge-base/source-registry.json), [coverage ledger](docs/knowledge-base/coverage-ledger.json), [ingestion policy](docs/knowledge-base/ingestion-policy.md), [project encyclopedia](docs/knowledge-base/tamv-project-encyclopedia.md), and [initial public-web reconnaissance](docs/knowledge-base/initial-reconnaissance-2026-12-04.md), [canonical entity registry](docs/knowledge-base/entity-registry.json), and [conflict register](docs/knowledge-base/conflict-register.json).
+
+The first registry baseline contains 27 discovered source entries spanning project websites and blogs, GitHub repositories, public profiles, research identifiers and public distribution listings. **Registered does not mean captured, rights-cleared, reviewed or indexed.** The coverage ledger intentionally records those gaps. Full-content snapshots are stored only where licensing, permission and security checks permit them.
+
+Validate the machine-readable registry and coverage ledger, then preview the source list without network access:
+
+```bash
+pnpm knowledge:validate
+pnpm knowledge:ingest --dry-run
+```
+
+The metadata collector uses the checked-in source allowlist, checks each site's `robots.txt`, limits response sizes and timeouts, keeps requests sequential, and writes item-level metadata with an observed-response SHA-256 fingerprint. Its default mode does **not** retain page bodies. Full-content retention requires an explicit flag and a source whose license state and capture mode have been approved. Review the first real crawl source by source before committing generated snapshots.
+
+The policy explicitly rejects the claim that every byte on the public internet has been archived. Instead, it requires measurable coverage, item-level provenance, SHA-256 hashes, rights review, conflict tracking and explicit reporting of inaccessible or unreviewed sources.
+
