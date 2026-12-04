@@ -8,6 +8,7 @@ const links = [
   ["/portal/intereses", "Intereses"],
   ["/portal/hcu", "Ejecuciones HCU"],
   ["/portal/moderacion", "Moderación"],
+  ["/portal/moderacion/foro", "Foro · moderación"],
   ["/portal/colaboracion", "Colaboración"],
   ["/portal/social-relay", "Social Relay"],
 ] as const
