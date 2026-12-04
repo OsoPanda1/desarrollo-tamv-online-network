@@ -50,7 +50,7 @@ export async function POST(request: Request) {
   const visibility = data.visibility;
   const lockStatus = data.lockStatus;
   if ((entityType !== "topic" && entityType !== "reply") || !UUID_PATTERN.test(entityId)) return apiError("El tipo o identificador del elemento no es válido.", 400);
-  if (reason.length < 3 || reason.length > 1000) return apiError("Indica una justificación de moderación de 3 a 1000 caracteres.", 400);
+  if (reason.length < 10 || reason.length > 1000) return apiError("Indica una justificación de moderación de 10 a 1000 caracteres.", 400);
   if (visibility === undefined && lockStatus === undefined) return apiError("Indica un cambio de visibilidad o de estado de conversación.", 400);
   if (visibility !== undefined && !(VISIBILITY as readonly unknown[]).includes(visibility)) return apiError("Estado de visibilidad no válido.", 400);
   if (lockStatus !== undefined && (entityType !== "topic" || !(LOCK_STATES as readonly unknown[]).includes(lockStatus))) return apiError("El bloqueo solo aplica a conversaciones y debe ser open o locked.", 400);
