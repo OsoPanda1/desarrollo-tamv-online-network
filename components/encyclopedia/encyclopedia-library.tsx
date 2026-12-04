@@ -60,7 +60,7 @@ export function EncyclopediaLibrary({ locale }: { locale: Locale }) {
       { id: "research", titleEs: "Investigación, fuentes y trazabilidad", titleEn: "Research, sources and traceability", descriptionEs: "Métodos, bibliografía, afirmaciones y protocolos de consolidación.", descriptionEn: "Methods, bibliography, claims and consolidation protocols.", ids: ["06", "08", "09", "13"] },
       { id: "memory", titleEs: "Memoria, reconciliación y futuro", titleEn: "Memory, reconciliation and the future", descriptionEs: "Guía de consulta, Éxodo Brutal, respaldos y arquitectura multiuniverso.", descriptionEn: "Reader guide, Éxodo Brutal, backups and multi-universe architecture.", ids: ["10", "14", "15", "16"] },
     ] as const).map((group) => {
-      const groupChapters = filtered.filter((chapter) => group.ids.includes(chapter.id))
+      const groupChapters = filtered.filter((chapter) => group.ids.some((id) => id === chapter.id))
       if (groupChapters.length === 0) return null
       return <section className="encyclopedia-chapter-group" key={group.id} aria-labelledby={"encyclopedia-group-" + group.id}>
         <header className="encyclopedia-chapter-group__heading">
