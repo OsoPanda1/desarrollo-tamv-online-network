@@ -98,7 +98,7 @@ test("public knowledge graph endpoint aggregates all canonical datasets with cac
   assert.match(route, /createHash\("sha256"\)/);
   assert.match(route, /if-none-match/);
   assert.match(route, /conditionalTags\.some/);
-  assert.match(route, /tag\\.replace/);
+  assert.ok(route.includes("tag.replace("));
   assert.match(route, /Cache-Control/);
   assert.match(route, /public_knowledge_graph_unavailable/);
   assert.match(route, /related-public-repositories\.json/);
