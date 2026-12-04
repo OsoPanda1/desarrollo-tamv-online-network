@@ -52,7 +52,7 @@ export async function reserveAiUsage(input: AiUsageInput): Promise<AiReservation
   }
   const estimatedCostUsd = calculateAiCostUsd(input.promptTokens, input.completionTokens);
   const creditsPerUsd = rate("TAMV_AI_CREDITS_PER_USD");
-  if (estimatedCostUsd === null || creditsPerUsd === null) return { allowed: false, code: "pricing_not_configured" };
+  if (estimatedCostUsd === null || creditsPerUsd === null || creditsPerUsd <= 0) return { allowed: false, code: "pricing_not_configured" };
   const estimatedCredits = Number((estimatedCostUsd * creditsPerUsd).toFixed(6));
 
   const scopeType = input.scopeType ?? "organization";
