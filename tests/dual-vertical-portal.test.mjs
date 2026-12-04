@@ -24,12 +24,12 @@ test("study vertical links the evidence, governance, research and ecosystem area
 
 test("open-source community provides project discovery, contribution and submission paths", () => {
   const source = read("../app/comunidad/page.tsx")
-  for (const path of ["/ecosistema", "/desarrolladores", "/portal/propuestas/nueva", "/foro", "/estudio"]) {
+  for (const path of ["/ecosistema", "/desarrolladores", "/comunidad/proponer", "/foro", "/estudio"]) {
     assert.ok(source.includes(path), `missing community route: ${path}`)
   }
   assert.match(source, /TAMV ONLINE NETWORK · COMMUNITY DEVS/)
   assert.match(source, /no afirma que exista un fondo automático/)
-  assert.match(source, /no implica aceptación ni asignación automática de DOI/)
+  assert.match(source, /no garantiza inclusión en el catálogo ni aceptación/)
 })
 
 test("primary navigation and footer identify both verticals explicitly", () => {
@@ -67,4 +67,17 @@ test("homepage selector preserves heading hierarchy and names Community Devs", (
   assert.match(source, /Investigación, evidencia y arquitectura/)
   assert.doesNotMatch(source, /Instituto, evidencia y arquitectura/)
   assert.match(styles, /\.tamv-vertical-heading h2/)
+})
+
+
+test("community project submission uses a public structured intake distinct from research proposals", () => {
+  const page = read("../app/comunidad/proponer/page.tsx")
+  const template = read("../.github/ISSUE_TEMPLATE/community-project-submission.yml")
+  const researchProposal = read("../app/portal/propuestas/nueva/page.tsx")
+  assert.match(page, /issues\/new\?template=community-project-submission\.yml/)
+  assert.match(page, /El envío no implica aval, financiación, asignación de DOI ni inclusión automática/)
+  assert.match(template, /repository_url/)
+  assert.match(template, /contribution_opportunities/)
+  assert.match(template, /This issue is public/)
+  assert.match(researchProposal, /requireUser\("\/portal\/propuestas\/nueva"\)/)
 })
