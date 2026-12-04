@@ -241,7 +241,42 @@
       "path": "lib/knowledge/public-graph.ts; app/api/public/knowledge-graph/route.ts; tests/public-knowledge-graph.test.mjs",
       "kind": "read-only public JSON-LD knowledge graph API implementation",
       "reviewed": true,
-      "limitation": "Implementation and regression-test source added; actual test execution, production build, and deployment are not verified in this record."
+      "limitation": "Read-only JSON-LD graph implementation; test execution, build and deployment must be verified against the target commit."
+    },
+    {
+      "id": "S-035",
+      "path": "docs/encyclopedia/evidence/external-discovery-register.json",
+      "kind": "public web source discovery register",
+      "reviewed": true,
+      "limitation": "51 public-source metadata records; discovery and self-description do not constitute independent validation."
+    },
+    {
+      "id": "S-036",
+      "path": "docs/encyclopedia/evidence/related-public-repositories.json",
+      "kind": "public repository discovery and federation catalogue",
+      "reviewed": true,
+      "limitation": "38 public discovery candidates and eight contract-listed repositories; catalogue status does not prove license review, runtime health or operational integration."
+    },
+    {
+      "id": "S-037",
+      "path": "data/governance/digital-sovereignty-bibliography.json; public/research/soberania-digital/search-papers.bib",
+      "kind": "bibliography metadata index",
+      "reviewed": true,
+      "limitation": "364 records; not claimed exhaustive, systematic, representative or fully peer reviewed. Metadata flags must be preserved."
+    },
+    {
+      "id": "S-038",
+      "path": "data/seed/hcu-federation-model.json",
+      "kind": "synthetic provisional HCU federation simulation model",
+      "reviewed": true,
+      "limitation": "Seven domains, 21 atoms and 21 relationships are synthetic hypotheses; values are not measurements and the seed has not been applied to the database."
+    },
+    {
+      "id": "S-039",
+      "path": "data/seed/hcu-graph.json",
+      "kind": "legacy HCU graph seed",
+      "reviewed": true,
+      "limitation": "Six domains, 26 atoms and eight hyperedges; seed not applied to the database, and the seed note reports no valid source for the eight hyperedges."
     }
   ],
   "externalReferences": [
