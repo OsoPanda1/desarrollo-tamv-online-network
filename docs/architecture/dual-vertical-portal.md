@@ -37,3 +37,10 @@ The page explicitly does **not** claim that a creator fund, automatic DOI assign
 ## Validation status
 
 Static contract tests were added for the homepage selector, the two verticals, navigation, cross-links and non-overclaim language. They must be run with the repository's test command, followed by typecheck/build and deployment verification. Creating these files is not evidence that those commands passed.
+
+
+## Community project intake
+
+Community Devs project registration uses a dedicated route, `/comunidad/proponer`, and a structured GitHub issue form at `.github/ISSUE_TEMPLATE/community-project-submission.yml`. This is a public, reviewable intake path; it is not a database-backed TAMV submission queue. A GitHub account is required, issues are public, and submitters are warned not to include secrets or confidential data. Inclusion in the catalogue remains a human review decision.
+
+Research/editorial proposals remain a separate workflow at `/portal/propuestas/nueva`, protected by `requireUser`. The community project form must not be described as a DOI, funding, editorial acceptance, or endorsement mechanism.
