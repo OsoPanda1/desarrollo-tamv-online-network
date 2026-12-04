@@ -31,7 +31,8 @@ export async function GET(request: Request) {
       "X-Content-Type-Options": "nosniff",
       "Access-Control-Allow-Origin": "*",
     })
-    if (request.headers.get("if-none-match") === etag) {
+    const conditionalTags = request.headers.get("if-none-match")?.split(",").map((tag) => tag.trim()) ?? []
+    if (conditionalTags.some((tag) => tag === "*" || tag.replace(/^W\\//, "") === etag)) {
       return new Response(null, { status: 304, headers })
     }
     return new Response(body, { status: 200, headers })
