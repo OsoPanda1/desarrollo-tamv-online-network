@@ -36,7 +36,7 @@ export function TamvInstitutionalSite({ locale = "es" }: { locale?: Locale }) {
             <div className="tamv-vertical-grid">
               <a className="tamv-vertical-card tamv-vertical-card-study" href={english ? "/estudio?lang=en" : "/estudio"}>
                 <span className="tamv-vertical-index">01 / {english ? "STUDY & RESEARCH" : "ESTUDIO E INVESTIGACIÓN"}</span>
-                <h2>{english ? "Institute, evidence and architecture" : "Instituto, evidencia y arquitectura"}</h2>
+                <h2>{english ? "Research, evidence and architecture" : "Investigación, evidencia y arquitectura"}</h2>
                 <p>{english ? "Research records, the seven federations, governance frameworks, public verification tools and citable technical documentation." : "Registros de investigación, las siete federaciones, marcos de gobernanza, herramientas públicas de verificación y documentación técnica citable."}</p>
                 <span className="tamv-vertical-cta">{english ? "Explore study and research" : "Explorar estudio e investigación"} <ArrowUpRight aria-hidden="true" /></span>
               </a>
