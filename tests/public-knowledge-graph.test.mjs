@@ -53,6 +53,8 @@ test("public knowledge graph endpoint declares caching, JSON-LD and safe error h
   assert.match(route, /application\/ld\+json/);
   assert.match(route, /createHash\("sha256"\)/);
   assert.match(route, /if-none-match/);
+  assert.match(route, /conditionalTags\.some/);
+  assert.match(route, /tag === "\*"\|\| tag\.replace/);
   assert.match(route, /Cache-Control/);
   assert.match(route, /public_knowledge_graph_unavailable/);
   assert.match(route, /buildPublicKnowledgeGraph/);
