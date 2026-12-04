@@ -92,6 +92,7 @@ function inlineMarkdown(source: string): ReactNode[] {
 function MarkdownDocument({ source }: { source: string }) {
   const lines = source.replace(/\r\n/g, "\n").split("\n")
   const blocks: ReactNode[] = []
+  const seenHeadingIds = new Map<string, number>()
   let index = 0
   while (index < lines.length) {
     const line = lines[index]
@@ -108,12 +109,13 @@ function MarkdownDocument({ source }: { source: string }) {
     if (/^---+\s*$/.test(line)) { blocks.push(<hr key={blocks.length} />); index++; continue }
     if (/^#{1,6}\s/.test(line)) {
       const level = line.match(/^#+/)?.[0].length ?? 2
-      const text = line.replace(/^#{1,6}\s+/, "")
+      const text = line.replace(/^#{1,6}\s+/, "").replace(/\s+#+\s*$/, "").trim()
       const content = inlineMarkdown(text)
-      if (level === 1) blocks.push(<h1 key={blocks.length}>{content}</h1>)
-      else if (level === 2) blocks.push(<h2 key={blocks.length}>{content}</h2>)
-      else if (level === 3) blocks.push(<h3 key={blocks.length}>{content}</h3>)
-      else blocks.push(<h4 key={blocks.length}>{content}</h4>)
+      const id = createHeadingId(text, seenHeadingIds)
+      if (level === 1) blocks.push(<h1 id={id} key={blocks.length}>{content}</h1>)
+      else if (level === 2) blocks.push(<h2 id={id} key={blocks.length}>{content}</h2>)
+      else if (level === 3) blocks.push(<h3 id={id} key={blocks.length}>{content}</h3>)
+      else blocks.push(<h4 id={id} key={blocks.length}>{content}</h4>)
       index++
       continue
     }
@@ -168,6 +170,7 @@ export default async function EncyclopediaChapterPage({ params, searchParams }: 
   const title = english ? chapter.titleEn : chapter.title
   const previous = chapters[chapterIndex - 1]
   const next = chapters[chapterIndex + 1]
+  const tableOfContents = extractTableOfContents(source!)
   return <TamvAppShell locale={locale}>
     <div className="encyclopedia-reader">
       <div className="container">
