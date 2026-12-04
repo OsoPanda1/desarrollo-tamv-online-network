@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "1.0.0",
+  "asOf": "2026-12-04",
+  "note": "Initial baseline. No bulk crawl has been executed by this registry commit. Each entry records discovery state, not completed capture.",
+  "sources": {
+    "tamv-primary-domain": {
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "itemsCaptured": 0,
+      "itemsRightsCleared": 0,
+      "itemsReviewed": 0,
+      "itemsIndexed": 0,
+      "lastHttpStatus": null,
+      "lastContentHashSha256": null,
+      "knownGaps": ["verify live canonical URL", "inspect robots.txt", "resolve sitemap and feed", "review rights"],
+      "state": "not-crawled"
+    },
+    "tamv-odoo-site": {
+      "lastAttemptAt": "2026-12-04",
+      "lastSuccessAt": null,
+      "itemsCaptured": 0,
+      "itemsRightsCleared": 0,
+      "itemsReviewed": 0,
+      "itemsIndexed": 0,
+      "lastHttpStatus": null,
+      "lastContentHashSha256": null,
+      "knownGaps": ["search engine discovery only; no repository snapshot created", "review claims and forecasts separately"],
+      "state": "discovered-not-captured"
+    },
+    "tamv-blogspot": {
+      "lastAttemptAt": "2026-12-04",
+      "lastSuccessAt": null,
+      "itemsCaptured": 0,
+      "itemsRightsCleared": 0,
+      "itemsReviewed": 0,
+      "itemsIndexed": 0,
+      "lastHttpStatus": null,
+      "lastContentHashSha256": null,
+      "knownGaps": ["search engine discovery only; enumerate posts via permitted feed/API", "review old posts as historical statements"],
+      "state": "discovered-not-captured"
+    },
+    "tamv-github": {
+      "lastAttemptAt": "2026-12-04",
+      "lastSuccessAt": "2026-12-04",
+      "itemsCaptured": 0,
+      "itemsRightsCleared": 0,
+      "itemsReviewed": 0,
+      "itemsIndexed": 0,
+      "lastHttpStatus": 200,
+      "lastContentHashSha256": null,
+      "knownGaps": ["repository source inspected through GitHub connector, but no raw source snapshot stored in this knowledge corpus"],
+      "state": "metadata-inspected"
+    },
+    "tamv-linkedin": {
+      "lastAttemptAt": "2026-12-04",
+      "lastSuccessAt": null,
+      "itemsCaptured": 0,
+      "itemsRightsCleared": 0,
+      "itemsReviewed": 0,
+      "itemsIndexed": 0,
+      "lastHttpStatus": null,
+      "lastContentHashSha256": null,
+      "knownGaps": ["resolve canonical first-party profile and public post URLs", "no login-gated scraping"],
+      "state": "discovered-not-captured"
+    },
+    "tamv-youtube": {
+      "lastAttemptAt": "2026-12-04",
+      "lastSuccessAt": null,
+      "itemsCaptured": 0,
+      "itemsRightsCleared": 0,
+      "itemsReviewed": 0,
+      "itemsIndexed": 0,
+      "lastHttpStatus": null,
+      "lastContentHashSha256": null,
+      "knownGaps": ["channel discovered in public search; video inventory and API metadata not captured"],
+      "state": "discovered-not-captured"
+    }
+  },
+  "summary": {
+    "registeredSources": 22,
+    "successfullyRetrievedSources": 0,
+    "capturedItems": 0,
+    "rightsClearedItems": 0,
+    "reviewedItems": 0,
+    "indexedItems": 0,
+    "unresolvedSourceIds": ["tamv-figshare-32135389", "tamv-figshare-32098846"],
+    "knownLimitations": [
+      "No automated crawl has been run by this baseline.",
+      "Search engine snippets are discovery evidence only and are not repository snapshots.",
+      "Source inventory is not guaranteed exhaustive."
+    ]
+  }
+}
