@@ -105,7 +105,7 @@ export function buildPublicKnowledgeGraph(
       "@type": "tamv:InternalSource",
       name: source.path,
       kind: source.kind,
-      status: source.reviewed ? "reviewed_source_record" : "unreviewed_source_record",
+      status: source.reviewed ? "catalogued_internal_source" : "uncatalogued_internal_source",
       ...(source.limitation ? { limitation: source.limitation } : {}),
     })
   }
