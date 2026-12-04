@@ -13,6 +13,8 @@ test("forum moderation route requires same-origin authenticated moderator and va
   assert.match(route, /reason\.length < 10 \|\| reason\.length > 1000/);
   assert.match(route, /FOR UPDATE/);
   assert.match(route, /forum_moderation_events/);
+  assert.match(route, /export async function GET/);
+  assert.match(route, /MODERATOR_ROLES\.has\(role\)/);
   assert.match(route, /await client\.query\("COMMIT"\)/);
 });
 
@@ -24,6 +26,7 @@ test("forum moderation audit migration is append-only and retains actor, transit
   assert.match(migration, /new_status text NOT NULL/);
   assert.match(migration, /reason text NOT NULL/);
   assert.match(migration, /BEFORE UPDATE OR DELETE/);
+  assert.match(migration, /BEFORE TRUNCATE/);
 });
 
 test("forum moderation panel is a separately permission-gated page component and requires reasons", async () => {
