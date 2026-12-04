@@ -22,6 +22,8 @@ test("budget enforcement requires explicit pricing and an organization budget", 
   assert.match(service, /TAMV_AI_OUTPUT_USD_PER_MILLION_TOKENS/u);
   assert.match(service, /budget_not_configured/u);
   assert.match(service, /budget_exceeded/u);
+  assert.match(service, /credit_pool_exhausted/u);
+  assert.match(service, /TAMV_AI_CREDITS_PER_USD/u);
   assert.match(service, /FOR UPDATE/u);
 });
 
