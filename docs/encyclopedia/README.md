@@ -138,3 +138,8 @@ Búsquedas profundas de literatura activas en Undermind:
 - La API verifica sesión Better Auth y suscripción individual `active` o `trialing` con periodo vigente; la ruta rechaza por defecto si la comprobación falla y responde con `Cache-Control: private, no-store`.
 - Los capítulos privados se almacenan en `encyclopedia_private_content` (migración `0017_encyclopedia_private_content.sql`), nunca en los Markdown públicos. Solo se sirven registros `published` del nivel `individual`.
 - **Estado de liberación:** código y migración añadidos; la migración debe aplicarse en el entorno, la tabla debe recibir contenido aprobado y las pruebas de integración/despliegue deben ejecutarse antes de considerar el acceso premium operativo. La biblioteca vacía no representa contenido premium ya disponible.
+
+
+### Informe de publicación y validación — corte 2026-12-04
+
+- [Informe de validación editorial, referencias y puertas de liberación](evidence/implementation-validation-2026-12-04.md).
