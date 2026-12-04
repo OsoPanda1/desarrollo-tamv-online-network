@@ -113,6 +113,26 @@
       "citation": "NIST AI RMF Generative AI Profile, NIST AI 600-1. 2024.",
       "doi": "10.6028/NIST.AI.600-1",
       "url": "https://doi.org/10.6028/NIST.AI.600-1"
+    },
+    {
+      "citation": "Auer S et al. Organizing Scholarly Knowledge in the Open Research Knowledge Graph. Proceedings of the Conference on Research Data Infrastructure. 2023.",
+      "doi": "10.52825/cordi.v1i.272",
+      "url": "https://doi.org/10.52825/cordi.v1i.272"
+    },
+    {
+      "citation": "Clark T, Ciccarese P, Goble C. Micropublications: a semantic model for claims, evidence, arguments and annotations in biomedical communications. Journal of Biomedical Semantics. 2014;5:28.",
+      "doi": "10.1186/2041-1480-5-28",
+      "url": "https://doi.org/10.1186/2041-1480-5-28"
+    },
+    {
+      "citation": "Di Cosmo R, Gruenpeter M, Zacchiroli S. Referencing Source Code Artifacts: A Separate Concern in Software Citation. Computing in Science & Engineering. 2020.",
+      "doi": "10.1109/MCSE.2019.2963148",
+      "url": "https://doi.org/10.1109/MCSE.2019.2963148"
+    },
+    {
+      "citation": "Bilder G, Lin J, Neylon C. Principles for Open Scholarly Infrastructures-v1. 2015.",
+      "doi": "10.6084/m9.figshare.1314859.v1",
+      "url": "https://doi.org/10.6084/m9.figshare.1314859.v1"
     }
   ]
 }
