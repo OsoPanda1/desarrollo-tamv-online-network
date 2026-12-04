@@ -68,6 +68,6 @@ El esquema y la migración `0017_encyclopedia_private_content.sql` crean un repo
 
 ## 7. Flujo editorial restringido
 
-Se añadió el espacio `/portal/enciclopedia`, visible solo para los roles `admin` y `editor`, y una API editorial que exige sesión, rol permitido y origen same-origin para escrituras. La API valida slug, título, resumen, Markdown, URL HTTPS, licencia y estado editorial; rechaza publicar si la licencia continúa marcada como provisional, incrementa la versión al actualizar y permite retirar el contenido. No existe una API de administración de contenido empresarial; el único nivel publicable en esta versión es `individual`.
+Se añadió el espacio `/portal/enciclopedia`, visible solo para los roles `admin` y `editor`, y una API editorial que exige sesión, rol permitido y origen same-origin para escrituras. La API valida slug, título, resumen, Markdown, URL HTTPS, licencia y estado editorial; exige confirmación explícita de derechos para publicar, guarda quién y cuándo la confirmó, rechaza la licencia provisional, incrementa la versión al actualizar y permite retirar el contenido. No existe una API de administración de contenido empresarial; el único nivel publicable en esta versión es `individual`.
 
 **Pendiente de prueba:** migración 0017 aplicada, escritura y lectura con DB real, revisión de roles, prueba de CSRF/origen, prueba de licencia provisional, actualización concurrente, retirada y comprobación de que una membresía vencida pierde acceso.
