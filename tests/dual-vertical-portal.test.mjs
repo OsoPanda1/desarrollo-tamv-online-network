@@ -49,9 +49,10 @@ test("primary navigation and footer identify both verticals explicitly", () => {
   assert.match(nav, /Estudio e investigación/)
   assert.match(nav, /Community Devs/)
   assert.match(nav, /labelEs: "Community Devs", labelEn: "Community Devs"/)
-  assert.match(shell, /english \? "Community Devs" : "Community Devs"/)
-  assert.match(shell, /localizedPath\("\/estudio"/)
-  assert.match(shell, /localizedPath\("\/comunidad"/)
+  const footer = shell.slice(shell.indexOf("<footer"), shell.indexOf("</footer>"))
+  assert.match(footer, /english \\? "Community Devs" : "Community Devs"/)
+  assert.match(footer, /localizedPath\\("\\/estudio"/)
+  assert.match(footer, /localizedPath\\("\\/comunidad"/)
 })
 
 
@@ -72,8 +73,11 @@ test("shared shell exposes both spaces and active-route semantics", () => {
   assert.match(switchComponent, /"\/desarrolladores"/)
   assert.match(study, /vertical="study"/)
   assert.match(community, /vertical="community"/)
-  assert.match(styles, /@media \(max-width: 680px\)/)
-  assert.match(styles, /prefers-reduced-motion: reduce/)
+  const mobileSwitchRules = styles.slice(styles.indexOf("@media (max-width: 680px)"), styles.indexOf("@media (prefers-reduced-motion: reduce)"))
+  const reducedMotionRules = styles.slice(styles.indexOf("@media (prefers-reduced-motion: reduce)"))
+  assert.match(mobileSwitchRules, /\\.tamv-vertical-switch-inner/)
+  assert.match(mobileSwitchRules, /\\.tamv-vertical-switch-link/)
+  assert.match(reducedMotionRules, /\\.tamv-vertical-switch-link/)
 })
 
 
