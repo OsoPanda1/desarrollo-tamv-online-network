@@ -232,9 +232,9 @@ La evidencia registrada se refiere a `b062e18`; no cubre los cambios documentale
 
 | Elemento | Estado | Qué falta |
 |---|---|---|
-| CI verde sobre el SHA candidato | **Bloqueado** | GitHub Actions no arranca por facturación; los jobs se crean con 0 pasos. |
-| Migraciones aplicadas | **Bloqueado** | `DATABASE_URL`, preflight, plan, digest y aplicación de `0016`. |
-| Readiness 200 | **Bloqueado** | PostgreSQL y rate limit configurados; hoy responde 503. |
+| CI verde sobre el SHA candidato | **No verificado** | Los runs recientes fallan o quedan en cola sin pasos/logs accesibles; no se ha confirmado la causa raíz. |
+| Migraciones aplicadas | **No verificadas** | Falta acceso al ledger PostgreSQL, preflight, plan y digest revisado para las migraciones pendientes. No aplicar por inferencia. |
+| Readiness 200 | **No verificado en el commit actual** | La última evidencia registrada corresponde a `b062e18` y no demuestra el estado del despliegue actual. |
 | Restauración de backup | **Desconocido** | Simulacro con fechas, tamaños y conteos. |
 | Alertas en producción | **Desconocido** | Alerta de prueba recibida por una persona de guardia. |
 | Smoke test en staging | **Desconocido** | Salida JSON contra un staging identificado. |
