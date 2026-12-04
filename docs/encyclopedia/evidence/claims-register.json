@@ -2,7 +2,7 @@
   "schemaVersion": "1.0",
   "title": "TAMV claim evidence register",
   "sourceCommit": "d600e3a77b233ac705329af850d347f31dd46fdf",
-  "claimCount": 38,
+  "claimCount": 39,
   "claims": [
     {
       "id": "C-001",
@@ -389,6 +389,21 @@
       "status": "implemented_unverified",
       "limitation": "Código y prueba de regresión añadidos; no hay evidencia de ejecución satisfactoria de tests, build ni despliegue en este registro. El digest no prueba la verdad de las afirmaciones.",
       "sourceCommit": "928aba43d66f8d00da85d4b5394a03ed704691a7"
+    },
+    {
+      "id": "C-039",
+      "claim": "La API pública JSON-LD agrega el catálogo de repositorios, 51 registros de descubrimiento, 364 entradas bibliográficas y dos modelos HCU distintos, preservando los estados sintético/provisional e histórico/no aplicado.",
+      "sourceIds": [
+        "S-034",
+        "S-035",
+        "S-036",
+        "S-037",
+        "S-038",
+        "S-039"
+      ],
+      "status": "implemented_unverified",
+      "limitation": "La implementación y las pruebas de regresión están en el repositorio; ejecución de tests, typecheck, build y despliegue aún no están verificados. Los modelos HCU no son mediciones y el catálogo no demuestra integración operativa.",
+      "sourceCommit": "47a52d880e256e649455f53dd1a040b94d82d0ae"
     }
   ]
 }
