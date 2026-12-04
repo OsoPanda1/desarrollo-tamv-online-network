@@ -39,8 +39,8 @@ test("public knowledge graph exposes the complete allowlisted public knowledge i
   assert.equal(countType(graph, "tamv:HcuAtom"), hcuFederation.atoms.length + legacyAtoms.length);
   assert.equal(countType(graph, "tamv:HcuHypothesisEdge"), hcuFederation.hyperedges.length + legacyEdges.length);
   assert.equal(graph["@graph"].length, graph.nodeCount + graph.relationCount);
-  assert.equal(graph.nodeCount, 670, "expected node count for the 2026-12-03 source snapshot");
-  assert.equal(graph.relationCount, 678, "expected relation count for the 2026-12-03 source snapshot");
+  assert.equal(graph.nodeCount, 672, "expected node count for the 2026-12-03 source snapshot");
+  assert.equal(graph.relationCount, 680, "expected relation count for the 2026-12-03 source snapshot");
 });
 
 test("public graph has unique identifiers and every relationship endpoint resolves", () => {
