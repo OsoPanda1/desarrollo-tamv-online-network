@@ -16,6 +16,7 @@ It is **not** a claim that the whole public internet has been downloaded. The we
 - `schemas/source-record.schema.json`: canonical metadata contract for every imported item.
 - `schemas/source-record.schema.json`: metadata contract for each future captured item.
 - `scripts/validate-knowledge-registry.mjs`: dependency-free validator for the registry and coverage ledger.
+- `scripts/ingest-tamv-public-sources.mjs`: bounded metadata collector with a network-free dry-run; it checks robots.txt, restricts redirects to the source host, applies timeouts/response limits and does not retain page bodies by default.
 - `tamv-project-encyclopedia.md`: consolidated project/component map with evidence-state rules.
 - `initial-reconnaissance-2026-12-04.md`: source-attributed summaries from the first public-web discovery pass.
 
