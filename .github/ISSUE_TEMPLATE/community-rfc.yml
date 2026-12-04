@@ -1,0 +1,74 @@
+name: "Community RFC / policy proposal"
+description: "Propose a substantial community, research, licensing, data, security, or architecture decision before implementation."
+title: "[RFC] "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This creates a public issue. Do not include secrets, personal data, participant records, private vulnerability details, or restricted community knowledge. An RFC is a proposal, not approval, peer review, legal advice, or deployment authorization.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and intended outcome
+      description: State the decision needed, affected users/community, and why it matters.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope and non-goals
+      description: List included/excluded repositories, systems, data, and behaviors.
+    validations:
+      required: true
+  - type: textarea
+    id: options
+    attributes:
+      label: Alternatives considered
+      description: Include status quo, benefits, costs, risks, and reasons for the recommendation.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence and sources
+      description: Link primary sources, commit/version, tests, retrieval dates, and limitations; distinguish declaration from independent verification.
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Community, research, privacy, security, and accessibility impact
+      description: Identify affected groups, consent/rights needs, conflicts of interest, and mitigations.
+    validations:
+      required: true
+  - type: input
+    id: licensing
+    attributes:
+      label: License and provenance review
+      description: Identify rights for code/data/assets. Use "unresolved" rather than assuming public availability grants permission.
+    validations:
+      required: true
+  - type: textarea
+    id: validation
+    attributes:
+      label: Acceptance criteria and validation plan
+      description: Define reproducible checks and what evidence would falsify the proposal.
+    validations:
+      required: true
+  - type: textarea
+    id: rollback
+    attributes:
+      label: Rollback, reversibility, and follow-up
+      description: Include a concrete rollback or explain why the change is reversible/not applicable.
+    validations:
+      required: true
+  - type: checkboxes
+    id: acknowledgements
+    attributes:
+      label: Acknowledgements
+      options:
+        - label: I understand this issue is public and contains no confidential or personal information.
+          required: true
+        - label: I have disclosed material conflicts of interest and do not claim approval, peer review, certification, or production status without evidence.
+          required: true

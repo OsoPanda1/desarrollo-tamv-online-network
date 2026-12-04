@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "tamv-community-decision/v1",
+  "id": "TAMV-DEC-YYYY-NNN",
+  "title": "Decision title",
+  "status": "proposal",
+  "createdAt": "YYYY-MM-DD",
+  "updatedAt": "YYYY-MM-DD",
+  "scope": {
+    "repositories": ["OsoPanda1/desarrollo-tamv-online-network"],
+    "included": [],
+    "excluded": []
+  },
+  "problem": "State the decision needed and why now.",
+  "affectedGroups": [],
+  "options": [
+    {
+      "name": "Option A",
+      "benefits": [],
+      "costsAndRisks": [],
+      "evidence": []
+    }
+  ],
+  "recommendation": "pending",
+  "evidence": [
+    {
+      "url": "https://example.invalid/source",
+      "kind": "primary|implementation|test|author-declaration|external-review",
+      "versionOrCommit": "",
+      "retrievedAt": "YYYY-MM-DD",
+      "limitations": []
+    }
+  ],
+  "licenseAndProvenance": {
+    "status": "unreviewed",
+    "notes": "Do not integrate third-party assets until rights are clear."
+  },
+  "privacyEthicsSecurityImpact": [],
+  "conflictsOfInterest": [],
+  "review": {
+    "reviewers": [],
+    "independentReviewers": [],
+    "limitations": []
+  },
+  "commentsCloseAt": "YYYY-MM-DD",
+  "decision": {
+    "outcome": "pending",
+    "rationale": "",
+    "decidedAt": null,
+    "deciders": []
+  },
+  "implementation": {
+    "pullRequests": [],
+    "approvedCommit": null,
+    "tests": [],
+    "rollbackPlan": "Pending",
+    "deploymentStatus": "not-authorized"
+  },
+  "appealOrRevisit": "Describe how new evidence or affected participants can request reconsideration.",
+  "limitations": ["Template only; not approval, legal advice, ethics approval, peer review, or deployment authorization."]
+}
