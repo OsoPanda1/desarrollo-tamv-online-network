@@ -634,3 +634,27 @@ export const orcidConnections = pgTable("orcid_connections", {
   index("orcid_connections_user_created_idx").on(table.userId, table.createdAt),
   index("orcid_connections_status_idx").on(table.status),
 ])
+
+/**
+ * Private encyclopedia content is stored in PostgreSQL, never in the public
+ * docs/encyclopedia Git tree. API routes must enforce session + entitlement
+ * before selecting the Markdown body.
+ */
+export const encyclopediaPrivateContent = pgTable("encyclopedia_private_content", {
+  slug: text("slug").primaryKey(),
+  title: text("title").notNull(),
+  summary: text("summary").notNull(),
+  contentMarkdown: text("content_markdown").notNull(),
+  status: text("status").notNull().default("draft"),
+  accessTier: text("access_tier").notNull().default("individual"),
+  version: integer("version").notNull().default(1),
+  sourceUrl: text("source_url"),
+  license: text("license").notNull().default("TAMV-PRIVATE-CONTENT-DRAFT"),
+  publishedAt: timestamptz("published_at"),
+  createdBy: text("created_by").references(() => user.id, { onDelete: "set null" }),
+  createdAt: timestamptz("created_at").notNull().defaultNow(),
+  updatedAt: timestamptz("updated_at").notNull().defaultNow(),
+}, (table) => [
+  index("encyclopedia_private_status_tier_idx").on(table.status, table.accessTier, table.publishedAt),
+  index("encyclopedia_private_updated_idx").on(table.updatedAt),
+])
