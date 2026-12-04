@@ -105,7 +105,7 @@ export function HcuGraph({ graph, locale = "es", onUseAtom }: { graph: HcuGraphD
 
   const matchingEdgeIds = useMemo(() => new Set(graph.edges.filter((edge) => {
     if (!normalizedQuery) return false
-    const searchText = [edge.id, edge.evidenceStatus, localizedEvidenceStatus(edge.evidenceStatus, english), edge.sourceTitle ?? "", edge.tqafLevel ?? "", ...edge.sourceAtomIds.map((id) => atomNames.get(id) ?? id), ...edge.targetAtomIds.map((id) => atomNames.get(id) ?? id)].join(" ").toLocaleLowerCase(english ? "en" : "es")
+    const searchText = [edge.id, edge.evidenceStatus, localizedEvidenceStatus(edge.evidenceStatus, english), edge.sourceTitle ?? "", edge.sourceUrl ?? "", edge.tqafLevel ?? "", edge.id, ...edge.sourceAtomIds.map((id) => atomNames.get(id) ?? id), ...edge.targetAtomIds.map((id) => atomNames.get(id) ?? id)].join(" ").toLocaleLowerCase(english ? "en" : "es")
     return searchText.includes(normalizedQuery)
   }).map((edge) => edge.id)), [graph.edges, atomNames, english, normalizedQuery])
   const matchingEdgeAtomIds = useMemo(() => new Set(graph.edges.filter((edge) => matchingEdgeIds.has(edge.id)).flatMap((edge) => [...edge.sourceAtomIds, ...edge.targetAtomIds])), [graph.edges, matchingEdgeIds])
@@ -113,7 +113,7 @@ export function HcuGraph({ graph, locale = "es", onUseAtom }: { graph: HcuGraphD
   const atomMatchesQuery = (atom: HcuAtom) => {
     if (!normalizedQuery) return true
     const domain = domainById.get(atom.domainId)
-    const searchableText = [atom.nameEs, atom.nameEn, atom.descriptionEs, atom.descriptionEn, domain?.nameEs ?? "", domain?.nameEn ?? "", domain?.descriptionEs ?? "", domain?.descriptionEn ?? ""].join(" ").toLocaleLowerCase(english ? "en" : "es")
+    const searchableText = [atom.id, atom.nameEs, atom.nameEn, atom.descriptionEs, atom.descriptionEn, domain?.nameEs ?? "", domain?.nameEn ?? "", domain?.descriptionEs ?? "", domain?.descriptionEn ?? "", atom.isProvisional ? "provisional" : "declared", atom.isQuarantined ? "quarantined cuarentena" : "", String(atom.influenceX), String(atom.riskY), String(atom.evidenceZ)].join(" ").toLocaleLowerCase(english ? "en" : "es")
     return searchableText.includes(normalizedQuery) || matchingEdgeAtomIds.has(atom.id)
   }
   const domainMatchesQuery = (domain: HcuDomain) => !normalizedQuery || [domain.nameEs, domain.nameEn, domain.descriptionEs, domain.descriptionEn].join(" ").toLocaleLowerCase(english ? "en" : "es").includes(normalizedQuery)
@@ -170,8 +170,8 @@ export function HcuGraph({ graph, locale = "es", onUseAtom }: { graph: HcuGraphD
 
     <div className="hcu-filter-row">
       <div className="hcu-domain-filters" role="group" aria-label={english ? "Filter by domain" : "Filtrar por dominio"}>
-        <button type="button" className={domainFilter === "all" ? "hcu-filter-chip is-active" : "hcu-filter-chip"} aria-pressed={domainFilter === "all"} onClick={() => setDomainFilter("all")}>{english ? "All domains" : "Todos los dominios"}</button>
-        {graph.domains.map((domain, index) => <button type="button" key={domain.id} className={domainFilter === domain.id ? "hcu-filter-chip is-active" : "hcu-filter-chip"} style={{ "--domain-color": DOMAIN_COLORS[index % DOMAIN_COLORS.length] } as CSSProperties} aria-pressed={domainFilter === domain.id} onClick={() => setDomainFilter(domain.id)}>{localized(domain.nameEs, domain.nameEn, english)}</button>)}
+        <button type="button" className={domainFilter === "all" ? "hcu-filter-chip is-active" : "hcu-filter-chip"} aria-pressed={domainFilter === "all"} onClick={() => { setDomainFilter("all"); setSelection(graph.atoms[0] ? { kind: "atom", id: graph.atoms[0].id } : null) }}>{english ? "All domains" : "Todos los dominios"}</button>
+        {graph.domains.map((domain, index) => <button type="button" key={domain.id} className={domainFilter === domain.id ? "hcu-filter-chip is-active" : "hcu-filter-chip"} style={{ "--domain-color": DOMAIN_COLORS[index % DOMAIN_COLORS.length] } as CSSProperties} aria-pressed={domainFilter === domain.id} onClick={() => { setDomainFilter(domain.id); setSelection({ kind: "domain", id: domain.id }); setView("3d") }}>{localized(domain.nameEs, domain.nameEn, english)}</button>)}
       </div>
       <div className="hcu-map-links">
         {hasActiveFilters && <button type="button" className="hcu-reset-button" onClick={resetFilters}>{english ? "Reset filters" : "Limpiar filtros"}</button>}
