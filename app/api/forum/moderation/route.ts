@@ -86,9 +86,22 @@ export async function POST(request: Request) {
     const nextState = { ...(nextLockStatus ? { lockStatus: nextLockStatus } : {}), visibility: nextVisibility };
     await client.query(
       `INSERT INTO public.forum_moderation_events
-        (id, actor_user_id, entity_type, entity_id, topic_id, action, previous_state, new_state, reason)
-       VALUES ($1,$2,$3,$4,$5,$6,$7::jsonb,$8::jsonb,$9)`,
-      [randomUUID(), moderator.user.id, entityType as EntityType, entityId, current.topic_id, action, JSON.stringify(previousState), JSON.stringify(nextState), reason]);
+        (id, actor_user_id, entity_type, entity_id, topic_id, action,
+         previous_state, new_state, reason, previous_status, new_status)
+       VALUES ($1,$2,$3,$4,$5,$6,$7::jsonb,$8::jsonb,$9,$10,$11)`,
+      [
+        randomUUID(),
+        moderator.user.id,
+        entityType as EntityType,
+        entityId,
+        current.topic_id,
+        action,
+        JSON.stringify(previousState),
+        JSON.stringify(nextState),
+        reason,
+        changedLock ? current.status ?? null : null,
+        changedLock ? nextLockStatus ?? null : null,
+      ]);
     await client.query("COMMIT");
     return apiJson({ ok: true, entityType, entityId, state: nextState, action });
   } catch (error) {
