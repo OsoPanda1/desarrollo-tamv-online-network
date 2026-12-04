@@ -16,5 +16,5 @@ test("TAMV knowledge source registry passes its structural validator", () => {
     `exit status: ${result.status}`
   ].filter(Boolean).join("\n"));
   assert.match(result.stdout, /TAMV knowledge registry validation PASSED/);
-  assert.match(result.stdout, /Registered sources: 22/);
+  assert.match(result.stdout, /Registered sources: 27/);
 });
