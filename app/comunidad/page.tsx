@@ -12,8 +12,8 @@ type SearchParams = Promise<{ lang?: string }>
 export async function generateMetadata({ searchParams }: { searchParams: SearchParams }): Promise<Metadata> {
   const english = resolveLocale((await searchParams).lang) === "en"
   return english
-    ? { title: "TAMV Open Source Community | Projects, contributors and resources", description: "Discover TAMV projects, developer interfaces, contribution paths and the project-submission workflow." }
-    : { title: "Comunidad Open Source TAMV | Proyectos, colaboradores y recursos", description: "Descubre proyectos TAMV, interfaces para desarrolladores, rutas de contribución y el flujo de presentación de proyectos." }
+    ? { title: "TAMV Online Network Community Devs | Open source projects and contributors", description: "Discover TAMV projects, developer interfaces, contribution paths and the project-submission workflow." }
+    : { title: "TAMV Online Network Community Devs | Proyectos y colaboradores open source", description: "Descubre proyectos TAMV, interfaces para desarrolladores, rutas de contribución y el flujo de presentación de proyectos." }
 }
 
 const paths = [
@@ -26,7 +26,7 @@ export default async function CommunityPage({ searchParams }: { searchParams: Se
   const locale = resolveLocale((await searchParams).lang)
   const english = locale === "en"
   return <TamvAppShell locale={locale}>
-    <PageIntro number="02" eyebrow={english ? "TAMV OPEN SOURCE COMMUNITY" : "TAMV COMUNIDAD OPEN SOURCE"} title={english ? "Build in the open." : "Construye en abierto."} accent={english ? "Projects, people and shared resources." : "Proyectos, talento y recursos compartidos."} description={english ? "A practical space for developers, software architects, designers, students and independent creators to discover work, contribute skills and submit projects." : "Un espacio práctico para desarrolladores, arquitectos de software, diseñadores, estudiantes y creadores independientes que quieren descubrir proyectos, aportar talento y presentar sus propios trabajos."} locale={locale} actions={<LanguageSwitch pathname="/comunidad" locale={locale} />} />
+    <PageIntro number="02" eyebrow={english ? "TAMV ONLINE NETWORK · COMMUNITY DEVS" : "TAMV ONLINE NETWORK · COMMUNITY DEVS"} title={english ? "Build in the open." : "Construye en abierto."} accent={english ? "Projects, people and shared resources." : "Proyectos, talento y recursos compartidos."} description={english ? "A practical space for developers, software architects, designers, students and independent creators to discover work, contribute skills and submit projects." : "Un espacio práctico para desarrolladores, arquitectos de software, diseñadores, estudiantes y creadores independientes que quieren descubrir proyectos, aportar talento y presentar sus propios trabajos."} locale={locale} actions={<LanguageSwitch pathname="/comunidad" locale={locale} />} />
     <section className="section">
       <div className="container">
         <div className="community-dev-hero">
