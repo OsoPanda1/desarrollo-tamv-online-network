@@ -28,6 +28,8 @@ test("public knowledge graph exposes the complete allowlisted public knowledge i
   const legacyEdges = legacyHcu.hcu_hyperedges.filter((item) => item.visibility === "public");
   assert.equal(graph["@type"], "tamv:PublicKnowledgeGraph");
   assert.equal(graph.schemaVersion, "tamv-public-knowledge-graph/v1");
+  assert.equal(graph["@context"].nodeCount, "tamv:nodeCount");
+  assert.equal(graph["@context"].relationCount, "tamv:relationCount");
   assert.equal(graph.snapshotDate, sources.snapshotDate);
   assert.equal(countType(graph, "tamv:Claim"), claims.claims.length);
   assert.equal(countType(graph, "tamv:InternalSource"), sources.internalSources.length);
