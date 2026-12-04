@@ -21,7 +21,7 @@ type JsonLdNode = Record<string, unknown> & { "@id": string; "@type": string }
 const BASE = "https://tamv.online/knowledge/"
 const CONTEXT = {
   schema: "https://schema.org/", tamv: "https://tamv.online/vocab#",
-  name: "schema:name", description: "schema:description", url: { "@id": "schema:url", "@type": "@id" },
+  name: "schema:name", nameEn: "tamv:nameEn", description: "schema:description", descriptionEn: "tamv:descriptionEn", url: { "@id": "schema:url", "@type": "@id" },
   publisher: "schema:publisher", authors: "schema:author", journal: "schema:isPartOf",
   year: { "@id": "schema:datePublished", "@type": "schema:gYear" }, doi: "tamv:doi", themes: "schema:keywords",
   metadataFlags: "tamv:metadataFlags", status: "tamv:evidenceStatus", limitation: "tamv:limitation",
