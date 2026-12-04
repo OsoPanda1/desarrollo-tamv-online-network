@@ -38,6 +38,22 @@ export default async function StudyPage({ searchParams }: { searchParams: Search
             <nav aria-label={english ? area.titleEn : area.titleEs}>{area.links.map((link) => <Link key={link.href} href={link.href}>{english ? link.en : link.es} <ArrowUpRight aria-hidden="true" /></Link>)}</nav>
           </article> })}
         </div>
+        <section className="study-reference-index" aria-labelledby="study-reference-title">
+          <p className="eyebrow">{english ? "PERSISTENT RECORDS & PUBLIC CONTRACTS" : "REGISTROS PERSISTENTES Y CONTRATOS PÚBLICOS"}</p>
+          <h2 id="study-reference-title">{english ? "Sources you can cite and inspect." : "Fuentes que puedes citar y examinar."}</h2>
+          <p>{english ? "External records are linked directly so readers can check the deposited version, metadata and source terms." : "Los registros externos se enlazan directamente para que cada lector pueda comprobar la versión depositada, los metadatos y las condiciones de la fuente."}</p>
+          <div className="study-reference-links">
+            <a href="https://doi.org/10.5281/zenodo.19436662" target="_blank" rel="noopener noreferrer">Zenodo · 19436662 <ArrowUpRight aria-hidden="true" /></a>
+            <a href="https://doi.org/10.5281/zenodo.20606361" target="_blank" rel="noopener noreferrer">Zenodo · 20606361 <ArrowUpRight aria-hidden="true" /></a>
+            <a href="https://doi.org/10.17605/OSF.IO/T3WMY" target="_blank" rel="noopener noreferrer">OSF · T3WMY <ArrowUpRight aria-hidden="true" /></a>
+            <a href="https://doi.org/10.6084/m9.figshare.32135389" target="_blank" rel="noopener noreferrer">Figshare · 32135389 <ArrowUpRight aria-hidden="true" /></a>
+            <a href="https://doi.org/10.6084/m9.figshare.32098846" target="_blank" rel="noopener noreferrer">Figshare · 32098846 <ArrowUpRight aria-hidden="true" /></a>
+            <a href="https://desarrollo-tamv-online-network.vercel.app/api/v1/ecosystem" target="_blank" rel="noopener noreferrer">API · Ecosystem JSON <ArrowUpRight aria-hidden="true" /></a>
+            <a href="https://desarrollo-tamv-online-network.vercel.app/openapi.yaml" target="_blank" rel="noopener noreferrer">OpenAPI 3.1 <ArrowUpRight aria-hidden="true" /></a>
+            <a href="https://github.com/OsoPanda1/desarrollo-tamv-online-network/blob/main/docs/governance/latamv-v2-specification.md" target="_blank" rel="noopener noreferrer">LATAMV 2.0 · Specification <ArrowUpRight aria-hidden="true" /></a>
+            <a href="https://github.com/OsoPanda1/visitarealdelmonte" target="_blank" rel="noopener noreferrer">RDM Digital · Territorial case <ArrowUpRight aria-hidden="true" /></a>
+          </div>
+        </section>
         <aside className="study-integrity-note">
           <strong>{english ? "Interpretation rule" : "Regla de interpretación"}</strong>
           <p>{english ? "A specification, repository, citation or interface is not by itself proof of independent validation, production deployment, regulatory compliance or institutional endorsement. Check the status and evidence for each individual claim." : "Una especificación, repositorio, cita o interfaz no demuestra por sí sola validación independiente, despliegue en producción, cumplimiento regulatorio ni respaldo institucional. Comprueba el estado y la evidencia de cada afirmación concreta."}</p>
