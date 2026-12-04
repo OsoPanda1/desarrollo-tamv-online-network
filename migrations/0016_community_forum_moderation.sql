@@ -26,7 +26,7 @@ CREATE TABLE IF NOT EXISTS public.forum_moderation_events (
   entity_type text NOT NULL CHECK (entity_type IN ('topic', 'reply')),
   entity_id text NOT NULL,
   topic_id text NOT NULL,
-  action text NOT NULL CHECK (action IN ('locked', 'unlocked', 'hidden', 'restored', 'removed')),
+  action text NOT NULL CHECK (action IN ('locked', 'unlocked', 'hidden', 'restored', 'removed', 'state_changed')),
   previous_state jsonb NOT NULL,
   new_state jsonb NOT NULL,
   reason text NOT NULL CHECK (length(btrim(reason)) BETWEEN 3 AND 1000),
