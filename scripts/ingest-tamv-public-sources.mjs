@@ -162,6 +162,7 @@ async function fetchBounded(url, allowedHosts, maxRedirects = MAX_REDIRECTS, max
         const location = response.headers.get("location");
         if (!location) throw new Error(`redirect ${response.status} had no Location header`);
         if (hop === maxRedirects) throw new Error("maximum redirect count exceeded");
+        await response.body?.cancel();
         current = new URL(location, current);
         continue;
       }
