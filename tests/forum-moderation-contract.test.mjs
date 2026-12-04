@@ -46,3 +46,13 @@ test("moderation UI is protected and records an explicit reason", () => {
   assert.match(board, /visibility:/);
   assert.match(board, /lockStatus:/);
 });
+
+
+test("topic lock moderation writes the canonical shared event schema", () => {
+  const topicModeration = read("app/api/forum/topics/[id]/moderation/route.ts");
+  assert.match(topicModeration, /entity_type, entity_id, topic_id, action/);
+  assert.match(topicModeration, /previous_state, new_state, reason, previous_status, new_status/);
+  assert.match(topicModeration, /JSON\.stringify\(previousState\)/);
+  assert.match(topicModeration, /JSON\.stringify\(newState\)/);
+  assert.match(topicModeration, /await client\.query\("COMMIT"\)/);
+});
