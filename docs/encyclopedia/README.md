@@ -1,8 +1,8 @@
 # Enciclopedia de Conocimiento Nativo de TAMV Online Network
 
-**Versión editorial:** 0.4.0  
+**Versión editorial:** 0.5.0  
 **Corte de fuentes internas inicial:** commit `d600e3a77b233ac705329af850d347f31dd46fdf`  
-**Actualización de investigación y reconciliación:** 1 de diciembre de 2026  
+**Actualización de investigación y reconciliación:** 3 de diciembre de 2026  
 **Estado:** borrador curado y trazable; requiere revisión editorial y validación automatizada antes de declararse publicación canónica.
 
 ## Propósito
@@ -30,7 +30,7 @@ No otorga aprobación institucional, validez jurídica, acreditación académica
 | [12. Taxonomías alternativas](12-propuestas-documentales-no-canonicas.md) | Modelos propuestos externos a la taxonomía canónica y reglas de adopción. |
 | [13. Investigación externa y protocolo de consolidación](13-investigacion-y-protocolo-de-consolidacion.md) | Descubrimiento de fuentes públicas, estándares, literatura, estados de evidencia y procedimiento reproducible. |
 | [14. Éxodo Brutal — manifiesto latinoamericano](14-exodo-brutal-manifiesto-latinoamericano.md) | Testimonio programático y memoria cultural; las afirmaciones cuantitativas conservan su estado declarado. |
-| [15. Reconciliación, versiones y respaldos](15-reconciliacion-versiones-y-respaldo.md) | Gobernanza editorial, procedencia, estados de evidencia, conflictos, versiones y cierre verificable. |
+| [15. Reconciliación, versiones y respaldos](15-reconciliacion-versiones-y-respaldo.md) | Gobernanza editorial, procedencia, estados de evidencia, conflictos, versiones y cierre verificable. |\n| [16. Arquitectura multiuniverso de conocimiento abierto](16-arquitectura-multiuniverso-conocimiento-abierto.md) | Arquitectura federada, grafo de evidencia, ciencia abierta, simulación reproducible y plan de implementación por fases. |
 
 ## Acceso público y sostenibilidad
 
@@ -99,3 +99,12 @@ El catálogo desplegable y las páginas de lectura se sirven desde la aplicació
 - Pruebas de integridad documental y de cableado HCU: `pnpm docs:encyclopedia:check` y la suite `pnpm test`.
 
 El lector renderiza Markdown mediante componentes React y no inyecta HTML arbitrario. Los capítulos son contenido público versionado en el repositorio; la lista permitida de rutas reduce la superficie de lectura a los documentos enumerados, pero no convierte el corpus en contenido privado ni implementa derechos de membresía.
+
+
+### Investigación ampliada — corte 2026-12-03
+
+Se incorpora el [capítulo 16: Arquitectura multiuniverso de conocimiento abierto](16-arquitectura-multiuniverso-conocimiento-abierto.md), que convierte literatura y estándares en una propuesta de arquitectura, criterios de aceptación, riesgos y fases de implementación. El término “multiuniverso” se usa aquí para describir espacios de conocimiento federados y modelos/simulaciones interoperables, no como afirmación sobre un multiverso físico. La propuesta no implica que todas las capas estén implementadas o desplegadas.
+
+Búsquedas profundas de literatura activas en Undermind:
+- [TAMV Open Knowledge Multi-Universe Architecture](https://app.undermind.ai/projects/35383148-1cf7-4662-8e78-a2ce27051a53?path=%2Finvestigacion-abierta%2FTAMV%20Open%20Knowledge%20Multi-Universe%20Architecture)
+- [TAMV Verifiable Governance and Reproducible Digital Twins](https://app.undermind.ai/projects/35383148-1cf7-4662-8e78-a2ce27051a53?path=%2Finvestigacion-abierta%2FTAMV%20Verifiable%20Governance%20and%20Reproducible%20Digital%20Twins)
