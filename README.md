@@ -145,18 +145,18 @@ Conteos del árbol actual, no de cifras históricas:
 
 | Artefacto | Cantidad |
 |---|---:|
-| Páginas (`app/**/page.tsx`) | 53 |
-| Route Handlers (`app/**/route.ts`) | 92 |
-| Archivos TypeScript de dominio (`lib/`) | 162 |
-| Componentes (`components/`) | 106 |
-| Migraciones SQL versionadas | 16 |
-| Archivos de prueba | 114 |
-| Documentos Markdown | 131 |
+| Páginas (`app/**/page.tsx`) | 59 |
+| Route Handlers (`app/**/route.ts`) | 99 |
+| Archivos TypeScript de dominio (`lib/`) | 165 |
+| Componentes (`components/`) | 113 |
+| Migraciones SQL versionadas | 20 |
+| Archivos de prueba | 121 |
+| Documentos Markdown | 161 |
 | Rutas en OpenAPI | 26 |
 | Documentos del corpus Isabella | 12 |
 | Registros BibTeX de soberanía digital | 364 |
 
-### Puertas ejecutadas en el corte 2026-12-03
+### Última validación local registrada — corte 2026-12-03 (histórica; no valida el commit actual)
 
 | Comando | Resultado local |
 |---|---|
@@ -168,7 +168,7 @@ Conteos del árbol actual, no de cifras históricas:
 | `npm run docs:encyclopedia:check` | 7 pruebas aprobadas |
 | `npm run deploy:verify:check` | Evidencia de despliegue válida |
 
-Estos resultados son **locales** y corresponden a este corte. No equivalen a CI remoto verde.
+Estos resultados son **locales e históricos**: corresponden al árbol de trabajo del 2026-12-03, no al commit actual ni a la rama de correcciones de esta auditoría. No equivalen a CI remoto verde. El corte actual contiene cambios posteriores y requiere volver a ejecutar todas las puertas.
 
 ### Comandos base
 
