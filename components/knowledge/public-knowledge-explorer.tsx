@@ -88,10 +88,10 @@ export function PublicKnowledgeExplorer({ locale }: { locale: Locale }) {
       setGraph(payload)
       setSelectedId((current) => current && payload["@graph"].some((node) => node["@id"] === current) ? current : (payload["@graph"].find((node) => node["@type"] === "tamv:Claim")?.["@id"] ?? payload["@graph"][0]?.["@id"] ?? ""))
     } catch (cause) {
-      if (cause instanceof Error && cause.name === "AbortError") return
+      if (signal.aborted || (cause instanceof Error && cause.name === "AbortError")) return
       setError(english ? "The public graph could not be loaded. The deployment or its source registers may not be available yet." : "No fue posible cargar el grafo público. El despliegue o sus registros fuente pueden no estar disponibles todavía.")
     } finally {
-      setLoading(false)
+      if (!signal.aborted) setLoading(false)
     }
   }, [english])
 
