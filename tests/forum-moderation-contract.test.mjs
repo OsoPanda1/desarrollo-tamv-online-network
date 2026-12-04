@@ -24,7 +24,7 @@ test("moderation queue and writes require server-verified editorial roles", () =
   assert.match(moderation, /requireModeratorRequest\(request\.headers\)/);
   assert.match(moderation, /if \(!moderator\) return apiError/);
   assert.match(moderation, /isSameOriginRequest\(request\)/);
-  assert.match(moderation, /reason\.length < 3/);
+  assert.match(moderation, /reason\.length < 10/);
   assert.match(moderation, /BEGIN/);
   assert.match(moderation, /INSERT INTO public\.forum_moderation_events/);
   assert.match(moderation, /COMMIT/);
