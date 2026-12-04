@@ -42,6 +42,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ slug
         eq(encyclopediaPrivateContent.slug, slug),
         eq(encyclopediaPrivateContent.status, "published"),
         eq(encyclopediaPrivateContent.accessTier, "individual"),
+        eq(encyclopediaPrivateContent.rightsConfirmed, true),
       ))
       .limit(1)
 
