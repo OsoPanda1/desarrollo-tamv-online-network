@@ -235,6 +235,13 @@
       "kind": "research synthesis and proposed architecture",
       "reviewed": true,
       "limitation": "Literature-informed proposal; not peer reviewed and not evidence that every proposed layer is implemented, tested, or deployed."
+    },
+    {
+      "id": "S-034",
+      "path": "lib/knowledge/public-graph.ts; app/api/public/knowledge-graph/route.ts; tests/public-knowledge-graph.test.mjs",
+      "kind": "read-only public JSON-LD knowledge graph API implementation",
+      "reviewed": true,
+      "limitation": "Implementation and regression-test source added; actual test execution, production build, and deployment are not verified in this record."
     }
   ],
   "externalReferences": [
