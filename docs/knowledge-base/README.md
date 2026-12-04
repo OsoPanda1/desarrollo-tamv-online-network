@@ -10,9 +10,14 @@ It is **not** a claim that the whole public internet has been downloaded. The we
 
 - `source-registry.json`: machine-readable inventory of first-party sites, repositories, public profiles, research records, and external publication context.
 - `ingestion-policy.md`: mandatory policy for acquisition, provenance, rights, privacy, conflicts, snapshots, and updates.
-- `coverage-ledger.json`: status ledger for each source and each capture attempt. Add this ledger before implementing automated scheduled ingestion.
+- `coverage-ledger.json`: status ledger for sources and capture attempts; it explicitly records that the initial baseline has not performed a bulk crawl.
+- `entity-registry.json`: canonical project/entity names, aliases, identifiers and source links.
+- `conflict-register.json`: structured register of conflicting public claims and the evidence required to resolve them.
 - `schemas/source-record.schema.json`: canonical metadata contract for every imported item.
-- `scripts/validate-knowledge-registry.mjs`: dependency-free validator for the registry and record schema.
+- `schemas/source-record.schema.json`: metadata contract for each future captured item.
+- `scripts/validate-knowledge-registry.mjs`: dependency-free validator for the registry and coverage ledger.
+- `tamv-project-encyclopedia.md`: consolidated project/component map with evidence-state rules.
+- `initial-reconnaissance-2026-12-04.md`: source-attributed summaries from the first public-web discovery pass.
 
 ## Canonical rule
 
@@ -35,7 +40,7 @@ The source registry covers:
 5. Relevant external publication context (Frontiers Research Topic).
 6. The records still requiring canonical URL resolution or access verification.
 
-The initial list is a seed inventory assembled from project context and public-source reconnaissance on 2026-12-04. It is **not** a completed crawl. The `status` field must be updated only after a real retrieval and review.
+The initial list contains 27 registered source entries assembled from project context and public-source reconnaissance on 2026-12-04. It is **not** a completed crawl. The `status` field must be updated only after a real retrieval and review.
 
 ## How to contribute a source
 
