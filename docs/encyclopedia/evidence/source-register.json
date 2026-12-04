@@ -241,7 +241,7 @@
       "path": "lib/knowledge/public-graph.ts; app/api/public/knowledge-graph/route.ts; tests/public-knowledge-graph.test.mjs",
       "kind": "read-only public JSON-LD knowledge graph API implementation",
       "reviewed": true,
-      "limitation": "Read-only JSON-LD graph implementation; test execution, build and deployment must be verified against the target commit."
+      "limitation": "Read-only JSON-LD graph implementation aggregating public claim/source registers, repository catalogue, discovery records, bibliography and two distinct HCU seed models; test execution, build and deployment must be verified against the target commit."
     },
     {
       "id": "S-035",
