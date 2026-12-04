@@ -18,7 +18,8 @@ export function TamvAppShell({ children, locale = "es" }: { children: React.Reac
         <Link className="footer-brand" href={localizedPath("/", locale)} aria-label={english ? "TAMV Online Network, home" : "TAMV Online Network, inicio"}><span className="brand-mark" aria-hidden="true" /><span><strong>TAMV</strong><small>ONLINE NETWORK</small></span></Link>
         <p>{english ? <>Research · Technology · Living memory<br />Independent initiative, originating in Hidalgo, Mexico.</> : <>Investigación · Tecnología · Memoria viva<br />Iniciativa independiente, con origen en Hidalgo, México.</>}</p>
         <nav className="footer-links" aria-label={english ? "Institutional links" : "Enlaces institucionales"}>
-          <Link href={localizedPath("/comunidad", locale)}>{english ? "Community" : "Comunidad"}</Link>
+          <Link href={localizedPath("/estudio", locale)}>{english ? "Study & research" : "Estudio e investigación"}</Link>
+          <Link href={localizedPath("/comunidad", locale)}>{english ? "Open source community" : "Comunidad Open Source"}</Link>
           <Link href={localizedPath("/foro", locale)}>{english ? "Community forum" : "Foro comunitario"}</Link>
           <Link href={`${localizedPath("/sign-up", locale)}?lang=${locale}`}>{english ? "Create account" : "Crear cuenta"}</Link>
           <Link href={`${localizedPath("/sign-in", locale)}?lang=${locale}`}>{english ? "Sign in" : "Iniciar sesión"}</Link>
