@@ -404,7 +404,7 @@ export async function chatWithDeepSeek(
     promptTokens: estimatedPromptTokens,
     completionTokens: options.config.maxTokens,
   };
-  let reservation;
+  let reservation: Awaited<ReturnType<typeof reserveAiUsage>>;
   try {
     reservation = await reserveAiUsage(usageInput);
   } catch {
