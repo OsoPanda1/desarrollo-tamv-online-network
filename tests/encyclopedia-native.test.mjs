@@ -197,7 +197,8 @@ test("private encyclopedia editor requires admin/editor, same-origin writes, lic
   assert.match(adminRoute, /inputSchema\.safeParse/);
   assert.match(adminRoute, /TAMV-PRIVATE-CONTENT-DRAFT/);
   assert.match(adminRoute, /rightsConfirmed/);
-  assert.match(adminRoute, /rights_confirmed/);
+  const migration = readFileSync(resolve(root, "migrations/0017_encyclopedia_private_content.sql"), "utf8");
+  assert.match(migration, /rights_confirmed/);
   assert.match(adminRoute, /version: sql/);
   assert.match(adminRoute, /status === "published"/);
   assert.match(editorPage, /role !== "admin" && role !== "editor"/);
