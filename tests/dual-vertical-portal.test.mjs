@@ -40,3 +40,18 @@ test("primary navigation and footer identify both verticals explicitly", () => {
   assert.match(shell, /localizedPath\("\/estudio"/)
   assert.match(shell, /localizedPath\("\/comunidad"/)
 })
+
+
+test("shared shell exposes both spaces and active-route semantics", () => {
+  const shell = read("../components/tamv-app-shell.tsx")
+  const study = read("../app/estudio/page.tsx")
+  const community = read("../app/comunidad/page.tsx")
+  const styles = read("../app/pearl.css")
+  assert.match(shell, /tamv-vertical-switch/)
+  assert.match(shell, /vertical === "study"/)
+  assert.match(shell, /vertical === "community"/)
+  assert.match(study, /vertical="study"/)
+  assert.match(community, /vertical="community"/)
+  assert.match(styles, /@media \(max-width: 680px\)/)
+  assert.match(styles, /prefers-reduced-motion: reduce/)
+})
