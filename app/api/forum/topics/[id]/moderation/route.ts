@@ -57,7 +57,7 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
     }
 
     const updated = await client.query(
-      "UPDATE public.forum_topics SET status = $1 WHERE id = $2 RETURNING id, status",
+      "UPDATE public.forum_topics SET status = $1, last_activity_at = now() WHERE id = $2 RETURNING id, status, last_activity_at AS "lastActivityAt"",
       [status, id],
     );
     await client.query(
