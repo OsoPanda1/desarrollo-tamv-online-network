@@ -8,6 +8,7 @@ type Snapshot = {
   budgets: Array<{ id: string; scope_type: string; scope_id: string; period: string; limit_usd: string; hard_limit: boolean; active: boolean }>;
   month: { requests: number; tokens: string; cost_usd: string; denied: number } | null;
   recent: Array<{ id: string; provider: string; model: string; total_tokens: number; actual_cost_usd: string | null; estimated_cost_usd: string | null; status: string; created_at: string }>;
+  creditPool: { granted_credits: string; consumed_credits: string; updated_at: string } | null;
 };
 
 export function AiUsageBillingPanel({ locale }: { locale: Locale }) {
@@ -20,6 +21,7 @@ export function AiUsageBillingPanel({ locale }: { locale: Locale }) {
   const [scopeId, setScopeId] = useState("tamv");
   const [period, setPeriod] = useState("monthly");
   const [limitUsd, setLimitUsd] = useState("25");
+  const [creditsGrant, setCreditsGrant] = useState("1000");
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState("");
 
@@ -57,6 +59,24 @@ export function AiUsageBillingPanel({ locale }: { locale: Locale }) {
     } finally { setSaving(false); }
   }
 
+  async function saveCreditPool(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setSaving(true); setError(""); setNotice("");
+    try {
+      const response = await fetch("/api/admin/ai-usage", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ kind: "credit_pool", grantedCredits: Number(creditsGrant) }),
+      });
+      const data = await response.json();
+      if (!response.ok || !data.ok) throw new Error(data.error ?? "save_failed");
+      setNotice(en ? "Shared credit pool updated." : "Fondo común de créditos actualizado.");
+      await load();
+    } catch {
+      setError(en ? "Could not update the shared credit pool." : "No se pudo actualizar el fondo común de créditos.");
+    } finally { setSaving(false); }
+  }
+
   const money = (value: string | number | null | undefined) => value == null ? "—" : new Intl.NumberFormat(en ? "en-US" : "es-MX", { style: "currency", currency: "USD", maximumFractionDigits: 4 }).format(Number(value));
   const cardStyle: CSSProperties = { border: "1px solid var(--border, #d7dde5)", borderRadius: 14, padding: 18, background: "var(--card, #fff)", color: "var(--foreground, #152033)" };
   const fieldStyle: CSSProperties = { display: "block", width: "100%", marginTop: 6, padding: "10px 12px", borderRadius: 8, border: "1px solid #cbd5e1", background: "#fff", color: "#111827" };
@@ -68,6 +88,19 @@ export function AiUsageBillingPanel({ locale }: { locale: Locale }) {
     </div>
     {error && <p role="alert" style={{ ...cardStyle, borderColor: "#b91c1c" }}>{error}</p>}
     {notice && <p role="status" style={cardStyle}>{notice}</p>}
+    <div style={{ ...cardStyle, display: "grid", gap: 12 }}>
+      <h2 style={{ margin: 0, fontSize: 20 }}>{en ? "Shared AI credit pool" : "Fondo común de créditos de IA"}</h2>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(160px,1fr))", gap: 12 }}>
+        <div><div style={{ fontSize: 13, opacity: .75 }}>{en ? "Granted credits" : "Créditos asignados"}</div><strong style={{ fontSize: 22 }}>{snapshot?.creditPool?.granted_credits ?? "—"}</strong></div>
+        <div><div style={{ fontSize: 13, opacity: .75 }}>{en ? "Consumed credits" : "Créditos consumidos"}</div><strong style={{ fontSize: 22 }}>{snapshot?.creditPool?.consumed_credits ?? "—"}</strong></div>
+        <div><div style={{ fontSize: 13, opacity: .75 }}>{en ? "Available credits" : "Créditos disponibles"}</div><strong style={{ fontSize: 22 }}>{snapshot?.creditPool ? Math.max(0, Number(snapshot.creditPool.granted_credits) - Number(snapshot.creditPool.consumed_credits)).toFixed(6) : "—"}</strong></div>
+      </div>
+      <form onSubmit={saveCreditPool} style={{ display: "flex", flexWrap: "wrap", alignItems: "end", gap: 12 }}>
+        <label style={{ minWidth: 220, flex: "1 1 220px" }}>{en ? "Total credits granted" : "Total de créditos asignados"}<input type="number" value={creditsGrant} onChange={e => setCreditsGrant(e.target.value)} min="0" max="1000000000" step="0.000001" required style={fieldStyle} /></label>
+        <button disabled={saving} type="submit" style={{ padding: "11px 16px", borderRadius: 8, border: 0, background: "#174ea6", color: "white", fontWeight: 700, cursor: saving ? "wait" : "pointer" }}>{en ? "Save credit pool" : "Guardar fondo común"}</button>
+      </form>
+      <p style={{ margin: 0, fontSize: 13, opacity: .75 }}>{en ? "Credits are internal units. Configure the approved TAMV_AI_CREDITS_PER_USD conversion; credits are not money or a customer charge." : "Los créditos son unidades internas. Configura la conversión aprobada TAMV_AI_CREDITS_PER_USD; no son dinero ni un cobro al cliente."}</p>
+    </div>
     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(160px,1fr))", gap: 12 }}>
       {[
         [en ? "Requests this month" : "Solicitudes este mes", snapshot?.month?.requests ?? "—"],
