@@ -259,7 +259,7 @@
     },
     {
       "id": "S-037",
-      "path": "data/governance/digital-sovereignty-bibliography.json; public/research/soberania-digital/search-papers.bib",
+      "path": "data/governance/digital-sovereignty-bibliography.json",
       "kind": "bibliography metadata index",
       "reviewed": true,
       "limitation": "364 records; not claimed exhaustive, systematic, representative or fully peer reviewed. Metadata flags must be preserved."
