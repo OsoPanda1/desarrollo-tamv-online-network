@@ -1,0 +1,70 @@
+"use client"
+
+import Link from "next/link"
+import { useMemo, useState } from "react"
+import { ArrowDownToLine, ArrowUpRight, BookOpen, Search } from "lucide-react"
+import type { Locale } from "@/lib/i18n"
+
+type Chapter = { id: string; title: string; description: string; href: string }
+const chapters: Chapter[] = [
+  { id: "00", title: "Prefacio y metodología", description: "Alcance, atribución, clasificación de evidencia y límites de las afirmaciones.", href: "00-prefacio-metodologia.md" },
+  { id: "01", title: "Taxonomía del ecosistema", description: "Mapa conceptual de áreas, componentes y relaciones documentadas.", href: "01-taxonomia-del-ecosistema.md" },
+  { id: "02", title: "Federaciones y mapas históricos", description: "Ámbitos federativos, variantes históricas y reconciliación del HCU.", href: "02-federaciones-y-modelos-historicos.md" },
+  { id: "03", title: "Proyectos y subproyectos", description: "Repositorios, módulos relacionados y límites de integración.", href: "03-proyectos-y-subproyectos.md" },
+  { id: "04", title: "Módulos técnicos", description: "Aplicación, APIs, HCU, Isabella, MSR y contratos técnicos.", href: "04-modulos-tecnicos.md" },
+  { id: "05", title: "Gobernanza, identidad y seguridad", description: "Principios, controles propuestos, privacidad y límites de madurez.", href: "05-gobernanza-identidad-seguridad.md" },
+  { id: "06", title: "Ciencia abierta y evidencia", description: "Procedencia, identificadores académicos, datos y evidencia verificable.", href: "06-ciencia-abierta-evidencia.md" },
+  { id: "07", title: "Librerías, estándares y plataformas", description: "Dependencias, normas externas y servicios de investigación.", href: "07-librerias-estandares-plataformas.md" },
+  { id: "08", title: "Registro bibliográfico", description: "Corpus BibTeX y referencias seleccionadas con sus límites.", href: "08-registro-bibliografico.md" },
+  { id: "09", title: "Matriz de trazabilidad", description: "Afirmaciones, fuentes, estado, límites y tareas de cierre.", href: "09-matriz-trazabilidad.md" },
+  { id: "10", title: "Guía de consulta y glosario", description: "Rutas por perfil, preguntas frecuentes y vocabulario controlado.", href: "10-guia-consulta-y-glosario.md" },
+  { id: "11", title: "Inventario y mantenimiento", description: "Fuentes de verdad, actualización y control de cambios.", href: "11-inventario-y-mantenimiento.md" },
+  { id: "12", title: "Taxonomías alternativas", description: "Modelos no canónicos y reglas de adopción.", href: "12-propuestas-documentales-no-canonicas.md" },
+  { id: "13", title: "Investigación y consolidación", description: "Método para incorporar literatura, estándares y fuentes externas.", href: "13-investigacion-y-protocolo-de-consolidacion.md" },
+  { id: "14", title: "Éxodo Brutal — manifiesto latinoamericano", description: "Memoria cultural y testimonio programático con límites explícitos.", href: "14-exodo-brutal-manifiesto-latinoamericano.md" },
+  { id: "15", title: "Reconciliación, versiones y respaldos", description: "Procedencia, conflictos, versiones y cierre verificable.", href: "15-reconciliacion-versiones-y-respaldo.md" },
+]
+const GITHUB_DOCS = "https://github.com/OsoPanda1/desarrollo-tamv-online-network/blob/main/docs/encyclopedia/"
+
+export function EncyclopediaLibrary({ locale }: { locale: Locale }) {
+  const english = locale === "en"
+  const [query, setQuery] = useState("")
+  const [activeGroup, setActiveGroup] = useState<"all" | "methods" | "governance" | "technical">("all")
+  const filtered = useMemo(() => chapters.filter((chapter) => {
+    const text = (chapter.id + " " + chapter.title + " " + chapter.description).toLocaleLowerCase(english ? "en" : "es")
+    const matchesQuery = text.includes(query.trim().toLocaleLowerCase(english ? "en" : "es"))
+    const matchesGroup = activeGroup === "all"
+      || (activeGroup === "methods" && ["00", "06", "08", "09", "10", "13"].includes(chapter.id))
+      || (activeGroup === "governance" && ["05", "12", "14", "15"].includes(chapter.id))
+      || (activeGroup === "technical" && ["01", "02", "03", "04", "07", "11"].includes(chapter.id))
+    return matchesQuery && matchesGroup
+  }), [query, activeGroup, english])
+  return <div className="encyclopedia-library">
+    <div className="encyclopedia-library-toolbar">
+      <label className="encyclopedia-search"><Search aria-hidden="true" /><span className="sr-only">{english ? "Search encyclopedia chapters" : "Buscar capítulos de la enciclopedia"}</span><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={english ? "Search concepts, evidence, governance…" : "Buscar conceptos, evidencia, gobernanza…"} /></label>
+      <div className="encyclopedia-filters" role="group" aria-label={english ? "Filter chapters" : "Filtrar capítulos"}>
+        {([
+          ["all", english ? "All chapters" : "Todos"],
+          ["methods", english ? "Research" : "Investigación"],
+          ["governance", english ? "Governance" : "Gobernanza"],
+          ["technical", english ? "Technical" : "Técnico"],
+        ] as const).map(([id, label]) => <button key={id} type="button" className={activeGroup === id ? "is-active" : ""} aria-pressed={activeGroup === id} onClick={() => setActiveGroup(id)}>{label}</button>)}
+      </div>
+    </div>
+    <p className="encyclopedia-results" aria-live="polite">{english ? "Showing" : "Mostrando"} <strong>{filtered.length}</strong> {english ? "of" : "de"} {chapters.length} {english ? "chapters" : "capítulos"}</p>
+    <div className="membership-grid encyclopedia-chapter-grid">
+      {filtered.map((chapter) => <article className="membership-card encyclopedia-chapter-card" key={chapter.id}>
+        <span className="encyclopedia-chapter-number">{chapter.id}</span>
+        <p className="eyebrow">{english ? "CHAPTER" : "CAPÍTULO"} {chapter.id}</p>
+        <h3>{chapter.title}</h3>
+        <p>{chapter.description}</p>
+        <div className="encyclopedia-card-actions">
+          <Link className="text-link" href={`/enciclopedia/${chapter.href.replace(/\\.md$/, "")}`}>{english ? "Read online" : "Leer en línea"} <ArrowUpRight aria-hidden="true" /></Link>
+          <a className="encyclopedia-source-link" href={GITHUB_DOCS + chapter.href} target="_blank" rel="noopener noreferrer" title={english ? "View source Markdown on GitHub" : "Ver Markdown fuente en GitHub"}><ArrowDownToLine aria-hidden="true" /> {english ? "Source" : "Fuente"}</a>
+        </div>
+      </article>)}
+    </div>
+    {filtered.length === 0 && <p className="empty-state">{english ? "No chapters match this search. Try another term or reset the filters." : "Ningún capítulo coincide con la búsqueda. Prueba otro término o limpia los filtros."}</p>}
+    <p className="encyclopedia-source-note"><BookOpen aria-hidden="true" /> {english ? "The online reader is served by the same repository as the application. The original Markdown remains available for audit and version comparison." : "El lector en línea se sirve desde el mismo repositorio que la aplicación. El Markdown original permanece disponible para auditoría y comparación de versiones."}</p>
+  </div>
+}
