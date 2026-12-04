@@ -90,7 +90,7 @@ Estas referencias se seleccionan por relación temática; la cita no significa q
 5. Carroll, S. R., Herczog, E., Hudson, M., Russell, K., & Stall, S. (2021). “Operationalizing the CARE and FAIR Principles for Indigenous data futures”. *Scientific Data, 8*, 108. https://doi.org/10.1038/s41597-021-00892-0  
    Relevancia: gobernanza de datos comunitarios, autoridad para controlar y responsabilidad ética; complementa los principios FAIR.
 
-6. Soiland-Reyes, S. et al. (2021). “Packaging research artefacts with RO-Crate”. *Data Science, 4*(2), 97–138. https://doi.org/10.3233/DS-210053  
+6. Soiland-Reyes, S. et al. (2022). “Packaging research artefacts with RO-Crate”. *Data Science, 4*(2), 97–138. https://doi.org/10.3233/DS-210053  
    Relevancia: empaquetado de código, datos, workflows, metadatos y contexto para intercambio de artefactos científicos; no garantiza por sí solo reproducibilidad.
 
 7. Collins, A. J., Koehler, M., & Lynch, C. J. (2024). “Methods That Support the Validation of Agent-Based Models: An Overview and Discussion”. *Journal of Artificial Societies and Social Simulation, 27*(1), 11. https://doi.org/10.18564/jasss.5258  
