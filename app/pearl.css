@@ -4022,3 +4022,11 @@ body:has(.tamv-origins-page) .isabella-launcher > svg {
 .community-dev-bridge>div { display:flex; align-items:flex-start; gap:1rem; }
 .community-dev-bridge>div>svg { width:1.5rem; height:1.5rem; margin-top:.6rem; color:var(--pearl-teal); }
 @media(max-width:800px){.community-dev-hero,.community-dev-resource{grid-template-columns:1fr}.community-dev-paths{grid-template-columns:1fr}.community-dev-bridge{align-items:flex-start;flex-direction:column}}
+
+.study-reference-index { margin-top:2rem; padding:clamp(1.4rem,3vw,2.2rem); border:1px solid var(--pearl-line); border-radius:1rem; background:#fff; }
+.study-reference-index h2 { margin:.5rem 0; color:var(--pearl-ink); font-size:clamp(1.4rem,2.5vw,2rem); font-weight:750; }
+.study-reference-index>p:not(.eyebrow) { color:var(--pearl-muted); line-height:1.7; }
+.study-reference-links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem 1.25rem; margin-top:1.25rem; }
+.study-reference-links a { display:flex; align-items:center; justify-content:space-between; gap:.8rem; padding:.85rem 0; border-bottom:1px solid var(--pearl-line); color:var(--pearl-teal-strong); font-weight:700; text-decoration:none; }
+.study-reference-links svg { width:1rem; height:1rem; flex:0 0 auto; }
+@media(max-width:650px){.study-reference-links{grid-template-columns:1fr}}
