@@ -84,7 +84,7 @@ La arquitectura se compone de capas con contratos explícitos. La implementació
 
 ### 3.1 Modelo mínimo de conocimiento
 
-Todo objeto debe tener, según corresponda:
+Todo objeto debe tener, según corresponda, los siguientes campos para que las relaciones sean consultables, comparables y auditables; el perfil de cada tipo determina cuáles son obligatorios:
 
 - `id`: identificador estable o URI.
 - `type`: tipo controlado (afirmación, fuente, artefacto, dataset, ejecución, política, entidad o relación).
@@ -153,7 +153,7 @@ La membresía puede financiar hosting, curaduría, traducción, revisión, sopor
 
 ## 7. Incorporación de información externa
 
-La ingesta de conocimiento debe funcionar como un pipeline controlado:
+Para que la incorporación sea auditable y no convierta automáticamente resultados de búsqueda en conocimiento validado, la ingesta debe seguir un pipeline controlado:
 
 1. **Descubrir:** localizar literatura, normas, datasets, repositorios y casos de uso.
 2. **Identificar:** resolver DOI, URL canónica, autores, fecha, versión y licencia.
@@ -253,7 +253,7 @@ No asignar un porcentaje global de avance al «multiuniverso» sin definir compo
 
 ## 11. Criterios de aceptación para la siguiente etapa
 
-La arquitectura no debe declararse operacional hasta que existan, al menos:
+La arquitectura no debe declararse operacional hasta que existan evidencias de implementación, pruebas reproducibles y resultados de entorno para, como mínimo, los siguientes criterios de aceptación:
 
 - [ ] Un esquema versionado para recursos y relaciones de evidencia.
 - [ ] Un inventario deduplicado de repositorios y artefactos con licencias y estado.
