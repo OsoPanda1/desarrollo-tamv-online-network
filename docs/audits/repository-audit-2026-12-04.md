@@ -6,6 +6,25 @@ Repositorio: `OsoPanda1/desarrollo-tamv-online-network`. Rama base inspeccionada
 
 Se mantienen estados separados: especificado, implementado, probado, desplegado y verificado externamente. La presencia de código no demuestra operación.
 
+## Inventario estático del corte
+
+Conteos derivados del árbol Git consultado; son tamaño estructural, no métricas de calidad ni cobertura:
+
+| Artefacto | `main` inspeccionado | Rama de corrección |
+|---|---:|---:|
+| Entradas del árbol Git (incluye directorios) | 1.402 | 1.404 |
+| Páginas `app/**/page.tsx` | 59 | 59 |
+| Route Handlers `app/**/route.ts` | 99 | 99 |
+| Route Handlers bajo `app/api/` | 98 | 98 |
+| Archivos TypeScript en `lib/` | 165 | 165 |
+| Componentes TS/TSX | 113 | 113 |
+| Migraciones SQL versionadas | 19 | 20 |
+| Pruebas `tests/*.test.mjs` | 121 | 121 |
+| Documentos Markdown del repositorio | 160 | 161 |
+| Workflows GitHub Actions | 6 | 6 |
+
+El README se actualiza en esta rama para reflejar el inventario de la rama propuesta y para identificar los resultados de pruebas del 2026-12-03 como históricos, no como validación del commit actual.
+
 ## Hallazgos confirmados
 
 ### P0 — Migraciones con secuencias duplicadas
