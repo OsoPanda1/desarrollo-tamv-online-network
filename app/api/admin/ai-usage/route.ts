@@ -1,7 +1,7 @@
 import { auth } from "@/lib/auth";
 import { getAppRole } from "@/lib/auth-helpers";
 import { pool } from "@/lib/db";
-import { getAiUsageSnapshot } from "@/lib/usage-billing/ai-usage";
+import { calculateAiCostUsd, getAiUsageSnapshot } from "@/lib/usage-billing/ai-usage";
 import { isSameOriginRequest, readJsonBody, RequestBodyError } from "@/lib/http";
 
 export const runtime = "nodejs";
@@ -27,7 +27,7 @@ export async function GET(request: Request) {
     return Response.json({
       ok: true,
       enforcementEnabled: process.env.TAMV_AI_BILLING_ENFORCEMENT === "true",
-      pricingConfigured: Boolean(process.env.TAMV_AI_INPUT_USD_PER_MILLION_TOKENS && process.env.TAMV_AI_OUTPUT_USD_PER_MILLION_TOKENS),
+      pricingConfigured: calculateAiCostUsd(0, 0) !== null,
       snapshot,
     }, { headers });
   } catch {
