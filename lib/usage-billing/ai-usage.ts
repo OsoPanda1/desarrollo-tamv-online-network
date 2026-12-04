@@ -1,5 +1,3 @@
-import "server-only";
-
 import { randomUUID } from "node:crypto";
 import { pool } from "@/lib/db";
 
@@ -148,7 +146,7 @@ export async function getAiUsageSnapshot() {
       FROM public.ai_usage_budgets ORDER BY scope_type, scope_id, period`),
     pool.query(`SELECT COUNT(*)::int AS requests,
       COALESCE(SUM(total_tokens), 0)::bigint AS tokens,
-      COALESCE(SUM(COALESCE(actual_cost_usd, estimated_cost_usd, 0)), 0)::numeric(18,8) AS cost_usd,
+      SUM(COALESCE(actual_cost_usd, estimated_cost_usd))::numeric(18,8) AS cost_usd,
       COUNT(*) FILTER (WHERE status = 'denied')::int AS denied
       FROM public.ai_usage_events WHERE created_at >= date_trunc('month', now() AT TIME ZONE 'UTC') AT TIME ZONE 'UTC'`),
     pool.query(`SELECT id, actor_user_id, provider, model, prompt_tokens, completion_tokens,
