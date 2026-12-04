@@ -5,6 +5,15 @@ import path from "node:path";
 const MIGRATION_PATTERN = /^\d{4}_[a-z0-9_-]+\.sql$/i;
 const SHA256_PATTERN = /^[a-f0-9]{64}$/;
 
+// Immutable historical migrations entered main with these two sequence collisions.
+// Keep their exact filenames for already-applied database ledgers; all new migrations
+// must use a unique sequence. Remove this compatibility exception only after a
+// separately planned ledger-baseline migration, never by renaming applied files.
+const LEGACY_SEQUENCE_COLLISIONS = new Map([
+  ["0016", new Set(["0016_community_forum_moderation.sql", "0016_orcid_oauth.sql"])],
+  ["0017", new Set(["0017_encyclopedia_private_content.sql", "0017_forum_moderation_audit.sql"])],
+]);
+
 function compareNames(left, right) {
   return left < right ? -1 : left > right ? 1 : 0;
 }
@@ -83,9 +92,14 @@ export function createMigrationPlan({
     const sequence = migration.name.slice(0, 4);
     const previousMigration = localBySequence.get(sequence);
     if (previousMigration) {
-      throw new Error(`Duplicate migration sequence number: ${sequence} (${previousMigration}, ${migration.name})`);
+      const allowed = LEGACY_SEQUENCE_COLLISIONS.get(sequence);
+      const isKnownLegacyPair = allowed?.size === 2 && allowed.has(previousMigration) && allowed.has(migration.name);
+      if (!isKnownLegacyPair) {
+        throw new Error(`Duplicate migration sequence number: ${sequence} (${previousMigration}, ${migration.name})`);
+      }
+    } else {
+      localBySequence.set(sequence, migration.name);
     }
-    localBySequence.set(sequence, migration.name);
     localByName.set(migration.name, migration);
   }
 
