@@ -74,7 +74,7 @@ export function EncyclopediaLibrary({ locale }: { locale: Locale }) {
     </div>
     <p className="encyclopedia-results" aria-live="polite">{english ? "Showing" : "Mostrando"} <strong>{filtered.length}</strong> {english ? "of" : "de"} {chapters.length} {english ? "chapters" : "capítulos"}</p>
     {groups.map((group) => {
-      const groupChapters = filtered.filter((chapter) => group.ids.includes(chapter.id as (typeof group.ids)[number]))
+      const groupChapters = filtered.filter((chapter) => (group.ids as readonly string[]).includes(chapter.id))
       if (groupChapters.length === 0) return null
       return <section className="encyclopedia-chapter-group" key={group.id} aria-labelledby={`encyclopedia-group-${group.id}`}>
         <header className="encyclopedia-chapter-group__heading">
