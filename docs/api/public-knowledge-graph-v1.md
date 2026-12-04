@@ -25,7 +25,7 @@ La ruta interactiva `/multiverso` consume esta API para buscar registros, filtra
 | `hcu-federation-model.json` | Siete dominios, 21 átomos y 21 relaciones | Modelo de simulación sintético/provisional; valores no son mediciones. |
 | `hcu-graph.json` | Seis dominios, 26 átomos y ocho hiperaristas | Semilla histórica no aplicada a la base de datos; las hiperaristas siguen siendo hipótesis y la nota de origen indica que no tienen fuente válida. |
 
-Los registros se leen del commit desplegado. Cada publicación debe fijar su SHA y fecha de corte para permitir comparación entre versiones. Para el snapshot de registros con corte 2026-12-03, la proyección esperada es de **672 nodos y 680 relaciones**: 40 fuentes internas, 48 referencias externas, 40 afirmaciones, 38 repositorios deduplicados, 51 registros de descubrimiento, 364 registros bibliográficos y los dos modelos HCU separados. La suite contiene aserciones de recuento para detectar omisiones accidentales.
+Los registros se leen del commit desplegado. Cada publicación debe fijar su SHA y fecha de corte para permitir comparación entre versiones. Para el snapshot de registros con corte 2026-12-03, la proyección esperada es de **673 nodos y 680 relaciones**: 40 fuentes internas, 49 referencias externas, 40 afirmaciones, 38 repositorios deduplicados, 51 registros de descubrimiento, 364 registros bibliográficos y los dos modelos HCU separados. La suite contiene aserciones de recuento para detectar omisiones accidentales.
 
 ## Tipos de nodo
 
