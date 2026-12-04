@@ -1,10 +1,13 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import { FilePenLine } from "lucide-react"
+import Link from "next/link"
 import { ArrowLeft, BookOpen, LockKeyhole, ShieldCheck } from "lucide-react"
 import { TamvAppShell } from "@/components/tamv-app-shell"
 import { PageIntro } from "@/components/shared/page-intro"
 import { LanguageSwitch } from "@/components/shared/language-switch"
 import { resolveLocale } from "@/lib/i18n"
+import { getAppRole, getServerSession } from "@/lib/auth-helpers"
 import { PrivateEncyclopediaLibrary } from "@/components/encyclopedia/private-library"
 
 type SearchParams = Promise<{ lang?: string }>
@@ -20,6 +23,9 @@ export async function generateMetadata({ searchParams }: { searchParams: SearchP
 export default async function PrivateEncyclopediaPage({ searchParams }: { searchParams: SearchParams }) {
   const locale = resolveLocale((await searchParams).lang)
   const english = locale === "en"
+  const session = await getServerSession()
+  const role = session?.user ? await getAppRole(session.user.id) : null
+  const canEdit = role === "admin" || role === "editor"
   return <TamvAppShell locale={locale}>
     <PageIntro
       eyebrow={english ? "MEMBERS · PRIVATE RESEARCH MATERIALS" : "MEMBRESÍAS · MATERIALES PRIVADOS DE INVESTIGACIÓN"}
@@ -29,7 +35,7 @@ export default async function PrivateEncyclopediaPage({ searchParams }: { search
         ? "The public encyclopedia stays open. Additional member materials are delivered only after the server verifies your session and an active individual subscription. No browser redirect grants access."
         : "La enciclopedia pública permanece abierta. Los materiales adicionales se entregan solo después de que el servidor verifica tu sesión y una membresía individual vigente. Ninguna redirección del navegador concede acceso."}
       locale={locale}
-      actions={<LanguageSwitch pathname="/enciclopedia/privado" locale={locale} />}
+      actions={<><LanguageSwitch pathname="/enciclopedia/privado" locale={locale} />{canEdit && <Link className="text-link" href="/portal/enciclopedia"><FilePenLine size={15} aria-hidden="true" /> {english ? "Editorial workspace" : "Espacio editorial"}</Link>}</> }
     />
     <section className="section"><div className="container">
       <div className="membership-live-gate-notice" role="note"><ShieldCheck aria-hidden="true" /><span>{english ? "Access rule: active/trialing individual subscription with a future current-period end. Enterprise access remains disabled until organization and seat authorization is implemented. Private material is stored in the database, not in public Markdown files." : "Regla de acceso: membresía individual active/trialing con fecha de fin de periodo futura. El acceso empresarial sigue deshabilitado hasta implementar autorización de organización y asientos. El material privado se almacena en la base de datos, no en archivos Markdown públicos."}</span></div>
