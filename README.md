@@ -423,11 +423,14 @@ The repository includes a governed knowledge base for public information about T
 
 The first registry baseline contains 27 discovered source entries spanning project websites and blogs, GitHub repositories, public profiles, research identifiers and public distribution listings. **Registered does not mean captured, rights-cleared, reviewed or indexed.** The coverage ledger intentionally records those gaps. Full-content snapshots are stored only where licensing, permission and security checks permit them.
 
-Validate the machine-readable registry and coverage ledger with:
+Validate the machine-readable registry and coverage ledger, then preview the source list without network access:
 
 ```bash
 pnpm knowledge:validate
+pnpm knowledge:ingest --dry-run
 ```
+
+The metadata collector uses the checked-in source allowlist, checks each site's `robots.txt`, limits response sizes and timeouts, keeps requests sequential, and writes item-level metadata with an observed-response SHA-256 fingerprint. Its default mode does **not** retain page bodies. Full-content retention requires an explicit flag and a source whose license state and capture mode have been approved. Review the first real crawl source by source before committing generated snapshots.
 
 The policy explicitly rejects the claim that every byte on the public internet has been archived. Instead, it requires measurable coverage, item-level provenance, SHA-256 hashes, rights review, conflict tracking and explicit reporting of inaccessible or unreviewed sources.
 
