@@ -30,8 +30,6 @@ CREATE TABLE IF NOT EXISTS public.ai_usage_events (
   total_tokens integer NOT NULL DEFAULT 0 CHECK (total_tokens >= 0),
   estimated_cost_usd numeric(18,8),
   actual_cost_usd numeric(18,8),
-  estimated_credits numeric(18,6),
-  actual_credits numeric(18,6),
   status text NOT NULL CHECK (status IN ('reserved', 'succeeded', 'failed', 'denied')),
   denial_code text,
   created_at timestamptz NOT NULL DEFAULT now(),
@@ -45,20 +43,6 @@ CREATE INDEX IF NOT EXISTS ai_usage_events_actor_created_idx
   ON public.ai_usage_events (actor_user_id, created_at DESC);
 CREATE INDEX IF NOT EXISTS ai_usage_events_scope_status_created_idx
   ON public.ai_usage_events (scope_type, scope_id, status, created_at DESC);
-
-CREATE TABLE IF NOT EXISTS public.ai_credit_pools (
-  id text PRIMARY KEY,
-  scope_type text NOT NULL CHECK (scope_type = 'organization'),
-  scope_id text NOT NULL CHECK (scope_id = 'tamv'),
-  granted_credits numeric(18,6) NOT NULL CHECK (granted_credits >= 0),
-  consumed_credits numeric(18,6) NOT NULL DEFAULT 0 CHECK (consumed_credits >= 0),
-  updated_by text REFERENCES public."user"(id) ON DELETE SET NULL,
-  created_at timestamptz NOT NULL DEFAULT now(),
-  updated_at timestamptz NOT NULL DEFAULT now(),
-  UNIQUE (scope_type, scope_id)
-);
-COMMENT ON TABLE public.ai_credit_pools IS
-  'Shared organization AI credit pool. Credits are an internal normalized accounting unit, not currency or a payment instrument.';
 
 CREATE OR REPLACE FUNCTION public.reject_ai_usage_event_mutation()
 RETURNS trigger LANGUAGE plpgsql AS $$
