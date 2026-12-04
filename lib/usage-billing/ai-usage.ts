@@ -1,0 +1,157 @@
+import { randomUUID } from "node:crypto";
+import { pool } from "@/lib/db";
+
+export type AiBudgetScope = "organization" | "team" | "user";
+export type AiBudgetPeriod = "daily" | "monthly";
+
+export interface AiUsageInput {
+  actorUserId?: string | null;
+  scopeType?: AiBudgetScope;
+  scopeId?: string;
+  provider: string;
+  model: string;
+  promptTokens: number;
+  completionTokens: number;
+}
+
+export interface AiReservation {
+  allowed: boolean;
+  reservationId?: string;
+  estimatedCostUsd?: number;
+  code?: "billing_disabled" | "pricing_not_configured" | "budget_not_configured" | "budget_exceeded" | "database_unavailable";
+}
+
+function rate(name: string): number | null {
+  const raw = process.env[name];
+  if (!raw || raw.trim() === "") return null;
+  const parsed = Number(raw);
+  return Number.isFinite(parsed) && parsed >= 0 ? parsed : null;
+}
+
+export function calculateAiCostUsd(promptTokens: number, completionTokens: number): number | null {
+  const inputRate = rate("TAMV_AI_INPUT_USD_PER_MILLION_TOKENS");
+  const outputRate = rate("TAMV_AI_OUTPUT_USD_PER_MILLION_TOKENS");
+  if (inputRate === null || outputRate === null) return null;
+  if (!Number.isSafeInteger(promptTokens) || promptTokens < 0 ||
+      !Number.isSafeInteger(completionTokens) || completionTokens < 0) return null;
+  return Number(((promptTokens * inputRate + completionTokens * outputRate) / 1_000_000).toFixed(8));
+}
+
+export function isAiBudgetEnforcementEnabled(): boolean {
+  return process.env.TAMV_AI_BILLING_ENFORCEMENT === "true";
+}
+
+function validTokens(value: number): boolean {
+  return Number.isSafeInteger(value) && value >= 0 && value <= 10_000_000;
+}
+
+export async function reserveAiUsage(input: AiUsageInput): Promise<AiReservation> {
+  if (!isAiBudgetEnforcementEnabled()) return { allowed: true, code: "billing_disabled" };
+  if (!validTokens(input.promptTokens) || !validTokens(input.completionTokens)) {
+    return { allowed: false, code: "database_unavailable" };
+  }
+  const estimatedCostUsd = calculateAiCostUsd(input.promptTokens, input.completionTokens);
+  if (estimatedCostUsd === null) return { allowed: false, code: "pricing_not_configured" };
+
+  const scopeType = input.scopeType ?? "organization";
+  const scopeId = input.scopeId ?? "tamv";
+  const reservationId = randomUUID();
+  const client = await pool.connect();
+  try {
+    await client.query("BEGIN");
+    // Lock active policies in a stable order so concurrent reservations cannot overspend.
+    const budgets = await client.query(
+      `SELECT id, scope_type, scope_id, period, limit_usd, hard_limit
+       FROM public.ai_usage_budgets
+       WHERE active = true AND ((scope_type = 'organization' AND scope_id = 'tamv')
+         OR (scope_type = 'user' AND scope_id = $1))
+       ORDER BY scope_type, period FOR UPDATE`,
+      [input.actorUserId ?? ""],
+    );
+    const orgBudget = budgets.rows.some((row) => row.scope_type === "organization" && row.scope_id === "tamv");
+    if (!orgBudget) {
+      await client.query("ROLLBACK");
+      return { allowed: false, code: "budget_not_configured" };
+    }
+
+    for (const budget of budgets.rows) {
+      const periodStart = budget.period === "daily"
+        ? "date_trunc('day', now() AT TIME ZONE 'UTC') AT TIME ZONE 'UTC'"
+        : "date_trunc('month', now() AT TIME ZONE 'UTC') AT TIME ZONE 'UTC'";
+      const spent = await client.query(
+        `SELECT COALESCE(SUM(COALESCE(actual_cost_usd, estimated_cost_usd, 0)), 0)::numeric AS spent
+         FROM public.ai_usage_events
+         WHERE (($1 = 'user' AND actor_user_id = $2)
+           OR ($1 <> 'user' AND scope_type = $1 AND scope_id = $2))
+           AND created_at >= ${periodStart}
+           AND status IN ('reserved', 'succeeded', 'failed')`,
+        [budget.scope_type, budget.scope_id],
+      );
+      const current = Number(spent.rows[0]?.spent ?? 0);
+      const limit = Number(budget.limit_usd);
+      if (budget.hard_limit && (!Number.isFinite(current) || current + estimatedCostUsd > limit)) {
+        await client.query("ROLLBACK");
+        return { allowed: false, code: "budget_exceeded" };
+      }
+    }
+
+    await client.query(
+      `INSERT INTO public.ai_usage_events
+       (id, reservation_id, actor_user_id, scope_type, scope_id, provider, model,
+        prompt_tokens, completion_tokens, total_tokens, estimated_cost_usd, status)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $8 + $9, $10, 'reserved')`,
+      [reservationId, reservationId, input.actorUserId ?? null, scopeType, scopeId,
+       input.provider, input.model, input.promptTokens, input.completionTokens, estimatedCostUsd],
+    );
+    await client.query("COMMIT");
+    return { allowed: true, reservationId, estimatedCostUsd };
+  } catch {
+    try { await client.query("ROLLBACK"); } catch { /* connection may already be aborted */ }
+    return { allowed: false, code: "database_unavailable" };
+  } finally {
+    client.release();
+  }
+}
+
+export async function completeAiUsage(
+  reservationId: string | undefined,
+  input: AiUsageInput,
+  status: "succeeded" | "failed",
+): Promise<void> {
+  const actualCost = calculateAiCostUsd(input.promptTokens, input.completionTokens);
+  if (reservationId) {
+    await pool.query(
+      `UPDATE public.ai_usage_events
+       SET prompt_tokens = $2, completion_tokens = $3, total_tokens = $2 + $3,
+           actual_cost_usd = $4, status = $5, completed_at = now()
+       WHERE reservation_id = $1 AND status = 'reserved'`,
+      [reservationId, input.promptTokens, input.completionTokens, actualCost, status],
+    );
+    return;
+  }
+  await pool.query(
+    `INSERT INTO public.ai_usage_events
+     (id, actor_user_id, scope_type, scope_id, provider, model, prompt_tokens,
+      completion_tokens, total_tokens, actual_cost_usd, status, completed_at)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $7 + $8, $9, $10, now())`,
+    [randomUUID(), input.actorUserId ?? null, input.scopeType ?? "organization",
+     input.scopeId ?? "tamv", input.provider, input.model, input.promptTokens,
+     input.completionTokens, actualCost, status],
+  );
+}
+
+export async function getAiUsageSnapshot() {
+  const [budgets, totals, recent] = await Promise.all([
+    pool.query(`SELECT id, scope_type, scope_id, period, limit_usd, hard_limit, active, updated_at
+      FROM public.ai_usage_budgets ORDER BY scope_type, scope_id, period`),
+    pool.query(`SELECT COUNT(*)::int AS requests,
+      COALESCE(SUM(total_tokens), 0)::bigint AS tokens,
+      SUM(COALESCE(actual_cost_usd, estimated_cost_usd))::numeric(18,8) AS cost_usd,
+      COUNT(*) FILTER (WHERE status = 'denied')::int AS denied
+      FROM public.ai_usage_events WHERE created_at >= date_trunc('month', now() AT TIME ZONE 'UTC') AT TIME ZONE 'UTC'`),
+    pool.query(`SELECT id, actor_user_id, provider, model, prompt_tokens, completion_tokens,
+      total_tokens, actual_cost_usd, estimated_cost_usd, status, denial_code, created_at
+      FROM public.ai_usage_events ORDER BY created_at DESC LIMIT 50`),
+  ]);
+  return { budgets: budgets.rows, month: totals.rows[0], recent: recent.rows };
+}
