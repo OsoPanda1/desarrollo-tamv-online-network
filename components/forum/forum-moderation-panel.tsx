@@ -9,9 +9,19 @@ type Topic = {
   authorName: string;
 };
 type TopicsResponse = { topics?: Topic[]; error?: string };
+type AuditEvent = {
+  id: string;
+  previousStatus: "open" | "locked";
+  newStatus: "open" | "locked";
+  reason: string;
+  createdAt: string;
+  moderatorName: string;
+};
+type AuditResponse = { events?: AuditEvent[]; error?: string };
 
 export function ForumModerationPanel() {
   const [topics, setTopics] = useState<Topic[]>([]);
+  const [auditByTopic, setAuditByTopic] = useState<Record<string, AuditEvent[]>>({});
   const [reasons, setReasons] = useState<Record<string, string>>({});
   const [busyId, setBusyId] = useState<string | null>(null);
   const [error, setError] = useState("");
@@ -30,6 +40,18 @@ export function ForumModerationPanel() {
   }
 
   useEffect(() => { void refresh(); }, []);
+
+  async function loadAudit(topicId: string) {
+    setError("");
+    try {
+      const response = await fetch(`/api/forum/topics/${topicId}/moderation`, { cache: "no-store" });
+      const payload = await response.json() as AuditResponse;
+      if (!response.ok) throw new Error(payload.error ?? "No fue posible cargar el registro.");
+      setAuditByTopic((current) => ({ ...current, [topicId]: payload.events ?? [] }));
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Error al consultar el registro de moderación.");
+    }
+  }
 
   async function changeStatus(topic: Topic) {
     const nextStatus = topic.status === "open" ? "locked" : "open";
@@ -73,6 +95,14 @@ export function ForumModerationPanel() {
             <div><h3 className="font-semibold">{topic.title}</h3><p className="mt-1 text-xs text-slate-600">Autor: {topic.authorName} · Estado: {topic.status === "open" ? "Abierta" : "Cerrada"}</p></div>
             <button type="button" className="rounded-full bg-[#17324a] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50" disabled={busyId !== null} onClick={() => void changeStatus(topic)}>{busyId === topic.id ? "Guardando…" : topic.status === "open" ? "Cerrar conversación" : "Reabrir conversación"}</button>
           </div>
+          <button type="button" className="mt-3 rounded-full border border-slate-300 px-4 py-2 text-sm" onClick={() => void loadAudit(topic.id)}>Consultar historial de moderación</button>
+          {auditByTopic[topic.id] && <ol className="mt-3 grid gap-2 border-l-2 border-slate-200 pl-4" aria-label={`Historial de moderación de ${topic.title}`}>
+            {auditByTopic[topic.id].map((event) => <li className="text-sm" key={event.id}>
+              <p className="font-medium">{event.previousStatus === "open" ? "Abierta" : "Cerrada"} → {event.newStatus === "open" ? "Abierta" : "Cerrada"} · {new Date(event.createdAt).toLocaleString("es-MX")}</p>
+              <p className="text-slate-600">{event.moderatorName}: {event.reason}</p>
+            </li>)}
+            {auditByTopic[topic.id].length === 0 && <li className="text-sm text-slate-600">No hay decisiones registradas.</li>}
+          </ol>}
           <label className="mt-3 grid gap-2 text-sm font-medium">Justificación de la decisión
             <textarea className="min-h-20 rounded-lg border border-slate-300 bg-white px-3 py-2" minLength={10} maxLength={1000} value={reasons[topic.id] ?? ""} onChange={(event) => setReasons((current) => ({ ...current, [topic.id]: event.target.value }))} placeholder="Describe brevemente la razón, sin datos personales innecesarios." />
           </label>
