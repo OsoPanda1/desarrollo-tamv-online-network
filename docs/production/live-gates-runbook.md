@@ -1,7 +1,7 @@
 # Gates vivos pendientes para producción
 
 **Estado:** checklist operativo. Este documento no es evidencia de que un gate haya pasado.
-**Corte:** 3 de diciembre de 2026, commit candidato `a208afa`.
+**Corte:** 3 de diciembre de 2026. Candidato auditado inicialmente: `a208afa`. Mejoras de dependencias y evidencia desplegadas hasta `a56ac64`; el gate de CI sigue bloqueado.
 **Marcador asociado:** `npm run readiness:scorecard` (65 % verificado, 80 % techo condicional).
 
 ## Regla de decisión
@@ -30,7 +30,9 @@ distancia con evidencia reproducible, no inflar el porcentaje.
 ## 1. CI en GitHub Actions
 
 **Bloqueo observado:** los jobs no arrancan porque la cuenta está bloqueada por
-facturación. No es un fallo del código: es ausencia de runner.
+facturación. No es un fallo del código: es ausencia de runner. Comprobación del
+4 de diciembre de 2026 sobre `a56ac64`: los tres jobs se crean con 0 pasos
+ejecutados.
 
 1. El owner regulariza la facturación de GitHub o habilita un runner
    autohospedado.
@@ -146,6 +148,16 @@ npm run readiness:scorecard
 
 La evidencia es una observación puntual del SHA y de las rutas comprobadas. No
 es una firma digital, no prueba CI y no sustituye el smoke test de staging.
+
+## 10. Dependencias de producción
+
+La alerta crítica `cross-spawn` (#30) quedó corregida el 4 de diciembre de 2026
+con el override a `7.1.2`. `pnpm audit --prod --audit-level high` no reporta
+vulnerabilidades conocidas en este corte. Repetir la auditoría en cada release:
+
+```bash
+pnpm audit --prod --audit-level high
+```
 
 ## Qué no hacer
 
