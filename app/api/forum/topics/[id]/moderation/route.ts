@@ -9,6 +9,35 @@ export const runtime = "nodejs";
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const MODERATOR_ROLES = new Set(["admin", "editor", "reviewer"]);
 
+
+export async function GET(request: Request, context: { params: Promise<{ id: string }> }) {
+  const session = await getRequestSession(request.headers);
+  if (!session?.user) return apiError("Inicia sesión para consultar el registro de moderación.", 401);
+  const role = await getAppRole(session.user.id);
+  if (!MODERATOR_ROLES.has(role)) return apiError("No tienes permisos para consultar el registro de moderación.", 403);
+
+  const { id } = await context.params;
+  if (!UUID_PATTERN.test(id)) return apiError("Conversación no encontrada.", 404);
+
+  try {
+    const result = await pool.query(
+      `SELECT e.id, e.previous_status AS "previousStatus",
+              e.new_status AS "newStatus", e.reason,
+              e.created_at AS "createdAt", u.name AS "moderatorName"
+         FROM public.forum_moderation_events e
+         JOIN public."user" u ON u.id = e.actor_user_id
+        WHERE e.topic_id = $1
+        ORDER BY e.created_at DESC, e.id DESC
+        LIMIT 100`,
+      [id],
+    );
+    return apiJson({ events: result.rows });
+  } catch (error) {
+    console.error("Forum moderation audit read failed", error instanceof Error ? error.message : "unknown error");
+    return apiError("El registro de moderación no está disponible temporalmente.", 503);
+  }
+}
+
 export async function PATCH(request: Request, context: { params: Promise<{ id: string }> }) {
   if (!isSameOriginRequest(request)) return apiError("Origen no autorizado.", 403);
 
