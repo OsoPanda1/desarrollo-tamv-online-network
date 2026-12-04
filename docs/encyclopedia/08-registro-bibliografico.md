@@ -104,3 +104,8 @@ Estas referencias se han cotejado en la búsqueda bibliográfica de Undermind; s
 
 9. Page, M. J., et al. (2021). “The PRISMA 2020 statement: an updated guideline for reporting systematic reviews”. *BMJ, 372*, n71. https://doi.org/10.1136/bmj.n71  
    Relevancia: estándar de reporte para revisiones sistemáticas; se cita aquí como referencia metodológica, no como declaración de que este trabajo sea una revisión sistemática. Título, año y DOI verificados con CitedEvidence.
+
+
+### Fuentes complementarias para la arquitectura multiuniverso
+
+El capítulo 16 incluye una bibliografía semilla complementaria para el grafo de conocimiento, la estructura afirmación-evidencia, la cita de software y la sostenibilidad de infraestructuras abiertas. Estas referencias seleccionadas no se suman automáticamente a los 364 registros normalizados del corpus temático de soberanía digital; deben incorporarse mediante el flujo de normalización y reconciliación de BibTeX si se decide ampliar ese corpus. La cantidad de 364 sigue siendo el recuento del índice temático, no el número total de referencias citadas en todos los capítulos.
