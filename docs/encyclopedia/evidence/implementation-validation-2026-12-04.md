@@ -51,9 +51,9 @@ La verificación externa de referencias encontró coincidencia para estas obras:
 
 La validación puntual de metadatos no constituye una revisión sistemática ni certifica la pertinencia de cada referencia en todo el corpus. Una referencia previamente formulada como “The CARE Principles for Indigenous Data Governance” con DOI 10.5334/dsj-2021-043 no se pudo verificar; no debe sustituir a la referencia distinta que sí fue verificada arriba.
 
-## 6. Investigación ampliada en curso
+## 6. Investigación ampliada completada — revisión de metadatos y resúmenes
 
-Se lanzaron dos búsquedas profundas en Undermind para ampliar la arquitectura editorial/evidencial y el modelo seguro de membresías. Permanecen como investigación en curso y no deben citarse como resultados finalizados hasta revisar sus síntesis y fuentes:
+Se completaron dos búsquedas profundas en Undermind: la primera presenta 229 registros relevantes y la segunda 138. Los resúmenes consultados se basan en metadatos y abstracts disponibles, no en lectura integral de todos los textos ni en una revisión sistemática PRISMA. Los hallazgos orientan el diseño, pero cada fuente debe verificarse individualmente antes de una afirmación académica formal:
 
 - [TAMV Encyclopedia Architecture and Evidence Publishing](https://app.undermind.ai/projects/35383148-1cf7-4662-8e78-a2ce27051a53?path=%2Finvestigacion-abierta%2FTAMV%20Encyclopedia%20Architecture%20and%20Evidence%20Publishing)
 - [TAMV Secure Encyclopedia Membership and Knowledge Commons](https://app.undermind.ai/projects/35383148-1cf7-4662-8e78-a2ce27051a53?path=%2Finvestigacion-abierta%2FTAMV%20Secure%20Encyclopedia%20Membership%20and%20Knowledge%20Commons)
