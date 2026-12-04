@@ -1,0 +1,39 @@
+import assert from "node:assert/strict"
+import { readFileSync } from "node:fs"
+import test from "node:test"
+
+const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8")
+
+test("homepage exposes two distinct entry points above the institutional console", () => {
+  const source = read("../components/tamv-institutional-site.tsx")
+  assert.match(source, /tamv-vertical-selector/)
+  assert.match(source, /href=\{english \? "\/estudio\?lang=en" : "\/estudio"\}/)
+  assert.match(source, /href=\{english \? "\/comunidad\?lang=en" : "\/comunidad"\}/)
+  assert.ok(source.indexOf("tamv-vertical-selector") < source.indexOf("<TamvSovereignConsole"))
+})
+
+test("study vertical links the evidence, governance, research and ecosystem areas", () => {
+  const source = read("../app/estudio/page.tsx")
+  for (const path of ["/atlas", "/hcu", "/enciclopedia", "/gobernanza", "/estandar", "/investigacion", "/fuentes", "/ecosistema"]) {
+    assert.ok(source.includes(path), `missing study route: ${path}`)
+  }
+  assert.match(source, /no demuestra por sí sola/)
+})
+
+test("open-source community provides project discovery, contribution and submission paths", () => {
+  const source = read("../app/comunidad/page.tsx")
+  for (const path of ["/ecosistema", "/desarrolladores", "/portal/propuestas/nueva", "/foro", "/estudio"]) {
+    assert.ok(source.includes(path), `missing community route: ${path}`)
+  }
+  assert.match(source, /no afirma que exista un fondo automático/)
+  assert.match(source, /no implica aceptación ni asignación automática de DOI/)
+})
+
+test("primary navigation and footer identify both verticals explicitly", () => {
+  const nav = read("../lib/navigation.ts")
+  const shell = read("../components/tamv-app-shell.tsx")
+  assert.match(nav, /Estudio e investigación/)
+  assert.match(nav, /Comunidad Open Source/)
+  assert.match(shell, /localizedPath\("\/estudio"/)
+  assert.match(shell, /localizedPath\("\/comunidad"/)
+})
