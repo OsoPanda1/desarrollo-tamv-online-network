@@ -56,7 +56,13 @@ function createHeadingId(text: string, seen: Map<string, number>): string {
 function extractTableOfContents(source: string): TocItem[] {
   const seen = new Map<string, number>()
   const items: TocItem[] = []
+  let inCodeFence = false
   for (const line of source.replace(/\r\n/g, "\n").split("\n")) {
+    if (/^\s*\x60\x60\x60/.test(line)) {
+      inCodeFence = !inCodeFence
+      continue
+    }
+    if (inCodeFence) continue
     const match = line.match(/^(#{1,6})\s+(.+)$/)
     if (!match) continue
     const text = match[2].replace(/\s+#+\s*$/, "").trim()
