@@ -50,7 +50,7 @@ export async function GET(request: Request) {
   } catch {
     return Response.json(
       { error: "public_knowledge_graph_unavailable", message: "The public evidence registers could not be validated." },
-      { status: 503, headers: { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" } },
+      { status: 503, headers: { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", "Access-Control-Allow-Origin": "*" } },
     )
   }
 }
