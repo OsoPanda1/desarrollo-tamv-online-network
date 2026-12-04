@@ -7,12 +7,11 @@
 - Generate a read-only plan with `pnpm db:migrate:plan`; apply only with `pnpm db:migrate:apply --plan-digest DIGEST_DEL_PLAN` from a trusted operator environment. CI and application startup must not mutate production schema automatically.
 - The runner uses a PostgreSQL advisory lock and a transaction per migration. It logs filenames and safe status only; it does not print DATABASE_URL.
 - Keep a tested backup and a reviewed rollback/recovery plan before any production migration.
+- **The repository inventory is not a live database status.** Only a fresh plan against the explicitly identified database can establish which migrations are pending there.
 
-## Inventario canónico de secuencias
+## Canonical sequence inventory
 
-La secuencia actual del repositorio debe permanecer única y ordenada:
-
-| Secuencia | Archivo |
+| Sequence | File |
 |---|---|
 | 0001 | `0001_integrity_indexes.sql` |
 | 0002 | `0002_public_query_indexes.sql` |
@@ -29,12 +28,12 @@ La secuencia actual del repositorio debe permanecer única y ordenada:
 | 0013 | `0013_msr_v2_transactional.sql` |
 | 0014 | `0014_isabella_native_ml_registry.sql` |
 | 0015 | `0015_msr_gasless_checkpoints.sql` |
+| 0016 | `0016_orcid_oauth.sql` |
+| 0017 | `0017_forum_moderation_audit.sql` |
 
-El contrato del migrador rechaza dos nombres con el mismo prefijo de cuatro cifras. Una colisión detectada en revisión se resolvió asignando la secuencia `0015` al archivo de checkpoints MSR antes de validación en esta rama; el archivo de Isabella conserva `0014`.
+The migration contract rejects duplicate four-digit prefixes. The historical ordering for 0014/0015 is deliberate: Isabella's registry remains 0014 and MSR checkpoints use 0015.
 
-**Precaución de compatibilidad:** antes de aplicar cualquier plan a una base compartida, inspecciona `public.tamv_schema_migrations`. Si un entorno externo registró manualmente el antiguo nombre `0014_msr_gasless_checkpoints.sql`, no elimines ni edites su registro para forzar una ejecución. Detén el despliegue y realiza una reconciliación de historial aprobada, respaldada y comprobada. No se ejecuta ni se recomienda ejecutar ninguna migración contra producción como parte de la sanitización documental.
-
-Se añadió una prueba de regresión para cargar el directorio real `migrations/` y comprobar que los identificadores numéricos sean únicos, además de las pruebas unitarias del contrato del plan.
+**Compatibility warning:** before applying a plan to a shared database, inspect `public.tamv_schema_migrations`. If an external environment registered an older filename for the MSR checkpoint migration, do not delete or edit its record to force execution. Stop and reconcile the history with a reviewed backup and verification. Migration 0016 is documented as not applied in the latest repository evidence due to the absence of `DATABASE_URL`; this is not proof of its status in every remote environment. No production migration is run by this code change.
 
 ## Read-only preflight
 
@@ -56,54 +55,26 @@ Run `pnpm db:preflight` against the intended database before any migration. It v
 
 `0004_public_rate_limits.sql` adds `public.tamv_rate_limit_counters` with a `(bucket, window_start_ms)` primary key so the shared limiter increments atomically across instances. Bucket identifiers use **HMAC-SHA-256** with the secret `TAMV_RATE_LIMIT_SALT`; the salt must be unique per environment, secret, high-entropy and at least 32 characters. There is no default/fallback salt. Raw IP addresses are not persisted.
 
-**Deployment ordering is mandatory:** before deploying a build to Vercel production (where the shared limiter is enabled automatically unless deliberately disabled) or setting `TAMV_RATE_LIMIT_ENABLED=true` elsewhere, verify the intended database and then run `pnpm db:preflight`, `pnpm db:migrate:plan`, `pnpm db:migrate:apply --plan-digest DIGEST_DEL_PLAN`, and `pnpm db:preflight` again from the trusted operator environment. Take and verify a recoverable backup first. The migration must be applied only through `scripts/db-migrate.mjs`, which enforces the repository's preflight, advisory lock, transaction, and SHA-256 checksum safeguards. Do not apply the SQL manually. A missing migration or missing/weak salt causes the limiter to fail closed and protected routes can return HTTP 503; that is an operational block, not a reason to silently bypass the limiter.
+**Deployment ordering is mandatory:** before deploying a build to Vercel production (where the shared limiter is enabled automatically unless deliberately disabled) or setting `TAMV_RATE_LIMIT_ENABLED=true` elsewhere, verify the intended database and then run `pnpm db:preflight`, `pnpm db:migrate:plan`, `pnpm db:migrate:apply --plan-digest DIGEST_DEL_PLAN`, and `pnpm db:preflight` again from the trusted operator environment. Take and verify a recoverable backup first. The migration must be applied only through `scripts/db-migrate.mjs`, which enforces the repository's preflight, advisory lock, transaction, and SHA-256 checksum safeguards. Do not apply the SQL manually. A missing migration or missing/weak salt causes the limiter to fail closed and protected routes can return HTTP 503; that is an operational block, not a reason to silently bypass it.
 
-## 0008 — gobernanza de colaboración (creada, no aplicada)
+## 0008 — collaboration governance
 
-`0008_collaboration_governance.sql` existe en el repositorio, pero **no está aplicada**. Crea once tablas: proyectos, colaboradores, aceptaciones CLA, concesiones, contribuciones, revisiones, migraciones, promociones, eventos, eventos de webhook y estados OAuth.
+`0008_collaboration_governance.sql` creates collaboration projects, collaborators, CLA acceptances, project-scoped grants, contribution/review/migration/promotion records, webhook idempotency and hash-linked events. The migration seeds nine projects only if applied. It requires security review and TJG scanning and does not itself grant external collaborators production access. Its live application state must be confirmed by the plan and post-migration preflight.
 
-La siembra inserta nueve proyectos sólo cuando se ejecuta la migración. Isabella Terminus V6 queda en `pilot`; Método 4L, Aegis, RDM Digital, Atlas TAMV, Litle, Xclusive, TAMV Intelligence Creator y Play and Go quedan en `paused`.
+## 0012 — persistent community forum
 
-La migración impone `security_review_required = true` y `tjg_scan_required = true` mediante CHECK. Un propietario de proyecto no puede desactivarlos. También restringe `did` al formato interno `did:tamv:collab:<id>`; no es un método DID registrado ante W3C.
+`0012_community_forum.sql` creates `forum_topics` and `forum_replies`. Public users can read discussions; authenticated users can create topics and replies through same-origin API handlers. Server-side limits are five new topics per user per hour and twenty replies per user per hour. The schema alone does not prove the migration is applied or the live forum is healthy.
 
-Los triggers append-only se limitan a `collaborator_cla_acceptances` y `collaboration_events`. Las demás tablas conservan operaciones de actualización autorizadas. La hash-chain detecta alteraciones dentro de la secuencia consultada; no prueba autoría, verdad, firma externa ni anclaje externo.
+## 0017 — forum moderation audit
 
-Para aplicarla, generar primero `pnpm db:migrate:plan` y después ejecutar `pnpm db:migrate:apply --plan-digest DIGEST_DEL_PLAN` en un entorno autorizado. El plan debe mostrar `0008` como pendiente antes y aplicada después.
+`0017_forum_moderation_audit.sql` creates an append-only moderation event log. The moderator-only API changes topic status and writes actor, old/new status and a reason in the same transaction. The allowed roles are `admin`, `editor` and `reviewer`; the API enforces them server-side and does not trust the client panel. Until 0017 is applied to the forum database, the moderation operation is expected to fail closed and report temporary unavailability. The audit log records a moderation action; it does not establish whether user-submitted claims are true.
 
-**Preflight:** `pnpm db:preflight` sigue siendo el perfil previo a la migración y no exige las tablas de `0008`. Después de aplicarla, ejecutar `pnpm db:preflight:0008` (equivalente a `pnpm db:preflight -- --strict --expect-0008`) comprueba, en modo de sólo lectura, la presencia de las once tablas y sus columnas críticas. No lee filas de siembra, nombres de proyectos ni contenido de CLA; no prueba constraints, triggers, datos ni despliegue. Deben comprobarse también el tracker, el plan posterior y la respuesta de `GET /api/v1/collaboration/projects`.
+## Applying a migration safely
 
-Las APIs de migración y promoción sólo registran evidencia. No ejecutan SQL ni despliegan infraestructura.
-
-## Important limitation
-
-The repository did not contain a verified migration history at the time of this audit. Before running the migration against any shared database:
-
-1. Confirm the database and environment are correct.
-2. Compare actual table/column names against `lib/db/schema.ts`.
-3. Take a recoverable backup and verify a restore to a disposable database.
-4. Apply the migration to a disposable copy and test key queries.
-5. Record the operator, commit SHA, database environment and result.
-
-Foreign keys and unique constraints are intentionally not introduced until duplicate/orphan checks and deletion/retention semantics have been reviewed. A follow-up migration should add them using a documented cleanup plan and, where appropriate, PostgreSQL `NOT VALID` constraints followed by explicit validation.
-
-## Recovery
-
-Do not delete rows from `tamv_schema_migrations` to force a rerun. If a migration fails, inspect its exact error and database state, repair forward with a new migration when possible, and use the provider's verified restore process for data corruption. Indexes from migration 0001 can be removed individually with reviewed `DROP INDEX CONCURRENTLY` operations outside a transaction if rollback is necessary.
-
-## Required next constraints
-
-After data profiling and integration tests, evaluate:
-- unique researcher profile per user;
-- foreign keys for user-owned proposals, evidence, reviews, appeals, interests and simulation runs;
-- unique proposal evidence version per proposal and owner;
-- one active appeal per proposal;
-- check constraints for role/status/visibility and bounded simulation fields.
-
-Do not enable these constraints until the data has been checked and the account deletion/retention policy is explicit.
-
-
-## Migration 0017 — private encyclopedia content (pending environment application)
-
-`migrations/0017_encyclopedia_private_content.sql` creates the private editorial corpus in PostgreSQL, separate from public Git Markdown files. It defines draft/published/withdrawn states, individual/enterprise tiers, versioning, source URL and license metadata, and a rights-confirmation attestation. The database constraint rejects a published record unless the publication timestamp and rights confirmation timestamp are present.
-
-The file is part of the repository's migration plan; **this documentation does not mean it has been applied to staging or production**. Run `pnpm db:migrate` to generate a read-only plan against the intended `DATABASE_URL`, review the database identity and plan digest, take/verify a recoverable backup, then apply only with the exact digest from that fresh plan. Run the plan again afterward and retain the output.
+1. Identify the exact environment and database through the authorized operator console; do not copy secrets into chat or source control.
+2. Confirm backup creation and perform a restore rehearsal or verify a recent tested restore point.
+3. Run `pnpm db:preflight` and `pnpm db:migrate:plan`; save the plan, target identity and digest securely.
+4. Review all pending migrations in sequence, including historical compatibility and destructive-risk review.
+5. Apply only with the reviewed digest using `pnpm db:migrate:apply --plan-digest <digest>`.
+6. Re-run preflight and verify the target tables, constraints, triggers and expected runtime paths.
+7. Record the exact database/environment, commit, digest, timestamps and exit codes. Never publish connection strings or row-level personal data.
