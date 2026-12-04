@@ -1,0 +1,139 @@
+{
+  "schemaVersion": "1.0.0",
+  "asOf": "2026-12-04",
+  "policy": "A conflict is preserved with source-level attribution; no claim is resolved by repetition or by choosing the most promotional source.",
+  "conflicts": [
+    {
+      "id": "C-001",
+      "topic": "overall-development-percentage",
+      "status": "unresolved",
+      "statements": [
+        {
+          "sourceId": "tamv-odoo-site",
+          "summary": "Public About page describes the core architecture/narrative/modules as around 80% complete.",
+          "classification": "PROJECT_ASSERTION",
+          "evidenceRequired": ["dated feature inventory", "defined denominator", "weights and scoring method", "reproducible evidence per capability"]
+        },
+        {
+          "sourceId": "tamv-odoo-rdm-post",
+          "summary": "RDM Digital/Nodo Cero article describes a phase 0.8 or 80% state and claims that core components are operational.",
+          "classification": "PROJECT_ASSERTION",
+          "evidenceRequired": ["versioned deployment record", "functional acceptance tests", "observed runtime evidence"]
+        },
+        {
+          "sourceId": "tamv-github",
+          "summary": "Repository engineering documentation requires separate states for specified, implemented, tested and production; a global percentage is not sufficient by itself.",
+          "classification": "IMPLEMENTATION_EVIDENCE",
+          "evidenceRequired": ["current repository audit", "test reports", "deployment evidence"]
+        }
+      ],
+      "resolutionRule": "Do not publish a single overall percentage until denominator, weighting, source revision, calculation and per-capability evidence are published. Keep source claims as historical statements."
+    },
+    {
+      "id": "C-002",
+      "topic": "sentience-and-consciousness-language",
+      "status": "unresolved",
+      "statements": [
+        {
+          "sourceId": "tamv-blogspot",
+          "summary": "Historical public descriptions use sentient or consciousness-adjacent terminology for the ecosystem.",
+          "classification": "SOURCE_STATEMENT",
+          "evidenceRequired": ["specific post URL", "publication date", "quoted context"]
+        },
+        {
+          "sourceId": "tamv-github",
+          "summary": "Engineering documentation distinguishes AI/runtime components from claims that software is conscious.",
+          "classification": "IMPLEMENTATION_EVIDENCE",
+          "evidenceRequired": ["current technical architecture", "behavioral description and test evidence"]
+        }
+      ],
+      "resolutionRule": "Preserve historical wording as attributed language. Do not claim consciousness as a technical property without appropriate scientific evidence."
+    },
+    {
+      "id": "C-003",
+      "topic": "product-vision-versus-live-operation",
+      "status": "unresolved",
+      "statements": [
+        {
+          "sourceId": "tamv-odoo-site",
+          "summary": "Public site describes a broad ecosystem spanning AI, immersive experiences, territorial data, governance and federations.",
+          "classification": "PROJECT_ASSERTION",
+          "evidenceRequired": ["module-level implementation references", "integration tests", "production observations"]
+        },
+        {
+          "sourceId": "tamv-github",
+          "summary": "Versioned engineering record separates code, tests, configuration and deployment state and warns that code presence alone does not prove production operation.",
+          "classification": "IMPLEMENTATION_EVIDENCE",
+          "evidenceRequired": ["specific commit", "test result", "environment and deployment revision"]
+        }
+      ],
+      "resolutionRule": "Every public capability statement must point to the relevant module and the strongest available evidence stage; label roadmap, prototype, simulation and production separately."
+    },
+    {
+      "id": "C-004",
+      "topic": "academic-recognition-and-publication-status",
+      "status": "unresolved",
+      "statements": [
+        {
+          "sourceId": "tamv-odoo-rdm-post",
+          "summary": "First-party article makes claims about conference participation, academic recognition and external institutions.",
+          "classification": "PROJECT_ASSERTION",
+          "evidenceRequired": ["organizer or institution primary record", "official program or correspondence suitable for public disclosure", "exact status wording"]
+        },
+        {
+          "sourceId": "tamv-orcid",
+          "summary": "ORCID is a public researcher record and may contain author-entered works or biography fields.",
+          "classification": "SOURCE_STATEMENT",
+          "evidenceRequired": ["public API response", "field provenance", "record update timestamp"]
+        },
+        {
+          "sourceId": "tamv-zenodo-record-19436662",
+          "summary": "Zenodo record metadata can establish the existence of a registered artifact and its stated metadata.",
+          "classification": "SOURCE_STATEMENT",
+          "evidenceRequired": ["direct record metadata", "version, DOI, license and publication date"]
+        }
+      ],
+      "resolutionRule": "Do not infer degree, peer review, acceptance, endorsement or institutional affiliation from titles in correspondence, self-authored announcements or DOI existence alone."
+    },
+    {
+      "id": "C-005",
+      "topic": "self-reported-hours-of-work",
+      "status": "unresolved",
+      "statements": [
+        {
+          "sourceId": "tamv-odoo-site",
+          "summary": "Public About content reports more than 21,600 hours of self-directed work.",
+          "classification": "PROJECT_ASSERTION",
+          "evidenceRequired": ["dated time records", "calculation method", "scope and exclusions"]
+        },
+        {
+          "sourceId": "tamv-odoo-rdm-post",
+          "summary": "A later public article reports more than 23,100 hours.",
+          "classification": "PROJECT_ASSERTION",
+          "evidenceRequired": ["dated time records", "calculation method", "scope and exclusions"]
+        }
+      ],
+      "resolutionRule": "Preserve each figure with its publication date and source. Do not reconcile into a verified total without a documented time-accounting method."
+    },
+    {
+      "id": "C-006",
+      "topic": "federations-and-decentralized-operation",
+      "status": "unresolved",
+      "statements": [
+        {
+          "sourceId": "tamv-odoo-rdm-post",
+          "summary": "Public narrative refers to seven federations, mesh/local-first behavior and decentralized or edge operation.",
+          "classification": "PROJECT_ASSERTION",
+          "evidenceRequired": ["canonical topology schema", "node identities and trust boundaries", "network tests", "offline/recovery test output"]
+        },
+        {
+          "sourceId": "tamv-github",
+          "summary": "Repository code and HCU visualizations may represent models, simulations or provisional relationships that must be distinguished from live independent nodes.",
+          "classification": "IMPLEMENTATION_EVIDENCE",
+          "evidenceRequired": ["data provenance per edge/node", "runtime evidence", "independent node observation"]
+        }
+      ],
+      "resolutionRule": "A graph or simulation does not prove independent operational federation. Label synthetic, planned, configured and observed nodes distinctly."
+    }
+  ]
+}
