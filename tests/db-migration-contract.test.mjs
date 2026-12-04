@@ -159,18 +159,24 @@ test("duplicate numeric migration sequence numbers are rejected even when filena
   );
 });
 
-test("checked-in migration directory has unique sequence identifiers", async () => {
+test("checked-in migration directory permits only the documented immutable legacy collisions", async () => {
   const directory = fileURLToPath(new URL("../migrations/", import.meta.url));
   const files = await loadMigrationFiles(directory);
-  const seen = new Map();
+  const bySequence = new Map();
 
   for (const { name } of files) {
     const sequence = name.slice(0, 4);
-    assert.equal(
-      seen.has(sequence),
-      false,
-      `duplicate migration sequence ${sequence}: ${seen.get(sequence)} and ${name}`,
-    );
-    seen.set(sequence, name);
+    const names = bySequence.get(sequence) ?? [];
+    names.push(name);
+    bySequence.set(sequence, names);
   }
+
+  const collisions = [...bySequence.entries()]
+    .filter(([, names]) => names.length > 1)
+    .map(([sequence, names]) => [sequence, names.sort()]);
+  assert.deepEqual(collisions, [
+    ["0016", ["0016_community_forum_moderation.sql", "0016_orcid_oauth.sql"]],
+    ["0017", ["0017_encyclopedia_private_content.sql", "0017_forum_moderation_audit.sql"]],
+  ]);
+  assert.ok(files.some(({ name }) => name === "0018_forum_moderation_audit_compatibility.sql"));
 });
