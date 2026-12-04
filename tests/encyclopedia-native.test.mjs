@@ -157,6 +157,7 @@ test("multi-universe chapter exposes scientific foundations, implementation stag
 test("chapter reader builds a hierarchical table of contents and suggested source citation", () => {
   const route = readFileSync(resolve(root, "app/enciclopedia/[slug]/page.tsx"), "utf8");
   assert.match(route, /extractTableOfContents/);
+  assert.match(route, /inCodeFence/);
   assert.match(route, /createHeadingId/);
   assert.match(route, /encyclopedia-reader-toc/);
   assert.match(route, /id={id}/);
