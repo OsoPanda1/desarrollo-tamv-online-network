@@ -107,4 +107,6 @@ test("public knowledge graph endpoint aggregates all canonical datasets with cac
   assert.match(route, /hcu-federation-model\.json/);
   assert.match(route, /hcu-graph\.json/);
   assert.match(route, /buildPublicKnowledgeGraph/);
+  assert.match(route, /export async function OPTIONS/);
+  assert.match(route, /Access-Control-Allow-Headers/);
 });
