@@ -100,3 +100,7 @@ Estas referencias se seleccionan por relación temática; la cita no significa q
    Relevancia: transparencia, responsabilidad, enfoque de usuario, sostenibilidad y tecnología para repositorios confiables.
 
 Estas referencias se han cotejado en la búsqueda bibliográfica de Undermind; se leyeron los textos completos de los trabajos FAIR, CARE/FAIR, RO-Crate y validación de modelos basados en agentes. TRUST se añadió por metadata y requiere lectura completa antes de una revisión académica formal. No son un aval externo de TAMV.
+
+
+9. Page, M. J., et al. (2021). “The PRISMA 2020 statement: an updated guideline for reporting systematic reviews”. *BMJ, 372*, n71. https://doi.org/10.1136/bmj.n71  
+   Relevancia: estándar de reporte para revisiones sistemáticas; se cita aquí como referencia metodológica, no como declaración de que este trabajo sea una revisión sistemática. Título, año y DOI verificados con CitedEvidence.
