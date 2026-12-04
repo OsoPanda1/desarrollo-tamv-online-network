@@ -2,7 +2,7 @@
   "schemaVersion": "1.0",
   "title": "TAMV claim evidence register",
   "sourceCommit": "d600e3a77b233ac705329af850d347f31dd46fdf",
-  "claimCount": 39,
+  "claimCount": 40,
   "claims": [
     {
       "id": "C-001",
@@ -404,6 +404,17 @@
       "status": "implemented_unverified",
       "limitation": "La implementación y las pruebas de regresión están en el repositorio; ejecución de tests, typecheck, build y despliegue aún no están verificados. Los modelos HCU no son mediciones y el catálogo no demuestra integración operativa.",
       "sourceCommit": "47a52d880e256e649455f53dd1a040b94d82d0ae"
+    },
+    {
+      "id": "C-040",
+      "claim": "La ruta pública /multiverso consulta la API JSON-LD y ofrece búsqueda, filtros por tipo, inspección de metadatos y navegación por relaciones registradas.",
+      "sourceIds": [
+        "S-040",
+        "S-034"
+      ],
+      "status": "implemented_unverified",
+      "limitation": "La UI y las pruebas de regresión están registradas en el repositorio; su ejecución, build y disponibilidad en producción aún no se han verificado.",
+      "sourceCommit": "c5c5ab90f3924dba49177a65d40d8dd9b59da1a1"
     }
   ]
 }
