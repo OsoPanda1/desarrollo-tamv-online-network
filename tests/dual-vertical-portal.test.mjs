@@ -33,7 +33,7 @@ test("primary navigation and footer identify both verticals explicitly", () => {
   const nav = read("../lib/navigation.ts")
   const shell = read("../components/tamv-app-shell.tsx")
   assert.match(nav, /Estudio e investigación/)
-  assert.match(nav, /Comunidad Open Source/)
+  assert.match(nav, /Community Devs/)
   assert.match(shell, /localizedPath\("\/estudio"/)
   assert.match(shell, /localizedPath\("\/comunidad"/)
 })
