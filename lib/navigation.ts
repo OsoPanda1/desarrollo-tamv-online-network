@@ -14,9 +14,10 @@ export type NavigationGroup = {
 }
 
 export const primaryNavigation: NavigationLink[] = [
+  { href: "/estudio", labelEs: "Estudio e investigación", labelEn: "Study & research" },
+  { href: "/comunidad", labelEs: "Comunidad Open Source", labelEn: "Open source community" },
   { href: "/proyectos", labelEs: "Proyectos", labelEn: "Projects" },
   { href: "/guia", labelEs: "Guía práctica", labelEn: "Practical guide" },
-  { href: "/comunidad", labelEs: "Comunidad", labelEn: "Community" },
   { href: "/foro", labelEs: "Foro", labelEn: "Forum" },
   { href: "/origenes", labelEs: "Orígenes", labelEn: "Origins" },
   { href: "/atlas", labelEs: "Atlas", labelEn: "Atlas" },
