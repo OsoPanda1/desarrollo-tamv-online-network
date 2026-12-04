@@ -100,3 +100,10 @@ After data profiling and integration tests, evaluate:
 - check constraints for role/status/visibility and bounded simulation fields.
 
 Do not enable these constraints until the data has been checked and the account deletion/retention policy is explicit.
+
+
+## Migration 0017 — private encyclopedia content (pending environment application)
+
+`migrations/0017_encyclopedia_private_content.sql` creates the private editorial corpus in PostgreSQL, separate from public Git Markdown files. It defines draft/published/withdrawn states, individual/enterprise tiers, versioning, source URL and license metadata, and a rights-confirmation attestation. The database constraint rejects a published record unless the publication timestamp and rights confirmation timestamp are present.
+
+The file is part of the repository's migration plan; **this documentation does not mean it has been applied to staging or production**. Run `pnpm db:migrate` to generate a read-only plan against the intended `DATABASE_URL`, review the database identity and plan digest, take/verify a recoverable backup, then apply only with the exact digest from that fresh plan. Run the plan again afterward and retain the output.
