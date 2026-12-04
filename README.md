@@ -4,7 +4,7 @@
 
 TAMV Online Network — *Tecnología Avanzada Mexicana Versátil · Territorio Autónomo de Memoria Viva* — es una iniciativa mexicana independiente que conecta investigación, software, comunidades digitales y memoria territorial viva. Este repositorio contiene la aplicación institucional bilingüe, sus contratos API, la capa de gobernanza y evidencia, las migraciones, las pruebas y la documentación técnica.
 
-> **Límite de estado:** la presencia de código o documentación no demuestra por sí sola que una función esté desplegada, configurada o validada en producción. Cada afirmación de este README se contrasta con el commit, la prueba o la observación que la respalda. El estado completo del corte está en la [auditoría de estado del repositorio](docs/audits/repository-state-2026-12-03.md).
+> **Límite de estado:** la presencia de código o documentación no demuestra por sí sola que una función esté desplegada, configurada o validada en producción. Cada afirmación de este README se contrasta con el commit, la prueba o la observación que la respalda. El estado completo del corte está en la [auditoría de estado del repositorio](docs/audits/repository-audit-2026-12-04.md).
 
 ---
 
