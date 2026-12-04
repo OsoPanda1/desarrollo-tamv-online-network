@@ -23,8 +23,9 @@ const chapters: Chapter[] = [
   { id: "13", title: "Investigación y consolidación", description: "Método para incorporar literatura, estándares y fuentes externas.", href: "13-investigacion-y-protocolo-de-consolidacion.md" },
   { id: "14", title: "Éxodo Brutal — manifiesto latinoamericano", description: "Memoria cultural y testimonio programático con límites explícitos.", href: "14-exodo-brutal-manifiesto-latinoamericano.md" },
   { id: "15", title: "Reconciliación, versiones y respaldos", description: "Procedencia, conflictos, versiones y cierre verificable.", href: "15-reconciliacion-versiones-y-respaldo.md" },
+  { id: "16", title: "Arquitectura multiuniverso de conocimiento abierto", description: "Arquitectura federada, procedencia, FAIR/CARE, simulación reproducible y hoja de ruta verificable.", href: "16-arquitectura-multiuniverso-conocimiento-abierto.md" },
 ]
-const CHAPTER_SLUGS: Record<string, string> = { "00": "00-prefacio-metodologia", "01": "01-taxonomia-del-ecosistema", "02": "02-federaciones-y-modelos-historicos", "03": "03-proyectos-y-subproyectos", "04": "04-modulos-tecnicos", "05": "05-gobernanza-identidad-seguridad", "06": "06-ciencia-abierta-evidencia", "07": "07-librerias-estandares-plataformas", "08": "08-registro-bibliografico", "09": "09-matriz-trazabilidad", "10": "10-guia-consulta-glosario", "11": "11-inventario-mantenimiento", "12": "12-taxonomias-alternativas", "13": "13-investigacion-consolidacion", "14": "14-exodo-brutal", "15": "15-reconciliacion-versiones-respaldo" }\nconst GITHUB_DOCS = "https://github.com/OsoPanda1/desarrollo-tamv-online-network/blob/main/docs/encyclopedia/"
+const CHAPTER_SLUGS: Record<string, string> = { "00": "00-prefacio-metodologia", "01": "01-taxonomia-del-ecosistema", "02": "02-federaciones-y-modelos-historicos", "03": "03-proyectos-y-subproyectos", "04": "04-modulos-tecnicos", "05": "05-gobernanza-identidad-seguridad", "06": "06-ciencia-abierta-evidencia", "07": "07-librerias-estandares-plataformas", "08": "08-registro-bibliografico", "09": "09-matriz-trazabilidad", "10": "10-guia-consulta-glosario", "11": "11-inventario-mantenimiento", "12": "12-taxonomias-alternativas", "13": "13-investigacion-consolidacion", "14": "14-exodo-brutal", "15": "15-reconciliacion-versiones-respaldo", "16": "16-arquitectura-multiuniverso-conocimiento-abierto" }\nconst GITHUB_DOCS = "https://github.com/OsoPanda1/desarrollo-tamv-online-network/blob/main/docs/encyclopedia/"
 
 export function EncyclopediaLibrary({ locale }: { locale: Locale }) {
   const english = locale === "en"
@@ -34,7 +35,7 @@ export function EncyclopediaLibrary({ locale }: { locale: Locale }) {
     const text = (chapter.id + " " + chapter.title + " " + chapter.description).toLocaleLowerCase(english ? "en" : "es")
     const matchesQuery = text.includes(query.trim().toLocaleLowerCase(english ? "en" : "es"))
     const matchesGroup = activeGroup === "all"
-      || (activeGroup === "methods" && ["00", "06", "08", "09", "10", "13"].includes(chapter.id))
+      || (activeGroup === "methods" && ["00", "06", "08", "09", "10", "13", "16"].includes(chapter.id))
       || (activeGroup === "governance" && ["05", "12", "14", "15"].includes(chapter.id))
       || (activeGroup === "technical" && ["01", "02", "03", "04", "07", "11"].includes(chapter.id))
     return matchesQuery && matchesGroup
