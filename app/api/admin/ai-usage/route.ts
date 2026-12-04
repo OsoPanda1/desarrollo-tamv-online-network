@@ -41,7 +41,10 @@ export async function POST(request: Request) {
   if (!isSameOriginRequest(request)) return Response.json({ error: "origin_not_allowed" }, { status: 403, headers });
   let body: unknown;
   try { body = await readJsonBody(request); } catch (error) {
-    const status = error instanceof RequestBodyError ? error.status : 400;
+    const status = error instanceof RequestBodyError
+      ? error.code === "payload_too_large" ? 413
+        : error.code === "unsupported_media_type" ? 415 : 400
+      : 400;
     return Response.json({ error: "invalid_request_body" }, { status, headers });
   }
   if (!body || typeof body !== "object" || Array.isArray(body)) {
