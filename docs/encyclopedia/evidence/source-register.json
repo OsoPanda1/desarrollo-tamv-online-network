@@ -555,7 +555,7 @@
       "publisher": "Data Science / IOS Press",
       "url": "https://doi.org/10.3233/DS-210053",
       "role": "Research source for research-artifact packaging and provenance",
-      "status": "full text read via Undermind; citation metadata retrieved"
+      "status": "full text read via Undermind from an earlier version; DOI and publisher metadata cross-checked (published version year 2022)"
     },
     {
       "id": "R-040",
@@ -572,6 +572,62 @@
       "url": "https://doi.org/10.1038/s41597-020-0486-7",
       "role": "Research source for sustainable and trustworthy repository stewardship",
       "status": "citation metadata retrieved; full-text review not completed in this turn"
+    },
+    {
+      "id": "R-042",
+      "title": "Open Science Graphs Must Interoperate!",
+      "publisher": "Communications in Computer and Information Science / Springer",
+      "url": "https://doi.org/10.1007/978-3-030-55814-7_16",
+      "role": "Research on semantic interoperability and exchange across scholarly knowledge graphs",
+      "status": "verified by DOI/title in CitedEvidence; full text read via Undermind"
+    },
+    {
+      "id": "R-043",
+      "title": "FAIR Computational Workflows",
+      "publisher": "Data Intelligence",
+      "url": "https://doi.org/10.1162/dint_a_00033",
+      "role": "Research on workflow metadata, versioning, dependencies and provenance for reproducible computation",
+      "status": "verified by DOI/title in CitedEvidence; full text read via Undermind; publication metadata year 2019"
+    },
+    {
+      "id": "R-044",
+      "title": "Recording provenance of workflow runs with RO-Crate",
+      "publisher": "PLOS ONE",
+      "url": "https://doi.org/10.1371/journal.pone.0309210",
+      "role": "Research on recording prospective and retrospective workflow-run provenance",
+      "status": "verified by DOI/title in CitedEvidence; full text read via Undermind"
+    },
+    {
+      "id": "R-045",
+      "title": "A probabilistic graphical model foundation for enabling predictive digital twins at scale",
+      "publisher": "Nature Computational Science",
+      "url": "https://doi.org/10.1038/s43588-021-00069-0",
+      "role": "Research on probabilistic digital twins, state updates and uncertainty",
+      "status": "verified by DOI/title in CitedEvidence; full text read via Undermind"
+    },
+    {
+      "id": "R-046",
+      "title": "A large-scale study on research code quality and execution",
+      "publisher": "Scientific Data",
+      "url": "https://doi.org/10.1038/s41597-022-01143-6",
+      "role": "Empirical evidence on research code execution and reproducibility constraints",
+      "status": "verified by DOI/title in CitedEvidence; metadata checked; full text not read in this turn"
+    },
+    {
+      "id": "R-047",
+      "title": "Computational reproducibility of Jupyter notebooks from biomedical publications",
+      "publisher": "GigaScience",
+      "url": "https://doi.org/10.1093/gigascience/giad113",
+      "role": "Empirical research on reproducibility of published computational notebooks",
+      "status": "verified by DOI/title in CitedEvidence; metadata checked; full text not read in this turn"
+    },
+    {
+      "id": "R-048",
+      "title": "A Survey on Decentralized Identifiers and Verifiable Credentials",
+      "publisher": "IEEE Communications Surveys & Tutorials",
+      "url": "https://doi.org/10.1109/COMST.2025.3543197",
+      "role": "Survey of DID and verifiable credential designs and tradeoffs",
+      "status": "verified by DOI/title in CitedEvidence; metadata checked; full text not read in this turn"
     }
   ]
 }
