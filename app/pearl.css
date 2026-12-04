@@ -3483,3 +3483,145 @@ body:has(.tamv-origins-page) .isabella-launcher > svg {
   .hcu-graph .hcu-filter-chip { transition: none !important; }
   .hcu-graph .hcu-filter-chip:hover { transform: none; }
 }
+
+
+/* =========================================================================
+   ENCYCLOPEDIA READER + HCU OBSERVATORY — INTEGRATED PRODUCT LAYER
+   No global element resets here: all changes are scoped to these modules.
+   ========================================================================= */
+.encyclopedia-library { margin-top: 24px; }
+.encyclopedia-library-toolbar {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  padding: 16px;
+  border: 1px solid rgba(23, 43, 61, .12);
+  border-radius: 16px;
+  background: rgba(255,255,255,.88);
+  box-shadow: 0 14px 38px rgba(23,43,61,.055);
+}
+.encyclopedia-search {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid #dce3e0;
+  border-radius: 10px;
+  background: #fbfcfa;
+  color: #0c6a5f;
+}
+.encyclopedia-search svg { width: 18px; height: 18px; flex: 0 0 auto; }
+.encyclopedia-search input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: #172b3d; font-size: 13px; }
+.encyclopedia-search input::placeholder { color: #84929a; }
+.encyclopedia-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.encyclopedia-filters button {
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid #dbe3e0;
+  border-radius: 9px;
+  background: #fff;
+  color: #506570;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease, color .18s ease;
+}
+.encyclopedia-filters button:hover { border-color: #7daea6; color: #0c6259; }
+.encyclopedia-filters button.is-active { border-color: #174b56; background: #173f4b; color: #fff; }
+.encyclopedia-results { margin: 13px 3px; color: #60727c; font-size: 11px; }
+.encyclopedia-results strong { color: #173f4b; font-variant-numeric: tabular-nums; }
+.encyclopedia-chapter-grid { align-items: stretch; }
+.encyclopedia-chapter-card { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 11px; min-height: 245px; }
+.encyclopedia-chapter-card::before { position: absolute; inset: 0 auto 0 0; width: 3px; background: linear-gradient(180deg, #0c756d, #b68a4b); content: ""; opacity: .8; }
+.encyclopedia-chapter-card > * { position: relative; }
+.encyclopedia-chapter-number { position: absolute !important; top: 18px; right: 18px; color: rgba(20,58,71,.12); font: 700 42px/1 var(--mono); letter-spacing: -.08em; }
+.encyclopedia-chapter-card h3 { max-width: 28ch; padding-right: 22px; text-wrap: balance; }
+.encyclopedia-chapter-card > p:not(.eyebrow) { flex: 1; }
+.encyclopedia-card-actions { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-top: 6px; }
+.encyclopedia-source-link { display: inline-flex; align-items: center; gap: 5px; color: #657780; font-size: 10px; font-weight: 700; text-decoration: none; }
+.encyclopedia-source-link svg { width: 13px; height: 13px; }
+.encyclopedia-source-link:hover { color: #0c6a5f; }
+.encyclopedia-source-note { display: flex; align-items: center; gap: 9px; margin-top: 20px; color: #61737d; font-size: 11px; line-height: 1.7; }
+.encyclopedia-source-note svg { flex: 0 0 auto; width: 16px; color: #0c6a5f; }
+.encyclopedia-reader { min-height: 70vh; padding: clamp(24px, 4vw, 52px) 0 72px; background: radial-gradient(ellipse at 8% 4%, rgba(12,106,95,.06), transparent 30%), linear-gradient(180deg,#fbfaf6 0%,#f6f5f0 100%); }
+.encyclopedia-reader-topbar { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: clamp(30px, 5vw, 62px); }
+.encyclopedia-back-link { display: inline-flex; align-items: center; gap: 8px; color: #0c665e; font-size: 12px; font-weight: 750; text-decoration: none; }
+.encyclopedia-back-link svg { width: 16px; height: 16px; }
+.encyclopedia-reader-header { max-width: 900px; margin: 0 auto 32px; padding: clamp(22px, 4vw, 40px); border: 1px solid rgba(23,43,61,.12); border-radius: 20px; background: rgba(255,255,255,.88); box-shadow: 0 24px 64px rgba(23,43,61,.07); }
+.encyclopedia-reader-header .eyebrow { display: flex; align-items: center; gap: 8px; color: #0c6a5f; }
+.encyclopedia-reader-header .eyebrow svg { width: 15px; height: 15px; }
+.encyclopedia-reader-header h1 { max-width: 18ch; margin: 16px 0; color: #172b3d; font-size: clamp(32px, 5vw, 56px); line-height: 1.04; letter-spacing: -.045em; text-wrap: balance; }
+.encyclopedia-reader-header > p:not(.eyebrow) { max-width: 65ch; color: #5e6c78; line-height: 1.8; }
+.encyclopedia-reader-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 24px; padding-top: 17px; border-top: 1px solid #e5e9e5; color: #6a7a83; font-size: 10px; }
+.encyclopedia-reader-meta span, .encyclopedia-reader-meta a { display: inline-flex; align-items: center; gap: 7px; }
+.encyclopedia-reader-meta svg { width: 14px; height: 14px; }
+.encyclopedia-reader-meta a { color: #0c6a5f; font-weight: 750; text-decoration: none; }
+.encyclopedia-reader-document { max-width: 900px; margin: 0 auto; padding: clamp(22px, 4vw, 48px); border: 1px solid rgba(23,43,61,.10); border-radius: 20px; background: #fff; box-shadow: 0 20px 54px rgba(23,43,61,.045); }
+.encyclopedia-prose { color: #304552; font-size: 15px; line-height: 1.9; overflow-wrap: anywhere; }
+.encyclopedia-prose > :first-child { margin-top: 0; }
+.encyclopedia-prose h1, .encyclopedia-prose h2, .encyclopedia-prose h3, .encyclopedia-prose h4 { color: #172b3d; line-height: 1.25; letter-spacing: -.025em; text-wrap: balance; }
+.encyclopedia-prose h1 { font-size: clamp(28px, 4vw, 42px); }
+.encyclopedia-prose h2 { margin-top: 2.2em; padding-top: .8em; border-top: 1px solid #e5e9e5; font-size: clamp(23px, 3vw, 31px); }
+.encyclopedia-prose h3 { margin-top: 1.8em; font-size: 21px; }
+.encyclopedia-prose h4 { margin-top: 1.5em; font-size: 17px; }
+.encyclopedia-prose p, .encyclopedia-prose li { color: #405663; }
+.encyclopedia-prose li + li { margin-top: 7px; }
+.encyclopedia-prose a { color: #0c6a5f; font-weight: 650; text-decoration-color: rgba(12,106,95,.35); text-underline-offset: 3px; }
+.encyclopedia-prose a svg { width: 12px; height: 12px; vertical-align: -2px; }
+.encyclopedia-prose blockquote { margin: 24px 0; padding: 14px 20px; border-left: 3px solid #b68a4b; border-radius: 0 10px 10px 0; background: #f8f5ed; }
+.encyclopedia-prose blockquote p { margin: 0; }
+.encyclopedia-prose code { padding: .12em .38em; border: 1px solid #e2e8e5; border-radius: 5px; background: #f4f6f3; color: #174e53; font-size: .88em; }
+.encyclopedia-prose pre { max-width: 100%; overflow: auto; margin: 22px 0; padding: 18px; border: 1px solid #263f4c; border-radius: 12px; background: #102432; color: #e5f1ed; font-size: 12px; line-height: 1.7; }
+.encyclopedia-prose pre code { padding: 0; border: 0; background: transparent; color: inherit; }
+.encyclopedia-table-scroll { max-width: 100%; margin: 22px 0; overflow-x: auto; border: 1px solid #dfe6e2; border-radius: 10px; }
+.encyclopedia-prose table { width: 100%; border-collapse: collapse; font-size: 12px; line-height: 1.6; }
+.encyclopedia-prose th { background: #edf4f1; color: #193e4a; text-align: left; font-weight: 750; }
+.encyclopedia-prose th, .encyclopedia-prose td { min-width: 120px; padding: 11px 13px; border-bottom: 1px solid #e5eae6; vertical-align: top; }
+.encyclopedia-prose tbody tr:last-child td { border-bottom: 0; }
+.encyclopedia-prose hr { margin: 28px 0; border: 0; border-top: 1px solid #e2e7e3; }
+.encyclopedia-chapter-pagination { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; max-width: 900px; margin: 20px auto 0; }
+.encyclopedia-page-step { display: flex; flex-direction: column; gap: 9px; padding: 17px 19px; border: 1px solid #dce4df; border-radius: 12px; background: rgba(255,255,255,.82); color: #173f4b; text-decoration: none; transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease; }
+.encyclopedia-page-step:hover { transform: translateY(-2px); border-color: #8db8af; box-shadow: 0 12px 26px rgba(23,43,61,.07); }
+.encyclopedia-page-step span { color: #71818a; font-size: 9px; font-weight: 800; letter-spacing: .1em; }
+.encyclopedia-page-step strong { font-size: 13px; line-height: 1.5; }
+.encyclopedia-page-step.is-next { text-align: right; }
+.encyclopedia-reader a:focus-visible, .encyclopedia-library button:focus-visible, .encyclopedia-library a:focus-visible, .encyclopedia-library input:focus-visible { outline: 3px solid #138c82; outline-offset: 3px; }
+.hcu-graph .hcu-explorer-toolbar { grid-template-columns: minmax(260px, 1fr) minmax(190px, .62fr) auto; }
+.hcu-graph .hcu-3d-shell { position: relative; overflow: hidden; }
+.hcu-graph .hcu-3d-shell::before { position: absolute; z-index: 2; inset: 0 0 auto; height: 2px; background: linear-gradient(90deg, transparent, rgba(96,225,207,.8), rgba(237,202,121,.7), transparent); content: ""; pointer-events: none; }
+.hcu-graph .hcu-3d-stage { min-height: 600px; }
+.hcu-graph .hcu-3d-corner { border: 1px solid rgba(131,209,207,.17); border-radius: 10px; background: rgba(4,17,29,.76); box-shadow: 0 8px 24px rgba(0,0,0,.12); backdrop-filter: blur(12px); }
+.hcu-graph .hcu-3d-selection-chip { border: 1px solid rgba(111,224,211,.24); border-radius: 999px; background: rgba(5,25,36,.8); box-shadow: 0 6px 20px rgba(0,0,0,.18); backdrop-filter: blur(10px); }
+.hcu-graph .hcu-3d-legend { border: 1px solid rgba(131,209,207,.12); border-radius: 10px; background: rgba(4,17,29,.72); backdrop-filter: blur(10px); }
+.hcu-graph .hcu-3d-control-deck { padding: 16px; border: 1px solid rgba(23,43,61,.1); border-radius: 0 0 16px 16px; background: linear-gradient(180deg,#fbfcfa,#f0f4f1); }
+.hcu-graph .hcu-3d-layer-controls, .hcu-graph .hcu-3d-camera-controls { gap: 7px; }
+.hcu-graph .hcu-3d-control-deck button { min-height: 38px; border: 1px solid #d9e2de; border-radius: 8px; background: #fff; color: #37515d; font-size: 10px; font-weight: 750; transition: border-color .18s ease, background .18s ease, color .18s ease, transform .18s ease; }
+.hcu-graph .hcu-3d-control-deck button:hover { transform: translateY(-1px); border-color: #82b2a9; color: #0c6259; }
+.hcu-graph .hcu-3d-control-deck button.is-active, .hcu-graph .hcu-3d-control-deck button[aria-pressed="true"] { border-color: #1a5961; background: #173f4b; color: #f4fbf9; }
+.hcu-graph .hcu-inspector { align-self: start; border: 1px solid rgba(23,43,61,.12); border-radius: 16px; background: linear-gradient(180deg,#fff,#fbfcfa); box-shadow: 0 18px 46px rgba(23,43,61,.07); }
+.hcu-graph .hcu-edge-card { border: 1px solid rgba(23,43,61,.12); border-radius: 13px; background: #fff; box-shadow: 0 8px 24px rgba(23,43,61,.035); transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease; }
+.hcu-graph .hcu-edge-card:hover { transform: translateY(-1px); border-color: rgba(12,106,95,.32); box-shadow: 0 13px 30px rgba(23,43,61,.07); }
+@media (max-width: 980px) {
+  .encyclopedia-library-toolbar { grid-template-columns: minmax(0,1fr); }
+  .hcu-graph .hcu-explorer-toolbar { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+  .hcu-graph .hcu-3d-stage { min-height: 540px; }
+}
+@media (max-width: 640px) {
+  .encyclopedia-reader { padding-top: 20px; }
+  .encyclopedia-reader-header, .encyclopedia-reader-document { padding: 20px 17px; border-radius: 14px; }
+  .encyclopedia-reader-header h1 { font-size: 34px; }
+  .encyclopedia-reader-meta { align-items: flex-start; flex-direction: column; }
+  .encyclopedia-chapter-pagination { grid-template-columns: minmax(0,1fr); }
+  .encyclopedia-page-step.is-next { text-align: left; }
+  .encyclopedia-filters { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .encyclopedia-filters button { padding-inline: 7px; }
+  .encyclopedia-chapter-number { font-size: 34px; }
+  .hcu-graph .hcu-explorer-toolbar { grid-template-columns: minmax(0,1fr); }
+  .hcu-graph .hcu-3d-stage { min-height: 460px; height: 68vh; max-height: 740px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .encyclopedia-page-step, .encyclopedia-filters button, .hcu-graph .hcu-edge-card, .hcu-graph .hcu-3d-control-deck button { transition: none !important; }
+  .encyclopedia-page-step:hover, .hcu-graph .hcu-edge-card:hover, .hcu-graph .hcu-3d-control-deck button:hover { transform: none; }
+}
