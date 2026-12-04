@@ -41,6 +41,7 @@ process.env.NODE_ENV = "test";
 process.env.TAMV_PASS_ISSUER = issuer;
 
 async function signedToken(audience = "https://api.example.test") {
+  const issuedAt = Math.floor(Date.now() / 1000);
   return new SignJWT({
     token_use: "tamv_pass",
     tamv_version: 1,
@@ -50,8 +51,8 @@ async function signedToken(audience = "https://api.example.test") {
     .setIssuer(issuer)
     .setAudience(audience)
     .setSubject("remote-user-42")
-    .setIssuedAt()
-    .setExpirationTime("180s")
+    .setIssuedAt(issuedAt)
+    .setExpirationTime(issuedAt + 180)
     .setJti("remote-token-test")
     .sign(privateKey);
 }
