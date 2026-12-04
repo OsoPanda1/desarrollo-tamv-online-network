@@ -10,7 +10,7 @@ The portal has two explicit entry paths sharing the same TAMV identity and integ
 1. **TAMV Estudio e Investigación** — researchers, auditors, universities and institutional partners. It groups the knowledge atlas, HCU, encyclopedia, research publications, sources, governance, integrity standard, ecosystem metadata and public interfaces.
 2. **TAMV Online Network Community Devs** — developers, architects, designers, students and independent creators. It groups project discovery, developer interfaces, contribution paths, project submission and community discussion.
 
-The homepage presents the two routes immediately after the institutional banner. The study vertical also exposes the seven conceptual federations: Cognition, Identity, Vault, Governance, Persistence, Territory, and Education & Culture. The primary navigation and footer name both routes directly. The existing `/desarrolladores` page remains the technical API/quickstart reference; `/comunidad` is the broader contribution hub.
+The homepage presents the two routes immediately after the institutional banner. The study vertical also exposes the seven conceptual federations: Cognition, Identity, Vault, Governance, Persistence, Territory, and Education & Culture. The primary navigation and footer name both routes directly. The shared application shell also renders a persistent, responsive vertical switch and marks the active study or community route with `aria-current="page"`. The existing `/desarrolladores` page remains the technical API/quickstart reference; `/comunidad` is the broader contribution hub.
 
 ## Shared foundation and bridge
 
