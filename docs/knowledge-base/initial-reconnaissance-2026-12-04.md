@@ -61,7 +61,7 @@
 The registry includes the user-provided identifiers below. Their exact canonical record URLs, current metadata, licenses and file manifests still need direct API verification:
 
 - ORCID: https://orcid.org/0009-0008-5050-1539
-- Zenodo record IDs: 19436662, 19562517, 19564367, 19414631, 19411506.
+- Zenodo record IDs: 19436662, 19562517, 19564367, 19414631, 19411506, 19764563 and 22996122.
 - Zenodo DOI: https://doi.org/10.5281/zenodo.20606361
 - Figshare item IDs: 32135389 and 32098846; canonical item URLs still need resolution.
 - OSF project: https://osf.io/T3WMY/
@@ -95,6 +95,28 @@ These identifiers are a source-discovery checklist, not proof that every artifac
 - Public profiles, repository records and publication-platform listings may show author-entered metadata, DOI registration or communications.
 - These signals do not independently establish peer review, acceptance, academic degree, institutional endorsement or certification.
 - Resolution: record the exact status provided by the source and require direct evidence for stronger claims.
+
+### 1.7 LinkedIn — founder profile and public activity
+
+- URL: https://mx.linkedin.com/in/edwin-oswaldo-castillo-aka-anubis-villase%C3%B1or-69a847376
+- Source class: first-party professional profile and public activity.
+- Observed content: associates the profile with TAMV Online Network 4D and links public posts on Isabella V6 Terminus, TAMV, Zenodo, Figshare and OSF.
+- Handling: preserve only public profile/post metadata and project-relevant public statements. Treat statements about institutional recognition, invitations, endorsements, degrees or external validation as attributed claims that require direct corroboration.
+
+### 1.8 Odoo — RDM Digital Hub / Nodo Cero article
+
+- URL: https://tamvonline-oficial.odoo.com/blog/noticias-2/nodo-cero-camino-a-ecuador-11
+- Source class: first-party project article.
+- Observed content: describes RDM Digital Hub, Nodo Cero, seven federations, territorial data and edge/local-first concepts, and references Zenodo and Figshare identifiers.
+- Important caveat: the article also contains strong claims about operational readiness, validation, event participation and academic recognition. The repository must preserve these as source statements, not repeat them as verified engineering or institutional facts without independent evidence.
+- Conflict linkage: C-001 (development percentage), C-003 (product vision versus available operation), C-004 (publication and recognition).
+
+### 1.9 TAMV MD-X4 Blogspot
+
+- URL: https://tamv-mdx4.blogspot.com/
+- Source class: first-party historical project blog.
+- Observed content: referenced by public professional posts and associated with TAMV MD-X4 project descriptions.
+- Handling: enumerate canonical posts and dates in a future permitted feed/API capture; preserve historical language as attributed source wording and avoid treating promotional descriptions as technical validation.
 
 ## 4. Gaps from this pass
 
