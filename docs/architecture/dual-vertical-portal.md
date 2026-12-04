@@ -8,9 +8,9 @@
 The portal has two explicit entry paths sharing the same TAMV identity and integrity foundation:
 
 1. **TAMV Estudio e Investigación** — researchers, auditors, universities and institutional partners. It groups the knowledge atlas, HCU, encyclopedia, research publications, sources, governance, integrity standard, ecosystem metadata and public interfaces.
-2. **TAMV Comunidad Open Source** — developers, architects, designers, students and independent creators. It groups project discovery, developer interfaces, contribution paths, project submission and community discussion.
+2. **TAMV Online Network Community Devs** — developers, architects, designers, students and independent creators. It groups project discovery, developer interfaces, contribution paths, project submission and community discussion.
 
-The homepage presents the two routes immediately after the institutional banner. The primary navigation and footer name both routes directly. The existing `/desarrolladores` page remains the technical API/quickstart reference; `/comunidad` is the broader contribution hub.
+The homepage presents the two routes immediately after the institutional banner. The study vertical also exposes the seven conceptual federations: Cognition, Identity, Vault, Governance, Persistence, Territory, and Education & Culture. The primary navigation and footer name both routes directly. The existing `/desarrolladores` page remains the technical API/quickstart reference; `/comunidad` is the broader contribution hub.
 
 ## Shared foundation and bridge
 
@@ -26,7 +26,7 @@ The community area is action-oriented but does not suppress material project sta
 
 ## Contribution and sustainability
 
-The community workflow is expressed as three steps:
+The Community Devs workflow is expressed as three steps:
 
 1. Discover the catalogued systems and public repositories.
 2. Choose a concrete contribution path, such as documentation, accessibility, reproducible tests, engineering or provenance review.
