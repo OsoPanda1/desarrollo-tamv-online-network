@@ -123,7 +123,7 @@ Búsquedas profundas de literatura activas en Undermind:
 
 ### API pública de conocimiento en JSON-LD
 
-- Endpoint: `GET /api/public/knowledge-graph`.
+- Explorador interactivo: `/multiverso` (búsqueda, filtros por tipo, inspector de metadatos y navegación por relaciones).\n- Endpoint: `GET /api/public/knowledge-graph`.
 - Contrato técnico y puertas de aceptación: [API pública de grafo de conocimiento v1](../api/public-knowledge-graph-v1.md).
 - Proyecta afirmaciones, fuentes internas, referencias externas, repositorios catalogados, registros de descubrimiento, los 364 metadatos bibliográficos y dos modelos HCU que se mantienen separados.
 - El modelo HCU federado contiene siete dominios, 21 átomos y 21 relaciones sintéticas/provisionales. La semilla histórica contiene seis dominios, 26 átomos y ocho hiperaristas y se etiqueta como no aplicada a la base de datos.
