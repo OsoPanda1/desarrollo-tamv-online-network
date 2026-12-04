@@ -27,7 +27,7 @@ export async function GET(request: Request) {
     return Response.json({
       ok: true,
       enforcementEnabled: process.env.TAMV_AI_BILLING_ENFORCEMENT === "true",
-      pricingConfigured: calculateAiCostUsd(0, 0) !== null && Number.isFinite(Number(process.env.TAMV_AI_CREDITS_PER_USD)) && Number(process.env.TAMV_AI_CREDITS_PER_USD) >= 0 && process.env.TAMV_AI_CREDITS_PER_USD !== undefined && process.env.TAMV_AI_CREDITS_PER_USD !== "",
+      pricingConfigured: calculateAiCostUsd(0, 0) !== null && Number.isFinite(Number(process.env.TAMV_AI_CREDITS_PER_USD)) && Number(process.env.TAMV_AI_CREDITS_PER_USD) > 0 && process.env.TAMV_AI_CREDITS_PER_USD !== undefined && process.env.TAMV_AI_CREDITS_PER_USD !== "",
       snapshot,
     }, { headers });
   } catch {
