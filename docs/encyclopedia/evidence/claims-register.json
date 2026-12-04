@@ -2,7 +2,7 @@
   "schemaVersion": "1.0",
   "title": "TAMV claim evidence register",
   "sourceCommit": "d600e3a77b233ac705329af850d347f31dd46fdf",
-  "claimCount": 37,
+  "claimCount": 38,
   "claims": [
     {
       "id": "C-001",
@@ -379,6 +379,16 @@
       "status": "publisher_or_institutional_metadata_crosscheck",
       "limitation": "Aplicar los títulos normalizados de la auditoría; las demás obras TAMV pendientes requieren cotejo directo.",
       "sourceCommit": "daa0efb6a138e774ecdbf639ef7e8faf6f9fb77c"
+    },
+    {
+      "id": "C-038",
+      "claim": "El endpoint GET /api/public/knowledge-graph proyecta los registros públicos de fuentes y afirmaciones a JSON-LD e incluye relaciones supportedBy y ETag SHA-256.",
+      "sourceIds": [
+        "S-034"
+      ],
+      "status": "implemented_unverified",
+      "limitation": "Código y prueba de regresión añadidos; no hay evidencia de ejecución satisfactoria de tests, build ni despliegue en este registro. El digest no prueba la verdad de las afirmaciones.",
+      "sourceCommit": "928aba43d66f8d00da85d4b5394a03ed704691a7"
     }
   ]
 }
