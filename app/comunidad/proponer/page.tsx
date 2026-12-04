@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { ArrowLeft, ArrowUpRight, ClipboardList, Github, ShieldAlert } from "lucide-react"
+import { ArrowLeft, ArrowUpRight, ClipboardList, ShieldAlert } from "lucide-react"
 import { TamvAppShell } from "@/components/tamv-app-shell"
 import { LanguageSwitch } from "@/components/shared/language-switch"
 import { PageIntro } from "@/components/shared/page-intro"
@@ -43,7 +43,7 @@ export default async function CommunityProjectProposalPage({ searchParams }: { s
               ? "The form collects the public repository, purpose, maintainer, maturity, license, contribution opportunities and supporting links."
               : "El formulario reúne el repositorio público, propósito, responsable, madurez, licencia, oportunidades de contribución y enlaces de evidencia."}</p>
             <a className="community-submit-primary" href={intakeUrl} target="_blank" rel="noopener noreferrer">
-              <Github aria-hidden="true" /> {english ? "Open public GitHub form" : "Abrir formulario público de GitHub"} <ArrowUpRight aria-hidden="true" />
+              {english ? "Open public GitHub form" : "Abrir formulario público de GitHub"} <ArrowUpRight aria-hidden="true" />
             </a>
             <p className="community-submit-caption">{english ? "A GitHub account is required to submit the issue." : "Se requiere una cuenta de GitHub para enviar la propuesta."}</p>
           </article>
