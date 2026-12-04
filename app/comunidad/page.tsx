@@ -25,7 +25,7 @@ const paths = [
 export default async function CommunityPage({ searchParams }: { searchParams: SearchParams }) {
   const locale = resolveLocale((await searchParams).lang)
   const english = locale === "en"
-  return <TamvAppShell locale={locale}>
+  return <TamvAppShell locale={locale} vertical="community">
     <PageIntro number="02" eyebrow={english ? "TAMV ONLINE NETWORK · COMMUNITY DEVS" : "TAMV ONLINE NETWORK · COMMUNITY DEVS"} title={english ? "Build in the open." : "Construye en abierto."} accent={english ? "Projects, people and shared resources." : "Proyectos, talento y recursos compartidos."} description={english ? "A practical space for developers, software architects, designers, students and independent creators to discover work, contribute skills and submit projects." : "Un espacio práctico para desarrolladores, arquitectos de software, diseñadores, estudiantes y creadores independientes que quieren descubrir proyectos, aportar talento y presentar sus propios trabajos."} locale={locale} actions={<LanguageSwitch pathname="/comunidad" locale={locale} />} />
     <section className="section">
       <div className="container">
