@@ -122,6 +122,7 @@ test("deployed encyclopedia reader whitelists and resolves every canonical chapt
   const route = readFileSync(resolve(root, "app/enciclopedia/[slug]/page.tsx"), "utf8");
   const library = readFileSync(resolve(root, "components/encyclopedia/encyclopedia-library.tsx"), "utf8");
   const index = readFileSync(resolve(encyclopediaRoot, "README.md"), "utf8");
+  const sitemap = readFileSync(resolve(root, "app/sitemap.ts"), "utf8");
   assert.match(route, /generateStaticParams/);
   assert.match(route, /join\(process\.cwd\(\), "docs", "encyclopedia", chapter\.file\)/);
   assert.doesNotMatch(route, /dangerouslySetInnerHTML/);
@@ -134,6 +135,9 @@ test("deployed encyclopedia reader whitelists and resolves every canonical chapt
     assert.ok(library.includes('id: "' + id + '"'), "chapter " + id + " must appear in the searchable library");
     assert.ok(route.includes('id: "' + id + '"'), "chapter " + id + " must be whitelisted for the deployed reader");
   }
+  const slugs = [...route.matchAll(/slug: "([^"]+)"/g)].map((match) => match[1]);
+  assert.equal(slugs.length, 17, "all 17 canonical chapters must be registered");
+  for (const slug of slugs) assert.ok(sitemap.includes('"/enciclopedia/' + slug + '"'), "chapter " + slug + " must be listed in the public sitemap");
 });
 
 
