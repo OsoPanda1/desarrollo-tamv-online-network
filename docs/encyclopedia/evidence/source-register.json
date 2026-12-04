@@ -280,7 +280,7 @@
     },
     {
       "id": "S-040",
-      "path": "app/multiverso/page.tsx; components/knowledge/public-knowledge-explorer.tsx; app/pearl.css; lib/navigation.ts; tests/public-knowledge-explorer.test.mjs",
+      "path": "app/multiverso/page.tsx; components/knowledge/public-knowledge-explorer.tsx; app/pearl.css; lib/navigation.ts; app/sitemap.ts; tests/public-knowledge-explorer.test.mjs",
       "kind": "public interactive knowledge multiverse explorer",
       "reviewed": true,
       "limitation": "The page consumes the read-only JSON-LD API and includes search, type filters and relation traversal; tests/build/deployment must be executed against the target commit before production claims."
