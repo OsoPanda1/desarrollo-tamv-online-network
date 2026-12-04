@@ -55,7 +55,7 @@ Referencia: [Soiland-Reyes et al. (2021), Packaging research artefacts with RO-C
 
 ### 2.4 Validación de simulaciones
 
-Collins, Koehler y Lynch (2024) describen métodos de apoyo a la validación de modelos basados en agentes, incluidos análisis de datos, comparación con datos empíricos, muestreo, análisis de sensibilidad, visualización, trazas causales y revisión por personas. No existe un único método que pruebe la validez de todo modelo para todo uso.
+Collins et al. (2024) describen métodos de apoyo a la validación de modelos basados en agentes, incluidos análisis de datos, comparación con datos empíricos, muestreo, análisis de sensibilidad, visualización, trazas causales y revisión por personas. No existe un único método que pruebe la validez de todo modelo para todo uso.
 
 **Aplicación:** cada simulación HCU debe declarar propósito, sistema representado, límites, supuestos, variables, fuente de datos, calibración, métodos de validación, sensibilidad, versión del código y resultados. La geometría 3D y la apariencia inmersiva son formas de visualización; no son evidencia de causalidad ni de capacidad predictiva.
 
