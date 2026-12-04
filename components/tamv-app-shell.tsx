@@ -6,10 +6,23 @@ import { TamvDonationCTA } from "@/components/shared/tamv-donation-cta";
 import { PageVisualLayer } from "@/components/visuals/visual-layer";
 import { TamvLatinAmericanPride } from "@/components/shared/tamv-latin-american-pride";
 
-export function TamvAppShell({ children, locale = "es" }: { children: React.ReactNode; locale?: Locale }) {
+export function TamvAppShell({ children, locale = "es", vertical }: { children: React.ReactNode; locale?: Locale; vertical?: "study" | "community" }) {
   const english = locale === "en";
   return <>
     <TamvNavigationChrome locale={locale} />
+    <nav className="tamv-vertical-switch" aria-label={english ? "Choose TAMV space" : "Elegir espacio TAMV"} lang={locale}>
+      <div className="container tamv-vertical-switch-inner">
+        <span className="tamv-vertical-switch-label">TAMV ONLINE NETWORK</span>
+        <Link className={`tamv-vertical-switch-link${vertical === "study" ? " is-active" : ""}`} aria-current={vertical === "study" ? "page" : undefined} href={localizedPath("/estudio", locale)}>
+          <strong>{english ? "Study & Research" : "Estudio e investigación"}</strong>
+          <small>{english ? "Evidence · governance · sources" : "Evidencia · gobernanza · fuentes"}</small>
+        </Link>
+        <Link className={`tamv-vertical-switch-link${vertical === "community" ? " is-active" : ""}`} aria-current={vertical === "community" ? "page" : undefined} href={localizedPath("/comunidad", locale)}>
+          <strong>Community Devs</strong>
+          <small>{english ? "Projects · code · collaboration" : "Proyectos · código · colaboración"}</small>
+        </Link>
+      </div>
+    </nav>
     <main id="contenido" className="app-main" lang={locale}>{children}</main>
     <PageVisualLayer locale={locale} />
     <div className="container app-support-slot"><TamvDonationCTA locale={locale} variant="inline" /></div>
