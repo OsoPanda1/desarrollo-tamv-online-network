@@ -13,6 +13,7 @@ test("AI usage migration defines persistent budgets and token ledger without pro
   assert.match(migration, /CREATE TABLE IF NOT EXISTS public\.ai_usage_events/u);
   assert.match(migration, /prompt_tokens integer NOT NULL/u);
   assert.match(migration, /completion_tokens integer NOT NULL/u);
+  assert.match(migration, /ai_credit_pools/u);
   assert.match(migration, /reject_ai_usage_event_mutation/u);
   assert.doesNotMatch(migration, /prompt_text|response_text|conversation_body/u);
 });
