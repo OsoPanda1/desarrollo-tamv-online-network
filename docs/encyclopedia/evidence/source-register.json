@@ -238,7 +238,7 @@
     },
     {
       "id": "S-034",
-      "path": "lib/knowledge/public-graph.ts; app/api/public/knowledge-graph/route.ts; tests/public-knowledge-graph.test.mjs",
+      "path": "lib/knowledge/public-graph.ts; app/api/public/knowledge-graph/route.ts; tests/public-knowledge-graph.test.mjs; docs/api/public-knowledge-graph-v1.md",
       "kind": "read-only public JSON-LD knowledge graph API implementation",
       "reviewed": true,
       "limitation": "Read-only JSON-LD graph implementation aggregating public claim/source registers, repository catalogue, discovery records, bibliography and two distinct HCU seed models; test execution, build and deployment must be verified against the target commit."
@@ -277,6 +277,13 @@
       "kind": "legacy HCU graph seed",
       "reviewed": true,
       "limitation": "Six domains, 26 atoms and eight hyperedges; seed not applied to the database, and the seed note reports no valid source for the eight hyperedges."
+    },
+    {
+      "id": "S-040",
+      "path": "app/multiverso/page.tsx; components/knowledge/public-knowledge-explorer.tsx; app/pearl.css; lib/navigation.ts; tests/public-knowledge-explorer.test.mjs",
+      "kind": "public interactive knowledge multiverse explorer",
+      "reviewed": true,
+      "limitation": "The page consumes the read-only JSON-LD API and includes search, type filters and relation traversal; tests/build/deployment must be executed against the target commit before production claims."
     }
   ],
   "externalReferences": [
