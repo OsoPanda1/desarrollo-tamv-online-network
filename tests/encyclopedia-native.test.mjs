@@ -152,3 +152,37 @@ test("multi-universe chapter exposes scientific foundations, implementation stag
   assert.ok(chapter.includes("https://doi.org/10.1038/sdata.2016.18"));
   assert.ok(chapter.includes("https://doi.org/10.18564/jasss.5258"));
 });
+
+
+test("chapter reader builds a hierarchical table of contents and suggested source citation", () => {
+  const route = readFileSync(resolve(root, "app/enciclopedia/[slug]/page.tsx"), "utf8");
+  assert.match(route, /extractTableOfContents/);
+  assert.match(route, /createHeadingId/);
+  assert.match(route, /encyclopedia-reader-toc/);
+  assert.match(route, /id={id}/);
+  assert.match(route, /encyclopedia-citation-card/);
+  assert.match(route, /No DOI is assigned|no tiene DOI asignado/);
+});
+
+test("private encyclopedia endpoints fail closed and never return unentitled content", () => {
+  const schema = readFileSync(resolve(root, "lib/db/schema.ts"), "utf8");
+  const migration = readFileSync(resolve(root, "migrations/0017_encyclopedia_private_content.sql"), "utf8");
+  const access = readFileSync(resolve(root, "lib/encyclopedia/private-access.ts"), "utf8");
+  const listRoute = readFileSync(resolve(root, "app/api/encyclopedia/private/route.ts"), "utf8");
+  const detailRoute = readFileSync(resolve(root, "app/api/encyclopedia/private/[slug]/route.ts"), "utf8");
+  const page = readFileSync(resolve(root, "app/enciclopedia/privado/page.tsx"), "utf8");
+  assert.match(schema, /encyclopediaPrivateContent = pgTable\("encyclopedia_private_content"/);
+  assert.match(migration, /status IN \('draft', 'published', 'withdrawn'\)/);
+  assert.match(migration, /access_tier IN \('individual', 'enterprise'\)/);
+  assert.match(access, /membershipEntitlementCondition/);
+  assert.match(access, /planId, "individual"/);
+  assert.match(listRoute, /status: 401/);
+  assert.match(listRoute, /status: 403/);
+  assert.match(listRoute, /private, no-store/);
+  assert.match(detailRoute, /status: 401/);
+  assert.match(detailRoute, /status: 403/);
+  assert.match(detailRoute, /status, "published"/);
+  assert.match(detailRoute, /accessTier, "individual"/);
+  assert.match(detailRoute, /private, no-store/);
+  assert.match(page, /PrivateEncyclopediaLibrary/);
+});
