@@ -4,7 +4,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import type { ReactNode } from "react"
-import { ArrowLeft, ArrowUpRight, BookOpen, FileText } from "lucide-react"
+import { ArrowLeft, ArrowUpRight, BookOpen, FileText, ListTree } from "lucide-react"
 import { TamvAppShell } from "@/components/tamv-app-shell"
 import { LanguageSwitch } from "@/components/shared/language-switch"
 import { resolveLocale } from "@/lib/i18n"
@@ -42,7 +42,31 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return { title: chapter.title, description: chapter.description, openGraph: { title: chapter.title, description: chapter.description, type: "article" } }
 }
 
-function inlineMarkdown(source: string): ReactNode[] {
+
+type TocItem = { id: string; text: string; level: number }
+
+function createHeadingId(text: string, seen: Map<string, number>): string {
+  const base = text.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase()
+    .replace(/[^a-z0-9\\s-]/g, "").trim().replace(/\\s+/g, "-").replace(/-+/g, "-") || "seccion"
+  const count = seen.get(base) ?? 0
+  seen.set(base, count + 1)
+  return count === 0 ? base : `${base}-${count + 1}`
+}
+
+function extractTableOfContents(source: string): TocItem[] {
+  const seen = new Map<string, number>()
+  const items: TocItem[] = []
+  for (const line of source.replace(/\\r\\n/g, "\\n").split("\\n")) {
+    const match = line.match(/^(#{1,6})\\s+(.+)$/)
+    if (!match) continue
+    const text = match[2].replace(/\\s+#+\\s*$/, "").trim()
+    const id = createHeadingId(text, seen)
+    const level = match[1].length
+    if (level >= 2 && level <= 4) items.push({ id, text, level })
+  }
+  return items
+}
+\nfunction inlineMarkdown(source: string): ReactNode[] {
   const token = /(\*\*[^*]+\*\*|`[^`]+`|\*[^*]+\*|\[[^\]]+\]\([^)]+\))/g
   return source.split(token).filter(Boolean).map((part, index) => {
     if (part.startsWith("**") && part.endsWith("**")) return <strong key={index}>{part.slice(2, -2)}</strong>
@@ -156,7 +180,15 @@ export default async function EncyclopediaChapterPage({ params, searchParams }: 
           <p>{chapter.description}</p>
           <div className="encyclopedia-reader-meta"><span><FileText aria-hidden="true" /> Markdown versioned with the repository</span><a href={GITHUB_DOCS + chapter.file} target="_blank" rel="noopener noreferrer">{english ? "Inspect source file" : "Inspeccionar archivo fuente"} <ArrowUpRight aria-hidden="true" /></a></div>
         </header>
-        <article className="encyclopedia-reader-document"><MarkdownDocument source={source!} /></article>
+        <div className="encyclopedia-reader-layout">
+          <aside className="encyclopedia-reader-toc" aria-label={english ? "Chapter contents" : "Índice del capítulo"}>
+            <p className="eyebrow"><ListTree aria-hidden="true" /> {english ? "IN THIS CHAPTER" : "EN ESTE CAPÍTULO"}</p>
+            <strong>{english ? "Contents" : "Contenido"}</strong>
+            {tableOfContents.length === 0 ? <p>{english ? "This chapter has no subheadings." : "Este capítulo no contiene subtítulos."}</p> : <nav><ol>{tableOfContents.map((item) => <li key={item.id} className={`is-level-${item.level}`}><a href={`#${item.id}`}>{item.text}</a></li>)}</ol></nav>}
+            <div className="encyclopedia-reader-toc__note"><FileText aria-hidden="true" /><span>{english ? "Versioned source, citations and limitations remain available for review." : "La fuente versionada, las citas y los límites permanecen disponibles para revisión."}</span></div>
+          </aside>
+          <article className="encyclopedia-reader-document"><MarkdownDocument source={source!} /></article>
+        </div>
         <nav className="encyclopedia-chapter-pagination" aria-label={english ? "Adjacent chapters" : "Capítulos adyacentes"}>
           {previous ? <Link href={`/enciclopedia/${previous.slug}`} className="encyclopedia-page-step"><span>{english ? "PREVIOUS CHAPTER" : "CAPÍTULO ANTERIOR"}</span><strong>{previous.id} · {english ? previous.titleEn : previous.title}</strong></Link> : <span />}
           {next ? <Link href={`/enciclopedia/${next.slug}`} className="encyclopedia-page-step is-next"><span>{english ? "NEXT CHAPTER" : "SIGUIENTE CAPÍTULO"}</span><strong>{next.id} · {english ? next.titleEn : next.title}</strong></Link> : <Link href="/enciclopedia" className="encyclopedia-page-step is-next"><span>{english ? "END OF CONTENTS" : "FIN DEL ÍNDICE"}</span><strong>{english ? "Return to library" : "Volver a la biblioteca"}</strong></Link>}
