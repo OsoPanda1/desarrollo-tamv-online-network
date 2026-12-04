@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { TamvAppShell } from "@/components/tamv-app-shell";
 import { ForumBoard } from "@/components/forum/forum-board";
+import { ForumModerationPanel } from "@/components/forum/forum-moderation-panel";
+import { getAppRole, getServerSession } from "@/lib/auth-helpers";
 
 export const metadata: Metadata = {
   title: "Foro comunitario TAMV",
@@ -8,6 +10,13 @@ export const metadata: Metadata = {
 };
 export const dynamic = "force-dynamic";
 
-export default function ForumPage() {
-  return <TamvAppShell><ForumBoard /></TamvAppShell>;
+export default async function ForumPage() {
+  const session = await getServerSession();
+  const role = session?.user ? await getAppRole(session.user.id) : "member";
+  const canModerate = ["admin", "editor", "reviewer"].includes(role);
+
+  return <TamvAppShell>
+    {canModerate && <ForumModerationPanel />}
+    <ForumBoard />
+  </TamvAppShell>;
 }
