@@ -4180,3 +4180,79 @@ body:has(.tamv-origins-page) .isabella-launcher > svg {
 @media (prefers-reduced-motion: reduce) {
   .tamv-vertical-switch-link { transition: none; }
 }
+
+
+/* --- Community Devs public project-submission workflow --- */
+.community-submit-section { padding-top: clamp(2rem, 4vw, 3.5rem); }
+.community-submit-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(18rem, .9fr);
+  gap: 1.2rem;
+  align-items: stretch;
+}
+.community-submit-card, .community-submit-note, .community-submit-editorial {
+  min-width: 0;
+  padding: clamp(1.35rem, 3vw, 2rem);
+  border: 1px solid var(--pearl-line, rgba(23,43,61,.12));
+  border-radius: 1rem;
+  background: #fff;
+}
+.community-submit-card h2, .community-submit-note h2, .community-submit-editorial h2 {
+  margin: .5rem 0 .75rem;
+  color: var(--pearl-ink, #172b3d);
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  line-height: 1.25;
+}
+.community-submit-card > p:not(.eyebrow), .community-submit-note li, .community-submit-editorial p {
+  color: var(--pearl-muted, #5e6c78);
+  line-height: 1.7;
+}
+.community-submit-icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 1.2rem;
+  border-radius: .85rem;
+  background: #E8F3F0;
+  color: var(--pearl-teal-strong, #07574f);
+}
+.community-submit-icon svg { width: 1.4rem; height: 1.4rem; }
+.community-submit-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  margin-top: .8rem;
+  padding: .85rem 1rem;
+  border-radius: .7rem;
+  background: var(--pearl-teal-strong, #07574f);
+  color: #fff;
+  font-weight: 750;
+  text-decoration: none;
+}
+.community-submit-primary svg { width: 1.1rem; height: 1.1rem; }
+.community-submit-primary:hover { filter: brightness(.92); }
+.community-submit-primary:focus-visible, .community-submit-note a:focus-visible, .community-submit-editorial a:focus-visible {
+  outline: 3px solid var(--pearl-teal, #0c6a5f);
+  outline-offset: 3px;
+}
+.community-submit-caption { margin-top: .8rem; font-size: .82rem; }
+.community-submit-note { background: #F7F5EF; }
+.community-submit-note > svg { width: 1.5rem; height: 1.5rem; color: var(--pearl-teal-strong, #07574f); }
+.community-submit-note ul { display: grid; gap: .6rem; padding-left: 1.2rem; }
+.community-submit-note a, .community-submit-editorial a {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  margin-top: .7rem;
+  color: var(--pearl-teal-strong, #07574f);
+  font-weight: 750;
+  text-decoration-thickness: .08em;
+  text-underline-offset: .2em;
+}
+.community-submit-note a svg, .community-submit-editorial a svg { width: 1rem; height: 1rem; }
+.community-submit-editorial { margin-top: 1.2rem; background: #F8FAFC; }
+@media (max-width: 760px) {
+  .community-submit-grid { grid-template-columns: 1fr; }
+}
