@@ -777,6 +777,34 @@ export function Hcu3DCanvas({
     }
   }, [])
 
+  useEffect(() => {
+    const syncFullscreenState = () => setImmersive(Boolean(shellRef.current && document.fullscreenElement === shellRef.current))
+    document.addEventListener("fullscreenchange", syncFullscreenState)
+    return () => document.removeEventListener("fullscreenchange", syncFullscreenState)
+  }, [])
+
+  async function toggleImmersive() {
+    const shell = shellRef.current
+    if (immersive) {
+      if (document.fullscreenElement === shell && document.exitFullscreen) {
+        try { await document.exitFullscreen() } catch { setImmersive(false) }
+      } else {
+        setImmersive(false)
+      }
+      return
+    }
+    if (shell?.requestFullscreen) {
+      try {
+        await shell.requestFullscreen()
+        setImmersive(true)
+        return
+      } catch {
+        // Fullscreen can be denied by browser policy; retain the expanded in-page fallback.
+      }
+    }
+    setImmersive(true)
+  }
+
   function toggleLayer(name: keyof typeof layers) {
     setLayers((current) => ({ ...current, [name]: !current[name] }))
     requestAnimationFrame(() => requestRenderRef.current?.())
@@ -862,7 +890,7 @@ export function Hcu3DCanvas({
         <button type="button" onClick={() => zoomBy(0.88)} aria-label={english ? "Zoom out" : "Alejar"}>−</button>
         <button type="button" onClick={() => zoomBy(1.14)} aria-label={english ? "Zoom in" : "Acercar"}>＋</button>
         <button type="button" onClick={resetCamera}>{english ? "Reset camera" : "Centrar campo"}</button>
-        <button type="button" className={immersive ? "is-active" : ""} aria-pressed={immersive} onClick={() => setImmersive((value) => !value)}>{immersive ? (english ? "Exit immersive" : "Salir de inmersión") : (english ? "Immersive view" : "Vista inmersiva")}</button>
+        <button type="button" className={immersive ? "is-active" : ""} aria-pressed={immersive} onClick={toggleImmersive}>{immersive ? (english ? "Exit immersive" : "Salir de inmersión") : (english ? "Immersive view" : "Vista inmersiva")}</button>
       </div>
     </div>
     <p className="hcu-3d-caveat">{english ? "Geometry, node size and animation are presentation encodings of declared records. They do not indicate physical distance, causal strength, independent verification or predicted outcomes." : "La geometría, el tamaño de los nodos y la animación son codificaciones visuales de registros declarados. No expresan distancia física, fuerza causal, verificación independiente ni resultados previstos."}</p>
