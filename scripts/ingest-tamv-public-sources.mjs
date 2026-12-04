@@ -249,6 +249,7 @@ async function main() {
         continue;
       }
 
+      await new Promise((resolveDelay) => setTimeout(resolveDelay, delayMs));
       const { response, body, finalUrl } = await fetchBounded(url.toString(), allowedHosts);
       const contentType = response.headers.get("content-type") ?? "unknown";
       const isText = /^text\/(html|plain|xml)|application\/(xhtml\+xml|xml|json)/i.test(contentType);
@@ -258,6 +259,10 @@ async function main() {
         continue;
       }
       const extracted = extractHtmlMetadata(body);
+      if (extracted.canonicalUrl) {
+        try { extracted.canonicalUrl = new URL(extracted.canonicalUrl, finalUrl).toString(); }
+        catch { extracted.canonicalUrl = null; }
+      }
       const metadata = {
         recordVersion: "1.0.0",
         sourceId: source.id,
