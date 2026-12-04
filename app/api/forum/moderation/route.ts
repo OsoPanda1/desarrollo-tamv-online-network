@@ -1,0 +1,107 @@
+import { randomUUID } from "node:crypto";
+import { pool } from "@/lib/db";
+import { requireModeratorRequest } from "@/lib/auth-helpers";
+import { apiError, apiJson, isSameOriginRequest, readJsonBody, RequestBodyError } from "@/lib/http";
+
+export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
+
+const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+const VISIBILITY = ["visible", "hidden", "removed"] as const;
+const LOCK_STATES = ["open", "locked"] as const;
+
+type EntityType = "topic" | "reply";
+
+export async function POST(request: Request) {
+  if (!isSameOriginRequest(request)) return apiError("Origen no autorizado.", 403);
+  const moderator = await requireModeratorRequest(request.headers);
+  if (!moderator) return apiError("Se requieren permisos editoriales para moderar el foro.", 403);
+
+  let input: unknown;
+  try {
+    input = await readJsonBody(request, 4_096);
+  } catch (error) {
+    return apiError(error instanceof RequestBodyError ? error.message : "Solicitud no válida.", 400);
+  }
+  if (!input || typeof input !== "object" || Array.isArray(input)) return apiError("Contenido no válido.", 400);
+
+  const data = input as Record<string, unknown>;
+  const entityType = data.entityType;
+  const entityId = typeof data.entityId === "string" ? data.entityId : "";
+  const reason = typeof data.reason === "string" ? data.reason.trim() : "";
+  const visibility = data.visibility;
+  const lockStatus = data.lockStatus;
+
+  if ((entityType !== "topic" && entityType !== "reply") || !UUID_PATTERN.test(entityId)) {
+    return apiError("El tipo o identificador del elemento no es válido.", 400);
+  }
+  if (reason.length < 3 || reason.length > 1000) {
+    return apiError("Indica una justificación de moderación de 3 a 1000 caracteres.", 400);
+  }
+  if (visibility === undefined && lockStatus === undefined) {
+    return apiError("Indica un cambio de visibilidad o de estado de conversación.", 400);
+  }
+  if (visibility !== undefined && !(VISIBILITY as readonly unknown[]).includes(visibility)) {
+    return apiError("Estado de visibilidad no válido.", 400);
+  }
+  if (lockStatus !== undefined && (entityType !== "topic" || !(LOCK_STATES as readonly unknown[]).includes(lockStatus))) {
+    return apiError("El bloqueo solo aplica a conversaciones y debe ser open o locked.", 400);
+  }
+
+  const client = await pool.connect();
+  try {
+    await client.query("BEGIN");
+    const table = entityType === "topic" ? "public.forum_topics" : "public.forum_replies";
+    const found = entityType === "topic"
+      ? await client.query("SELECT id, status, moderation_status, id AS topic_id FROM public.forum_topics WHERE id=$1 FOR UPDATE", [entityId])
+      : await client.query("SELECT id, moderation_status, topic_id FROM public.forum_replies WHERE id=$1 FOR UPDATE", [entityId]);
+
+    if (!found.rowCount) {
+      await client.query("ROLLBACK");
+      return apiError("El elemento del foro no existe.", 404);
+    }
+
+    const current = found.rows[0] as { id: string; status?: string; moderation_status: string; topic_id: string };
+    const previousState = { ...(current.status ? { lockStatus: current.status } : {}), visibility: current.moderation_status };
+    const nextLockStatus = lockStatus === undefined ? current.status : lockStatus as string;
+    const nextVisibility = visibility === undefined ? current.moderation_status : visibility as string;
+    const changedLock = nextLockStatus !== current.status;
+    const changedVisibility = nextVisibility !== current.moderation_status;
+
+    if (!changedLock && !changedVisibility) {
+      await client.query("ROLLBACK");
+      return apiError("El elemento ya tiene el estado solicitado; no se registró ningún cambio.", 409);
+    }
+
+    if (entityType === "topic") {
+      await client.query(
+        "UPDATE public.forum_topics SET status=$2, moderation_status=$3, moderated_by=$4, moderated_at=now(), moderation_reason=$5 WHERE id=$1",
+        [entityId, nextLockStatus, nextVisibility, moderator.user.id, reason],
+      );
+    } else {
+      await client.query(
+        "UPDATE public.forum_replies SET moderation_status=$2, moderated_by=$3, moderated_at=now(), moderation_reason=$4 WHERE id=$1",
+        [entityId, nextVisibility, moderator.user.id, reason],
+      );
+    }
+
+    const action = changedLock
+      ? nextLockStatus === "locked" ? "locked" : "unlocked"
+      : nextVisibility === "hidden" ? "hidden" : nextVisibility === "removed" ? "removed" : "restored";
+    const nextState = { ...(nextLockStatus ? { lockStatus: nextLockStatus } : {}), visibility: nextVisibility };
+    await client.query(
+      `INSERT INTO public.forum_moderation_events
+        (id, actor_user_id, entity_type, entity_id, topic_id, action, previous_state, new_state, reason)
+       VALUES ($1,$2,$3,$4,$5,$6,$7::jsonb,$8::jsonb,$9)`,
+      [randomUUID(), moderator.user.id, entityType as EntityType, entityId, current.topic_id, action, JSON.stringify(previousState), JSON.stringify(nextState), reason],
+    );
+    await client.query("COMMIT");
+    return apiJson({ ok: true, entityType, entityId, state: nextState, action });
+  } catch (error) {
+    await client.query("ROLLBACK").catch(() => undefined);
+    console.error("Community forum moderation failed", error instanceof Error ? error.message : "unknown error");
+    return apiError("No fue posible registrar la acción de moderación.", 503);
+  } finally {
+    client.release();
+  }
+}
