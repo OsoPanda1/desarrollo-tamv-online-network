@@ -280,3 +280,10 @@ La bibliografía es una selección inicial, no una revisión sistemática ni un 
 ## 13. Estado de esta propuesta
 
 Este capítulo integra evidencia de investigación externa con requisitos de arquitectura y pruebas futuras. No afirma que TAMV ya tenga un grafo federado universal, un gemelo digital validado, una plataforma de experimentos reproducibles, una identidad federada completa ni una red de consenso distribuida. Cada capacidad debe acreditarse por código, pruebas, despliegue y, cuando corresponda, evaluación independiente.
+
+
+## 14. Primera superficie de conocimiento legible por máquinas
+
+Se añadió al repositorio un endpoint de solo lectura en `GET /api/public/knowledge-graph`, que proyecta el registro público de afirmaciones y el registro de fuentes a JSON-LD. La proyección incluye nodos de afirmaciones, fuentes internas y referencias externas, y relaciones `supportedBy` que conectan una afirmación con sus fuentes registradas. El endpoint calcula un ETag SHA-256 para permitir validación de caché y responde con campos permitidos, sin devolver archivos fuente completos.
+
+**Estado:** código y prueba de regresión incorporados en el repositorio. La ejecución real de pruebas, typecheck, build y despliegue asociado al SHA debe verificarse antes de declarar el endpoint operativo en producción. El ETag demuestra igualdad de la representación bajo el hash usado; no demuestra verdad científica ni independencia de la fuente.
