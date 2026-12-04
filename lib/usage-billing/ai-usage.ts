@@ -140,23 +140,55 @@ export async function completeAiUsage(
 ): Promise<void> {
   const actualCost = calculateAiCostUsd(input.promptTokens, input.completionTokens);
   if (reservationId) {
-    await pool.query(
-      `UPDATE public.ai_usage_events
-       SET prompt_tokens = $2, completion_tokens = $3, total_tokens = $2 + $3,
-           actual_cost_usd = $4, status = $5, completed_at = now()
-       WHERE reservation_id = $1 AND status = 'reserved'`,
-      [reservationId, input.promptTokens, input.completionTokens, actualCost, status],
-    );
+    const creditsPerUsd = rate("TAMV_AI_CREDITS_PER_USD");
+    const actualCredits = actualCost === null || creditsPerUsd === null
+      ? null
+      : Number((actualCost * creditsPerUsd).toFixed(6));
+    const client = await pool.connect();
+    try {
+      await client.query("BEGIN");
+      const reserved = await client.query(
+        `SELECT estimated_credits FROM public.ai_usage_events
+         WHERE reservation_id = $1 AND status = 'reserved' FOR UPDATE`,
+        [reservationId],
+      );
+      if (!reserved.rows[0]) {
+        await client.query("ROLLBACK");
+        return;
+      }
+      if (actualCredits !== null) {
+        const delta = actualCredits - Number(reserved.rows[0].estimated_credits ?? 0);
+        await client.query(
+          `UPDATE public.ai_credit_pools SET consumed_credits = GREATEST(0, consumed_credits + $1), updated_at = now()
+           WHERE scope_type = 'organization' AND scope_id = 'tamv'`,
+          [delta],
+        );
+      }
+      await client.query(
+        `UPDATE public.ai_usage_events
+         SET prompt_tokens = $2, completion_tokens = $3, total_tokens = $2 + $3,
+             actual_cost_usd = $4, actual_credits = $5, status = $6, completed_at = now()
+         WHERE reservation_id = $1 AND status = 'reserved'`,
+        [reservationId, input.promptTokens, input.completionTokens, actualCost, actualCredits, status],
+      );
+      await client.query("COMMIT");
+    } catch (error) {
+      try { await client.query("ROLLBACK"); } catch { /* preserve original failure */ }
+      throw error;
+    } finally {
+      client.release();
+    }
     return;
   }
   await pool.query(
     `INSERT INTO public.ai_usage_events
      (id, actor_user_id, scope_type, scope_id, provider, model, prompt_tokens,
-      completion_tokens, total_tokens, actual_cost_usd, status, completed_at)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $7 + $8, $9, $10, now())`,
+      completion_tokens, total_tokens, actual_cost_usd, actual_credits, status, completed_at)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $7 + $8, $9, $10, $11, now())`,
     [randomUUID(), input.actorUserId ?? null, input.scopeType ?? "organization",
      input.scopeId ?? "tamv", input.provider, input.model, input.promptTokens,
-     input.completionTokens, actualCost, status],
+     input.completionTokens, actualCost,
+     actualCost === null || rate("TAMV_AI_CREDITS_PER_USD") === null ? null : Number((actualCost * (rate("TAMV_AI_CREDITS_PER_USD") as number)).toFixed(6)), status],
   );
 }
 
