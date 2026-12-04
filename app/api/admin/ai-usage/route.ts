@@ -51,18 +51,20 @@ export async function POST(request: Request) {
     return Response.json({ error: "invalid_request" }, { status: 400, headers });
   }
   const value = body as Record<string, unknown>;
-  const scopeType = value.scopeType;
+  const scopeTypeValue = value.scopeType;
   const scopeId = typeof value.scopeId === "string" ? value.scopeId.trim() : "";
-  const period = value.period;
+  const periodValue = value.period;
   const limitUsd = value.limitUsd;
   const hardLimit = value.hardLimit !== false;
   const active = value.active !== false;
-  if (!["organization", "team", "user"].includes(String(scopeType)) ||
-      !["daily", "monthly"].includes(String(period)) ||
+  if (!["organization", "team", "user"].includes(String(scopeTypeValue)) ||
+      !["daily", "monthly"].includes(String(periodValue)) ||
       !scopeId || scopeId.length > 160 ||
       typeof limitUsd !== "number" || !Number.isFinite(limitUsd) || limitUsd < 0 || limitUsd > 1_000_000) {
     return Response.json({ error: "invalid_budget_policy" }, { status: 422, headers });
   }
+  const scopeType = scopeTypeValue as "organization" | "team" | "user";
+  const period = periodValue as "daily" | "monthly";
   if (scopeType === "organization" && scopeId !== "tamv") {
     return Response.json({ error: "organization_scope_must_be_tamv" }, { status: 422, headers });
   }
