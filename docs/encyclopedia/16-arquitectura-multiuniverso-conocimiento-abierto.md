@@ -51,7 +51,7 @@ RO-Crate ofrece un modelo práctico para describir un paquete de investigación 
 
 **Aplicación:** publicar paquetes de investigación que incluyan fuente, versión, datos permitidos, código, dependencias, instrucciones, resultados y manifiesto de hashes. Asociar cada ejecución con el commit, configuración y artefactos usados; ejecutar el paquete en un entorno limpio cuando sea viable.
 
-Referencia: [Soiland-Reyes et al. (2021), Packaging research artefacts with RO-Crate](https://doi.org/10.3233/DS-210053).
+Referencia: [Soiland-Reyes et al. (2022), Packaging research artefacts with RO-Crate](https://doi.org/10.3233/DS-210053).
 
 ### 2.4 Validación de simulaciones
 
@@ -66,6 +66,20 @@ Referencia: [Collins et al. (2024), Methods That Support the Validation of Agent
 Los principios TRUST para repositorios (Lin et al., 2020) subrayan transparencia, responsabilidad, enfoque de usuario, sostenibilidad y tecnología. La sostenibilidad requiere mantenimiento, preservación, documentación, gestión de costes y responsabilidades claras; no se deduce del volumen de información ni de una suscripción.
 
 Referencia: [Lin et al. (2020), The TRUST Principles for digital repositories](https://doi.org/10.1038/s41597-020-0486-7).
+
+## 2.6 Interoperabilidad de grafos, workflows FAIR y reproducibilidad
+
+La literatura sobre grafos de ciencia abierta muestra que la interoperabilidad no se consigue solo exponiendo JSON o una API. Los grafos de investigación varían en entidades, granularidad, identificadores, licencias, esquemas y formas de enriquecimiento; se recomienda un núcleo de intercambio flexible, mapeos explícitos y adaptadores para formatos/APIs distintos, preservando la autonomía de cada fuente. [Aryani et al. (2020), *Open Science Graphs Must Interoperate!*](https://doi.org/10.1007/978-3-030-55814-7_16).
+
+Los workflows computacionales también deben tratarse como artefactos científicos versionados: sus identificadores, parámetros, dependencias, herramientas, entorno, entradas, salidas y procedencia deben quedar registrados para que otra persona pueda evaluar qué se ejecutó. La propuesta FAIR para workflows enfatiza versiones fijas, dependencias explícitas, parámetros validados y registro de ejecución; el metadato no sustituye el entorno necesario para repetir el resultado. [Goble et al. (2019), *FAIR Computational Workflows*](https://doi.org/10.1162/dint_a_00033).
+
+RO-Crate y Workflow Run RO-Crate pueden describir los recursos y acciones que componen una ejecución. Sin embargo, la cobertura de la procedencia puede ser parcial: detalles del entorno, recursos consumidos, motores de ejecución o parámetros internos pueden faltar. Por tanto, TAMV debe validar la integridad del paquete y la posibilidad de reejecutarlo por separado; no basta con que exista un archivo JSON-LD. [Leo et al. (2024), *Recording provenance of workflow runs with RO-Crate*](https://doi.org/10.1371/journal.pone.0309210).
+
+Los estudios empíricos de ejecución de código y notebooks publicados advierten que la publicación de un artefacto no implica que pueda ejecutarse de nuevo ni que reproduzca sus resultados. TAMV debe medir éxito de repetición, documentar fallos, preservar dependencias y distinguir entre reproducción exacta, replicación aproximada y reutilización para un propósito distinto. [Trišović et al. (2022)](https://doi.org/10.1038/s41597-022-01143-6); [Samuel y Mietchen (2024)](https://doi.org/10.1093/gigascience/giad113).
+
+La literatura de gemelos digitales aporta una advertencia adicional: un modelo probabilístico puede conectar estado del sistema, observaciones, actualización del modelo y decisiones, pero esa estructura no demuestra por sí sola que el gemelo esté validado en operación. Kapteyn et al. presentan un marco para gemelos predictivos y un caso con calibración experimental seguido de una fase operativa simulada; la validación en el sistema real requiere evidencia adicional para el uso declarado. [Kapteyn et al. (2021)](https://doi.org/10.1038/s43588-021-00069-0).
+
+Finalmente, los identificadores descentralizados y las credenciales verificables son mecanismos de identidad y presentación de afirmaciones, no sustitutos de las políticas de aceptación del verificador. El diseño de TAMV debe verificar emisor, contexto, revocación cuando aplique y criterios de aceptación por recurso; no debe asumir que usar una credencial o blockchain vuelve verdadera la afirmación que contiene. [Mazzocca et al. (2025), survey sobre DIDs y VCs](https://doi.org/10.1109/COMST.2025.3543197).
 
 ## 3. Arquitectura lógica propuesta
 
@@ -271,9 +285,18 @@ La arquitectura no debe declararse operacional hasta que existan evidencias de i
 - Carroll, S. R., Herczog, E., Hudson, M., Russell, K., & Stall, S. (2021). Operationalizing the CARE and FAIR Principles for Indigenous data futures. *Scientific Data, 8*, 108. https://doi.org/10.1038/s41597-021-00892-0
 - Collins, A. J., Koehler, M., & Lynch, C. J. (2024). Methods That Support the Validation of Agent-Based Models: An Overview and Discussion. *Journal of Artificial Societies and Social Simulation, 27*(1), 11. https://doi.org/10.18564/jasss.5258
 - Lin, D. et al. (2020). The TRUST Principles for digital repositories. *Scientific Data, 7*, 144. https://doi.org/10.1038/s41597-020-0486-7
-- Soiland-Reyes, S. et al. (2021). Packaging research artefacts with RO-Crate. *Data Science, 4*(2), 97–138. https://doi.org/10.3233/DS-210053
+- Soiland-Reyes, S. et al. (2022). Packaging research artefacts with RO-Crate. *Data Science, 4*(2), 97–138. https://doi.org/10.3233/DS-210053
 - Wilkinson, M. D. et al. (2016). The FAIR Guiding Principles for scientific data management and stewardship. *Scientific Data, 3*, 160018. https://doi.org/10.1038/sdata.2016.18
 - Page, M. J. et al. (2021). The PRISMA 2020 statement: an updated guideline for reporting systematic reviews. *BMJ, 372*, n71. https://doi.org/10.1136/bmj.n71
+
+
+- Aryani, A., Fenner, M., Manghi, P., Mannocci, A., & Stocker, M. (2020). Open Science Graphs Must Interoperate! https://doi.org/10.1007/978-3-030-55814-7_16
+- Goble, C. et al. (2019). FAIR Computational Workflows. *Data Intelligence*. https://doi.org/10.1162/dint_a_00033
+- Kapteyn, M. G., Pretorius, J. V. R., & Willcox, K. (2021). A probabilistic graphical model foundation for enabling predictive digital twins at scale. *Nature Computational Science*. https://doi.org/10.1038/s43588-021-00069-0
+- Leo, S. et al. (2024). Recording provenance of workflow runs with RO-Crate. *PLOS ONE*. https://doi.org/10.1371/journal.pone.0309210
+- Mazzocca, C. et al. (2025). A Survey on Decentralized Identifiers and Verifiable Credentials. *IEEE Communications Surveys & Tutorials*. https://doi.org/10.1109/COMST.2025.3543197
+- Samuel, S., & Mietchen, D. (2024). Computational reproducibility of Jupyter notebooks from biomedical publications. *GigaScience*. https://doi.org/10.1093/gigascience/giad113
+- Trišović, A. et al. (2022). A large-scale study on research code quality and execution. *Scientific Data*. https://doi.org/10.1038/s41597-022-01143-6
 
 La bibliografía es una selección inicial, no una revisión sistemática ni un aval a TAMV. Antes de una publicación académica formal deben verificarse metadatos editoriales, licencias, citas en el texto y pertinencia de cada fuente.
 
