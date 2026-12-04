@@ -11,11 +11,16 @@ export async function GET(_request: Request, context: { params: Promise<{ id: st
   const { id } = await context.params;
   if (!UUID_PATTERN.test(id)) return apiError("Conversación no encontrada.", 404);
   try {
+    const topic = await pool.query(
+      "SELECT id FROM public.forum_topics WHERE id=$1 AND moderation_status='visible'",
+      [id],
+    );
+    if (!topic.rowCount) return apiError("Conversación no encontrada.", 404);
     const result = await pool.query(
       `SELECT r.id, r.body, r.created_at AS "createdAt", u.name AS "authorName"
          FROM public.forum_replies r
          JOIN public."user" u ON u.id = r.user_id
-        WHERE r.topic_id = $1
+        WHERE r.topic_id = $1 AND r.moderation_status = 'visible'
         ORDER BY r.created_at ASC, r.id ASC
         LIMIT 500`,
       [id],
@@ -58,7 +63,10 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
       await client.query("ROLLBACK");
       return apiError("Alcanzaste el límite de veinte respuestas por hora.", 429);
     }
-    const topic = await client.query("SELECT id, status FROM public.forum_topics WHERE id=$1 FOR UPDATE", [id]);
+    const topic = await client.query(
+      "SELECT id, status FROM public.forum_topics WHERE id=$1 AND moderation_status='visible' FOR UPDATE",
+      [id],
+    );
     if (!topic.rowCount) {
       await client.query("ROLLBACK");
       return apiError("Conversación no encontrada.", 404);

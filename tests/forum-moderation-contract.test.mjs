@@ -1,40 +1,48 @@
-import test from "node:test";
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import test from "node:test";
 
-const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
+const read = (path) => readFileSync(resolve(process.cwd(), path), "utf8");
+const migration = read("migrations/0016_community_forum_moderation.sql");
+const moderation = read("app/api/forum/moderation/route.ts");
+const topics = read("app/api/forum/topics/route.ts");
+const replies = read("app/api/forum/topics/[id]/replies/route.ts");
+const page = read("app/portal/moderacion/foro/page.tsx");
+const board = read("components/forum/forum-moderation-board.tsx");
 
-test("forum moderation route requires same-origin authenticated moderator and validates state/reason", async () => {
-  const route = await read("../app/api/forum/topics/[id]/moderation/route.ts");
-  assert.match(route, /isSameOriginRequest\(request\)/);
-  assert.match(route, /getRequestSession\(request\.headers\)/);
-  assert.match(route, /getAppRole\(session\.user\.id\)/);
-  assert.match(route, /new Set\(\["admin", "editor", "reviewer"\]\)/);
-  assert.match(route, /reason\.length < 10 \|\| reason\.length > 1000/);
-  assert.match(route, /FOR UPDATE/);
-  assert.match(route, /forum_moderation_events/);
-  assert.match(route, /export async function GET/);
-  assert.match(route, /MODERATOR_ROLES\.has\(role\)/);
-  assert.match(route, /await client\.query\("COMMIT"\)/);
-  assert.match(route, /last_activity_at = now\(\) WHERE id = \$2 RETURNING id, status, last_activity_at AS "lastActivityAt"/);
-});
-
-test("forum moderation audit migration is append-only and retains actor, transition and reason", async () => {
-  const migration = await read("../migrations/0017_forum_moderation_audit.sql");
+test("forum moderation migration is additive and preserves existing content", () => {
+  assert.match(migration, /ADD COLUMN IF NOT EXISTS moderation_status text NOT NULL DEFAULT 'visible'/);
   assert.match(migration, /CREATE TABLE IF NOT EXISTS public\.forum_moderation_events/);
-  assert.match(migration, /actor_user_id text NOT NULL/);
-  assert.match(migration, /previous_status text NOT NULL/);
-  assert.match(migration, /new_status text NOT NULL/);
+  assert.match(migration, /previous_state jsonb NOT NULL/);
+  assert.match(migration, /new_state jsonb NOT NULL/);
   assert.match(migration, /reason text NOT NULL/);
-  assert.match(migration, /BEFORE UPDATE OR DELETE/);
-  assert.match(migration, /BEFORE TRUNCATE/);
+  assert.doesNotMatch(migration, /DROP TABLE|DELETE FROM|TRUNCATE|UPDATE public\.forum_(topics|replies)/i);
 });
 
-test("forum moderation panel is a separately permission-gated page component and requires reasons", async () => {
-  const panel = await read("../components/forum/forum-moderation-panel.tsx");
-  const page = await read("../app/foro/page.tsx");
-  assert.match(panel, /forum\/topics\/\$\{topic\.id\}\/moderation/);
-  assert.match(panel, /reason\.length < 10/);
-  assert.match(page, /ForumModerationPanel/);
-  assert.match(page, /admin.*editor.*reviewer/);
+test("moderation queue and writes require server-verified editorial roles", () => {
+  assert.match(moderation, /requireModeratorRequest\(request\.headers\)/);
+  assert.match(moderation, /if \(!moderator\) return apiError/);
+  assert.match(moderation, /isSameOriginRequest\(request\)/);
+  assert.match(moderation, /reason\.length < 3/);
+  assert.match(moderation, /BEGIN/);
+  assert.match(moderation, /INSERT INTO public\.forum_moderation_events/);
+  assert.match(moderation, /COMMIT/);
+  assert.match(moderation, /ROLLBACK/);
+});
+
+test("public forum lists exclude hidden and removed topics and replies", () => {
+  assert.match(topics, /WHERE t\.moderation_status = 'visible'/);
+  assert.match(topics, /r\.moderation_status = 'visible'/);
+  assert.match(replies, /moderation_status='visible'/);
+  assert.match(replies, /r\.moderation_status = 'visible'/);
+  assert.match(replies, /topic\.rows\[0\]\.status !== "open"/);
+});
+
+test("moderation UI is protected and records an explicit reason", () => {
+  assert.match(page, /requireModeratorPage\(\)/);
+  assert.match(board, /Motivo obligatorio/);
+  assert.match(board, /entityType: "topic"/);
+  assert.match(board, /visibility:/);
+  assert.match(board, /lockStatus:/);
 });

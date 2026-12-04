@@ -30,8 +30,7 @@ La secuencia actual del repositorio debe permanecer única y ordenada:
 | 0013 | `0013_msr_v2_transactional.sql` |
 | 0014 | `0014_isabella_native_ml_registry.sql` |
 | 0015 | `0015_msr_gasless_checkpoints.sql` |
-| 0016 | `0016_orcid_oauth.sql` |
-| 0017 | `0017_forum_moderation_audit.sql` |
+| 0016 | `0016_community_forum_moderation.sql` |
 
 El contrato del migrador rechaza dos nombres con el mismo prefijo de cuatro cifras. Una colisión detectada en revisión se resolvió asignando la secuencia `0015` al archivo de checkpoints MSR antes de validación en esta rama; el archivo de Isabella conserva `0014`.
 
@@ -39,19 +38,7 @@ El contrato del migrador rechaza dos nombres con el mismo prefijo de cuatro cifr
 
 Se añadió una prueba de regresión para cargar el directorio real `migrations/` y comprobar que los identificadores numéricos sean únicos, además de las pruebas unitarias del contrato del plan.
 
-## 0012 — foro comunitario persistente
-
-`0012_community_forum.sql` crea `forum_topics` y `forum_replies`. La lectura es pública; abrir conversaciones y responder requiere una sesión autenticada, validación de origen y límites por cuenta. La existencia de las tablas en el archivo SQL no prueba que se hayan aplicado a una base remota.
-
-## 0016 — OAuth de ORCID
-
-`0016_orcid_oauth.sql` se documenta como pendiente en la evidencia del repositorio por ausencia de `DATABASE_URL` en el entorno auditado. Ese dato no establece el estado de todas las bases remotas; el plan de migración de cada destino es la fuente autoritativa.
-
-## 0017 — auditoría de moderación del foro
-
-`0017_forum_moderation_audit.sql` crea un registro append-only de cambios de estado del foro. La API exige sesión, origen same-origin y rol `admin`, `editor` o `reviewer`; exige justificación y escribe evento y cambio de estado dentro de la misma transacción. Hasta aplicar y verificar 0017 en la base que usa la aplicación, el cambio de estado de moderación debe fallar cerrado y devolver indisponibilidad temporal. El registro demuestra que se registró una acción de moderación, no la veracidad de las publicaciones.
-
-## Read-only preflight
+## Community forum moderation\n\nSee [`docs/architecture/community-forum-moderation.md`](../architecture/community-forum-moderation.md) for the permission model, audit trail, migration ordering and verification gates. Migration `0016_community_forum_moderation.sql` is additive and defaults existing topics and replies to `visible`; it must be applied and verified before deploying code that queries the new columns.\n\n## Read-only preflight
 
 Run `pnpm db:preflight` against the intended database before any migration. It verifies required table/column presence and reports orphan/duplicate counts without printing row contents or changing data. Use `pnpm db:preflight -- --strict` to return a failing exit code when integrity findings exist. A non-strict run is diagnostic only; warnings still require review.
 
