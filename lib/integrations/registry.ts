@@ -30,7 +30,7 @@ export function buildIntegrationRegistry(env: Environment): IntegrationRecord[] 
       stateLabel: orcidReady ? "Variables presentes; retorno real por verificar" : orcidPartial ? "Configuración incompleta" : "Pendiente de credenciales",
       summary: "Existe un flujo OAuth con sesión, estado, PKCE y almacenamiento de tokens del lado del servidor.",
       detail: "No equivale a validar cada obra del perfil, publicar obras en ORCID ni demostrar que la aplicación esté registrada correctamente en producción.",
-      href: "/portal/investigacion", actionLabel: "Abrir investigación",
+      href: "/portal/perfil", actionLabel: "Abrir perfil investigador",
     },
     {
       id: "zenodo", name: "Zenodo", category: "API pública · metadatos", state: "available",
