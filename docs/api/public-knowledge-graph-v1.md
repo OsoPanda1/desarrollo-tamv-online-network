@@ -56,7 +56,7 @@ No existe confianza transitiva automática. Una relación bibliográfica no sign
 - Respuesta 503: si los registros no pueden leerse o validar; no expone detalles internos.
 - ETag: SHA-256 de la representación serializada. Sirve para detección de cambios y caché; no es firma, sello de tiempo independiente ni prueba de veracidad.
 - Caché declarada: navegador 300 s, CDN 900 s y stale-while-revalidate 3600 s.
-- CORS: origen abierto para facilitar consulta pública. No se expone operación de escritura.
+- CORS: origen abierto para facilitar consulta pública; `OPTIONS` declara `GET, OPTIONS` y permite `Accept, If-None-Match` en preflight. No se expone operación de escritura.
 - Los IDs del grafo usan el espacio de nombres `https://tamv.online/knowledge/`; la resolución HTTP individual de cada ID debe considerarse pendiente hasta verificarse en el dominio público.
 
 ## Ejemplo de consumo
