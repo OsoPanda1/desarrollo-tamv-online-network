@@ -19,6 +19,8 @@ const publicPaths = [
   "/formacion",
   "/hcu",
   "/fuentes",
+  "/enciclopedia",
+  "/multiverso",
   "/gobernanza",
   "/soberania-digital",
   "/utamv",
@@ -50,7 +52,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       },
       changeFrequency: path === "/" ? "weekly" : "monthly",
-      priority: path === "/" ? 1 : ["/guia", "/desarrolladores", "/hcu", "/ecosistema"].includes(path) ? 0.85 : 0.7,
+      priority: path === "/" ? 1 : ["/guia", "/desarrolladores", "/hcu", "/ecosistema", "/enciclopedia", "/multiverso"].includes(path) ? 0.85 : 0.7,
     }
   })
 }
