@@ -423,10 +423,14 @@ export async function chatWithDeepSeek(
         ? "AI_BUDGET_EXCEEDED"
         : reservation.code === "budget_not_configured"
           ? "AI_BUDGET_NOT_CONFIGURED"
-          : "AI_BILLING_UNAVAILABLE";
+          : reservation.code === "credit_pool_not_configured"
+            ? "AI_CREDIT_POOL_NOT_CONFIGURED"
+            : reservation.code === "credit_pool_exhausted"
+              ? "AI_CREDIT_POOL_EXHAUSTED"
+              : "AI_BILLING_UNAVAILABLE";
     return {
       ok: false,
-      status: code === "AI_BUDGET_EXCEEDED" ? 429 : 503,
+      status: code === "AI_BUDGET_EXCEEDED" || code === "AI_CREDIT_POOL_EXHAUSTED" ? 429 : 503,
       code,
       detail: "La gobernanza de uso de IA bloqueó la solicitud antes de contactar al proveedor.",
       governance,
