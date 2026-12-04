@@ -89,11 +89,28 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
       `UPDATE public.forum_topics SET status = $1, last_activity_at = now() WHERE id = $2 RETURNING id, status, last_activity_at AS "lastActivityAt"`,
       [status, id],
     );
+    // The table was first created by the generalized moderation migration.
+    // Populate its canonical superset columns so both moderation APIs share one
+    // append-only event schema; the status-specific columns remain queryable.
+    const action = status === "locked" ? "locked" : "unlocked";
+    const previousState = { lockStatus: previousStatus };
+    const newState = { lockStatus: status };
     await client.query(
       `INSERT INTO public.forum_moderation_events
-        (id, topic_id, actor_user_id, previous_status, new_status, reason)
-       VALUES ($1, $2, $3, $4, $5, $6)`,
-      [randomUUID(), id, session.user.id, previousStatus, status, reason],
+        (id, actor_user_id, entity_type, entity_id, topic_id, action,
+         previous_state, new_state, reason, previous_status, new_status)
+       VALUES ($1, $2, 'topic', $3, $3, $4, $5::jsonb, $6::jsonb, $7, $8, $9)`,
+      [
+        randomUUID(),
+        session.user.id,
+        id,
+        action,
+        JSON.stringify(previousState),
+        JSON.stringify(newState),
+        reason,
+        previousStatus,
+        status,
+      ],
     );
     await client.query("COMMIT");
 

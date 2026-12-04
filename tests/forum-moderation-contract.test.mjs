@@ -24,9 +24,12 @@ test("moderation queue and writes require server-verified editorial roles", () =
   assert.match(moderation, /requireModeratorRequest\(request\.headers\)/);
   assert.match(moderation, /if \(!moderator\) return apiError/);
   assert.match(moderation, /isSameOriginRequest\(request\)/);
-  assert.match(moderation, /reason\.length < 3/);
+  assert.match(moderation, /reason\.length < 10/);
   assert.match(moderation, /BEGIN/);
   assert.match(moderation, /INSERT INTO public\.forum_moderation_events/);
+  assert.match(moderation, /previous_status, new_status/);
+  assert.match(moderation, /changedLock \? current\.status/);
+  assert.match(moderation, /changedLock \? nextLockStatus/);
   assert.match(moderation, /COMMIT/);
   assert.match(moderation, /ROLLBACK/);
 });
@@ -45,4 +48,25 @@ test("moderation UI is protected and records an explicit reason", () => {
   assert.match(board, /entityType: "topic"/);
   assert.match(board, /visibility:/);
   assert.match(board, /lockStatus:/);
+});
+
+
+test("topic lock moderation writes the canonical shared event schema", () => {
+  const topicModeration = read("app/api/forum/topics/[id]/moderation/route.ts");
+  assert.match(topicModeration, /entity_type, entity_id, topic_id, action/);
+  assert.match(topicModeration, /previous_state, new_state, reason, previous_status, new_status/);
+  assert.match(topicModeration, /JSON\.stringify\(previousState\)/);
+  assert.match(topicModeration, /JSON\.stringify\(newState\)/);
+  assert.match(topicModeration, /await client\.query\("COMMIT"\)/);
+});
+
+test("compatibility migration reconciles topic-lock columns without destructive operations", () => {
+  const compatibility = read("migrations/0018_forum_moderation_audit_compatibility.sql");
+  assert.match(compatibility, /ADD COLUMN IF NOT EXISTS entity_type text/);
+  assert.match(compatibility, /ADD COLUMN IF NOT EXISTS previous_state jsonb/);
+  assert.match(compatibility, /ADD COLUMN IF NOT EXISTS previous_status text/);
+  assert.match(compatibility, /ALTER COLUMN previous_status DROP NOT NULL/);
+  assert.match(compatibility, /ADD COLUMN IF NOT EXISTS new_status text/);
+  assert.match(compatibility, /forum_moderation_events_status_pair_ck/);
+  assert.doesNotMatch(compatibility, /DROP TABLE|DELETE FROM|TRUNCATE|UPDATE public\.forum_moderation_events/i);
 });
