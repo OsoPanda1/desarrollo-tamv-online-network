@@ -51,6 +51,24 @@ export async function POST(request: Request) {
     return Response.json({ error: "invalid_request" }, { status: 400, headers });
   }
   const value = body as Record<string, unknown>;
+  if (value.kind === "credit_pool") {
+    const grantedCredits = value.grantedCredits;
+    if (typeof grantedCredits !== "number" || !Number.isFinite(grantedCredits) || grantedCredits < 0 || grantedCredits > 1_000_000_000) {
+      return Response.json({ error: "invalid_credit_pool" }, { status: 422, headers });
+    }
+    try {
+      await pool.query(
+        `INSERT INTO public.ai_credit_pools (id, scope_type, scope_id, granted_credits, updated_by)
+         VALUES ('organization:tamv', 'organization', 'tamv', $1, $2)
+         ON CONFLICT (scope_type, scope_id) DO UPDATE SET granted_credits = EXCLUDED.granted_credits,
+           updated_by = EXCLUDED.updated_by, updated_at = now()`,
+        [grantedCredits, authorization.userId],
+      );
+      return Response.json({ ok: true, creditPool: { scopeType: "organization", scopeId: "tamv", grantedCredits } }, { status: 201, headers });
+    } catch {
+      return Response.json({ error: "ai_usage_storage_unavailable" }, { status: 503, headers });
+    }
+  }
   const scopeTypeValue = value.scopeType;
   const scopeId = typeof value.scopeId === "string" ? value.scopeId.trim() : "";
   const periodValue = value.period;
