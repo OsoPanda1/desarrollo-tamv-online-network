@@ -134,6 +134,7 @@ Búsquedas profundas de literatura activas en Undermind:
 ### Biblioteca privada y autorización de membresía
 
 - Biblioteca de acceso: `/enciclopedia/privado`.
+- Editor restringido: `/portal/enciclopedia`, solo para roles `admin` y `editor`; la API editorial valida rol, origen, esquema, licencia y versión, y permite borrador/publicación/retiro.
 - API de catálogo protegido: `GET /api/encyclopedia/private`; API de capítulo: `GET /api/encyclopedia/private/:slug`.
 - La API verifica sesión Better Auth y suscripción individual `active` o `trialing` con periodo vigente; la ruta rechaza por defecto si la comprobación falla y responde con `Cache-Control: private, no-store`.
 - Los capítulos privados se almacenan en `encyclopedia_private_content` (migración `0017_encyclopedia_private_content.sql`), nunca en los Markdown públicos. Solo se sirven registros `published` del nivel `individual`.
