@@ -143,7 +143,7 @@ export default async function EncyclopediaChapterPage({ params, searchParams }: 
   const previous = chapters[chapterIndex - 1]
   const next = chapters[chapterIndex + 1]
   return <TamvAppShell locale={locale}>
-    <main className="encyclopedia-reader">
+    <div className="encyclopedia-reader">
       <div className="container">
         <nav className="encyclopedia-reader-topbar" aria-label={english ? "Encyclopedia navigation" : "Navegación de la enciclopedia"}>
           <Link href="/enciclopedia" className="encyclopedia-back-link"><ArrowLeft aria-hidden="true" /> {english ? "All chapters" : "Todos los capítulos"}</Link>
@@ -161,6 +161,6 @@ export default async function EncyclopediaChapterPage({ params, searchParams }: 
           {next ? <Link href={`/enciclopedia/${next.slug}`} className="encyclopedia-page-step is-next"><span>{english ? "NEXT CHAPTER" : "SIGUIENTE CAPÍTULO"}</span><strong>{next.id} · {english ? next.titleEn : next.title}</strong></Link> : <Link href="/enciclopedia" className="encyclopedia-page-step is-next"><span>{english ? "END OF CONTENTS" : "FIN DEL ÍNDICE"}</span><strong>{english ? "Return to library" : "Volver a la biblioteca"}</strong></Link>}
         </nav>
       </div>
-    </main>
+    </div>
   </TamvAppShell>
 }
