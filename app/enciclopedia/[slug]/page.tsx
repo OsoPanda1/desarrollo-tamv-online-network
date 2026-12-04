@@ -46,27 +46,28 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 type TocItem = { id: string; text: string; level: number }
 
 function createHeadingId(text: string, seen: Map<string, number>): string {
-  const base = text.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase()
-    .replace(/[^a-z0-9\\s-]/g, "").trim().replace(/\\s+/g, "-").replace(/-+/g, "-") || "seccion"
+  const base = text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+    .replace(/[^a-z0-9\s-]/g, "").trim().replace(/\s+/g, "-").replace(/-+/g, "-") || "seccion"
   const count = seen.get(base) ?? 0
   seen.set(base, count + 1)
-  return count === 0 ? base : `${base}-${count + 1}`
+  return count === 0 ? base : base + "-" + (count + 1)
 }
 
 function extractTableOfContents(source: string): TocItem[] {
   const seen = new Map<string, number>()
   const items: TocItem[] = []
-  for (const line of source.replace(/\\r\\n/g, "\\n").split("\\n")) {
-    const match = line.match(/^(#{1,6})\\s+(.+)$/)
+  for (const line of source.replace(/\r\n/g, "\n").split("\n")) {
+    const match = line.match(/^(#{1,6})\s+(.+)$/)
     if (!match) continue
-    const text = match[2].replace(/\\s+#+\\s*$/, "").trim()
+    const text = match[2].replace(/\s+#+\s*$/, "").trim()
     const id = createHeadingId(text, seen)
     const level = match[1].length
     if (level >= 2 && level <= 4) items.push({ id, text, level })
   }
   return items
 }
-\nfunction inlineMarkdown(source: string): ReactNode[] {
+
+function inlineMarkdown(source: string): ReactNode[] {
   const token = /(\*\*[^*]+\*\*|`[^`]+`|\*[^*]+\*|\[[^\]]+\]\([^)]+\))/g
   return source.split(token).filter(Boolean).map((part, index) => {
     if (part.startsWith("**") && part.endsWith("**")) return <strong key={index}>{part.slice(2, -2)}</strong>
