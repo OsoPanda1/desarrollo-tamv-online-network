@@ -119,3 +119,13 @@ Búsquedas profundas de literatura activas en Undermind:
 - Pruebas de regresión: `tests/public-knowledge-graph.test.mjs` (integrada en la suite general `pnpm test`).
 
 **Estado de evidencia:** código y pruebas añadidos al repositorio; ejecución de pruebas, build y despliegue todavía requieren confirmación por SHA. El hash detecta cambios en la representación, no valida la verdad de las afirmaciones.
+
+
+### API pública de conocimiento en JSON-LD
+
+- Endpoint: `GET /api/public/knowledge-graph`.
+- Contrato técnico y puertas de aceptación: [API pública de grafo de conocimiento v1](../api/public-knowledge-graph-v1.md).
+- Proyecta afirmaciones, fuentes internas, referencias externas, repositorios catalogados, registros de descubrimiento, los 364 metadatos bibliográficos y dos modelos HCU que se mantienen separados.
+- El modelo HCU federado contiene siete dominios, 21 átomos y 21 relaciones sintéticas/provisionales. La semilla histórica contiene seis dominios, 26 átomos y ocho hiperaristas y se etiqueta como no aplicada a la base de datos.
+- El grafo incluye procedencia y estados; no afirma que cada repositorio esté conectado en producción ni que la bibliografía esté plenamente verificada. No distribuye texto completo de artículos protegidos.
+- Estado de liberación: implementación y tests de regresión escritos; resultado de ejecución, build y despliegue pendiente de verificación por SHA.
