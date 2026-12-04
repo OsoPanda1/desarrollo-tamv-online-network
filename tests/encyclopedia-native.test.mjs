@@ -186,3 +186,20 @@ test("private encyclopedia endpoints fail closed and never return unentitled con
   assert.match(detailRoute, /private, no-store/);
   assert.match(page, /PrivateEncyclopediaLibrary/);
 });
+
+
+test("private encyclopedia editor requires admin/editor, same-origin writes, licensing and versioned updates", () => {
+  const adminRoute = readFileSync(resolve(root, "app/api/encyclopedia/private/admin/route.ts"), "utf8");
+  const editorPage = readFileSync(resolve(root, "app/portal/enciclopedia/page.tsx"), "utf8");
+  const editorUi = readFileSync(resolve(root, "components/encyclopedia/private-chapter-editor.tsx"), "utf8");
+  assert.match(adminRoute, /role !== "admin" && role !== "editor"/);
+  assert.match(adminRoute, /isSameOriginRequest\(request\)/);
+  assert.match(adminRoute, /inputSchema\.safeParse/);
+  assert.match(adminRoute, /TAMV-PRIVATE-CONTENT-DRAFT/);
+  assert.match(adminRoute, /version: sql/);
+  assert.match(adminRoute, /status === "published"/);
+  assert.match(editorPage, /role !== "admin" && role !== "editor"/);
+  assert.match(editorPage, /robots: \{ index: false, follow: false \}/);
+  assert.match(editorUi, /accessTier: "individual"/);
+  assert.match(editorUi, /Save version|Guardar versión/);
+});
