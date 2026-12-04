@@ -1,10 +1,10 @@
-import { and, desc, eq, sql } from "drizzle-orm"
+import { desc, eq, sql } from "drizzle-orm"
 import { z } from "zod"
 import { auth } from "@/lib/auth"
 import { db } from "@/lib/db"
 import { encyclopediaPrivateContent } from "@/lib/db/schema"
 import { getAppRole } from "@/lib/auth-helpers"
-import { apiError, apiJson, isSameOriginRequest, readJsonBody, RequestBodyError } from "@/lib/http"
+import { apiError, isSameOriginRequest, readJsonBody, RequestBodyError } from "@/lib/http"
 
 export const runtime = "nodejs"
 export const dynamic = "force-dynamic"
