@@ -1,9 +1,9 @@
 {
   "schemaVersion": "1.0",
   "title": "TAMV Encyclopedia Source Register",
-  "snapshotDate": "2026-12-01",
+  "snapshotDate": "2026-12-03",
   "sourceCommit": "d600e3a77b233ac705329af850d347f31dd46fdf",
-  "interpretation": "Internal sources establish what the project declares or what is present in the selected commit. External standards are references only unless integration evidence is separately recorded.",
+  "interpretation": "Internal sources establish what the project declares or what is present in the selected commit. External standards are references only unless integration evidence is separately recorded. Research additions on 2026-12-03 are a new curated synthesis, not an independent validation or exhaustive systematic review.",
   "internalSources": [
     {
       "id": "S-001",
@@ -228,6 +228,13 @@
       "kind": "bibliographic verification report",
       "reviewed": true,
       "limitation": "CitedEvidence index results plus directed public metadata checks; 31 project identifiers remain unverified directly."
+    },
+    {
+      "id": "S-033",
+      "path": "docs/encyclopedia/16-arquitectura-multiuniverso-conocimiento-abierto.md",
+      "kind": "research synthesis and proposed architecture",
+      "reviewed": true,
+      "limitation": "Literature-informed proposal; not peer reviewed and not evidence that every proposed layer is implemented, tested, or deployed."
     }
   ],
   "externalReferences": [
@@ -518,6 +525,46 @@
       "url": "https://help.zenodo.org/docs/deposit/about-records/",
       "role": "Repository guidance for DOI/version relations",
       "status": "official guidance located"
+    },
+    {
+      "id": "R-037",
+      "title": "The FAIR Guiding Principles for scientific data management and stewardship",
+      "publisher": "Scientific Data / Nature",
+      "url": "https://doi.org/10.1038/sdata.2016.18",
+      "role": "Primary research source for FAIR metadata and data-management principles",
+      "status": "full text read via Undermind; citation metadata retrieved"
+    },
+    {
+      "id": "R-038",
+      "title": "Operationalizing the CARE and FAIR Principles for Indigenous data futures",
+      "publisher": "Scientific Data / Nature",
+      "url": "https://doi.org/10.1038/s41597-021-00892-0",
+      "role": "Primary research source for community authority and CARE+FAIR governance",
+      "status": "full text read via Undermind; citation metadata retrieved"
+    },
+    {
+      "id": "R-039",
+      "title": "Packaging research artefacts with RO-Crate",
+      "publisher": "Data Science / IOS Press",
+      "url": "https://doi.org/10.3233/DS-210053",
+      "role": "Research source for research-artifact packaging and provenance",
+      "status": "full text read via Undermind; citation metadata retrieved"
+    },
+    {
+      "id": "R-040",
+      "title": "Methods That Support the Validation of Agent-Based Models: An Overview and Discussion",
+      "publisher": "Journal of Artificial Societies and Social Simulation",
+      "url": "https://doi.org/10.18564/jasss.5258",
+      "role": "Research source for simulation validation, sensitivity, and uncertainty",
+      "status": "full text read via Undermind; citation metadata retrieved"
+    },
+    {
+      "id": "R-041",
+      "title": "The TRUST Principles for digital repositories",
+      "publisher": "Scientific Data / Nature",
+      "url": "https://doi.org/10.1038/s41597-020-0486-7",
+      "role": "Research source for sustainable and trustworthy repository stewardship",
+      "status": "citation metadata retrieved; full-text review not completed in this turn"
     }
   ]
 }
