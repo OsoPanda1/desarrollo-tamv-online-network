@@ -83,7 +83,8 @@ export async function reserveAiUsage(input: AiUsageInput): Promise<AiReservation
       const spent = await client.query(
         `SELECT COALESCE(SUM(COALESCE(actual_cost_usd, estimated_cost_usd, 0)), 0)::numeric AS spent
          FROM public.ai_usage_events
-         WHERE scope_type = $1 AND scope_id = $2
+         WHERE (($1 = 'user' AND actor_user_id = $2)
+           OR ($1 <> 'user' AND scope_type = $1 AND scope_id = $2))
            AND created_at >= ${periodStart}
            AND status IN ('reserved', 'succeeded')`,
         [budget.scope_type, budget.scope_id],
