@@ -419,7 +419,7 @@ La ambición es global: demostrar que una iniciativa latinoamericana puede const
 
 ## Knowledge base and public-source provenance
 
-The repository includes a governed knowledge base for public information about TAMV: [source registry](docs/knowledge-base/source-registry.json), [coverage ledger](docs/knowledge-base/coverage-ledger.json), [ingestion policy](docs/knowledge-base/ingestion-policy.md), [project encyclopedia](docs/knowledge-base/tamv-project-encyclopedia.md), and [initial public-web reconnaissance](docs/knowledge-base/initial-reconnaissance-2026-12-04.md).
+The repository includes a governed knowledge base for public information about TAMV: [source registry](docs/knowledge-base/source-registry.json), [coverage ledger](docs/knowledge-base/coverage-ledger.json), [ingestion policy](docs/knowledge-base/ingestion-policy.md), [project encyclopedia](docs/knowledge-base/tamv-project-encyclopedia.md), and [initial public-web reconnaissance](docs/knowledge-base/initial-reconnaissance-2026-12-04.md), [canonical entity registry](docs/knowledge-base/entity-registry.json), and [conflict register](docs/knowledge-base/conflict-register.json).
 
 The first registry baseline contains 27 discovered source entries spanning project websites and blogs, GitHub repositories, public profiles, research identifiers and public distribution listings. **Registered does not mean captured, rights-cleared, reviewed or indexed.** The coverage ledger intentionally records those gaps. Full-content snapshots are stored only where licensing, permission and security checks permit them.
 
