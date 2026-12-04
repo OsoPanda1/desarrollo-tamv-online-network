@@ -28,7 +28,6 @@ To enforce hard budgets, set TAMV_AI_BILLING_ENFORCEMENT=true only after migrati
 
 This phase implements token telemetry, configurable USD cost estimates, a normalized shared organization credit pool, and organization-level hard budgets. User budgets are checked when the gateway receives an authenticated actor ID, but the current Isabella service gateway does not yet propagate one. Team budgets are configuration-only until TAMV has a verified team membership mapping and supplies authenticated team context to the inference gateway.
 
-Organization budgets are the only scope guaranteed by the current Isabella service identity. User budgets are checked when the call includes an actor user ID. Team budgets are configuration-only until TAMV has a verified team membership mapping and supplies authenticated team context to the inference gateway.
 
 Reservations are based on prompt-size estimates and configured maximum output tokens. The final record uses provider-reported token counts. Usage events do not store prompts or responses. Costs are estimates, not provider invoices.
 
@@ -36,10 +35,10 @@ Reservations are based on prompt-size estimates and configured maximum output to
 
 1. Apply the migration using the repository's migration plan/digest workflow against a non-production PostgreSQL database.
 2. Configure and verify provider-specific token rates.
-3. Configure the approved TAMV_AI_CREDITS_PER_USD conversion and grant a small shared credit pool in the dashboard.
+3. Configure a positive, governance-approved TAMV_AI_CREDITS_PER_USD conversion and grant a small shared credit pool in the dashboard.
 4. Configure a small organization/tamv daily or monthly hard budget in the dashboard.
 5. Run tests for budget exhaustion, credit pool exhaustion, concurrency, missing rates, database errors, provider failures, and usage reconciliation.
 6. Enable enforcement in preview only; verify denial happens before provider inference.
 7. Promote only after CI and staging verification.
 
-Do not enable enforcement before the migration and organization budget exist. No migration is applied by this change.
+Do not enable enforcement before the migration, positive pricing and credit-conversion rates, shared credit pool, and organization budget exist. No migration is applied by this change.
