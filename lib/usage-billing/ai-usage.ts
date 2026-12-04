@@ -214,14 +214,18 @@ export async function completeAiUsage(
 
 export async function recordAiUsageDenial(input: AiUsageInput, code: string): Promise<void> {
   const estimatedCost = calculateAiCostUsd(input.promptTokens, input.completionTokens);
+  const creditsPerUsd = rate("TAMV_AI_CREDITS_PER_USD");
+  const estimatedCredits = estimatedCost === null || creditsPerUsd === null || creditsPerUsd <= 0
+    ? null
+    : Number((estimatedCost * creditsPerUsd).toFixed(6));
   await pool.query(
     `INSERT INTO public.ai_usage_events
      (id, actor_user_id, scope_type, scope_id, provider, model, prompt_tokens,
-      completion_tokens, total_tokens, estimated_cost_usd, status, denial_code, completed_at)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $7 + $8, $9, 'denied', $10, now())`,
+      completion_tokens, total_tokens, estimated_cost_usd, estimated_credits, status, denial_code, completed_at)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $7 + $8, $9, $10, 'denied', $11, now())`,
     [randomUUID(), input.actorUserId ?? null, input.scopeType ?? "organization",
      input.scopeId ?? "tamv", input.provider, input.model, input.promptTokens,
-     input.completionTokens, estimatedCost, code.slice(0, 100)],
+     input.completionTokens, estimatedCost, estimatedCredits, code.slice(0, 100)],
   );
 }
 
