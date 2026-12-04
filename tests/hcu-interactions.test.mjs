@@ -19,7 +19,7 @@ test("HCU search indexes source URLs, IDs, status and declared model values", ()
 
 test("HCU domain filters synchronize the selected domain with the inspector and camera", () => {
   assert.match(graph, /setDomainFilter\(domain\.id\); setSelection\(\{ kind: "domain", id: domain\.id \}\); setView\("3d"\)/);
-  assert.match(experience, /onSelectDomain=\{\(id\) => \{ setDomainFilter\(id\); setSelection\(\{ kind: "domain", id \}\); setView\("3d"\) \}\}/);
+  assert.match(graph, /onSelectDomain=\{\(id\) => \{ setDomainFilter\(id\); setSelection\(\{ kind: "domain", id \}\); setView\("3d"\) \}\}/);
 });
 
 test("HCU immersive control invokes browser fullscreen and keeps an expanded fallback", () => {
