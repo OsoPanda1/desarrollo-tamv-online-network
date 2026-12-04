@@ -18,7 +18,7 @@ export interface AiReservation {
   allowed: boolean;
   reservationId?: string;
   estimatedCostUsd?: number;
-  code?: "billing_disabled" | "pricing_not_configured" | "budget_not_configured" | "budget_exceeded" | "database_unavailable";
+  code?: "billing_disabled" | "pricing_not_configured" | "budget_not_configured" | "budget_exceeded" | "credit_pool_not_configured" | "credit_pool_exhausted" | "database_unavailable";
 }
 
 function rate(name: string): number | null {
@@ -51,7 +51,9 @@ export async function reserveAiUsage(input: AiUsageInput): Promise<AiReservation
     return { allowed: false, code: "database_unavailable" };
   }
   const estimatedCostUsd = calculateAiCostUsd(input.promptTokens, input.completionTokens);
-  if (estimatedCostUsd === null) return { allowed: false, code: "pricing_not_configured" };
+  const creditsPerUsd = rate("TAMV_AI_CREDITS_PER_USD");
+  if (estimatedCostUsd === null || creditsPerUsd === null) return { allowed: false, code: "pricing_not_configured" };
+  const estimatedCredits = Number((estimatedCostUsd * creditsPerUsd).toFixed(6));
 
   const scopeType = input.scopeType ?? "organization";
   const scopeId = input.scopeId ?? "tamv";
@@ -95,13 +97,31 @@ export async function reserveAiUsage(input: AiUsageInput): Promise<AiReservation
       }
     }
 
+    const creditPool = await client.query(
+      `SELECT granted_credits, consumed_credits FROM public.ai_credit_pools
+       WHERE scope_type = 'organization' AND scope_id = 'tamv' FOR UPDATE`,
+    );
+    if (!creditPool.rows[0]) {
+      await client.query("ROLLBACK");
+      return { allowed: false, code: "credit_pool_not_configured" };
+    }
+    const availableCredits = Number(creditPool.rows[0].granted_credits) - Number(creditPool.rows[0].consumed_credits);
+    if (!Number.isFinite(availableCredits) || availableCredits < estimatedCredits) {
+      await client.query("ROLLBACK");
+      return { allowed: false, code: "credit_pool_exhausted" };
+    }
+    await client.query(
+      `UPDATE public.ai_credit_pools SET consumed_credits = consumed_credits + $1, updated_at = now()
+       WHERE scope_type = 'organization' AND scope_id = 'tamv'`,
+      [estimatedCredits],
+    );
     await client.query(
       `INSERT INTO public.ai_usage_events
        (id, reservation_id, actor_user_id, scope_type, scope_id, provider, model,
-        prompt_tokens, completion_tokens, total_tokens, estimated_cost_usd, status)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $8 + $9, $10, 'reserved')`,
+        prompt_tokens, completion_tokens, total_tokens, estimated_cost_usd, estimated_credits, status)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $8 + $9, $10, $11, 'reserved')`,
       [reservationId, reservationId, input.actorUserId ?? null, scopeType, scopeId,
-       input.provider, input.model, input.promptTokens, input.completionTokens, estimatedCostUsd],
+       input.provider, input.model, input.promptTokens, input.completionTokens, estimatedCostUsd, estimatedCredits],
     );
     await client.query("COMMIT");
     return { allowed: true, reservationId, estimatedCostUsd };
