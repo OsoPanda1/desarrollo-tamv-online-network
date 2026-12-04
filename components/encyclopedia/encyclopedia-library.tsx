@@ -24,7 +24,7 @@ const chapters: Chapter[] = [
   { id: "14", title: "Éxodo Brutal — manifiesto latinoamericano", description: "Memoria cultural y testimonio programático con límites explícitos.", href: "14-exodo-brutal-manifiesto-latinoamericano.md" },
   { id: "15", title: "Reconciliación, versiones y respaldos", description: "Procedencia, conflictos, versiones y cierre verificable.", href: "15-reconciliacion-versiones-y-respaldo.md" },
 ]
-const GITHUB_DOCS = "https://github.com/OsoPanda1/desarrollo-tamv-online-network/blob/main/docs/encyclopedia/"
+const CHAPTER_SLUGS: Record<string, string> = { "00": "00-prefacio-metodologia", "01": "01-taxonomia-del-ecosistema", "02": "02-federaciones-y-modelos-historicos", "03": "03-proyectos-y-subproyectos", "04": "04-modulos-tecnicos", "05": "05-gobernanza-identidad-seguridad", "06": "06-ciencia-abierta-evidencia", "07": "07-librerias-estandares-plataformas", "08": "08-registro-bibliografico", "09": "09-matriz-trazabilidad", "10": "10-guia-consulta-glosario", "11": "11-inventario-mantenimiento", "12": "12-taxonomias-alternativas", "13": "13-investigacion-consolidacion", "14": "14-exodo-brutal", "15": "15-reconciliacion-versiones-respaldo" }\nconst GITHUB_DOCS = "https://github.com/OsoPanda1/desarrollo-tamv-online-network/blob/main/docs/encyclopedia/"
 
 export function EncyclopediaLibrary({ locale }: { locale: Locale }) {
   const english = locale === "en"
@@ -59,7 +59,7 @@ export function EncyclopediaLibrary({ locale }: { locale: Locale }) {
         <h3>{chapter.title}</h3>
         <p>{chapter.description}</p>
         <div className="encyclopedia-card-actions">
-          <Link className="text-link" href={`/enciclopedia/${chapter.href.replace(/\\.md$/, "")}`}>{english ? "Read online" : "Leer en línea"} <ArrowUpRight aria-hidden="true" /></Link>
+          <Link className="text-link" href={`/enciclopedia/${CHAPTER_SLUGS[chapter.id]}`}>{english ? "Read online" : "Leer en línea"} <ArrowUpRight aria-hidden="true" /></Link>
           <a className="encyclopedia-source-link" href={GITHUB_DOCS + chapter.href} target="_blank" rel="noopener noreferrer" title={english ? "View source Markdown on GitHub" : "Ver Markdown fuente en GitHub"}><ArrowDownToLine aria-hidden="true" /> {english ? "Source" : "Fuente"}</a>
         </div>
       </article>)}
