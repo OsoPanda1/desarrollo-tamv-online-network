@@ -25,8 +25,22 @@ const chapters: Chapter[] = [
   { id: "15", title: "Reconciliación, versiones y respaldos", description: "Procedencia, conflictos, versiones y cierre verificable.", href: "15-reconciliacion-versiones-y-respaldo.md" },
   { id: "16", title: "Arquitectura multiuniverso de conocimiento abierto", description: "Arquitectura federada, procedencia, FAIR/CARE, simulación reproducible y hoja de ruta verificable.", href: "16-arquitectura-multiuniverso-conocimiento-abierto.md" },
 ]
-const CHAPTER_SLUGS: Record<string, string> = { "00": "00-prefacio-metodologia", "01": "01-taxonomia-del-ecosistema", "02": "02-federaciones-y-modelos-historicos", "03": "03-proyectos-y-subproyectos", "04": "04-modulos-tecnicos", "05": "05-gobernanza-identidad-seguridad", "06": "06-ciencia-abierta-evidencia", "07": "07-librerias-estandares-plataformas", "08": "08-registro-bibliografico", "09": "09-matriz-trazabilidad", "10": "10-guia-consulta-glosario", "11": "11-inventario-mantenimiento", "12": "12-taxonomias-alternativas", "13": "13-investigacion-consolidacion", "14": "14-exodo-brutal", "15": "15-reconciliacion-versiones-respaldo", "16": "16-arquitectura-multiuniverso-conocimiento-abierto" }
+
+const CHAPTER_SLUGS: Record<string, string> = {
+  "00": "00-prefacio-metodologia", "01": "01-taxonomia-del-ecosistema", "02": "02-federaciones-y-modelos-historicos",
+  "03": "03-proyectos-y-subproyectos", "04": "04-modulos-tecnicos", "05": "05-gobernanza-identidad-seguridad",
+  "06": "06-ciencia-abierta-evidencia", "07": "07-librerias-estandares-plataformas", "08": "08-registro-bibliografico",
+  "09": "09-matriz-trazabilidad", "10": "10-guia-consulta-glosario", "11": "11-inventario-mantenimiento",
+  "12": "12-taxonomias-alternativas", "13": "13-investigacion-consolidacion", "14": "14-exodo-brutal",
+  "15": "15-reconciliacion-versiones-respaldo", "16": "16-arquitectura-multiuniverso-conocimiento-abierto",
+}
 const GITHUB_DOCS = "https://github.com/OsoPanda1/desarrollo-tamv-online-network/blob/main/docs/encyclopedia/"
+const groups = [
+  { id: "foundations", ids: ["00", "01", "02", "03"], titleEs: "Fundamentos y mapa del ecosistema", titleEn: "Foundations and ecosystem map", descriptionEs: "Identidad, alcance y estructura de los espacios de conocimiento.", descriptionEn: "Identity, scope, and structure of the knowledge spaces." },
+  { id: "architecture", ids: ["04", "05", "07", "11", "12"], titleEs: "Arquitectura, módulos y gobernanza", titleEn: "Architecture, modules and governance", descriptionEs: "Sistemas técnicos, seguridad, estándares y modelos alternativos.", descriptionEn: "Technical systems, security, standards, and alternative models." },
+  { id: "research", ids: ["06", "08", "09", "13"], titleEs: "Investigación, fuentes y trazabilidad", titleEn: "Research, sources and traceability", descriptionEs: "Métodos, bibliografía, afirmaciones y protocolos de consolidación.", descriptionEn: "Methods, bibliography, claims, and consolidation protocols." },
+  { id: "memory", ids: ["10", "14", "15", "16"], titleEs: "Memoria, reconciliación y futuro", titleEn: "Memory, reconciliation and the future", descriptionEs: "Guía de consulta, memoria, versiones y arquitectura de conocimiento abierto.", descriptionEn: "Reader guide, memory, versions, and open knowledge architecture." },
+] as const
 
 export function EncyclopediaLibrary({ locale }: { locale: Locale }) {
   const english = locale === "en"
@@ -41,9 +55,14 @@ export function EncyclopediaLibrary({ locale }: { locale: Locale }) {
       || (activeGroup === "technical" && ["01", "02", "03", "04", "07", "11"].includes(chapter.id))
     return matchesQuery && matchesGroup
   }), [query, activeGroup, english])
+
   return <div className="encyclopedia-library">
     <div className="encyclopedia-library-toolbar">
-      <label className="encyclopedia-search"><Search aria-hidden="true" /><span className="sr-only">{english ? "Search encyclopedia chapters" : "Buscar capítulos de la enciclopedia"}</span><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={english ? "Search concepts, evidence, governance…" : "Buscar conceptos, evidencia, gobernanza…"} /></label>
+      <label className="encyclopedia-search">
+        <Search aria-hidden="true" />
+        <span className="sr-only">{english ? "Search encyclopedia chapters" : "Buscar capítulos de la enciclopedia"}</span>
+        <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={english ? "Search concepts, evidence, governance…" : "Buscar conceptos, evidencia, gobernanza…"} />
+      </label>
       <div className="encyclopedia-filters" role="group" aria-label={english ? "Filter chapters" : "Filtrar capítulos"}>
         {([
           ["all", english ? "All chapters" : "Todos"],
@@ -54,29 +73,24 @@ export function EncyclopediaLibrary({ locale }: { locale: Locale }) {
       </div>
     </div>
     <p className="encyclopedia-results" aria-live="polite">{english ? "Showing" : "Mostrando"} <strong>{filtered.length}</strong> {english ? "of" : "de"} {chapters.length} {english ? "chapters" : "capítulos"}</p>
-    {([
-      { id: "foundations", titleEs: "Fundamentos y mapa del ecosistema", titleEn: "Foundations and ecosystem map", descriptionEs: "Identidad, alcance y estructura de los espacios de conocimiento.", descriptionEn: "Identity, scope and structure of the knowledge spaces.", ids: ["00", "01", "02", "03"] },
-      { id: "architecture", titleEs: "Arquitectura, módulos y gobernanza", titleEn: "Architecture, modules and governance", descriptionEs: "Sistemas técnicos, seguridad, estándares y modelos alternativos.", descriptionEn: "Technical systems, security, standards and alternative models.", ids: ["04", "05", "07", "11", "12"] },
-      { id: "research", titleEs: "Investigación, fuentes y trazabilidad", titleEn: "Research, sources and traceability", descriptionEs: "Métodos, bibliografía, afirmaciones y protocolos de consolidación.", descriptionEn: "Methods, bibliography, claims and consolidation protocols.", ids: ["06", "08", "09", "13"] },
-      { id: "memory", titleEs: "Memoria, reconciliación y futuro", titleEn: "Memory, reconciliation and the future", descriptionEs: "Guía de consulta, Éxodo Brutal, respaldos y arquitectura multiuniverso.", descriptionEn: "Reader guide, Éxodo Brutal, backups and multi-universe architecture.", ids: ["10", "14", "15", "16"] },
-    ] as const).map((group) => {
-      const groupChapters = filtered.filter((chapter) => group.ids.some((id) => id === chapter.id))
+    {groups.map((group) => {
+      const groupChapters = filtered.filter((chapter) => group.ids.includes(chapter.id as (typeof group.ids)[number]))
       if (groupChapters.length === 0) return null
-      return <section className="encyclopedia-chapter-group" key={group.id} aria-labelledby={"encyclopedia-group-" + group.id}>
+      return <section className="encyclopedia-chapter-group" key={group.id} aria-labelledby={`encyclopedia-group-${group.id}`}>
         <header className="encyclopedia-chapter-group__heading">
           <p className="eyebrow">{english ? "THEMATIC COLLECTION" : "COLECCIÓN TEMÁTICA"}</p>
-          <h3 id={"encyclopedia-group-" + group.id}>{english ? group.titleEn : group.titleEs}</h3>
+          <h3 id={`encyclopedia-group-${group.id}`}>{english ? group.titleEn : group.titleEs}</h3>
           <p>{english ? group.descriptionEn : group.descriptionEs}</p>
         </header>
         <div className="membership-grid encyclopedia-chapter-grid">
-          {groupChapters.map((chapter) => <article className={"membership-card encyclopedia-chapter-card" + (chapter.id === "14" ? " encyclopedia-chapter-card--featured" : "")} key={chapter.id}>
+          {groupChapters.map((chapter) => <article className={`membership-card encyclopedia-chapter-card${chapter.id === "14" ? " encyclopedia-chapter-card--featured" : ""}`} key={chapter.id}>
             <span className="encyclopedia-chapter-number">{chapter.id}</span>
             <p className="eyebrow">{chapter.id === "14" ? (english ? "LATIN AMERICAN MANIFESTO" : "MANIFIESTO LATINOAMERICANO") : (english ? "CHAPTER" : "CAPÍTULO")} {chapter.id}</p>
             <h3>{chapter.title}</h3>
             <p>{chapter.description}</p>
             {chapter.id === "14" && <p className="encyclopedia-exodo-note">{english ? "A cultural and programmatic text, presented separately from empirical and technical evidence." : "Un texto cultural y programático, diferenciado de la evidencia empírica y técnica."}</p>}
             <div className="encyclopedia-card-actions">
-              <Link className="text-link" href={\`/enciclopedia/\${CHAPTER_SLUGS[chapter.id]}\`}>{english ? "Read online" : "Leer en línea"} <ArrowUpRight aria-hidden="true" /></Link>
+              <Link className="text-link" href={`/enciclopedia/${CHAPTER_SLUGS[chapter.id]}`}>{english ? "Read online" : "Leer en línea"} <ArrowUpRight aria-hidden="true" /></Link>
               <a className="encyclopedia-source-link" href={GITHUB_DOCS + chapter.href} target="_blank" rel="noopener noreferrer" title={english ? "View source Markdown on GitHub" : "Ver Markdown fuente en GitHub"}><ArrowDownToLine aria-hidden="true" /> {english ? "Source" : "Fuente"}</a>
             </div>
           </article>)}
@@ -84,6 +98,6 @@ export function EncyclopediaLibrary({ locale }: { locale: Locale }) {
       </section>
     })}
     {filtered.length === 0 && <p className="empty-state">{english ? "No chapters match this search. Try another term or reset the filters." : "Ningún capítulo coincide con la búsqueda. Prueba otro término o limpia los filtros."}</p>}
-    <p className="encyclopedia-source-note"><BookOpen aria-hidden="true" /> {english ? "The online reader is served by the same repository as the application. The original Markdown remains available for audit and version comparison." : "El lector en línea se sirve desde el mismo repositorio que la aplicación. El Markdown original permanece disponible para auditoría y comparación de versiones."}</p>
+    <p className="encyclopedia-source-note"><BookOpen aria-hidden="true" /> {english ? "The online reader is served by the same repository as the application. The original Markdown remains available for audit and version control." : "El lector en línea usa el mismo repositorio que la aplicación. El Markdown original sigue disponible para auditoría y control de versiones."}</p>
   </div>
 }
