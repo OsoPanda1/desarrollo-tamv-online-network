@@ -113,12 +113,13 @@ export function TamvInstitutionalSite({ locale = "es" }: { locale?: Locale }) {
             <a href={localizedPath("/quienes-somos", locale)}>{english ? "Institutional identity" : "Identidad institucional"}</a>
             <a href={localizedPath("/proyectos", locale)}>{english ? "Projects" : "Proyectos"}</a>
             <a href={localizedPath("/guia", locale)}>{english ? "Practical guide" : "Guía práctica"}</a>
+            <a href={localizedPath("/estudio", locale)}>{english ? "Study & research" : "Estudio e investigación"}</a>
             <a href={localizedPath("/investigacion", locale)}>{english ? "Research" : "Investigación"}</a>
             <a href={localizedPath("/ecosistema", locale)}>{english ? "Ecosystem" : "Ecosistema"}</a>
             <a href={localizedPath("/desarrolladores", locale)}>{english ? "Developers" : "Desarrolladores"}</a>
             <a href={localizedPath("/estandar", locale)}>{english ? "Open integrity standard" : "Estándar de integridad abierta"}</a>
             <a href={localizedPath("/soberania-digital", locale)}>{english ? "Digital sovereignty and AI" : "Soberanía digital e IA"}</a>
-            <a href={localizedPath("/comunidad", locale)}>{english ? "Community" : "Comunidad"}</a>
+            <a href={localizedPath("/comunidad", locale)}>{english ? "Open source community" : "Comunidad Open Source"}</a>
             <a href="https://orcid.org/0009-0008-5050-1539" target="_blank" rel="noopener noreferrer">ORCID <ArrowUpRight aria-hidden="true" /></a>
             <a href="https://isni.org/isni/0000000531699229" target="_blank" rel="noopener noreferrer">ISNI <ArrowUpRight aria-hidden="true" /></a>
           </nav>
