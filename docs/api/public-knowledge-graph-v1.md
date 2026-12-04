@@ -65,7 +65,7 @@ No existe confianza transitiva automática. Una relación bibliográfica no sign
 curl -H 'Accept: application/ld+json' https://tamv.online/api/public/knowledge-graph
 ```
 
-El dominio y la ruta anteriores son el destino previsto; la respuesta de producción debe probarse después del despliegue. En una prueba local puede consultarse `http://localhost:3000/api/public/knowledge-graph`.
+Las rutas públicas `/enciclopedia` y `/multiverso` se incluyen en el sitemap. El dominio y la ruta API anteriores son el destino previsto; la respuesta de producción debe probarse después del despliegue. En una prueba local puede consultarse `http://localhost:3000/api/public/knowledge-graph`.
 
 ## Privacidad y derechos
 
