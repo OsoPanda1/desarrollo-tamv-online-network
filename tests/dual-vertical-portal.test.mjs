@@ -17,7 +17,9 @@ test("study vertical links the evidence, governance, research and ecosystem area
   for (const path of ["/atlas", "/hcu", "/enciclopedia", "/gobernanza", "/estandar", "/investigacion", "/fuentes", "/ecosistema"]) {
     assert.ok(source.includes(path), `missing study route: ${path}`)
   }
-  assert.match(source, /no demuestra por sí sola/)\n  assert.match(source, /Las siete federaciones/)\n  for (const domain of ["Cognición", "Identidad", "Bóveda", "Gobernanza", "Persistencia", "Territorio", "Educación y cultura"]) assert.ok(source.includes(domain), `missing federation: ${domain}`)
+  assert.match(source, /no demuestra por sí sola/)
+  assert.match(source, /Las siete federaciones/)
+  for (const domain of ["Cognición", "Identidad", "Bóveda", "Gobernanza", "Persistencia", "Territorio", "Educación y cultura"]) assert.ok(source.includes(domain), `missing federation: ${domain}`)
 })
 
 test("open-source community provides project discovery, contribution and submission paths", () => {
@@ -25,7 +27,8 @@ test("open-source community provides project discovery, contribution and submiss
   for (const path of ["/ecosistema", "/desarrolladores", "/portal/propuestas/nueva", "/foro", "/estudio"]) {
     assert.ok(source.includes(path), `missing community route: ${path}`)
   }
-  assert.match(source, /TAMV ONLINE NETWORK · COMMUNITY DEVS/)\n  assert.match(source, /no afirma que exista un fondo automático/)
+  assert.match(source, /TAMV ONLINE NETWORK · COMMUNITY DEVS/)
+  assert.match(source, /no afirma que exista un fondo automático/)
   assert.match(source, /no implica aceptación ni asignación automática de DOI/)
 })
 
