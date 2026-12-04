@@ -21,6 +21,7 @@ La [Enciclopedia de Conocimiento Nativo](encyclopedia/README.md) es la capa cons
 - [Unificación del hub — informe histórico del 23 de noviembre de 2026](history/unificacion-hub-2026-11-23.md): registro del portado, no estado vigente de despliegue.
 - [Auditoría de repositorio — corte 1 de diciembre de 2026](audits/repository-audit-2026-12-01.md): hallazgos y gates del corte auditado.
 - [Preparación para producción](production/readiness-scorecard.md): marcador generado; interpretar con su método y fecha de ejecución.
+- [Gates vivos pendientes](production/live-gates-runbook.md): qué falta para pasar de 65 % verificado a 100 % y con qué evidencia.
 - [Verificación de despliegue](production/deployment-verification.md): contrato y límites de la evidencia de despliegue.
 - [Puertas de liberación de seguridad](security/release-gates.md): requisitos previos para publicación.
 - [Contrato TPVA Receipt v1](specs/tpva-receipt-v1.md) y [vectores de prueba](specs/tpva-test-vectors/README.md).

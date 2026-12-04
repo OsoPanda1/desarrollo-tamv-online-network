@@ -35,6 +35,16 @@ Las cuatro se configuran juntas para habilitar el flujo. Si faltan todas, la
 integración queda deshabilitada. Si falta una o la forma es inválida, la capa de
 servicio falla cerrada antes de construir una URL o canjear un código.
 
+Para generar `ORCID_TOKEN_ENCRYPTION_KEY` sin escribirla en el repositorio:
+
+```bash
+node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
+```
+
+El valor se guarda solo en `.env.local` o en el gestor de secretos del
+proveedor. Cambiarlo invalida los tokens ya cifrados y obliga a volver a
+vincular.
+
 La URI de retorno de esta implementación es:
 
 ```
@@ -122,10 +132,13 @@ otra.
 
 - No se ha completado un retorno real contra ORCID desde este entorno, por lo
   que no hay evidencia externa de que la URI registrada coincida.
-- El valor de `ORCID_REDIRECT_URI` revisado en `.env.local` el 2 de diciembre de
-  2026 no era una URI de callback: apuntaba a `/oauth/authorize` con query y
-  `response_type=token`. La configuración lo rechaza. Debe reemplazarse por la
-  URI exacta registrada antes de probar el flujo.
+- El `ORCID_REDIRECT_URI` local se corrigió el 3 de diciembre de 2026 a
+  `http://localhost:3000/api/v1/orcid/oauth/callback` y se generó una
+  `ORCID_TOKEN_ENCRYPTION_KEY` local. Sigue pendiente registrar esa URI exacta
+  en <https://orcid.org/developer-tools>; si no está registrada, ORCID rechaza
+  el retorno. El entorno de producción debe usar
+  `https://<host>/api/v1/orcid/oauth/callback` con su propia clave y su propio
+  secreto, y esa URI también debe estar registrada.
 - No se consulta `pub.orcid.org` ni `api.orcid.org` después del canje.
 - No se publican trabajos, afiliaciones ni otros datos en el registro ORCID.
 - El perfil de investigación conserva su estado declarado; el vínculo OAuth es
