@@ -3868,3 +3868,7 @@ body:has(.tamv-origins-page) .isabella-launcher > svg {
 .encyclopedia-editor__error { color:#8b3030; background:#fff4f3; }
 .encyclopedia-editor__success { color:#12695d; background:#eefaf6; }
 @media(max-width:850px) { .encyclopedia-editor__layout { grid-template-columns:minmax(0,1fr); } .encyclopedia-editor__row { grid-template-columns:minmax(0,1fr); } }
+
+.encyclopedia-editor__rights-check { display:flex!important; flex-direction:row!important; align-items:flex-start; gap:.7rem!important; padding:.85rem; border:1px solid #d5e5e9; border-radius:10px; color:#36566a!important; background:#f5fafb; font-weight:550!important; line-height:1.65; }
+.encyclopedia-editor__rights-check input { flex:0 0 auto; width:17px!important; height:17px; margin-top:.2rem; accent-color:#127e87; }
+.encyclopedia-editor__rights-check span { font-size:.79rem; }
