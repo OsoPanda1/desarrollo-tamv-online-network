@@ -1,0 +1,41 @@
+# TAMV native AI usage and budget controls
+
+## Purpose
+
+This module adapts usage-based billing principles to TAMV's own AI runtime: measure provider-reported token usage, estimate cost from explicit rates, configure daily/monthly budgets, and optionally block new inference requests before the provider call when a hard budget would be exceeded.
+
+It is **not GitHub Copilot billing**, does not read GitHub invoices, does not allocate Copilot credits, and does not charge users. Provider prices can change; rates are operational configuration, not authoritative invoices.
+
+## Components
+
+- Migration 0019 creates budget policies and the usage ledger.
+- The usage service estimates token cost, reserves budgets transactionally, and returns usage snapshots.
+- The admin API is at /api/admin/ai-usage.
+- The admin dashboard is at /portal/administracion/uso-ia.
+- Isabella's external-model gateway requests a reservation before inference and records provider-reported token usage after completion.
+
+## Required configuration
+
+Set rates for the actual provider/model pricing, in USD per one million tokens:
+
+- TAMV_AI_INPUT_USD_PER_MILLION_TOKENS
+- TAMV_AI_OUTPUT_USD_PER_MILLION_TOKENS
+
+To enforce hard budgets, set TAMV_AI_BILLING_ENFORCEMENT=true only after migration 0019 has been applied and an active organization/tamv budget exists. Missing rates, missing organization budget, or storage errors block inference when enforcement is enabled. With enforcement disabled, usage telemetry can be collected, but requests are not blocked by budgets.
+
+## Scope limitations
+
+Organization budgets are the only scope guaranteed by the current Isabella service identity. User budgets are checked when the call includes an actor user ID. Team budgets are configuration-only until TAMV has a verified team membership mapping and supplies authenticated team context to the inference gateway.
+
+Reservations are based on prompt-size estimates and configured maximum output tokens. The final record uses provider-reported token counts. Usage events do not store prompts or responses. Costs are estimates, not provider invoices.
+
+## Safe activation sequence
+
+1. Apply the migration using the repository's migration plan/digest workflow against a non-production PostgreSQL database.
+2. Configure and verify provider-specific token rates.
+3. Configure a small organization/tamv daily or monthly hard budget in the dashboard.
+4. Run tests for budget exhaustion, concurrency, missing rates, database errors, provider failures, and usage reconciliation.
+5. Enable enforcement in preview only; verify denial happens before provider inference.
+6. Promote only after CI and staging verification.
+
+Do not enable enforcement before the migration and organization budget exist. No migration is applied by this change.
