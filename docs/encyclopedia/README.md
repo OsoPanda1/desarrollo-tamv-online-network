@@ -86,3 +86,16 @@ La navegación canónica es la tabla de capítulos anterior. Los archivos con no
 ## Control de versión editorial
 
 La versión editorial 0.2.0 identificó el corte inicial de la estructura nativa; 0.3.0 consolidó los capítulos 14–15, la navegación y los manifiestos de procedencia/respaldo; 0.4.0 añade la auditoría bibliográfica/DOI y fuentes editoriales/institucionales para corregir metadatos. Ninguna versión editorial implica revisión por pares, auditoría independiente ni release de producción.
+
+### Lector web integrado
+
+El catálogo desplegable y las páginas de lectura se sirven desde la aplicación Next.js; no requieren que el lector abandone el sitio para consultar un capítulo.
+
+- Catálogo: `/enciclopedia`
+- Capítulos: rutas de `/enciclopedia/<slug-canónico>`, definidas mediante una lista permitida en `app/enciclopedia/[slug]/page.tsx`.
+- Fuente editorial: archivos Markdown versionados bajo `docs/encyclopedia/`.
+- Búsqueda y filtros: `components/encyclopedia/encyclopedia-library.tsx`.
+- Estilos del catálogo, lector y observatorio HCU: capa de estilos de `app/pearl.css`.
+- Pruebas de integridad documental y de cableado HCU: `pnpm docs:encyclopedia:check` y la suite `pnpm test`.
+
+El lector renderiza Markdown mediante componentes React y no inyecta HTML arbitrario. Los capítulos son contenido público versionado en el repositorio; la lista permitida de rutas reduce la superficie de lectura a los documentos enumerados, pero no convierte el corpus en contenido privado ni implementa derechos de membresía.
