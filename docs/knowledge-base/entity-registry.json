@@ -1,0 +1,113 @@
+{
+  "schemaVersion": "1.0.0",
+  "asOf": "2026-12-04",
+  "entities": [
+    {
+      "id": "entity-tamv-online-network",
+      "canonicalName": "TAMV Online Network",
+      "entityType": "project",
+      "aliases": [
+        "TAMV ONLINE",
+        "TAMV",
+        "TAMV Online Network 4D",
+        "Tecnología Avanzada Mexicana Versátil"
+      ],
+      "disambiguation": "Mexican independent technology, software, research and digital-territory initiative. Do not conflate with unrelated uses of the acronym TAMV.",
+      "canonicalRepository": "https://github.com/OsoPanda1/desarrollo-tamv-online-network",
+      "canonicalWebsite": "https://tamv.online/",
+      "sourceIds": ["tamv-primary-domain", "tamv-odoo-site", "tamv-blogspot", "tamv-github"]
+    },
+    {
+      "id": "entity-edwin-castillo",
+      "canonicalName": "Edwin Oswaldo Castillo Trejo",
+      "entityType": "person",
+      "aliases": ["Edwin Oswaldo Castillo", "Edwin O. Castillo Trejo"],
+      "publicHandles": [
+        {
+          "name": "Anubis Villaseñor",
+          "type": "publishing-alias",
+          "sourceId": "tamv-linkedin-profile"
+        },
+        {
+          "name": "The Alfa RedHat",
+          "type": "publishing-alias",
+          "sourceId": "tamv-github"
+        }
+      ],
+      "identifiers": [
+        {
+          "scheme": "ORCID",
+          "value": "0009-0008-5050-1539",
+          "url": "https://orcid.org/0009-0008-5050-1539",
+          "status": "registered-source-needs-direct-verification"
+        },
+        {
+          "scheme": "ISNI",
+          "value": "0000000531699229",
+          "url": null,
+          "status": "user-provided-identifier-needs-public-record-verification"
+        }
+      ],
+      "disambiguation": "Attribute statements to the exact public account or publication. Do not infer formal academic degrees, institutional affiliation or endorsements from aliases, titles in correspondence or first-party statements.",
+      "sourceIds": ["tamv-orcid", "tamv-linkedin", "tamv-linkedin-profile", "tamv-researchgate"]
+    },
+    {
+      "id": "entity-isabella",
+      "canonicalName": "Isabella Villaseñor AI / Isabella Terminus V6",
+      "entityType": "software-component",
+      "aliases": ["Isabella AI", "ISABELLA V6 TERMINUS", "Isabella Prime"],
+      "repositories": ["https://github.com/OsoPanda1/ISABELLA-VERSION-TERMINUS-V6"],
+      "disambiguation": "Distinguish product branding, runtime version, model provider and individual models. Do not describe the software as conscious or autonomous beyond verified implementation.",
+      "sourceIds": ["tamv-isabella-github", "tamv-linkedin-profile"]
+    },
+    {
+      "id": "entity-mdx4",
+      "canonicalName": "TAMV MD-X4",
+      "entityType": "product-concept",
+      "aliases": ["TAMV DM-X4", "MD-X4", "TAMV MD-X4 Quantum"],
+      "disambiguation": "Preserve original spelling in each source; use TAMV MD-X4 as canonical display name while retaining historical variants for search.",
+      "sourceIds": ["tamv-blogspot", "tamv-mdx4-blogspot", "tamv-odoo-site"]
+    },
+    {
+      "id": "entity-rdm-digital",
+      "canonicalName": "RDM Digital Hub",
+      "entityType": "territorial-digital-project",
+      "aliases": ["RDM Digital", "Nodo Cero"],
+      "disambiguation": "Territorial digital-twin/local heritage initiative associated with Real del Monte. Distinguish concept, visual model, dataset, deployed service and observed operation.",
+      "sourceIds": ["tamv-odoo-site", "tamv-odoo-rdm-post"]
+    },
+    {
+      "id": "entity-tamv-creator-intelligence",
+      "canonicalName": "TAMV Creator Intelligence",
+      "entityType": "software-skill-catalog",
+      "aliases": ["Creator Intelligence", "TAMV governed skills"],
+      "distributionUrl": "https://skills.sh/p/mVfDzGTeWCQQHQFD",
+      "disambiguation": "A published listing establishes availability of a package/listing at the observed time, not that every skill is safe, installed, tested or production-authorized.",
+      "sourceIds": ["tamv-skills-sh", "tamv-linkedin"]
+    },
+    {
+      "id": "entity-latamv",
+      "canonicalName": "LATAMV Governance",
+      "entityType": "governance-framework",
+      "aliases": ["LATAMV 2.0", "LATAMV CDV"],
+      "disambiguation": "Governance framework referenced in TAMV materials; distinguish policy specification from executable enforcement and observed production behavior.",
+      "sourceIds": ["tamv-github"]
+    },
+    {
+      "id": "entity-bookpi",
+      "canonicalName": "BookPI",
+      "entityType": "evidence-provenance-component",
+      "aliases": ["BookPI ledger", "BookPI events"],
+      "disambiguation": "Evidence and event-provenance layer. Hashing or append-only code alone does not establish distributed consensus, external anchoring or immutable storage.",
+      "sourceIds": ["tamv-github", "tamv-zenodo-record-19436662"]
+    },
+    {
+      "id": "entity-msr",
+      "canonicalName": "MSR",
+      "entityType": "evidence-integrity-component",
+      "aliases": ["MSR v2", "MSR v3"],
+      "disambiguation": "Track implementation variants and version-specific verification semantics. Do not combine outputs from incompatible implementations without a documented canonical contract.",
+      "sourceIds": ["tamv-github"]
+    }
+  ]
+}
