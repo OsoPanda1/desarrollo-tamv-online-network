@@ -32,7 +32,7 @@ export async function GET(request: Request) {
       "Access-Control-Allow-Origin": "*",
     })
     const conditionalTags = request.headers.get("if-none-match")?.split(",").map((tag) => tag.trim()) ?? []
-    if (conditionalTags.some((tag) => tag === "*" || tag.replace(/^W\\//, "") === etag)) {
+    if (conditionalTags.some((tag) => tag === "*" || tag.replace(/^W\//, "") === etag)) {
       return new Response(null, { status: 304, headers })
     }
     return new Response(body, { status: 200, headers })
