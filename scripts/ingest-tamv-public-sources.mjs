@@ -141,15 +141,15 @@ function validateSourceUrl(source, allowedHosts) {
 
 async function fetchBounded(url, allowedHosts, maxRedirects = MAX_REDIRECTS, maxBytes = MAX_RESPONSE_BYTES) {
   let current = new URL(url);
+  const initialHost = current.hostname.toLowerCase();
   for (let hop = 0; hop <= maxRedirects; hop += 1) {
-    if (current.protocol !== "https:" || !allowedHosts.has(current.hostname.toLowerCase())) {
-      throw new Error(`redirect target is outside the HTTPS registry allowlist: ${current.origin}`);
+    if (current.protocol !== "https:" || current.hostname.toLowerCase() !== initialHost || !allowedHosts.has(current.hostname.toLowerCase())) {
+      throw new Error(`redirect target is outside the source-host HTTPS allowlist: ${current.origin}`);
     }
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
-    let response;
     try {
-      response = await fetch(current, {
+      const response = await fetch(current, {
         method: "GET",
         redirect: "manual",
         signal: controller.signal,
@@ -158,22 +158,21 @@ async function fetchBounded(url, allowedHosts, maxRedirects = MAX_REDIRECTS, max
           accept: "text/html,application/xhtml+xml,application/xml;q=0.8,text/plain;q=0.7,*/*;q=0.2"
         }
       });
+      if ([301, 302, 303, 307, 308].includes(response.status)) {
+        const location = response.headers.get("location");
+        if (!location) throw new Error(`redirect ${response.status} had no Location header`);
+        if (hop === maxRedirects) throw new Error("maximum redirect count exceeded");
+        current = new URL(location, current);
+        continue;
+      }
+      const body = await readLimitedBody(response, maxBytes);
+      return { response, body, finalUrl: current.toString() };
     } finally {
       clearTimeout(timeout);
     }
-    if ([301, 302, 303, 307, 308].includes(response.status)) {
-      const location = response.headers.get("location");
-      if (!location) throw new Error(`redirect ${response.status} had no Location header`);
-      if (hop === maxRedirects) throw new Error("maximum redirect count exceeded");
-      current = new URL(location, current);
-      continue;
-    }
-    const body = await readLimitedBody(response, maxBytes);
-    return { response, body, finalUrl: current.toString() };
   }
   throw new Error("maximum redirect count exceeded");
 }
-
 async function checkRobots(sourceUrl, allowedHosts) {
   const origin = new URL(sourceUrl).origin;
   const robotsUrl = new URL("/robots.txt", origin).toString();
