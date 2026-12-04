@@ -5,6 +5,8 @@
 **Acceso:** público, solo lectura  
 **Estado:** implementación en repositorio; ejecución de pruebas, build y despliegue deben verificarse por commit.
 
+La raíz de la respuesta declara `schemaVersion: tamv-public-knowledge-graph/v1`, el corte del registro, `nodeCount` y `relationCount`.
+
 ## Propósito
 
 Publicar una vista legible por máquinas del inventario de conocimiento que ya está versionado en el repositorio. La API une afirmaciones, fuentes, referencias externas, catálogos públicos de repositorios, descubrimiento externo, bibliografía y dos modelos HCU que deben conservar identidades y estados separados.
