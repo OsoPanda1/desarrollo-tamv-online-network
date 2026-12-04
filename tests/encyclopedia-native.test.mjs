@@ -196,10 +196,13 @@ test("private encyclopedia editor requires admin/editor, same-origin writes, lic
   assert.match(adminRoute, /isSameOriginRequest\(request\)/);
   assert.match(adminRoute, /inputSchema\.safeParse/);
   assert.match(adminRoute, /TAMV-PRIVATE-CONTENT-DRAFT/);
+  assert.match(adminRoute, /rightsConfirmed/);
+  assert.match(adminRoute, /rights_confirmed/);
   assert.match(adminRoute, /version: sql/);
   assert.match(adminRoute, /status === "published"/);
   assert.match(editorPage, /role !== "admin" && role !== "editor"/);
   assert.match(editorPage, /robots: \{ index: false, follow: false \}/);
   assert.match(editorUi, /accessTier: "individual"/);
   assert.match(editorUi, /Save version|Guardar versión/);
+  assert.match(editorUi, /rightsConfirmed/);
 });
