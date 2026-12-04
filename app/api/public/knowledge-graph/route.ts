@@ -6,22 +6,33 @@ import { buildPublicKnowledgeGraph } from "@/lib/knowledge/public-graph"
 export const runtime = "nodejs"
 export const revalidate = 300
 
-async function readRegister<T>(filename: string): Promise<T> {
-  const filePath = join(process.cwd(), "docs", "encyclopedia", "evidence", filename)
-  return JSON.parse(await readFile(filePath, "utf8")) as T
+async function readRegister<T>(relativePath: string): Promise<T> {
+  return JSON.parse(await readFile(join(process.cwd(), relativePath), "utf8")) as T
 }
 
 /**
- * Public, read-only JSON-LD projection of the curated claim and source registers.
- * The projection intentionally omits raw source files and arbitrary register fields.
+ * Public, read-only JSON-LD projection of curated claims, source metadata,
+ * bibliography, repository catalogue, discovery records, and versioned HCU seeds.
+ * Private content and full copyrighted source texts are not returned.
  */
 export async function GET(request: Request) {
   try {
-    const [sourceRegister, claimsRegister] = await Promise.all([
-      readRegister("source-register.json"),
-      readRegister("claims-register.json"),
+    const [sourceRegister, claimsRegister, repositoryCatalog, discoveryRegister, bibliographyIndex, hcuFederation, legacyHcu] = await Promise.all([
+      readRegister("docs/encyclopedia/evidence/source-register.json"),
+      readRegister("docs/encyclopedia/evidence/claims-register.json"),
+      readRegister("docs/encyclopedia/evidence/related-public-repositories.json"),
+      readRegister("docs/encyclopedia/evidence/external-discovery-register.json"),
+      readRegister("data/governance/digital-sovereignty-bibliography.json"),
+      readRegister("data/seed/hcu-federation-model.json"),
+      readRegister("data/seed/hcu-graph.json"),
     ])
-    const graph = buildPublicKnowledgeGraph(sourceRegister, claimsRegister)
+    const graph = buildPublicKnowledgeGraph(sourceRegister, claimsRegister, {
+      repositories: repositoryCatalog,
+      discovery: discoveryRegister,
+      bibliography: bibliographyIndex,
+      hcuFederation,
+      legacyHcu,
+    })
     const body = JSON.stringify(graph)
     const etag = `"${createHash("sha256").update(body).digest("hex")}"`
     const headers = new Headers({
