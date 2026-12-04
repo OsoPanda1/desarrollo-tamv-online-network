@@ -14,9 +14,10 @@ export type NavigationGroup = {
 }
 
 export const primaryNavigation: NavigationLink[] = [
+  { href: "/estudio", labelEs: "Estudio e investigación", labelEn: "Study & research" },
+  { href: "/comunidad", labelEs: "Community Devs", labelEn: "Community Devs" },
   { href: "/proyectos", labelEs: "Proyectos", labelEn: "Projects" },
   { href: "/guia", labelEs: "Guía práctica", labelEn: "Practical guide" },
-  { href: "/comunidad", labelEs: "Comunidad", labelEn: "Community" },
   { href: "/foro", labelEs: "Foro", labelEn: "Forum" },
   { href: "/origenes", labelEs: "Orígenes", labelEn: "Origins" },
   { href: "/atlas", labelEs: "Atlas", labelEn: "Atlas" },
@@ -41,7 +42,7 @@ export const userNavigation: NavigationGroup[] = [
     links: [
       { href: "/guia", labelEs: "Guía práctica", labelEn: "Practical guide" },
       { href: "/formacion", labelEs: "Formación", labelEn: "Learning" },
-      { href: "/comunidad", labelEs: "Comunidad", labelEn: "Community" },
+      { href: "/comunidad", labelEs: "Community Devs", labelEn: "Community Devs" },
       { href: "/foro", labelEs: "Foro comunitario", labelEn: "Community forum" },
       { href: "/membresias", labelEs: "Membresías", labelEn: "Memberships" },
     ],

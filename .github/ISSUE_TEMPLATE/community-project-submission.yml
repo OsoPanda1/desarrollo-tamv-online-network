@@ -1,0 +1,87 @@
+name: "Community Devs — project submission"
+description: "Propose an open-source project for review in the TAMV community catalogue."
+title: "[Community Devs project] "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for proposing a project. This form creates a **public GitHub issue** in the TAMV Online Network repository. Do not include passwords, access tokens, private URLs, confidential material, or sensitive personal information. Submission does not guarantee acceptance or catalogue inclusion.
+  - type: input
+    id: project_name
+    attributes:
+      label: Project name
+      description: The public name users should recognize.
+      placeholder: "Project name"
+    validations:
+      required: true
+  - type: input
+    id: repository_url
+    attributes:
+      label: Public repository URL
+      description: Link to the source repository. If the project is not public, explain that without sharing private access details.
+      placeholder: "https://github.com/owner/repository"
+    validations:
+      required: true
+  - type: textarea
+    id: purpose
+    attributes:
+      label: Problem and purpose
+      description: What does the project do, for whom, and what problem does it address?
+      placeholder: "Describe the project and intended users."
+    validations:
+      required: true
+  - type: input
+    id: maintainer
+    attributes:
+      label: Maintainer or contact handle
+      description: Public GitHub handle or other public project contact.
+      placeholder: "@maintainer"
+    validations:
+      required: true
+  - type: dropdown
+    id: maturity
+    attributes:
+      label: Current maturity
+      options:
+        - Idea / proposal
+        - Prototype
+        - Alpha
+        - Beta
+        - Stable release
+        - Maintenance / archived
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: License
+      description: SPDX identifier or "not decided".
+      placeholder: "MIT, Apache-2.0, GPL-3.0-only, or not decided"
+    validations:
+      required: true
+  - type: textarea
+    id: contribution_opportunities
+    attributes:
+      label: Contribution opportunities
+      description: List issues or work areas where new contributors can help.
+      placeholder: "Documentation, tests, accessibility, localization, engineering..."
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Public evidence and links
+      description: Documentation, release notes, demo, issue tracker, tests, or other public sources. Do not claim independent verification unless evidence supports it.
+      placeholder: "Links and a short explanation of what each demonstrates."
+    validations:
+      required: false
+  - type: checkboxes
+    id: acknowledgements
+    attributes:
+      label: Acknowledgements
+      options:
+        - label: I understand this issue is public and will not include secrets or confidential data.
+          required: true
+        - label: I understand submission does not imply endorsement, funding, automatic publication, or catalogue inclusion.
+          required: true

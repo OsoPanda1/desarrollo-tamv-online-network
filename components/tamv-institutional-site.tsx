@@ -26,6 +26,30 @@ export function TamvInstitutionalSite({ locale = "es" }: { locale?: Locale }) {
             decoding="async"
           />
         </section>
+        <section className="tamv-vertical-selector" aria-labelledby="tamv-vertical-title" lang={locale}>
+          <div className="container">
+            <p className="tamv-vertical-eyebrow">{english ? "ONE NETWORK · TWO WAYS TO PARTICIPATE" : "UNA RED · DOS FORMAS DE PARTICIPAR"}</p>
+            <div className="tamv-vertical-heading">
+              <h2 id="tamv-vertical-title">{english ? "Choose your TAMV space." : "Elige tu espacio en TAMV."}</h2>
+              <p>{english ? "Explore the documented architecture and research, or join the people building open-source technology." : "Explora la arquitectura y la investigación documentadas, o únete a quienes construyen tecnología de código abierto."}</p>
+            </div>
+            <div className="tamv-vertical-grid">
+              <a className="tamv-vertical-card tamv-vertical-card-study" href={english ? "/estudio?lang=en" : "/estudio"}>
+                <span className="tamv-vertical-index">01 / {english ? "STUDY & RESEARCH" : "ESTUDIO E INVESTIGACIÓN"}</span>
+                <h2>{english ? "Research, evidence and architecture" : "Investigación, evidencia y arquitectura"}</h2>
+                <p>{english ? "Research records, the seven federations, governance frameworks, public verification tools and citable technical documentation." : "Registros de investigación, las siete federaciones, marcos de gobernanza, herramientas públicas de verificación y documentación técnica citable."}</p>
+                <span className="tamv-vertical-cta">{english ? "Explore study and research" : "Explorar estudio e investigación"} <ArrowUpRight aria-hidden="true" /></span>
+              </a>
+              <a className="tamv-vertical-card tamv-vertical-card-community" href={english ? "/comunidad?lang=en" : "/comunidad"}>
+                <span className="tamv-vertical-index">02 / COMMUNITY DEVS</span>
+                <h2>{english ? "Build, contribute and grow" : "Construye, contribuye y crece"}</h2>
+                <p>{english ? "Discover repositories, submit a project, find contribution paths and connect with developers and independent creators." : "Descubre repositorios, presenta un proyecto, encuentra rutas de contribución y conecta con desarrolladores y creadores independientes."}</p>
+                <span className="tamv-vertical-cta">{english ? "Join Community Devs" : "Unirse a Community Devs"} <ArrowUpRight aria-hidden="true" /></span>
+              </a>
+            </div>
+            <p className="tamv-vertical-bridge">{english ? "Shared foundation: open knowledge, provenance, privacy and integrity. Each space keeps its own purpose and workflow." : "Base compartida: conocimiento abierto, procedencia, privacidad e integridad. Cada espacio conserva su propósito y flujo de trabajo."}</p>
+          </div>
+        </section>
         <TamvSovereignConsole locale={locale} />
         <section className="hcu-launch-section" aria-labelledby="hcu-launch-title" lang={locale}>
           <div className="container hcu-launch-grid">
@@ -89,12 +113,13 @@ export function TamvInstitutionalSite({ locale = "es" }: { locale?: Locale }) {
             <a href={localizedPath("/quienes-somos", locale)}>{english ? "Institutional identity" : "Identidad institucional"}</a>
             <a href={localizedPath("/proyectos", locale)}>{english ? "Projects" : "Proyectos"}</a>
             <a href={localizedPath("/guia", locale)}>{english ? "Practical guide" : "Guía práctica"}</a>
+            <a href={localizedPath("/estudio", locale)}>{english ? "Study & research" : "Estudio e investigación"}</a>
             <a href={localizedPath("/investigacion", locale)}>{english ? "Research" : "Investigación"}</a>
             <a href={localizedPath("/ecosistema", locale)}>{english ? "Ecosystem" : "Ecosistema"}</a>
             <a href={localizedPath("/desarrolladores", locale)}>{english ? "Developers" : "Desarrolladores"}</a>
             <a href={localizedPath("/estandar", locale)}>{english ? "Open integrity standard" : "Estándar de integridad abierta"}</a>
             <a href={localizedPath("/soberania-digital", locale)}>{english ? "Digital sovereignty and AI" : "Soberanía digital e IA"}</a>
-            <a href={localizedPath("/comunidad", locale)}>{english ? "Community" : "Comunidad"}</a>
+            <a href={localizedPath("/comunidad", locale)}>{english ? "Open source community" : "Comunidad Open Source"}</a>
             <a href="https://orcid.org/0009-0008-5050-1539" target="_blank" rel="noopener noreferrer">ORCID <ArrowUpRight aria-hidden="true" /></a>
             <a href="https://isni.org/isni/0000000531699229" target="_blank" rel="noopener noreferrer">ISNI <ArrowUpRight aria-hidden="true" /></a>
           </nav>
