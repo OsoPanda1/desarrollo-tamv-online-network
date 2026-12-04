@@ -25,6 +25,8 @@ To enforce hard budgets, set TAMV_AI_BILLING_ENFORCEMENT=true only after migrati
 
 ## Scope limitations
 
+This phase implements token telemetry, configurable USD cost estimates, and organization-level hard budgets. A shared AI-credit pool with grant/consumption accounting is not included yet; do not describe it as implemented. User budgets are checked when the gateway receives an authenticated actor ID, but the current Isabella service gateway does not yet propagate one. Team budgets are configuration-only until TAMV has a verified team membership mapping and supplies authenticated team context to the inference gateway.
+
 Organization budgets are the only scope guaranteed by the current Isabella service identity. User budgets are checked when the call includes an actor user ID. Team budgets are configuration-only until TAMV has a verified team membership mapping and supplies authenticated team context to the inference gateway.
 
 Reservations are based on prompt-size estimates and configured maximum output tokens. The final record uses provider-reported token counts. Usage events do not store prompts or responses. Costs are estimates, not provider invoices.
