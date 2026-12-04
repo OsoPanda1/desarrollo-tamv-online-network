@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto"
 import { readFile } from "node:fs/promises"
 import { join } from "node:path"
-import { buildPublicKnowledgeGraph } from "@/lib/knowledge/public-graph"
+import { buildPublicKnowledgeGraph, type ClaimsRegisterInput, type PublicGraphSupplements, type SourceRegisterInput } from "@/lib/knowledge/public-graph"
 
 export const runtime = "nodejs"
 export const revalidate = 300
@@ -18,13 +18,13 @@ async function readRegister<T>(relativePath: string): Promise<T> {
 export async function GET(request: Request) {
   try {
     const [sourceRegister, claimsRegister, repositoryCatalog, discoveryRegister, bibliographyIndex, hcuFederation, legacyHcu] = await Promise.all([
-      readRegister("docs/encyclopedia/evidence/source-register.json"),
-      readRegister("docs/encyclopedia/evidence/claims-register.json"),
-      readRegister("docs/encyclopedia/evidence/related-public-repositories.json"),
-      readRegister("docs/encyclopedia/evidence/external-discovery-register.json"),
-      readRegister("data/governance/digital-sovereignty-bibliography.json"),
-      readRegister("data/seed/hcu-federation-model.json"),
-      readRegister("data/seed/hcu-graph.json"),
+      readRegister<SourceRegisterInput>("docs/encyclopedia/evidence/source-register.json"),
+      readRegister<ClaimsRegisterInput>("docs/encyclopedia/evidence/claims-register.json"),
+      readRegister<NonNullable<PublicGraphSupplements["repositories"]>>("docs/encyclopedia/evidence/related-public-repositories.json"),
+      readRegister<NonNullable<PublicGraphSupplements["discovery"]>>("docs/encyclopedia/evidence/external-discovery-register.json"),
+      readRegister<NonNullable<PublicGraphSupplements["bibliography"]>>("data/governance/digital-sovereignty-bibliography.json"),
+      readRegister<NonNullable<PublicGraphSupplements["hcuFederation"]>>("data/seed/hcu-federation-model.json"),
+      readRegister<NonNullable<PublicGraphSupplements["legacyHcu"]>>("data/seed/hcu-graph.json"),
     ])
     const graph = buildPublicKnowledgeGraph(sourceRegister, claimsRegister, {
       repositories: repositoryCatalog,
