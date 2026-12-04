@@ -55,3 +55,12 @@ test("shared shell exposes both spaces and active-route semantics", () => {
   assert.match(styles, /@media \(max-width: 680px\)/)
   assert.match(styles, /prefers-reduced-motion: reduce/)
 })
+
+
+test("homepage selector preserves heading hierarchy and names Community Devs", () => {
+  const source = read("../components/tamv-institutional-site.tsx")
+  const styles = read("../app/pearl.css")
+  assert.match(source, /<h2 id="tamv-vertical-title">/)
+  assert.match(source, /02 \/ COMMUNITY DEVS/)
+  assert.match(styles, /\.tamv-vertical-heading h2/)
+})
