@@ -16,7 +16,7 @@ La denominación “Éxodo Brutal” se presenta como manifiesto cultural y prog
 - Capítulo 14, “Éxodo Brutal”, destacado como manifiesto latinoamericano y explícitamente separado de la evidencia empírica.
 - Lector con tabla de contenido generada desde los encabezados Markdown, anclas estables, niveles jerárquicos y enlaces directos a secciones.
 - Bloque de cita sugerida y procedencia del archivo fuente. No se inventa DOI: se indica que el capítulo no tiene DOI asignado en esta edición.
-- Biblioteca de investigación privada separada de los 17 capítulos públicos.
+- Biblioteca de investigación privada separada de los 17 capítulos públicos, con API de acceso y panel editorial restringido a roles `admin`/`editor`.
 - Esquema `encyclopedia_private_content`, migración `0017_encyclopedia_private_content.sql` y API con autorización de sesión y suscripción individual vigente.
 - Respuestas privadas con `Cache-Control: private, no-store`; el plan empresarial no recibe acceso por inferencia.
 - Pruebas de contrato añadidas para la tabla de contenido, procedencia/cita, migración y restricciones de acceso.
@@ -37,7 +37,7 @@ La denominación “Éxodo Brutal” se presenta como manifiesto cultural y prog
 3. Ejecutar `pnpm typecheck`, `pnpm docs:encyclopedia:check` y `pnpm test`, además de `pnpm build`, contra el commit final.
 4. Probar con base de datos: anónimo (401), sesión sin membresía (403), suscripción activa, vencida, cancelada, acceso a slug inexistente, revocación y errores de base de datos (503).
 5. Confirmar el despliegue asociado al SHA y comprobar rutas públicas y privadas en un entorno real.
-6. Crear una herramienta editorial autenticada para redactar, revisar, publicar y retirar contenido privado. Por ahora la tabla existe como contrato de almacenamiento; no hay panel de publicación.
+6. Probar el panel editorial autenticado `/portal/enciclopedia`, incluida creación, revisión de versiones, publicación solo con licencia explícita, retirada y revocación de acceso. El panel y API están escritos; su funcionamiento real depende de migración aplicada y pruebas de integración.
 
 ## 5. Validación bibliográfica puntual
 
