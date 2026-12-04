@@ -83,3 +83,20 @@ Estas referencias se seleccionan por relación temática; la cita no significa q
 - DOI 10.5281/zenodo.19436662: atribución incompatible entre documentos internos; estado EN CONFLICTO.
 - Zenodo, Figshare, OSF y otros identificadores se deben vincular a la versión exacta del objeto. No usar una referencia global como prueba de otra obra.
 - La literatura obtenida de búsquedas Undermind se maneja como descubrimiento bibliográfico complementario; los resúmenes no leídos en texto completo no deben citarse como si se hubiera revisado el artículo completo.
+
+
+## 3. Referencias adicionales para la arquitectura multiuniverso
+
+5. Carroll, S. R., Herczog, E., Hudson, M., Russell, K., & Stall, S. (2021). “Operationalizing the CARE and FAIR Principles for Indigenous data futures”. *Scientific Data, 8*, 108. https://doi.org/10.1038/s41597-021-00892-0  
+   Relevancia: gobernanza de datos comunitarios, autoridad para controlar y responsabilidad ética; complementa los principios FAIR.
+
+6. Soiland-Reyes, S. et al. (2021). “Packaging research artefacts with RO-Crate”. *Data Science, 4*(2), 97–138. https://doi.org/10.3233/DS-210053  
+   Relevancia: empaquetado de código, datos, workflows, metadatos y contexto para intercambio de artefactos científicos; no garantiza por sí solo reproducibilidad.
+
+7. Collins, A. J., Koehler, M., & Lynch, C. J. (2024). “Methods That Support the Validation of Agent-Based Models: An Overview and Discussion”. *Journal of Artificial Societies and Social Simulation, 27*(1), 11. https://doi.org/10.18564/jasss.5258  
+   Relevancia: validación según propósito, comparación empírica, sensibilidad y métodos complementarios para simulaciones.
+
+8. Lin, D. et al. (2020). “The TRUST Principles for digital repositories”. *Scientific Data, 7*, 144. https://doi.org/10.1038/s41597-020-0486-7  
+   Relevancia: transparencia, responsabilidad, enfoque de usuario, sostenibilidad y tecnología para repositorios confiables.
+
+Estas referencias se han cotejado en la búsqueda bibliográfica de Undermind; se leyeron los textos completos de los trabajos FAIR, CARE/FAIR, RO-Crate y validación de modelos basados en agentes. TRUST se añadió por metadata y requiere lectura completa antes de una revisión académica formal. No son un aval externo de TAMV.
