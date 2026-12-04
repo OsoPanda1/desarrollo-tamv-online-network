@@ -78,6 +78,6 @@ test("community project submission uses a public structured intake distinct from
   assert.match(page, /El envío no implica aval, financiación, asignación de DOI ni inclusión automática/)
   assert.match(template, /repository_url/)
   assert.match(template, /contribution_opportunities/)
-  assert.match(template, /This issue is public/)
+  assert.match(template, /public GitHub issue/)
   assert.match(researchProposal, /requireUser\("\/portal\/propuestas\/nueva"\)/)
 })
