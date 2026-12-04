@@ -15,6 +15,17 @@ export async function generateMetadata({ searchParams }: { searchParams: SearchP
     : { title: "TAMV Estudio e Investigación | Arquitectura, evidencia y gobernanza", description: "Explora la arquitectura documentada de TAMV, sus registros de investigación, herramientas públicas de verificación y marcos de gobernanza." }
 }
 
+
+const federations = [
+  { number: "01", es: "Cognición", en: "Cognition", descriptionEs: "Modelos, agentes y procesos de interpretación del conocimiento.", descriptionEn: "Models, agents and processes for interpreting knowledge." },
+  { number: "02", es: "Identidad", en: "Identity", descriptionEs: "Identificadores, autoría, contexto y continuidad de entidades.", descriptionEn: "Identifiers, authorship, context and entity continuity." },
+  { number: "03", es: "Bóveda", en: "Vault", descriptionEs: "Custodia, procedencia y organización de registros y artefactos.", descriptionEn: "Custody, provenance and organization of records and artifacts." },
+  { number: "04", es: "Gobernanza", en: "Governance", descriptionEs: "Reglas, controles, decisiones y rendición de cuentas.", descriptionEn: "Rules, controls, decisions and accountability." },
+  { number: "05", es: "Persistencia", en: "Persistence", descriptionEs: "Continuidad, versionado y conservación verificable de evidencias.", descriptionEn: "Continuity, versioning and verifiable preservation of evidence." },
+  { number: "06", es: "Territorio", en: "Territory", descriptionEs: "Contexto espacial, comunidades y sistemas territoriales.", descriptionEn: "Spatial context, communities and territorial systems." },
+  { number: "07", es: "Educación y cultura", en: "Education and culture", descriptionEs: "Aprendizaje, memoria viva y producción cultural compartida.", descriptionEn: "Learning, living memory and shared cultural production." },
+]
+
 const areas = [
   { icon: BookOpen, titleEs: "Atlas y conocimiento", titleEn: "Atlas and knowledge", descriptionEs: "Consulta la enciclopedia, el mapa HCU y los dominios conceptuales que organizan la arquitectura TAMV.", descriptionEn: "Explore the encyclopedia, HCU map and conceptual domains that organize TAMV architecture.", links: [{ href: "/atlas", es: "Atlas visual", en: "Visual atlas" }, { href: "/hcu", es: "Observatorio HCU", en: "HCU observatory" }, { href: "/enciclopedia", es: "Enciclopedia", en: "Encyclopedia" }] },
   { icon: ShieldCheck, titleEs: "Gobernanza y verificación", titleEn: "Governance and verification", descriptionEs: "Revisa los marcos C.R.O.W.N. y LATAMV, el estándar de integridad y los límites declarados de cada herramienta.", descriptionEn: "Review C.R.O.W.N. and LATAMV frameworks, the integrity standard and the declared limits of each tool.", links: [{ href: "/gobernanza", es: "Gobernanza", en: "Governance" }, { href: "/estandar", es: "Estándar de integridad", en: "Integrity standard" }, { href: "/desarrolladores", es: "Interfaces y API", en: "Interfaces and API" }] },
@@ -38,6 +49,19 @@ export default async function StudyPage({ searchParams }: { searchParams: Search
             <nav aria-label={english ? area.titleEn : area.titleEs}>{area.links.map((link) => <Link key={link.href} href={link.href}>{english ? link.en : link.es} <ArrowUpRight aria-hidden="true" /></Link>)}</nav>
           </article> })}
         </div>
+        <section className="study-federations" aria-labelledby="study-federations-title">
+          <p className="eyebrow">{english ? "CONCEPTUAL ARCHITECTURE" : "ARQUITECTURA CONCEPTUAL"}</p>
+          <h2 id="study-federations-title">{english ? "The seven federations" : "Las siete federaciones"}</h2>
+          <p>{english ? "A navigable conceptual map for studying the TAMV ecosystem. These labels describe the model; each implementation still requires its own repository evidence, tests and deployment status." : "Un mapa conceptual navegable para estudiar el ecosistema TAMV. Estas denominaciones describen el modelo; cada implementación requiere sus propias evidencias de repositorio, pruebas y estado de despliegue."}</p>
+          <div className="study-federation-grid">
+            {federations.map((item) => <article className="study-federation" key={item.number}>
+              <span>{item.number}</span>
+              <h3>{english ? item.en : item.es}</h3>
+              <p>{english ? item.descriptionEn : item.descriptionEs}</p>
+            </article>)}
+          </div>
+          <Link href="/atlas" className="study-federation-link">{english ? "Open the visual atlas" : "Abrir el atlas visual"} <ArrowUpRight aria-hidden="true" /></Link>
+        </section>
         <section className="study-reference-index" aria-labelledby="study-reference-title">
           <p className="eyebrow">{english ? "PERSISTENT RECORDS & PUBLIC CONTRACTS" : "REGISTROS PERSISTENTES Y CONTRATOS PÚBLICOS"}</p>
           <h2 id="study-reference-title">{english ? "Sources you can cite and inspect." : "Fuentes que puedes citar y examinar."}</h2>
