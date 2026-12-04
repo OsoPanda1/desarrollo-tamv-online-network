@@ -12,7 +12,7 @@ Este índice organiza las fuentes del repositorio. La documentación describe co
 
 ## Enciclopedia de Conocimiento Nativo
 
-La [Enciclopedia de Conocimiento Nativo](encyclopedia/README.md) es la capa consolidada de consulta para usuarios, investigadores y desarrolladores. Mantiene trazabilidad entre fuentes internas, código, pruebas, investigación externa, decisiones de desarrollo y límites de evidencia. La [arquitectura multiuniverso de conocimiento abierto](encyclopedia/16-arquitectura-multiuniverso-conocimiento-abierto.md) convierte la investigación reciente en una propuesta técnica con fases, riesgos y criterios de aceptación. La API pública de conocimiento se documenta en [el índice de la enciclopedia](encyclopedia/README.md).
+La [Enciclopedia de Conocimiento Nativo](encyclopedia/README.md) es la capa consolidada de consulta para usuarios, investigadores y desarrolladores. Mantiene trazabilidad entre fuentes internas, código, pruebas, investigación externa, decisiones de desarrollo y límites de evidencia. La [arquitectura multiuniverso de conocimiento abierto](encyclopedia/16-arquitectura-multiuniverso-conocimiento-abierto.md) convierte la investigación reciente en una propuesta técnica con fases, riesgos y criterios de aceptación. La API pública de conocimiento se documenta en [el índice de la enciclopedia](encyclopedia/README.md) y su contrato está en [API pública de grafo de conocimiento v1](api/public-knowledge-graph-v1.md).
 
 ## Entradas principales
 
