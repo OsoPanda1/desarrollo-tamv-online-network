@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import type { CSSProperties, FormEvent } from "react";
 
 type Locale = "es" | "en";
 type Snapshot = {
@@ -38,7 +39,7 @@ export function AiUsageBillingPanel({ locale }: { locale: Locale }) {
 
   useEffect(() => { void load(); }, [load]);
 
-  async function saveBudget(event: React.FormEvent<HTMLFormElement>) {
+  async function saveBudget(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setSaving(true); setError(""); setNotice("");
     try {
@@ -57,8 +58,8 @@ export function AiUsageBillingPanel({ locale }: { locale: Locale }) {
   }
 
   const money = (value: string | number | null | undefined) => value == null ? "—" : new Intl.NumberFormat(en ? "en-US" : "es-MX", { style: "currency", currency: "USD", maximumFractionDigits: 4 }).format(Number(value));
-  const cardStyle: React.CSSProperties = { border: "1px solid var(--border, #d7dde5)", borderRadius: 14, padding: 18, background: "var(--card, #fff)", color: "var(--foreground, #152033)" };
-  const fieldStyle: React.CSSProperties = { display: "block", width: "100%", marginTop: 6, padding: "10px 12px", borderRadius: 8, border: "1px solid #cbd5e1", background: "#fff", color: "#111827" };
+  const cardStyle: CSSProperties = { border: "1px solid var(--border, #d7dde5)", borderRadius: 14, padding: 18, background: "var(--card, #fff)", color: "var(--foreground, #152033)" };
+  const fieldStyle: CSSProperties = { display: "block", width: "100%", marginTop: 6, padding: "10px 12px", borderRadius: 8, border: "1px solid #cbd5e1", background: "#fff", color: "#111827" };
 
   return <div style={{ display: "grid", gap: 20 }}>
     <div style={{ ...cardStyle, display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: 12, alignItems: "center" }}>
