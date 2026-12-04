@@ -30,7 +30,7 @@ export function TamvInstitutionalSite({ locale = "es" }: { locale?: Locale }) {
           <div className="container">
             <p className="tamv-vertical-eyebrow">{english ? "ONE NETWORK · TWO WAYS TO PARTICIPATE" : "UNA RED · DOS FORMAS DE PARTICIPAR"}</p>
             <div className="tamv-vertical-heading">
-              <h1 id="tamv-vertical-title">{english ? "Choose your TAMV space." : "Elige tu espacio en TAMV."}</h1>
+              <h2 id="tamv-vertical-title">{english ? "Choose your TAMV space." : "Elige tu espacio en TAMV."}</h2>
               <p>{english ? "Explore the documented architecture and research, or join the people building open-source technology." : "Explora la arquitectura y la investigación documentadas, o únete a quienes construyen tecnología de código abierto."}</p>
             </div>
             <div className="tamv-vertical-grid">
@@ -41,10 +41,10 @@ export function TamvInstitutionalSite({ locale = "es" }: { locale?: Locale }) {
                 <span className="tamv-vertical-cta">{english ? "Explore study and research" : "Explorar estudio e investigación"} <ArrowUpRight aria-hidden="true" /></span>
               </a>
               <a className="tamv-vertical-card tamv-vertical-card-community" href={english ? "/comunidad?lang=en" : "/comunidad"}>
-                <span className="tamv-vertical-index">02 / {english ? "OPEN SOURCE COMMUNITY" : "COMUNIDAD OPEN SOURCE"}</span>
+                <span className="tamv-vertical-index">02 / COMMUNITY DEVS</span>
                 <h2>{english ? "Build, contribute and grow" : "Construye, contribuye y crece"}</h2>
                 <p>{english ? "Discover repositories, submit a project, find contribution paths and connect with developers and independent creators." : "Descubre repositorios, presenta un proyecto, encuentra rutas de contribución y conecta con desarrolladores y creadores independientes."}</p>
-                <span className="tamv-vertical-cta">{english ? "Join the developer community" : "Unirse a la comunidad dev"} <ArrowUpRight aria-hidden="true" /></span>
+                <span className="tamv-vertical-cta">{english ? "Join Community Devs" : "Unirse a Community Devs"} <ArrowUpRight aria-hidden="true" /></span>
               </a>
             </div>
             <p className="tamv-vertical-bridge">{english ? "Shared foundation: open knowledge, provenance, privacy and integrity. Each space keeps its own purpose and workflow." : "Base compartida: conocimiento abierto, procedencia, privacidad e integridad. Cada espacio conserva su propósito y flujo de trabajo."}</p>
