@@ -5,6 +5,7 @@
 - Migrations are forward-only, versioned SQL files named `NNNN_description.sql` in `migrations/`.
 - Never edit a migration after it has been applied. The runner stores the SHA-256 digest and refuses to rerun a file whose content changed.
 - Generate a read-only plan with `pnpm db:migrate:plan`; apply only with `pnpm db:migrate:apply --plan-digest DIGEST_DEL_PLAN` from a trusted operator environment. CI and application startup must not mutate production schema automatically.
+- The repository inventory is not a live database status. Only a fresh plan against the explicitly identified database can establish which migrations are pending.
 - The runner uses a PostgreSQL advisory lock and a transaction per migration. It logs filenames and safe status only; it does not print DATABASE_URL.
 - Keep a tested backup and a reviewed rollback/recovery plan before any production migration.
 
