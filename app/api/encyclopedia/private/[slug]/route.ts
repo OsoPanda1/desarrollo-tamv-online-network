@@ -46,7 +46,8 @@ export async function GET(request: Request, { params }: { params: Promise<{ slug
       .limit(1)
 
     if (!chapter) return Response.json({ error: "not_found" }, { status: 404, headers: privateHeaders })
-    return Response.json({ chapter }, { headers: privateHeaders })
+    const sourceUrl = chapter.sourceUrl && /^https:\/\//i.test(chapter.sourceUrl) ? chapter.sourceUrl : null
+    return Response.json({ chapter: { ...chapter, sourceUrl } }, { headers: privateHeaders })
   } catch {
     return Response.json({ error: "private_encyclopedia_unavailable" }, { status: 503, headers: privateHeaders })
   }
