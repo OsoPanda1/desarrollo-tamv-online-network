@@ -4030,3 +4030,70 @@ body:has(.tamv-origins-page) .isabella-launcher > svg {
 .study-reference-links a { display:flex; align-items:center; justify-content:space-between; gap:.8rem; padding:.85rem 0; border-bottom:1px solid var(--pearl-line); color:var(--pearl-teal-strong); font-weight:700; text-decoration:none; }
 .study-reference-links svg { width:1rem; height:1rem; flex:0 0 auto; }
 @media(max-width:650px){.study-reference-links{grid-template-columns:1fr}}
+
+
+/* --- Dual verticals: study federation map and Community Devs identity --- */
+.study-federations {
+  margin: clamp(2rem, 5vw, 4rem) auto;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  border: 1px solid var(--pearl-line);
+  border-radius: 1.25rem;
+  background: linear-gradient(145deg, #FFFFFF, #F7F5EF);
+}
+.study-federations > h2 {
+  margin: .35rem 0 .75rem;
+  color: var(--pearl-ink);
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  letter-spacing: -.035em;
+}
+.study-federations > p:not(.eyebrow) {
+  max-width: 76ch;
+  color: var(--pearl-muted);
+  line-height: 1.7;
+}
+.study-federation-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .85rem;
+  margin: 1.5rem 0;
+}
+.study-federation {
+  min-width: 0;
+  padding: 1.15rem;
+  border: 1px solid var(--pearl-line);
+  border-radius: .85rem;
+  background: #fff;
+}
+.study-federation > span {
+  color: var(--pearl-teal);
+  font: 700 .75rem/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: .08em;
+}
+.study-federation h3 {
+  margin: .7rem 0 .45rem;
+  color: var(--pearl-ink);
+  font-size: 1.05rem;
+}
+.study-federation p {
+  margin: 0;
+  color: var(--pearl-muted);
+  font-size: .9rem;
+  line-height: 1.6;
+}
+.study-federation-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  color: var(--pearl-teal-strong);
+  font-weight: 700;
+  text-decoration-thickness: .08em;
+  text-underline-offset: .2em;
+}
+.study-federation-link svg { width: 1rem; height: 1rem; }
+@media (max-width: 900px) {
+  .study-federation-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .study-federation-grid { grid-template-columns: 1fr; }
+  .study-federations { padding: 1rem; }
+}
