@@ -194,7 +194,7 @@ async function checkRobots(sourceUrl, allowedHosts) {
 
 function fullContentAllowed(source) {
   return FULL_CONTENT_LICENSES.has(source.licenseStatus)
-    && FULL_CONTENT_MODES.has(source.capture);
+    && (FULL_CONTENT_MODES.has(source.capture) || source.capture.includes("permitted-text") || source.capture.includes("authorized-file"));
 }
 
 function printHelp() {
@@ -287,7 +287,8 @@ async function main() {
       }
 
       const day = retrievedAt.slice(0, 10);
-      const outputDir = join(OUTPUT_ROOT, source.id, day);
+      const captureStamp = retrievedAt.replace(/[:.]/g, "-");
+      const outputDir = join(OUTPUT_ROOT, source.id, day, captureStamp);
       await mkdir(outputDir, { recursive: true });
       await writeFile(join(outputDir, "metadata.json"), JSON.stringify(metadata, null, 2) + "\n", { flag: "wx" });
       if (mayRetain) {
