@@ -158,8 +158,8 @@ export async function getAiUsageSnapshot() {
     pool.query(`SELECT id, scope_type, scope_id, period, limit_usd, hard_limit, active, updated_at
       FROM public.ai_usage_budgets ORDER BY scope_type, scope_id, period`),
     pool.query(`SELECT COUNT(*)::int AS requests,
-      COALESCE(SUM(total_tokens), 0)::bigint AS tokens,
-      SUM(COALESCE(actual_cost_usd, estimated_cost_usd))::numeric(18,8) AS cost_usd,
+      COALESCE(SUM(total_tokens) FILTER (WHERE status <> 'denied'), 0)::bigint AS tokens,
+      SUM(COALESCE(actual_cost_usd, estimated_cost_usd)) FILTER (WHERE status <> 'denied')::numeric(18,8) AS cost_usd,
       COUNT(*) FILTER (WHERE status = 'denied')::int AS denied
       FROM public.ai_usage_events WHERE created_at >= date_trunc('month', now() AT TIME ZONE 'UTC') AT TIME ZONE 'UTC'`),
     pool.query(`SELECT id, provider, model, prompt_tokens, completion_tokens,
