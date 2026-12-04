@@ -180,28 +180,52 @@ export async function completeAiUsage(
     }
     return;
   }
-  await pool.query(
-    `INSERT INTO public.ai_usage_events
-     (id, actor_user_id, scope_type, scope_id, provider, model, prompt_tokens,
-      completion_tokens, total_tokens, actual_cost_usd, actual_credits, status, completed_at)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $7 + $8, $9, $10, $11, now())`,
-    [randomUUID(), input.actorUserId ?? null, input.scopeType ?? "organization",
-     input.scopeId ?? "tamv", input.provider, input.model, input.promptTokens,
-     input.completionTokens, actualCost,
-     actualCost === null || rate("TAMV_AI_CREDITS_PER_USD") === null ? null : Number((actualCost * (rate("TAMV_AI_CREDITS_PER_USD") as number)).toFixed(6)), status],
-  );
+  const creditsPerUsd = rate("TAMV_AI_CREDITS_PER_USD");
+  const actualCredits = actualCost === null || creditsPerUsd === null || creditsPerUsd <= 0
+    ? null
+    : Number((actualCost * creditsPerUsd).toFixed(6));
+  const client = await pool.connect();
+  try {
+    await client.query("BEGIN");
+    await client.query(
+      `INSERT INTO public.ai_usage_events
+       (id, actor_user_id, scope_type, scope_id, provider, model, prompt_tokens,
+        completion_tokens, total_tokens, actual_cost_usd, actual_credits, status, completed_at)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $7 + $8, $9, $10, $11, now())`,
+      [randomUUID(), input.actorUserId ?? null, input.scopeType ?? "organization",
+       input.scopeId ?? "tamv", input.provider, input.model, input.promptTokens,
+       input.completionTokens, actualCost, actualCredits, status],
+    );
+    if (actualCredits !== null && status !== "denied") {
+      await client.query(
+        `UPDATE public.ai_credit_pools SET consumed_credits = consumed_credits + $1, updated_at = now()
+         WHERE scope_type = 'organization' AND scope_id = 'tamv'`,
+        [actualCredits],
+      );
+    }
+    await client.query("COMMIT");
+  } catch (error) {
+    try { await client.query("ROLLBACK"); } catch { /* preserve original failure */ }
+    throw error;
+  } finally {
+    client.release();
+  }
 }
 
 export async function recordAiUsageDenial(input: AiUsageInput, code: string): Promise<void> {
   const estimatedCost = calculateAiCostUsd(input.promptTokens, input.completionTokens);
+  const creditsPerUsd = rate("TAMV_AI_CREDITS_PER_USD");
+  const estimatedCredits = estimatedCost === null || creditsPerUsd === null || creditsPerUsd <= 0
+    ? null
+    : Number((estimatedCost * creditsPerUsd).toFixed(6));
   await pool.query(
     `INSERT INTO public.ai_usage_events
      (id, actor_user_id, scope_type, scope_id, provider, model, prompt_tokens,
-      completion_tokens, total_tokens, estimated_cost_usd, status, denial_code, completed_at)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $7 + $8, $9, 'denied', $10, now())`,
+      completion_tokens, total_tokens, estimated_cost_usd, estimated_credits, status, denial_code, completed_at)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $7 + $8, $9, $10, 'denied', $11, now())`,
     [randomUUID(), input.actorUserId ?? null, input.scopeType ?? "organization",
      input.scopeId ?? "tamv", input.provider, input.model, input.promptTokens,
-     input.completionTokens, estimatedCost, code.slice(0, 100)],
+     input.completionTokens, estimatedCost, estimatedCredits, code.slice(0, 100)],
   );
 }
 
