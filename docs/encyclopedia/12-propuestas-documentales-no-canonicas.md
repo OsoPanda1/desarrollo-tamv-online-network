@@ -54,3 +54,41 @@ Una propuesta no se convierte en arquitectura vigente porque esté en un manuscr
 3. Decidir si Atlas, HCU y las siete áreas son taxonomías diferentes que se conectan mediante relaciones muchos-a-muchos, o si existe un mapeo de dominio específico.
 4. No migrar datos ni cambiar IDs de entidad hasta aprobar el esquema de correspondencia.
 5. Conservar el rastro de origen para cada decisión y publicar qué fue aceptado, rechazado o aplazado.
+
+## 6. Del manuscrito al repositorio: checklist de conversión
+
+Convertir una propuesta en artefacto del repositorio exige más que copiar un documento. La secuencia mínima:
+
+1. **Derechos:** confirmar autoría, licencia y permiso para publicar el texto, no sólo para consultarlo.
+2. **Identidad:** asignar `proposalId`, versión, fecha y autor.
+3. **Alcance:** declarar qué problema resuelve y qué queda fuera.
+4. **Relación:** indicar si reemplaza, complementa o contradice un modelo vigente.
+5. **Contrato:** traducir la propuesta a esquema, API o requisito verificable cuando aspire a implementarse.
+6. **Impacto:** enumerar rutas, datos, migraciones y pruebas afectadas.
+7. **Decisión:** registrar aceptación, rechazo o aplazamiento con responsable.
+8. **Implementación:** sólo después, crear código y pruebas; la propuesta no es el código.
+9. **Estado:** mantener “propuesta” hasta que exista evidencia de implementación y prueba.
+
+Copiar el manuscrito sin derechos, o presentarlo como arquitectura vigente, son dos errores distintos: el primero es legal, el segundo es de evidencia.
+
+## 7. Casos de taxonomías que no deben fusionarse
+
+- **MD-X4 y MD-X5:** una especificación y su evolución proyectada. MD-X5 no es un kernel existente por aparecer en el seed.
+- **YUN, CITEMESH y Mesh:** nombres de conectividad o bus en mapas históricos; su equivalencia no está normalizada.
+- **RDM Digital, LDTOCS y Realito AI:** concepto territorial, capa de datos y agente, respectivamente, sin contrato único demostrado.
+- **KEC, EOCT, R-DNA y CDV:** siglas de estrategia con definición y autoridad no contrastadas.
+- **HyperRender X4 y DreamSpaces:** componentes de un mapa histórico, no despliegues operativos demostrados.
+- **Quantum Lab, AEGIS-KINETA y Quantum Bridge:** criterios de diseño de seguridad; no prueban ejecución cuántica o poscuántica.
+- **LITLE, LITTLE, Atlas, Core Kodex y Heptafederate:** repositorios con posible solapamiento; se mantienen separados hasta comparar historia, licencia y contratos.
+
+La regla común: **un nombre nuevo no crea una capa nueva**, y una capa nueva no se declara operativa por aparecer en un documento.
+
+## 8. Criterios de cierre del capítulo
+
+- [ ] Cada propuesta tiene ID, versión, autor y estado.
+- [ ] La relación con modelos previos es explícita.
+- [ ] Los derechos de publicación están verificados antes de copiar texto.
+- [ ] Las propuestas no se presentan como arquitectura vigente.
+- [ ] Las taxonomías en colisión se mantienen separadas hasta decisión.
+- [ ] Toda adopción tiene ADR, impacto y pruebas.
+- [ ] Lo rechazado o aplazado también queda registrado.

@@ -57,7 +57,7 @@ Antes de publicación académica formal, cotejar metadatos finales con editorial
 - [ ] Bibliografía y afirmaciones conservan procedencia, estado y límites de inferencia.
 - [ ] Se documentan SHA, resultados de pruebas y URL de despliegue tras ejecutar CI.
 
-## 6. Puerta técnica de contenido privado — actualización 2026-12-04
+## 7. Puerta técnica de contenido privado — actualización 2026-12-04
 
 Se incorporó una ruta de biblioteca privada separada de los capítulos públicos. El acceso al catálogo y a cada cuerpo de capítulo exige sesión Better Auth y una suscripción individual con estado `active` o `trialing` y fecha `currentPeriodEnd` futura. El plan empresarial no concede acceso implícito: necesita una política organizacional y de asientos que todavía no existe. Las respuestas se marcan `private, no-store`; la API no entrega contenido a solicitudes anónimas o sin entitlement.
 
@@ -66,8 +66,43 @@ El esquema y la migración `0017_encyclopedia_private_content.sql` crean un repo
 **Limitaciones actuales:** no se ha insertado contenido premium; la migración no está confirmada como aplicada; no existe todavía un panel editorial de publicación/retiro; el acceso empresarial está denegado por diseño; y las pruebas de contrato no sustituyen pruebas de integración con base de datos, webhook real ni despliegue. Los 17 capítulos canónicos siguen siendo públicos y no deben rotularse como premium mientras continúen en Git público.
 
 
-## 7. Flujo editorial restringido
+## 8. Flujo editorial restringido
 
 Se añadió el espacio `/portal/enciclopedia`, visible solo para los roles `admin` y `editor`, y una API editorial que exige sesión, rol permitido y origen same-origin para escrituras. La API valida slug, título, resumen, Markdown, URL HTTPS, licencia y estado editorial; exige confirmación explícita de derechos para publicar, guarda quién y cuándo la confirmó, rechaza la licencia provisional, incrementa la versión al actualizar y permite retirar el contenido. No existe una API de administración de contenido empresarial; el único nivel publicable en esta versión es `individual`.
 
 **Pendiente de prueba:** migración 0017 aplicada, escritura y lectura con DB real, revisión de roles, prueba de CSRF/origen, prueba de licencia provisional, actualización concurrente, retirada y comprobación de que una membresía vencida pierde acceso.
+## 9. Costes y métricas de sostenibilidad
+
+Sin costes medidos no hay sostenibilidad demostrable. El reporte mínimo debe separar:
+
+| Categoría | Qué se mide | Qué no se debe inferir |
+|---|---|---|
+| Infraestructura | Hosting, base de datos, almacenamiento, ancho de banda | Que un plan gratuito sea sostenible a escala |
+| Servicios | Analítica, correo, CI, monitoreo, proveedores de IA | Que el coste actual se mantenga con el crecimiento |
+| Curaduría | Horas de revisión, edición, traducción y corrección | Que el trabajo voluntario sea indefinido |
+| Moderación | Casos, tiempo de respuesta, escalamiento | Que la comunidad se autoregule sin coste |
+| Legal | Licencias, revisión de derechos, privacidad, fiscales | Que una plantilla cubra todas las jurisdicciones |
+| Preservación | Copias, verificación, migración de formatos | Que el repositorio externo preserve para siempre |
+
+Métricas útiles: coste mensual por servicio, coste por capítulo curado, tiempo medio de corrección, porcentaje de fuentes con licencia, porcentaje de afirmaciones con evidencia y número de accesos por nivel. Cada métrica necesita denominador, ventana y método. Las visitas no miden impacto sin un diseño de evaluación.
+
+## 10. Riesgos de sostenibilidad
+
+- **Dependencia de una sola persona:** concentración de conocimiento y credenciales; mitigación con documentación y roles.
+- **Costes ocultos de IA:** inferencia, almacenamiento y revisión pueden crecer sin control; mitigación con presupuestos y límites.
+- **Contenido premium que promete más de lo que existe:** riesgo reputacional y legal; mitigación con estados explícitos.
+- **Voluntariado sin continuidad:** curaduría intermitente; mitigación con procesos mínimos y respaldo.
+- **Preservación nominal:** un enlace no es un archivo; mitigación con copias y verificación.
+- **Métricas vanity:** visitas o seguidores presentados como impacto; mitigación con metodología y límites.
+- **Monetización que erosiona la apertura:** ocultar metodología o límites; mitigación con una base pública irrevocable.
+
+## 11. Criterios de cierre del capítulo
+
+- [ ] Los niveles de acceso se corresponden con capacidades realmente implementadas.
+- [ ] El contenido público no se presenta como bloqueado por pago.
+- [ ] El checkout permanece cerrado hasta cumplir las puertas legales y técnicas.
+- [ ] Los costes se miden por servicio y por periodo.
+- [ ] Las métricas tienen denominador y método.
+- [ ] La sostenibilidad se reporta como estado, no como promesa.
+- [ ] La preservación se respalda con copias verificadas, no con enlaces.
+- [ ] La base pública de metodología y límites no se condiciona a membresía.

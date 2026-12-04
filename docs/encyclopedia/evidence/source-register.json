@@ -284,6 +284,20 @@
       "kind": "public interactive knowledge multiverse explorer",
       "reviewed": true,
       "limitation": "The page consumes the read-only JSON-LD API and includes search, type filters and relation traversal; tests/build/deployment must be executed against the target commit before production claims."
+    },
+    {
+      "id": "S-041",
+      "path": "docs/architecture/orcid-oauth-config.md; migrations/0016_orcid_oauth.sql",
+      "kind": "ORCID OAuth implementation and schema",
+      "reviewed": true,
+      "limitation": "Flow tested locally; no real ORCID callback round trip and migration not applied in this environment."
+    },
+    {
+      "id": "S-042",
+      "path": "docs/production/live-gates-runbook.md",
+      "kind": "live release gates runbook",
+      "reviewed": true,
+      "limitation": "Documents gates and blockers; does not accredit that any live gate has been closed."
     }
   ],
   "externalReferences": [

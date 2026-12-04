@@ -68,3 +68,47 @@ Todo cambio editorial debe identificar capítulo/claim IDs, fuente nueva o fuent
 - El inventario de dependencias cita el manifiesto y distingue bibliotecas de plataformas externas.
 - Los mapas históricos no se mezclan ni asignan al HCU por semejanza.
 - No se declara test, build o deployment si no se ejecutó en el SHA registrado.
+
+## 7. Plantilla de bitácora por versión
+
+Cada edición editorial debe producir una entrada como la siguiente, aunque no se publique como release:
+
+```text
+Versión: 0.5.0
+Fecha de corte: 2026-12-03
+Commit base: <SHA>
+Cambios: capítulos 00–16 ampliados; capítulo 16 nuevo; registros actualizados
+Fuentes nuevas: S-033…S-035; R-037…R-041
+Afirmaciones nuevas: C-038…C-043
+Pruebas ejecutadas: <comando> → <resultado>
+Pruebas no ejecutadas: CI remoto (bloqueado por facturación)
+Despliegue: no verificado para este SHA
+Licencias revisadas: <alcance>
+Conflictos abiertos: DOI 10.5281/zenodo.19436662; HCU ↔ siete áreas
+Siguiente revisión: 2027-03-03
+```
+
+La bitácora no reemplaza el changelog de release ni la evidencia de despliegue. Sirve para que un lector sepa qué cambió y qué sigue pendiente.
+
+## 8. Programa de revisión periódica
+
+| Frecuencia | Qué se revisa | Salida esperada |
+|---|---|---|
+| Cada commit documental | Enlaces, JSON, IDs, claims | Suite `docs:encyclopedia:check` |
+| Cada release | Tests, typecheck, build, evidencia por SHA | Bitácora y artefactos |
+| Mensual | Dependencias, avisos de seguridad, DOI en conflicto | Informe de cambios y riesgos |
+| Trimestral | Fuentes externas, licencias, APIs y rate limits | Registro de fuentes actualizado |
+| Semestral | Mapas de federación, HCU, taxonomías y glosario | ADR o decisión editorial |
+| Anual | Sostenibilidad, costes, preservación y revisión externa | Informe de sostenibilidad |
+
+Una revisión que no produce evidencia no cuenta como revisión. Si un ítem no se pudo revisar, se registra como pendiente con motivo.
+
+## 9. Criterios de cierre del capítulo
+
+- [ ] Toda versión tiene bitácora con SHA, cambios y pruebas.
+- [ ] La fuente de verdad por tipo de información está declarada.
+- [ ] Los conflictos tienen ID, impacto y fecha de revisión.
+- [ ] El programa de revisión tiene responsables y salidas.
+- [ ] Las pruebas no ejecutadas se registran como tales.
+- [ ] La publicación distingue edición editorial de release de producción.
+- [ ] El inventario de repositorios no se confunde con una auditoría.

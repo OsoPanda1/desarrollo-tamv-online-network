@@ -20,6 +20,7 @@ La [Enciclopedia de Conocimiento Nativo](encyclopedia/README.md) es la capa cons
 - [Referencia técnica detallada](overview/technical-reference.md): capítulos completos de arquitectura, módulos, APIs, seguridad, datos y operaciones.
 - [Unificación del hub — informe histórico del 23 de noviembre de 2026](history/unificacion-hub-2026-11-23.md): registro del portado, no estado vigente de despliegue.
 - [Auditoría de repositorio — corte 1 de diciembre de 2026](audits/repository-audit-2026-12-01.md): hallazgos y gates del corte auditado.
+- [Estado integral del repositorio — corte 3 de diciembre de 2026](audits/repository-state-2026-12-03.md): inventario de lo reproducible, implementado y desplegado, con límites explícitos.
 - [Preparación para producción](production/readiness-scorecard.md): marcador generado; interpretar con su método y fecha de ejecución.
 - [Gates vivos pendientes](production/live-gates-runbook.md): qué falta para pasar de 65 % verificado a 100 % y con qué evidencia.
 - [Verificación de despliegue](production/deployment-verification.md): contrato y límites de la evidencia de despliegue.

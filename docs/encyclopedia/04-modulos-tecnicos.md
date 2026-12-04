@@ -102,3 +102,64 @@ Dependencias de Stripe, migraciones de billing, tablas outbox y runbooks no demu
 El manifiesto incluye scripts de test, typecheck, build, preflight/migración, integridad, seguridad, auditoría de brechas, readiness, corpus de Isabella, vectores MSR y verificación de despliegue. Esos comandos describen cómo validar; no son resultados de esta edición. La ejecución final debe registrar la salida real y asociarla con el SHA exacto.
 
 En el estado de trabajo observado en el historial inmediato, GitHub CI/CodeQL/SBOM/secret scan reportó fallos sin steps/logs accesibles; el entorno local no disponía de pnpm ni DNS funcional para instalar dependencias. Vercel no mostró un proyecto enlazado para el repositorio núcleo. No se afirma build, test suite completa ni despliegue exitosos para esta edición.
+
+## 12. Anatomía de un endpoint verificable
+
+Una fila de la tabla de APIs no es una integración. Para promover un endpoint a “probado” se requiere:
+
+- **Método y ruta exactos**, con versión (`/api/v1/…`, `/api/v2/…`) y no un alias informal.
+- **Autenticación:** sesión, token, firma o público; qué identidad se propaga.
+- **Autorización:** scopes, tenant, roles y pruebas negativas (sin sesión, sesión ajena, rol insuficiente).
+- **Entrada:** esquema validado, límite de tamaño y rechazo de campos desconocidos cuando aplique.
+- **Salida:** forma estable y códigos de estado documentados.
+- **Errores:** estructura RFC 9457 (`type`, `title`, `status`, `detail`, `instance`) sin filtrar secretos.
+- **Idempotencia:** clave de idempotencia y comportamiento ante repetición, cuando haya escritura.
+- **Límite de tasa:** política, cabeceras y respuesta al exceder.
+- **Observabilidad:** logs sanitizados y correlación sin datos personales innecesarios.
+- **Evidencia:** petición y respuesta reales, fecha, entorno y SHA servido.
+
+Este contrato se aplica a las rutas MSR, de evidencia, de investigación federada, de identidad y de colaboración. Donde el repositorio sólo tenga el handler sin prueba de entorno, el estado máximo es “implementado”.
+
+## 13. Contrato de error y degradación
+
+El proyecto declara errores estructurados inspirados en RFC 9457. Un contrato de error coherente debe distinguir:
+
+| Situación | Código | Qué comunica | Qué no debe hacer |
+|---|---|---|---|
+| Recurso inexistente | 404 | No existe o no es visible | Revelar si existe para otro tenant |
+| No autenticado | 401 | Falta identidad | Distinguir “usuario inexistente” de “contraseña incorrecta” |
+| Autenticado sin permiso | 403 | Identidad válida, acción denegada | Filtrar la política interna completa |
+| Entrada inválida | 400/422 | Esquema o semántica incorrectos | Devolver el payload con secretos |
+| Conflicto de estado | 409 | La operación no aplica en el estado actual | Reintentar escrituras no idempotentes |
+| Límite excedido | 429 | Cuota agotada | Prometer cuándo se restablece sin fuente |
+| Dependencia caída | 502/503 | Servicio externo o base no disponible | Simular éxito |
+| Error interno | 500 | Fallo no clasificado | Incluir stack o rutas internas |
+
+La degradación debe ser explícita. Si la base no responde, `/api/health/ready` debe reportar `not_checked` o error, no “ready”. Si el bridge de investigación no tiene URL configurada, debe devolver 503, no resultados vacíos presentados como búsqueda sin coincidencias.
+
+## 14. Migraciones y estado del esquema
+
+La secuencia nominal llega a `0016_orcid_oauth.sql` en el árbol de trabajo, aunque la lista canónica del capítulo 04 se cortaba en 0015. La existencia del archivo no prueba su aplicación. El estado verificable requiere:
+
+1. consulta de solo lectura a la tabla de migraciones aplicadas;
+2. comparación entre archivos del repo y filas de la base;
+3. preflight de columnas, índices y constraints esperados;
+4. backup probado antes de cambios destructivos;
+5. aplicación en staging y verificación de esquema;
+6. ensayo de rollback/restauración;
+7. aprobación y registro con SHA y fecha.
+
+Sin `DATABASE_URL` en el entorno local y sin acceso al proyecto de producción, el estado de `0016_orcid_oauth.sql` es **no aplicado en este corte**, no “listo”.
+
+## 15. Checklist de revisión de un módulo técnico
+
+- [ ] El módulo tiene ruta y commit identificables.
+- [ ] Sus dependencias están en el lockfile y pasan auditoría de producción.
+- [ ] Los endpoints declaran autenticación, autorización y límites.
+- [ ] Los errores siguen un contrato y no filtran información sensible.
+- [ ] Las escrituras críticas son idempotentes o transaccionales.
+- [ ] Las migraciones están aplicadas y verificadas en el entorno declarado.
+- [ ] Existen pruebas positivas y negativas de autorización.
+- [ ] La observabilidad no registra secretos ni datos personales innecesarios.
+- [ ] La documentación distingue implementado, probado y desplegado.
+- [ ] El release fija el SHA y conserva la evidencia de ejecución.

@@ -109,3 +109,56 @@ El área “Economía y participación” del mapa de referencia es un placehold
 3. Documentar para cada área propósito, fronteras, owner, objetos y datos bajo custodia, controles, interfaces, indicadores y proceso de apelación.
 4. Definir, sólo tras revisión responsable, si el HCU se vincula a las siete áreas; crear esquema, versionado, justificación y pruebas negativas.
 5. Publicar la decisión como ADR o contrato nuevo, conservando esta historia y sin reescribir retrospectivamente los mapas anteriores.
+
+## 7. Modelo de datos para registrar mapas y correspondencias
+
+Para que la reconciliación sea verificable, cada mapa debe registrarse como un objeto con identidad propia y no como una lista de nombres. El registro mínimo propuesto es:
+
+```json
+{
+  "mapId": "map-a-portal",
+  "title": "Áreas canónicas del portado",
+  "sourceId": "S-002",
+  "sourceLocator": "docs/architecture/federation-reconciliation.md",
+  "version": "2026-12-01",
+  "status": "declared",
+  "items": [
+    { "order": 1, "label": "Identidad y confianza", "purpose": "…", "owner": null }
+  ],
+  "boundaries": "Qué incluye y qué excluye",
+  "evidence": ["ruta o commit que usa este mapa"],
+  "limitations": "Lo que la fuente no permite concluir",
+  "supersedes": null,
+  "supersededBy": null,
+  "reviewedAt": "2026-12-03"
+}
+```
+
+Una correspondencia entre dos mapas debe ser una relación explícita, con método y estado, no una coincidencia de texto. Cada enlace registra `fromMap`, `fromItem`, `toMap`, `toItem`, `relation` (`equivalent`, `overlaps`, `subsumes`, `disjoint`, `unknown`), `rationale`, `evidence` y `reviewer`. La relación `unknown` es un resultado válido y debe conservarse cuando no hay base para decidir.
+
+## 8. Matriz de conflictos conocidos entre mapas
+
+| Par de mapas | Solapamiento aparente | Diferencia decisiva | Estado de la relación |
+|---|---|---|---|
+| Mapa A ↔ Mapa histórico 1 | Ambos incluyen identidad, conocimiento y economía | El histórico 1 organiza **capas** (fundacional, estructural, narrativa); el Mapa A organiza **áreas** de portado | `overlaps`, no `equivalent` |
+| Mapa histórico 2 ↔ Mapa histórico 3 | Ambos mencionan educación y comercio/turismo | El mapa 2 parte de infraestructura (mesh, identidad, BookPI); el 3 parte de sectores de uso | `overlaps` parcial |
+| Mapa histórico 4 ↔ Mapa A | Ambos contienen identidad, economía y territorio | El mapa 4 añade gemelos digitales y resiliencia PQC; el Mapa A no | `overlaps` parcial |
+| Mapa histórico 5 ↔ Mapa histórico 6 | Ambos incluyen identidad, economía y territorio | El 5 es doctrinal (ética, soberanía); el 6 es de capas técnicas (ISNI, DOI, MD-X4) | `disjoint` a nivel de unidad |
+| HCU (6 dominios) ↔ Mapa A (7 áreas) | Coinciden en gobernanza, economía y seguridad | El HCU mide átomos y dominios temáticos; el Mapa A organiza superficies de producto | `unknown` (Q1 abierta) |
+
+La tabla no crea la correspondencia que declara ausente; sólo hace visible qué preguntas siguen abiertas y qué evidencia falta para cerrarlas.
+
+## 9. Caso de estudio: por qué “YUN” no se fusiona con “CROWN”
+
+Las fuentes usan “YUN” para una arquitectura de soberanía digital y “CROWN” para una familia de políticas y evaluación de decisiones. Comparten el lenguaje de gobernanza, pero no consta que compartan esquema, runtime, autoridad ni datos. Fusionarlas produciría una afirmación más fuerte que la evidencia disponible: sugeriría que existe un único motor de gobernanza cuando lo documentado son artefactos separados.
+
+La regla aplicada es: **misma palabra no implica mismo sistema**. Se mantienen dos entradas, se documenta el posible solapamiento y se exige una decisión versionada —con contratos, tablas y pruebas— antes de unificarlas. Este mismo criterio se aplica a Isabella/TINA/Terminus, LITLE/LITTLE, Atlas/Core Kodex/Heptafederate y RDM Digital/Realito AI/LDTOCS.
+
+## 10. Criterios de cierre de este capítulo
+
+- [ ] Cada mapa tiene `mapId`, fuente y limitaciones registradas.
+- [ ] Las correspondencias usan relaciones tipadas y no “equivalencias” implícitas.
+- [ ] La pregunta Q1 (HCU ↔ siete áreas) tiene una decisión publicada o permanece marcada como abierta.
+- [ ] Ninguna interfaz muestra un mapa sin indicar cuál usa.
+- [ ] Los originales de Drive que no se pudieron releer se citan como transcripción, no como fuente primaria reexaminada.
+- [ ] La decisión de reconciliación se publica como ADR y no reescribe la historia.

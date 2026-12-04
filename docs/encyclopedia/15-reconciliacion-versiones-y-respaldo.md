@@ -85,3 +85,46 @@ Los perfiles y publicaciones del autor son evidencia de que una declaración fue
 ## 15.8 Límite de este registro
 
 Este capítulo describe el procedimiento de reconciliación y los cambios documentales realizados en esta rama. No afirma que los PR de origen estén fusionados, que los DOI hayan sido cotejados exhaustivamente, ni que la aplicación esté desplegada o certificada.
+
+## 15.9 Edición 0.5.0: cambios y estado
+
+La edición 0.5.0 conserva la estructura canónica 00–15 y añade el capítulo 16 como propuesta. Los cambios son editoriales y documentales: no modifican código de producción, esquema de base de datos ni configuración de despliegue.
+
+| Área | Cambio | Evidencia | Estado |
+|---|---|---|---|
+| Navegación | Se añade el capítulo 16 al índice y se actualiza la versión editorial a 0.5.0 | `docs/encyclopedia/README.md` | Documentado |
+| Contenido | Se amplían 00–15 y acceso público con secciones de método, límites y cierre | Capítulos del directorio | Documentado |
+| Registros | Se añaden fuentes S-033…S-035, referencias R-037…R-041 y claims C-038…C-043 | `evidence/source-register.json`; `evidence/claims-register.json` | Documentado |
+| Pruebas | Se ejecutan las puertas documentales locales | Salida de comandos | A registrar por SHA |
+| Despliegue | No se verifica el nuevo SHA en producción | Evidencia de despliegue existente | Pendiente |
+| CI remoto | Sigue bloqueado por facturación | Runbook de gates vivos | Bloqueado |
+
+La edición no cambia el marcador de readiness ni el estado de release. Un lector debe poder distinguir “la enciclopedia creció” de “el sistema mejoró”; este capítulo mantiene esa separación.
+
+## 15.10 Reglas de respaldo y restauración documental
+
+El respaldo no es una copia suelta. Para que sea verificable:
+
+1. **Fuente:** registrar el commit y el árbol respaldado.
+2. **Alcance:** enumerar archivos y excluir secretos, datos personales y binarios innecesarios.
+3. **Integridad:** guardar hashes o manifiesto y verificar después de copiar.
+4. **Almacenamiento:** al menos una copia fuera del entorno de trabajo.
+5. **Restauración:** probar que se puede recuperar y comparar con el manifiesto.
+6. **Retención:** definir cuánto se conserva y qué se elimina.
+7. **Acceso:** limitar quién puede leer y restaurar.
+8. **Registro:** anotar fecha, responsable y resultado de la prueba.
+
+Un respaldo que nunca se restauró es una hipótesis. La prueba de restauración es la evidencia.
+
+## 15.11 Criterios de cierre de la edición
+
+- [ ] El índice enlaza todos los capítulos canónicos y el nuevo capítulo 16.
+- [ ] Los registros JSON son válidos y sus IDs son únicos.
+- [ ] Cada claim nuevo resuelve a fuentes registradas.
+- [ ] Los enlaces relativos del directorio resuelven.
+- [ ] Las puertas documentales locales se ejecutaron y su salida consta.
+- [ ] El SHA de la edición se registra y no se confunde con el SHA desplegado.
+- [ ] El marcador de readiness no se modificó por la expansión.
+- [ ] Los conflictos abiertos siguen visibles y con criterio de cierre.
+- [ ] El respaldo incluye manifiesto y prueba de restauración.
+- [ ] La edición no se declara publicación canónica ni release de producción.

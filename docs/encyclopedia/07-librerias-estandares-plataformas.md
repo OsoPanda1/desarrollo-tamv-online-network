@@ -91,3 +91,42 @@ La descripción anterior es un catálogo de posibles referencias. La adaptación
 4. Mantener pruebas positivas y negativas, así como fallback seguro cuando la fuente externa esté caída.
 5. No declarar conformidad normativa sólo porque el nombre de la norma esté en un README o arquitectura.
 6. Revisar periódicamente APIs, licencias, términos, rate limits y estados deprecados, siempre fijando fecha de consulta.
+
+## 5. Licencias y compatibilidad
+
+La presencia de una biblioteca no resuelve su licencia. Antes de incorporar una dependencia o un contenido de terceros se comprueba:
+
+| Pregunta | Por qué importa | Dónde se registra |
+|---|---|---|
+| ¿Cuál es la licencia declarada? | Determina si se puede usar, modificar y distribuir | Manifiesto del paquete o archivo `LICENSE` |
+| ¿Es compatible con el uso previsto? | Una licencia copyleft puede exigir publicar derivados | Nota de revisión legal/editorial |
+| ¿Cubre todos los archivos? | Assets, fuentes e imágenes pueden tener licencia distinta | Inventario por artefacto |
+| ¿Requiere atribución? | Obliga a conservar avisos y créditos | Plantilla de atribución |
+| ¿Permite uso comercial? | Afecta a membresías y servicios pagos | Ficha de licencia |
+| ¿Incluye patentes? | Algunas licencias no conceden derechos de patente | Revisión específica |
+| ¿Es la versión correcta? | Cambios de licencia entre versiones | Versión fijada en lockfile |
+
+Ninguna tabla de licencias reemplaza una revisión jurídica cuando el uso es comercial o cuando hay datos personales. La enciclopedia puede declarar la licencia conocida y marcar “no consta” cuando falta.
+
+## 6. Evaluación de una dependencia antes de adoptarla
+
+1. **Necesidad:** qué problema resuelve y si una alternativa mantenida ya está en el stack.
+2. **Mantenimiento:** actividad, issues abiertos, política de versiones y respondedores.
+3. **Seguridad:** historial de vulnerabilidades, auditoría y superficie de ataque.
+4. **Licencia:** compatibilidad con el proyecto y con el uso comercial.
+5. **Tamaño y rendimiento:** impacto en bundle, runtime y despliegue.
+6. **Transitivas:** cuántas dependencias añade y si introduce duplicados.
+7. **Salida:** facilidad para reemplazarla y formatos de exportación.
+8. **Evidencia:** versión fijada, lockfile y prueba de que se usa realmente.
+
+La tabla del apartado 1 lista dependencias declaradas; no todas se usan en cada ruta. Un inventario de uso real requiere análisis de imports y build, no sólo `package.json`.
+
+## 7. Criterios de cierre del capítulo
+
+- [ ] Cada dependencia directa tiene versión fijada y rol declarado.
+- [ ] Las licencias se registran por artefacto, no sólo por repositorio.
+- [ ] Los estándares citados se distinguen de las implementaciones conformes.
+- [ ] Las plataformas externas se presentan como referencia, no como alianza.
+- [ ] Las APIs tienen fecha de consulta, versión y límites.
+- [ ] La selección de tecnología documenta necesidad, alternativas y salida.
+- [ ] Ninguna conformidad normativa se declara sin prueba específica.

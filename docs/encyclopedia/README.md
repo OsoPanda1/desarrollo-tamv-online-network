@@ -3,7 +3,7 @@
 **Versión editorial:** 0.5.0  
 **Corte de fuentes internas inicial:** commit `d600e3a77b233ac705329af850d347f31dd46fdf`  
 **Actualización de investigación y reconciliación:** 3 de diciembre de 2026  
-**Estado:** borrador curado y trazable; requiere revisión editorial y validación automatizada antes de declararse publicación canónica.
+**Estado:** borrador curado y trazable; requiere revisión editorial y validación automatizada antes de declararse publicación canónica. La edición 0.5.0 incorpora el capítulo 16 y ampliaciones técnicas en todos los capítulos; no cambia la naturaleza declarada, especificada o pendiente de las capacidades descritas.
 
 ## Propósito
 
@@ -30,7 +30,8 @@ No otorga aprobación institucional, validez jurídica, acreditación académica
 | [12. Taxonomías alternativas](12-propuestas-documentales-no-canonicas.md) | Modelos propuestos externos a la taxonomía canónica y reglas de adopción. |
 | [13. Investigación externa y protocolo de consolidación](13-investigacion-y-protocolo-de-consolidacion.md) | Descubrimiento de fuentes públicas, estándares, literatura, estados de evidencia y procedimiento reproducible. |
 | [14. Éxodo Brutal — manifiesto latinoamericano](14-exodo-brutal-manifiesto-latinoamericano.md) | Testimonio programático y memoria cultural; las afirmaciones cuantitativas conservan su estado declarado. |
-| [15. Reconciliación, versiones y respaldos](15-reconciliacion-versiones-y-respaldo.md) | Gobernanza editorial, procedencia, estados de evidencia, conflictos, versiones y cierre verificable. |\n| [16. Arquitectura multiuniverso de conocimiento abierto](16-arquitectura-multiuniverso-conocimiento-abierto.md) | Arquitectura federada, grafo de evidencia, ciencia abierta, simulación reproducible y plan de implementación por fases. |
+| [15. Reconciliación, versiones y respaldos](15-reconciliacion-versiones-y-respaldo.md) | Gobernanza editorial, procedencia, estados de evidencia, conflictos, versiones y cierre verificable. |
+| [16. Arquitectura multiuniverso de conocimiento abierto](16-arquitectura-multiuniverso-conocimiento-abierto.md) | Arquitectura federada, grafo de evidencia, ciencia abierta, simulación reproducible y plan de implementación por fases. |
 
 ## Acceso público y sostenibilidad
 
@@ -85,7 +86,7 @@ La navegación canónica es la tabla de capítulos anterior. Los archivos con no
 
 ## Control de versión editorial
 
-La versión editorial 0.2.0 identificó el corte inicial de la estructura nativa; 0.3.0 consolidó los capítulos 14–15, la navegación y los manifiestos de procedencia/respaldo; 0.4.0 añade la auditoría bibliográfica/DOI y fuentes editoriales/institucionales para corregir metadatos. Ninguna versión editorial implica revisión por pares, auditoría independiente ni release de producción.
+La versión editorial 0.2.0 identificó el corte inicial de la estructura nativa; 0.3.0 consolidó los capítulos 14–15, la navegación y los manifiestos de procedencia/respaldo; 0.4.0 añadió la auditoría bibliográfica/DOI y fuentes editoriales/institucionales para corregir metadatos; 0.5.0 incorpora el capítulo 16, amplía cada capítulo con matrices, procedimientos y criterios de cierre, y declara de forma explícita qué sigue siendo propuesta. Ninguna versión editorial implica revisión por pares, auditoría independiente ni release de producción.
 
 ### Lector web integrado
 
@@ -123,7 +124,8 @@ Búsquedas profundas de literatura activas en Undermind:
 
 ### API pública de conocimiento en JSON-LD
 
-- Explorador interactivo: `/multiverso` (búsqueda, filtros por tipo, inspector de metadatos y navegación por relaciones).\n- Endpoint: `GET /api/public/knowledge-graph`.
+- Explorador interactivo: `/multiverso` (búsqueda, filtros por tipo, inspector de metadatos y navegación por relaciones).
+- Endpoint: `GET /api/public/knowledge-graph`.
 - Contrato técnico y puertas de aceptación: [API pública de grafo de conocimiento v1](../api/public-knowledge-graph-v1.md).
 - Proyecta afirmaciones, fuentes internas, referencias externas, repositorios catalogados, registros de descubrimiento, los 364 metadatos bibliográficos y dos modelos HCU que se mantienen separados.
 - El modelo HCU federado contiene siete dominios, 21 átomos y 21 relaciones sintéticas/provisionales. La semilla histórica contiene seis dominios, 26 átomos y ocho hiperaristas y se etiqueta como no aplicada a la base de datos.
@@ -144,3 +146,4 @@ Búsquedas profundas de literatura activas en Undermind:
 ### Informe de publicación y validación — corte 2026-12-04
 
 - [Informe de validación editorial, referencias y puertas de liberación](evidence/implementation-validation-2026-12-04.md).
+

@@ -10,8 +10,8 @@ Audiencia: Consejo Latinoamericano de Ética, Tecnología e IA
 ## Evidencia 1
 
 - Marcador de preparación: 65 % verificado, 80 % techo condicional y 20 % pendiente de sistemas vivos.
-- Despliegue verificado en https://desarrollo-tamv-online-network.vercel.app sobre el commit 502d7b2.
-- 11 de 11 comprobaciones HTTP aprobadas el 2026-12-01T02:41:55.701Z.
+- Despliegue verificado en https://desarrollo-tamv-online-network.vercel.app sobre el commit b062e18.
+- 11 de 11 comprobaciones HTTP aprobadas el 2026-12-04T03:14:48.510Z.
 
 Fuentes: docs/production/readiness-scorecard.md, docs/production/deployment-verification.json, docs/production/deployment-verification.json
 

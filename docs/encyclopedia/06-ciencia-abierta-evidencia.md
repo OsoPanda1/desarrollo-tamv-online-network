@@ -77,3 +77,54 @@ Para cada publicación técnica se recomienda archivar:
 - relación exacta entre el registro DOI y el repositorio.
 
 La adopción de este checklist es una recomendación editorial, no una declaración de que ya se aplicó a todo el corpus.
+
+## 7. Estados de un identificador y de una obra
+
+Un identificador no tiene un solo estado. Para evitar confundir “el DOI existe” con “la obra está verificada”, se distinguen:
+
+| Estado | Significado | Cómo se comprueba |
+|---|---|---|
+| Formato válido | La cadena cumple la sintaxis esperada | Validación local del identificador |
+| Registro resoluble | El identificador responde en el registro | Consulta a Crossref/DataCite/ORCID/ROR |
+| Metadatos coincidentes | Título, autores, año y tipo coinciden | Cotejo campo por campo con la fuente editorial |
+| Objeto accesible | El contenido se puede obtener legalmente | URL/DOI con acceso y licencia |
+| Contenido revisado | Se leyó el objeto y se evaluó su método | Revisión documentada |
+| Relación con TAMV | El objeto cita o es citado por TAMV | Búsqueda en texto/provenance |
+
+“Registro resoluble” no implica “metadatos coincidentes”; un DOI puede resolver a un objeto distinto del que la cita describe. El conflicto `10.5281/zenodo.19436662` del capítulo 05 es un caso donde la resolución y la asignación interna no coinciden y debe prevalecer la comprobación del registro.
+
+## 8. Protocolo de depósito y preservación
+
+Para que un resultado sea preservable y no sólo publicable:
+
+1. **Elegir el repositorio** adecuado al tipo de objeto (texto, dataset, software, imagen) y a su política de preservación.
+2. **Completar metadatos** obligatorios: título, autores con identificadores, afiliación, tipo, fecha, licencia, relaciones y financiación cuando aplique.
+3. **Versionar** el depósito y distinguir la versión conceptual de las versiones de archivo.
+4. **Fijar licencia** explícita y verificar compatibilidad con las fuentes y dependencias.
+5. **Registrar relaciones** (sucede a, es parte de, requiere, es supplemento de) sin inventar vínculos.
+6. **Conservar el paquete** local: archivos, manifiesto de hashes, instrucciones y entorno.
+7. **Citar el DOI de la versión** usada, no sólo el DOI conceptual.
+8. **Documentar límites** y qué no se incluye por derechos, privacidad o tamaño.
+
+Un depósito con DOI no garantiza preservación perpetua: depende de la política del repositorio, su financiación y su plan de continuidad. La enciclopedia debe citar el repositorio y su compromiso declarado, no asumirlo.
+
+## 9. Lista de comprobación para citar una obra
+
+- [ ] El identificador tiene formato válido y resuelve.
+- [ ] Título, autores y año coinciden con el registro editorial.
+- [ ] Se distingue versión publicada, preprint, dataset y software.
+- [ ] Se indica la licencia y si permite la cita textual o sólo el enlace.
+- [ ] La afirmación que la cita respalda está delimitada y no generaliza de más.
+- [ ] Se registra qué parte del objeto se leyó (resumen, método, resultados).
+- [ ] Los conflictos de metadatos se anotan y no se ocultan.
+- [ ] La fecha de consulta y el estado de revisión constan en el registro.
+
+## 10. Criterios de cierre del capítulo
+
+- [ ] Los estados de identificador y obra se usan de forma consistente.
+- [ ] El corpus declara cobertura, exclusiones y fecha de corte.
+- [ ] Los depósitos tienen licencia y relaciones verificadas.
+- [ ] Las citas del texto resuelven a fuentes registradas.
+- [ ] Las obras no leídas se marcan como metadata-only.
+- [ ] La preservación se describe como compromiso del repositorio, no como garantía de TAMV.
+- [ ] La auditoría de DOI conserva discrepancias y no las normaliza silenciosamente.

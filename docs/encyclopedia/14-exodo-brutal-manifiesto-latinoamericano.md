@@ -351,3 +351,26 @@ Este capítulo debe consultarse junto con:
 - [09. Auditoría de la fuente V3 y registro de afirmaciones](13-investigacion-y-protocolo-de-consolidacion.md), para la procedencia de la enciclopedia técnica V3.
 - [11. Doctrina de verificación operativa](05-gobernanza-identidad-seguridad.md), para no promover declaraciones a estados probados o desplegados sin evidencia.
 - [10. Taxonomía heptafederada dual](02-federaciones-y-modelos-historicos.md), para el marco terminológico y arquitectónico.
+
+## 14.5 Cómo citar el manifiesto sin convertirlo en dato
+
+El manifiesto es una fuente primaria de **postura autoral y testimonio**, no una serie estadística ni una auditoría. Para citarlo correctamente:
+
+1. **Citar como manifiesto**, con su título, versión y este capítulo.
+2. **Distinguir cita textual de paráfrasis** y no atribuir al autor afirmaciones que el texto no hace.
+3. **No usar una cifra del manifiesto como dato oficial** sin la extracción reproducible de la fuente citada (Banco Mundial, CEPAL, WIPO).
+4. **No presentar el diagnóstico como consenso académico**; es una interpretación programática.
+5. **Conservar el contexto**: el texto habla de condiciones estructurales, no de una superioridad esencial de un territorio.
+6. **No derivar afirmaciones de producto** (seguridad, PQC, gemelos digitales) del tono del manifiesto.
+
+El valor del capítulo es preservar la voz y el propósito sin contaminar el registro de hechos. La enciclopedia puede honrar el testimonio y, a la vez, negarse a convertir una consigna en métrica.
+
+## 14.6 Criterios de cierre del capítulo
+
+- [ ] El manifiesto se identifica como fuente autoral y no como auditoría.
+- [ ] Cada cifra citada conserva su fuente y su estado de verificación.
+- [ ] Las afirmaciones normativas se etiquetan como tesis, no como datos.
+- [ ] No se usa el manifiesto para probar capacidades técnicas.
+- [ ] El texto se conserva sin reescritura que altere su sentido.
+- [ ] Las cautelas estadísticas son visibles junto a las cifras.
+- [ ] El capítulo enlaza a la metodología y a la matriz de trazabilidad.

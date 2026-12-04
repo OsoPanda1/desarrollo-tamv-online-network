@@ -2,7 +2,7 @@
   "schemaVersion": "1.0",
   "title": "TAMV claim evidence register",
   "sourceCommit": "d600e3a77b233ac705329af850d347f31dd46fdf",
-  "claimCount": 40,
+  "claimCount": 46,
   "claims": [
     {
       "id": "C-001",
@@ -415,6 +415,74 @@
       "status": "implemented_unverified",
       "limitation": "La UI y las pruebas de regresión están registradas en el repositorio; su ejecución, build y disponibilidad en producción aún no se han verificado.",
       "sourceCommit": "c5c5ab90f3924dba49177a65d40d8dd9b59da1a1"
+    },
+    {
+      "id": "C-041",
+      "claim": "La edición 0.5.0 incorpora el capítulo 16 como propuesta de arquitectura multiuniverso, no como despliegue validado.",
+      "sourceIds": [
+        "S-033",
+        "S-029"
+      ],
+      "status": "declared_proposal",
+      "limitation": "Requiere implementación, pruebas, despliegue y revisión externa por cada capa; no promociona ninguna capacidad a producción.",
+      "sourceCommit": "4a2439745e783ef2c0fd7ba1ffc83d9dee22bd16"
+    },
+    {
+      "id": "C-042",
+      "claim": "El discovery de ORCID no anuncia PKCE; TAMV envía PKCE como defensa y el state_hash local queda ligado al verificador.",
+      "sourceIds": [
+        "S-041"
+      ],
+      "status": "specified",
+      "limitation": "ORCID podría ignorar PKCE; no se declara conformidad del emisor ni se ha completado un retorno real.",
+      "sourceCommit": "4a2439745e783ef2c0fd7ba1ffc83d9dee22bd16"
+    },
+    {
+      "id": "C-043",
+      "claim": "Completar OAuth de ORCID no cambia researcherProfiles.verificationStatus; la acreditación es específica de la conexión.",
+      "sourceIds": [
+        "S-041",
+        "S-027"
+      ],
+      "status": "specified",
+      "limitation": "No acredita empleo, afiliación, revisión por pares ni titularidad de cada obra listada.",
+      "sourceCommit": "4a2439745e783ef2c0fd7ba1ffc83d9dee22bd16"
+    },
+    {
+      "id": "C-044",
+      "claim": "0016_orcid_oauth.sql existe en el árbol de trabajo pero no se aplicó en este entorno por falta de DATABASE_URL.",
+      "sourceIds": [
+        "S-041",
+        "S-042"
+      ],
+      "status": "static_blocked",
+      "limitation": "Requiere preflight, backup, aplicación en staging y verificación de esquema antes de producción.",
+      "sourceCommit": "4a2439745e783ef2c0fd7ba1ffc83d9dee22bd16"
+    },
+    {
+      "id": "C-045",
+      "claim": "GitHub Actions se mantiene bloqueado por facturación; los runs se crean sin pasos ejecutados.",
+      "sourceIds": [
+        "S-042"
+      ],
+      "status": "operational_observation",
+      "limitation": "Reconsultar el estado de facturación y conservar run IDs cuando se desbloquee; no atribuir el bloqueo al código.",
+      "sourceCommit": "4a2439745e783ef2c0fd7ba1ffc83d9dee22bd16"
+    },
+    {
+      "id": "C-046",
+      "claim": "El capítulo 16 se apoya en CARE, RO-Crate, TRUST, validación de modelos basados en agentes y PRISMA; ninguna de esas fuentes avala a TAMV.",
+      "sourceIds": [
+        "S-033",
+        "R-038",
+        "R-039",
+        "R-041",
+        "R-040",
+        "R-049"
+      ],
+      "status": "reference_only",
+      "limitation": "Son marcos metodológicos; no certifican implementación, calidad ni validación externa del proyecto.",
+      "sourceCommit": "4a2439745e783ef2c0fd7ba1ffc83d9dee22bd16"
     }
   ]
 }

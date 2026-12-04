@@ -57,3 +57,42 @@ Los IDs corresponden al registro claims-register.json, que contiene las mismas f
 | P2 | Validar enlaces y JSON de todos los capítulos. | Resultado reproducible asociado al commit. |
 
 Cada nueva afirmación debe incluir ID, fuente exacta, fecha/commit, tipo de fuente, nivel de madurez, alcance, limitación, prueba asociada, responsable y siguiente revisión. No usar porcentajes sin denominador reproducible.
+
+## 4. Afirmaciones incorporadas en la edición 0.5.0
+
+La ampliación documental añade afirmaciones nuevas al registro machine-readable. Su estado refleja lo que se puede sostener en este corte, no una promoción.
+
+| ID | Afirmación delimitada | Fuente primaria | Evidencia/estado | Límites o acción pendiente |
+|---|---|---|---|---|
+| C-038 | La edición 0.5.0 incorpora el capítulo 16 como propuesta de arquitectura multiuniverso, no como despliegue validado. | docs/encyclopedia/16-arquitectura-multiuniverso.md; README de la enciclopedia | Declarado/propuesta | Requiere implementación, pruebas, despliegue y revisión externa por capa. |
+| C-039 | El discovery de ORCID no anuncia PKCE; se envía como defensa y el `state_hash` local queda ligado al verificador. | docs/architecture/orcid-oauth-config.md | Especificado/código relacionado | ORCID podría ignorar PKCE; no se declara conformidad del emisor. |
+| C-040 | Completar OAuth de ORCID no cambia `researcherProfiles.verificationStatus`; la acreditación es específica de la conexión. | docs/architecture/orcid-oauth-config.md; migrations/0016_orcid_oauth.sql | Especificado | No acredita empleo, afiliación ni titularidad de cada obra. |
+| C-041 | `0016_orcid_oauth.sql` existe en el árbol de trabajo pero no se aplicó en este entorno por falta de `DATABASE_URL`. | migrations/0016_orcid_oauth.sql; docs/production/live-gates-runbook.md | Estático/bloqueado | Requiere preflight, backup, aplicación en staging y verificación de esquema. |
+| C-042 | GitHub Actions se mantiene bloqueado por facturación; los runs se crean sin pasos ejecutados. | docs/production/live-gates-runbook.md; observación del historial de CI | Evidencia operativa del corte | Reconsultar el estado de facturación y conservar run IDs cuando se desbloquee. |
+| C-043 | El capítulo 16 se apoya en CARE, RO-Crate, TRUST, validación de modelos basados en agentes y PRISMA; ninguna de esas fuentes avala a TAMV. | docs/encyclopedia/16-arquitectura-multiuniverso.md; R-037 a R-041 | Referencia externa | Son marcos metodológicos; no certifican implementación ni calidad del proyecto. |
+
+Estas filas no alteran las afirmaciones anteriores ni el marcador de readiness. La expansión documental no convierte un `declared` en `verified`.
+
+## 5. Regla de no inflación del marcador
+
+El porcentaje de readiness se calcula con el rubric existente y no con el volumen de documentación. Añadir capítulos, tablas o referencias:
+
+- no crea CI pagado;
+- no provisiona base de datos de producción;
+- no acredita staging;
+- no demuestra backup ni restauración;
+- no instala alertas;
+- no obtiene aprobaciones legales;
+- no verifica el despliegue del nuevo SHA.
+
+Por tanto, la edición 0.5.0 mantiene el marcador verificado y declara explícitamente que el techo sigue limitado por gates vivos. Cualquier cambio futuro del porcentaje exige evidencia en el rubric, no una edición editorial.
+
+## 6. Criterios de cierre de la matriz
+
+- [ ] Cada fila de la matriz existe en `claims-register.json` con el mismo ID.
+- [ ] Cada `sourceId` resuelve a una fuente registrada.
+- [ ] Las afirmaciones nuevas declaran su limitación.
+- [ ] Las afirmaciones históricas no se promocionan sin nueva evidencia.
+- [ ] Los totales de claims coinciden con `claimCount`.
+- [ ] Ninguna afirmación de despliegue carece de SHA y entorno.
+- [ ] El marcador se recalcula sólo con evidencia de gates, no con documentación.

@@ -65,3 +65,77 @@ Los repositorios privados no se incluyen en el índice público ni se copia su c
 ## 8. Datos que necesita el catálogo para madurar
 
 Para cada sistema se necesitan: responsable técnico, repo canónico, rama/commit, licencia efectiva, objetos/datos bajo custodia, endpoints, dominio de identidad, versión de esquema, pruebas reproducibles, URL de despliegue verificada, dependencias de operación, límites conocidos y procedimiento de revocación. Donde falte el dato: **[NO CONSTA EN FUENTES]**.
+
+## 9. Ficha mínima por sistema
+
+El catálogo no debe ser una tabla de nombres. Cada entrada requiere una ficha que permita decidir si el sistema puede integrarse, citarse o sólo mencionarse. La ficha propuesta:
+
+```json
+{
+  "systemId": "core-network",
+  "displayName": "TAMV Online Network (núcleo)",
+  "canonicalRepo": "OsoPanda1/desarrollo-tamv-online-network",
+  "commitInspected": "<SHA>",
+  "license": "<identificador SPDX o 'no consta'>",
+  "identityDomain": "Better Auth / PostgreSQL",
+  "dataCustody": ["perfiles", "contribuciones", "recibos"],
+  "exposedApis": ["/api/v1/ecosystem", "/api/v2/msr/receipts"],
+  "schemaVersion": "<migración máxima aplicada>",
+  "testEvidence": ["comando", "fecha", "resultado"],
+  "deployment": { "url": null, "servedCommit": null, "verifiedAt": null },
+  "operationalOwner": null,
+  "knownLimits": ["tenant fijo", "sin dispatcher de outbox"],
+  "revocationProcedure": "…",
+  "status": "implemented | tested | deployed | catalogued_only"
+}
+```
+
+Campos ausentes se conservan como `null` o `no consta`; no se rellenan por analogía con otro repositorio.
+
+## 10. Matriz de madurez por repositorio
+
+La madurez se evalúa por evidencia observable, no por el tono del README. La escala usada es: **catalogado** (existe metadato), **inspeccionado** (se leyó código/documento), **probado localmente** (hay salida de pruebas), **desplegado** (entorno sirve el commit) y **verificado externamente** (tercero independiente). En este corte, ninguno de los ocho repositorios alcanza la última columna.
+
+| Repositorio | Catalogado | Inspeccionado | Probado local | Desplegado | Verificado externo |
+|---|---|---|---|---|---|
+| desarrollo-tamv-online-network | Sí | Sí | Sí (suite local) | Parcial (SHA servido distinto) | No |
+| tamvonline-weboficial.com | Sí | Parcial | No consta | No consta | No |
+| WEBINSTITUCIONAL-TAMVONLINE | Sí | Parcial | No consta | No consta | No |
+| tamv-core-atlas | Sí | Parcial | No consta | No consta | No |
+| heptafederate-heart-3f66f855 | Sí | Parcial | No consta | No consta | No |
+| metodo4l | Sí | Parcial | No consta | No consta | No |
+| litle-atlas-suite | Sí | Parcial | No consta | No consta | No |
+| litle-verified-trust | Sí | Parcial | No consta | No consta | No |
+
+“Parcial” en inspección significa que se leyó README/manifiesto, no que se auditó el runtime completo. La columna “Probado local” del núcleo se refiere a la suite del repositorio, no a una prueba de integración con los otros siete.
+
+## 11. Reglas de incorporación de un sistema al catálogo
+
+1. **Procedencia:** enlace al repositorio y commit exacto; si es privado, se registra la existencia sin copiar contenido.
+2. **Autoría:** quién mantiene el sistema y con qué relación respecto de TAMV. No se infiere oficialidad por el nombre de usuario.
+3. **Licencia:** identificador SPDX o declaración explícita; sin licencia, el estado es “no reutilizable” a efectos del catálogo.
+4. **Datos:** qué custodia, con qué base legal/consentimiento y qué retención.
+5. **Contrato:** APIs, esquemas y versiones; un endpoint documentado sin prueba no es integración.
+6. **Identidad:** dominio de autenticación y si comparte sesión con el núcleo (por defecto, no).
+7. **Evidencia:** comando reproducible y salida, asociados a SHA.
+8. **Límites:** lo que el sistema no hace, aunque el README lo insinúe.
+9. **Revocación:** cómo se retira el acceso, se borran datos o se despublica contenido.
+10. **Estado:** uno de los cinco niveles de la matriz, con fecha de revisión.
+
+## 12. Qué no debe hacer este catálogo
+
+- No debe contar ocho repositorios como ocho “federaciones operativas”.
+- No debe presentar un fork o snapshot como sistema independiente sin comparar historial.
+- No debe usar el número de estrellas, seguidores o commits como prueba de calidad.
+- No debe fusionar dos repositorios con README similar sin diff, licencia e historial.
+- No debe declarar “producción” un repositorio porque tenga un dominio asociado.
+- No debe copiar código de un repositorio sin licencia compatible y autorización.
+
+## 13. Criterios de cierre
+
+- [ ] Los ocho sistemas tienen ficha con commit, licencia y estado.
+- [ ] La matriz de madurez se actualiza con cada corte y no se hereda sin revalidar.
+- [ ] Los repositorios catalogados pero no inspeccionados se marcan como tales.
+- [ ] Las integraciones declaradas tienen contrato y prueba por servicio.
+- [ ] Los sistemas privados no se indexan ni se copian.
+- [ ] Cada afirmación de “desplegado” enlaza a evidencia de despliegue por SHA.

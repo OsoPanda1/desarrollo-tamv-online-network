@@ -253,3 +253,28 @@ El capítulo [14. Éxodo Brutal](14-exodo-brutal-manifiesto-latinoamericano.md) 
 ## 13.9 Auditoría de referencias y DOI
 
 Se incorporó la [auditoría de reconciliación bibliográfica y DOI](evidence/doi-reconciliation-audit-2026-12-02.md). El cotejo de nueve referencias académicas corrigió títulos abreviados y un falso desajuste de CitedEvidence; los identificadores de las obras TAMV que no aparecieron en ese índice permanecen pendientes de consulta directa con los registradores/repositorios. “Not found” no significa “inexistente”. Las relaciones entre DOI de concepto y de versión se mantienen abiertas hasta comparar metadatos y archivos.
+
+## 13.10 Protocolo para incorporar fuentes al capítulo 16
+
+El capítulo 16 sintetiza marcos externos (FAIR, CARE, RO-Crate, TRUST, validación de modelos basados en agentes y PRISMA). Para que esa síntesis no derive en afirmaciones infladas:
+
+1. **Seleccionar por función:** cada fuente debe responder a una decisión de arquitectura concreta, no a una lista de prestigio.
+2. **Citar la versión:** DOI, año y tipo de publicación; distinguir artículo, norma y guía.
+3. **Delimitar el alcance:** qué parte del marco se usa y qué no.
+4. **Separar marco y proyecto:** una fuente puede recomendar una práctica; no certifica que TAMV la ejecute.
+5. **Registrar la fuente:** alta en `source-register.json` con `status: reference_only` y `role`.
+6. **Vincular la afirmación:** crear o actualizar un claim que declare la relación y su límite.
+7. **Revisar el texto:** comprobar que la cita no se usa para probar más de lo que dice.
+8. **Conservar el conflicto:** si dos marcos discrepan, se muestran ambos y se explica la decisión editorial.
+
+La incorporación de CARE no convierte a TAMV en custodio autorizado de datos comunitarios; la incorporación de TRUST no convierte al repositorio en “trustworthy repository” certificado; la incorporación de PRISMA no convierte el corpus en revisión sistemática.
+
+## 13.11 Criterios de cierre del capítulo
+
+- [ ] Cada hallazgo externo tiene fuente, fecha y alcance.
+- [ ] Las fuentes nuevas están registradas y no sólo citadas en prosa.
+- [ ] Las síntesis distinguen lo que la fuente dice de lo que TAMV hace.
+- [ ] Los resultados asíncronos no se presentan como concluidos.
+- [ ] “Not found” se conserva como estado y no como inexistencia.
+- [ ] Las cifras públicas se etiquetan como declaradas hasta verificación.
+- [ ] Las relaciones DOI de concepto/versión se resuelven con metadatos.

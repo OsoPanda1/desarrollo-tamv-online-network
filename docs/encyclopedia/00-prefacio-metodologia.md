@@ -80,3 +80,69 @@ Se utiliza **[NO CONSTA EN FUENTES]** cuando no hay soporte suficiente. Se utili
 ## 8. Criterio de publicación
 
 Antes de declarar la enciclopedia canónica pública deben completarse la revisión de cada capítulo, el saneamiento de referencias, la comprobación legal/licencias y privacidad, la validación automatizada de enlaces y registros, la aprobación editorial humana y un release fijado por SHA. La inclusión en el sitio público o en LITLE es un paso posterior que necesita contrato y evidencia propios.
+
+## 9. Protocolo de promoción y degradación de estados
+
+Los estados de madurez no son una escala decorativa. Cada promoción debe tener un responsable, una evidencia y una fecha. La siguiente tabla fija la condición mínima; ninguna fila se satisface con una declaración verbal o con la existencia de un documento que describa la capacidad.
+
+| Transición | Condición mínima | Evidencia conservada | Aprueba |
+|---|---|---|---|
+| Propuesto → Especificado | Requisitos, límites y criterios de aceptación revisables | Documento versionado o ADR con identificador | Revisión editorial/técnica |
+| Especificado → Implementado | Artefacto localizable en un commit | Ruta, SHA y breve descripción del alcance | Responsable técnico |
+| Implementado → Probado | Prueba ejecutada sobre ese commit | Comando, entorno, salida y resultado | Responsable técnico |
+| Probado → Desplegado | Entorno accesible sirve el artefacto | URL, commit servido, fecha y comprobaciones | Operación |
+| Desplegado → Verificado externamente | Tercero independiente evalúa un alcance delimitado | Informe, evaluador, método y fecha | Owner del gate |
+| Cualquiera → Bloqueado | Falta una condición, falla una prueba o cambia el alcance | Motivo, evidencia y fecha de revisión | Responsable del estado |
+| Cualquiera → Desactualizado | El commit o entorno cambió sin revalidación | Nuevo SHA/fecha y diferencia respecto del corte | Revisión editorial |
+
+La promoción es **por afirmación y por artefacto**, no por proyecto completo. Que una ruta tenga una prueba reproducida no promueve a todo el módulo; que un módulo esté desplegado no promueve a sus dependencias ni a sus integraciones.
+
+## 10. Ficha mínima de una afirmación
+
+El registro machine-readable y la matriz del capítulo 09 deben describir la misma unidad. Una ficha completa contiene, como mínimo:
+
+```json
+{
+  "id": "C-000",
+  "claim": "Texto atómico, sin conjunciones que oculten varias afirmaciones",
+  "subject": "Sistema, módulo o práctica",
+  "scope": "Alcance explícito y condición de validez",
+  "sourceIds": ["S-000", "R-000"],
+  "sourceLocator": "Ruta, sección, URL o registro exacto",
+  "observedAt": "2026-12-03",
+  "sourceCommit": "SHA del corte",
+  "status": "declared | specified | observed_code | tested | deployed | externally_verified | open | conflict",
+  "confidence": "razón breve, no una puntuación inventada",
+  "limitations": "Qué no permite concluir",
+  "contradicts": ["C-000"],
+  "review": "Quién revisó, con qué método y cuándo",
+  "nextReview": "2027-03-03"
+}
+```
+
+El texto del capítulo explica el contexto; el JSON permite validar unicidad, resolución de fuentes y conteos. Si ambos divergen, prevalece la fuente primaria y se corrige la representación derivada, no al revés.
+
+## 11. Correcciones, retractaciones y conflicto de interés
+
+- **Errata:** corrige un dato sin cambiar la conclusión; conserva la versión anterior y registra el cambio.
+- **Corrección sustantiva:** altera una conclusión, un estado o una atribución; exige explicación, fecha y revisión.
+- **Retractación editorial:** retira una afirmación por falta de evidencia, error grave o problema de derechos; el registro histórico no se borra, se marca como retirado.
+- **Conflicto de interés:** se declara relación laboral, financiación, afiliación o interés personal que pueda afectar una evaluación. La declaración no invalida automáticamente el trabajo, pero debe ser visible.
+- **Derecho de réplica:** una persona u organización afectada por una afirmación debe poder aportar evidencia y solicitar corrección; la respuesta y el resultado se registran.
+
+Ninguna corrección se implementa borrando silenciosamente el texto anterior. La trazabilidad incluye qué cambió, por qué, con qué fuente y quién lo aprobó.
+
+## 12. Checklist de revisión editorial
+
+- [ ] El capítulo declara propósito, alcance y límites.
+- [ ] Cada afirmación de alto impacto tiene ID y fuente localizable.
+- [ ] Las fuentes externas están fechadas y no se presentan como auditoría del proyecto.
+- [ ] Las cifras tienen unidad, periodo, denominador y método.
+- [ ] Los estados «verificado», «desplegado» y «validado externamente» tienen evidencia específica.
+- [ ] Los conflictos y ausencias se muestran como tales, sin fusionarlos.
+- [ ] Los enlaces relativos resuelven a archivos existentes.
+- [ ] Los registros JSON son válidos y sus IDs son únicos.
+- [ ] Las licencias y derechos de terceros están identificados.
+- [ ] No se incluyen secretos, datos personales innecesarios ni material privado.
+- [ ] La revisión humana consta con fecha y responsable.
+- [ ] El release queda fijado por SHA y sus comprobaciones se conservan.

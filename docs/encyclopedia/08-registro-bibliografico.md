@@ -84,28 +84,54 @@ Estas referencias se seleccionan por relación temática; la cita no significa q
 - Zenodo, Figshare, OSF y otros identificadores se deben vincular a la versión exacta del objeto. No usar una referencia global como prueba de otra obra.
 - La literatura obtenida de búsquedas Undermind se maneja como descubrimiento bibliográfico complementario; los resúmenes no leídos en texto completo no deben citarse como si se hubiera revisado el artículo completo.
 
+## 5. Método de auditoría de una referencia
 
-## 3. Referencias adicionales para la arquitectura multiuniverso
+Auditar una referencia no es comprobar que “el DOI abre”. El procedimiento mínimo:
 
-5. Carroll, S. R., Herczog, E., Hudson, M., Russell, K., & Stall, S. (2021). “Operationalizing the CARE and FAIR Principles for Indigenous data futures”. *Scientific Data, 8*, 108. https://doi.org/10.1038/s41597-021-00892-0  
-   Relevancia: gobernanza de datos comunitarios, autoridad para controlar y responsabilidad ética; complementa los principios FAIR.
+1. **Capturar** la cita tal como aparece en el texto, sin corregirla de memoria.
+2. **Normalizar** sólo espacios y formato; conservar el título literal para detectar discrepancias.
+3. **Resolver** el identificador en la agencia correspondiente (Crossref, DataCite, ORCID, ROR) y guardar la respuesta.
+4. **Comparar** título, autores, año, tipo, venue y versión campo por campo.
+5. **Clasificar** como `coincide`, `difiere`, `no resuelve`, `ambiguo` o `no comprobado`.
+6. **Registrar** la decisión y el efecto sobre la afirmación que la cita respalda.
+7. **Corregir** el texto y el registro, conservando la versión anterior cuando el cambio sea sustantivo.
 
-6. Soiland-Reyes, S. et al. (2022). “Packaging research artefacts with RO-Crate”. *Data Science, 4*(2), 97–138. https://doi.org/10.3233/DS-210053  
-   Relevancia: empaquetado de código, datos, workflows, metadatos y contexto para intercambio de artefactos científicos; no garantiza por sí solo reproducibilidad.
+La auditoría de 50 cadenas documentada en el registro de evidencia encontró coincidencias, alertas de diferencia DOI/título y cadenas sin coincidencia. Esos resultados deben conservarse como tales: una alerta no se convierte en “verificada” por repetición de la búsqueda.
 
-7. Collins, A. J., Koehler, M., & Lynch, C. J. (2024). “Methods That Support the Validation of Agent-Based Models: An Overview and Discussion”. *Journal of Artificial Societies and Social Simulation, 27*(1), 11. https://doi.org/10.18564/jasss.5258  
-   Relevancia: validación según propósito, comparación empírica, sensibilidad y métodos complementarios para simulaciones.
+## 6. Duplicados, versiones y relaciones
 
-8. Lin, D. et al. (2020). “The TRUST Principles for digital repositories”. *Scientific Data, 7*, 144. https://doi.org/10.1038/s41597-020-0486-7  
-   Relevancia: transparencia, responsabilidad, enfoque de usuario, sostenibilidad y tecnología para repositorios confiables.
+Un mismo trabajo puede aparecer como preprint, versión de congreso, artículo de revista, dataset y software. No son duplicados automáticos ni entradas independientes sin relación. El registro debe modelar:
 
-Estas referencias se han cotejado en la búsqueda bibliográfica de Undermind; se leyeron los textos completos de los trabajos FAIR, CARE/FAIR, RO-Crate y validación de modelos basados en agentes. TRUST se añadió por metadata y requiere lectura completa antes de una revisión académica formal. No son un aval externo de TAMV.
+- `sameWorkAs`: misma obra intelectual en otra forma.
+- `preprintOf`: versión previa a revisión.
+- `versionOf`: versión posterior o corregida.
+- `datasetFor`: datos asociados a una publicación.
+- `softwareFor`: código asociado a un resultado.
+- `erratumOf`: corrección editorial.
+- `retractedBy`: retractación.
 
+Deduplicar por título normalizado sin comparar autores y año produce falsos positivos. Fusionar dos obras distintas por DOI compartido produce falsos negativos. La regla es conservar ambas entradas y registrar la relación, no borrar una.
 
-9. Page, M. J., et al. (2021). “The PRISMA 2020 statement: an updated guideline for reporting systematic reviews”. *BMJ, 372*, n71. https://doi.org/10.1136/bmj.n71  
-   Relevancia: estándar de reporte para revisiones sistemáticas; se cita aquí como referencia metodológica, no como declaración de que este trabajo sea una revisión sistemática. Título, año y DOI verificados con CitedEvidence.
+## 7. Referencias de la expansión multiuniverso
 
+Las siguientes obras fundamentan el capítulo 16 y se incorporan al registro de fuentes como referencias externas. Su inclusión no implica que TAMV las implemente ni que hayan revisado el proyecto.
 
-### Fuentes complementarias para la arquitectura multiuniverso
+20. Carroll, S. R., Herczog, E., Hudson, M., Russell, K., & Stall, S. (2021). Operationalizing the CARE and FAIR Principles for Indigenous data futures. *Scientific Data, 8*, 108. https://doi.org/10.1038/s41597-021-00892-0 — Complementa FAIR con autoridad comunitaria, beneficio colectivo y responsabilidad.
+21. Soiland-Reyes, S. et al. (2021). Packaging research artefacts with RO-Crate. *Data Science, 4*(2), 97–138. https://doi.org/10.3233/DS-210053 — Modelo de paquete de investigación con metadatos y relaciones; no garantiza reproducibilidad por sí solo.
+22. Lin, D. et al. (2020). The TRUST Principles for digital repositories. *Scientific Data, 7*, 144. https://doi.org/10.1038/s41597-020-0486-7 — Transparencia, responsabilidad, enfoque de usuario, sostenibilidad y tecnología para repositorios.
+23. Collins, A. J., Koehler, M., & Lynch, C. J. (2024). Methods That Support the Validation of Agent-Based Models: An Overview and Discussion. *Journal of Artificial Societies and Social Simulation, 27*(1), 11. https://doi.org/10.18564/jasss.5258 — Métodos de validación; ningún método único prueba un modelo para todo uso.
+24. Page, M. J. et al. (2021). The PRISMA 2020 statement: an updated guideline for reporting systematic reviews. *BMJ, 372*, n71. https://doi.org/10.1136/bmj.n71 — Guía de reporte de revisiones sistemáticas; su cita no convierte el corpus local en una revisión sistemática.
+
+Estas referencias se registran con `status: reference_only` y `role` específico. No se presentan como aval de TAMV.
 
 El capítulo 16 incluye una bibliografía semilla complementaria para el grafo de conocimiento, la estructura afirmación-evidencia, la cita de software y la sostenibilidad de infraestructuras abiertas. Estas referencias seleccionadas no se suman automáticamente a los 364 registros normalizados del corpus temático de soberanía digital; deben incorporarse mediante el flujo de normalización y reconciliación de BibTeX si se decide ampliar ese corpus. La cantidad de 364 sigue siendo el recuento del índice temático, no el número total de referencias citadas en todos los capítulos.
+
+## 8. Criterios de cierre del capítulo
+
+- [ ] Cada referencia citada tiene ID, fuente y estado de comprobación.
+- [ ] Las discrepancias DOI/título se conservan y no se normalizan en silencio.
+- [ ] Las versiones y relaciones entre obras están modeladas.
+- [ ] Las referencias nuevas del capítulo 16 están en el registro de fuentes.
+- [ ] El corpus de 364 entradas sigue siendo la fuente canónica y no se duplica a mano.
+- [ ] Ninguna cita se presenta como revisión por pares del proyecto.
+- [ ] La fecha de consulta y la licencia conocida constan por referencia.

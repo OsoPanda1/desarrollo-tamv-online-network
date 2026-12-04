@@ -81,3 +81,53 @@ No. Las licencias difieren por repositorio, código, documentación, datos, fuen
 | UTAMV / Método 4L | Ruta formativa documentada por el proyecto. | No implica acreditación educativa externa. |
 | LITLE | Proyecto de literatura, preservación y evidencia en repositorios relacionados. | Certificación y trust layer operativos requieren auditoría propia. |
 | ROR record draft | Borrador machine-readable de perfil de organización. | No equivale a reconocimiento de ROR. |
+
+## 4. Cómo leer una etiqueta de evidencia
+
+Las etiquetas se usan de forma restrictiva. Una misma palabra puede significar cosas distintas en dos documentos, por lo que la enciclopedia fija esta interpretación:
+
+| Etiqueta | Qué permite afirmar | Qué prohíbe afirmar |
+|---|---|---|
+| Declarado | Una fuente del proyecto lo afirma | Que se haya implementado o probado |
+| Especificado | Existe contrato, esquema o requisito | Que el código lo cumpla |
+| Código observado | Se localizó implementación en el corte | Que se haya ejecutado |
+| Probado | Hay prueba reproducida con salida | Que funcione en producción |
+| Desplegado | Un entorno sirve el commit | Que esté validado externamente |
+| Verificado externamente | Un tercero evaluó un alcance definido | Que todo el proyecto esté certificado |
+| En conflicto | Las fuentes discrepan | Elegir una sin evidencia |
+| No consta | No se encontró evidencia en el corte | Que la capacidad no exista |
+| Bloqueado | Falta una condición para avanzar | Que sea imposible para siempre |
+
+La etiqueta acompaña a la afirmación, no al capítulo completo. Un capítulo puede contener filas en estados distintos y no se promociona por su extensión.
+
+## 5. Preguntas frecuentes adicionales
+
+### ¿Qué significa “multiuniverso” en esta enciclopedia?
+Designa una propuesta de sistema federado de espacios de conocimiento, datos, modelos y comunidades conectados por contratos verificables. No afirma universos físicos, computación cuántica real ni una simulación completa de la realidad. El capítulo 16 lo desarrolla como arquitectura objetivo.
+
+### ¿El capítulo 16 está implementado?
+No. Se declara como propuesta e implementación incremental. Cada capa de su tabla tiene un estado y una brecha; ninguna se promociona a producción sin contrato, pruebas, despliegue y revisión.
+
+### ¿Qué diferencia hay entre CARE y FAIR?
+FAIR organiza encontrabilidad, accesibilidad, interoperabilidad y reutilización. CARE añade beneficio colectivo, autoridad para controlar, responsabilidad y ética, con especial atención a datos indígenas y comunitarios. Se complementan; ninguna autoriza a publicar sin consentimiento.
+
+### ¿RO-Crate hace reproducible un experimento?
+No por sí solo. Empaqueta metadatos y relaciones, pero la reproducibilidad exige datos, código, entorno, dependencias, instrucciones y resultados comparables.
+
+### ¿Un gemelo digital es lo mismo que una visualización 3D?
+No. Un gemelo digital operativo requiere vínculo medido y continuo con el sistema real, sincronización y validación para un propósito. Una visualización inmersiva puede ser sólo una representación.
+
+### ¿Por qué el marcador no sube si la enciclopedia crece?
+Porque el marcador mide gates verificables —CI, base de datos, staging, backup, alertas, aprobaciones— no volumen documental. Añadir texto no satisface esos gates.
+
+### ¿Puedo citar esta enciclopedia como fuente académica?
+Puedes citarla como documento del proyecto con versión y SHA. No sustituye una publicación revisada por pares ni una auditoría independiente.
+
+## 6. Criterios de cierre
+
+- [ ] Cada etiqueta tiene una definición única y visible.
+- [ ] Las FAQ remiten a capítulos y no crean afirmaciones nuevas.
+- [ ] El glosario distingue nombres, funciones y estados.
+- [ ] “No consta” se usa cuando falta evidencia y no como sinónimo de “falso”.
+- [ ] Las respuestas sobre despliegue exigen SHA y entorno.
+- [ ] La guía no promete capacidades que el repositorio no demuestra.

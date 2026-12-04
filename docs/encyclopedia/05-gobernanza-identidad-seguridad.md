@@ -95,3 +95,60 @@ El historial inmediato registró fallos de CI/CodeQL/SBOM/secret scan sin pasos 
 - Licencias de repositorio, librerías, fuentes, logos y assets no revisadas universalmente.
 
 Cada riesgo sólo cambia de estado cuando exista evidencia reproducible ligada a commit, ambiente y responsable.
+
+## 12. Modelo de amenazas mínimo
+
+La seguridad de TAMV debe evaluarse contra activos y adversarios concretos, no contra una lista genérica de buenas prácticas. Un modelo inicial:
+
+| Activo | Amenaza principal | Control esperado | Evidencia de que existe |
+|---|---|---|---|
+| Sesión de usuario | Robo de cookie/token, fijación de sesión | Cookies `HttpOnly`/`Secure`/`SameSite`, rotación, expiración, CSRF | Configuración y prueba de sesión |
+| Identidad federada | Suplantación de issuer, replay, audiencia incorrecta | Validar issuer, audience, firma, `exp`, `nonce`/`state`, PKCE | Pruebas negativas de token inválido |
+| Tokens ORCID | Fuga de refresh/access token | Cifrado en reposo, clave fuera del repo, revocación | Prueba de cifrado y borrado |
+| Recibos MSR | Manipulación de payload o reemplazo de clave | Canonicalización, firma Ed25519, política de claves | Verificación con clave no aceptada |
+| Checkpoints | Root local presentado como anclaje externo | Etiquetar “local”, testigo independiente cuando exista | Prueba de inclusión y límite declarado |
+| Base de datos | Acceso no autorizado, inyección | Consultas parametrizadas, RLS/tenant, mínimo privilegio | Pruebas de aislamiento |
+| Secretos | Commit accidental, logs verbosos | `.gitignore`, escaneo, rotación, secret manager | Resultado de escaneo y política |
+| Contribuciones | Código malicioso, licencia incompatible | Revisión, sandbox, licencia, provenance | Registro de revisión |
+| Contenido de terceros | Derechos, privacidad, datos personales | Revisión de licencia/consentimiento | Ficha de fuente con licencia |
+
+Un control “esperado” no es un control “implementado”. La tabla obliga a llenar la última columna con evidencia, no con intención.
+
+## 13. Clases de identidad y qué autoriza cada una
+
+| Clase | Qué prueba | Qué no prueba | Dónde se usa |
+|---|---|---|---|
+| Sesión local (Better Auth) | Control de una cuenta en este runtime | Identidad civil ni afiliación | Núcleo comunitario |
+| JWT de servicio (TAMV Pass) | Autorización acotada a audiencia/scopes y corta duración | Permisos globales ni posesión de clave privada | Intercambio entre servicios |
+| OAuth ORCID | Autorización del titular ante ORCID para `/authenticate` | Empleo, publicación o titularidad de cada obra | Perfil de investigación |
+| Firma Ed25519 de recibo | Integridad y origen respecto de una clave aceptada | Verdad del contenido ni competencia del firmante | MSR/TPVA |
+| Credencial verificable (VC) | Afirmación firmada por un issuer | Que el issuer sea confiable o la afirmación correcta | Modelo futuro |
+| DOI | Registro persistente de un objeto | Calidad, peer review o licencia | Bibliografía |
+| ORCID iD manual | Forma válida de un identificador | Titularidad | Perfil declarado |
+
+La regla es: **cada operación declara qué clase de identidad exige** y valida exactamente esa, sin sustituirla por email, nombre o pertenencia a un repositorio.
+
+## 14. Gestión de claves y ciclo de vida
+
+Las firmas y el cifrado sólo valen lo que valen sus claves. El proyecto debe documentar, por cada clave:
+
+1. **Generación:** algoritmo, entropía y entorno; nunca en el repositorio.
+2. **Almacenamiento:** gestor de secretos, cifrado en reposo, separación por entorno.
+3. **Distribución:** a quién se entrega la clave pública y por qué canal.
+4. **Uso:** qué firma/descifra y con qué política.
+5. **Rotación:** frecuencia, convivencia de claves y migración.
+6. **Revocación:** cómo se invalida y cómo se detectan usos posteriores.
+7. **Destrucción:** borrado seguro al retirar una clave.
+8. **Auditoría:** registro de uso sin exponer el material secreto.
+
+La clave `ORCID_TOKEN_ENCRYPTION_KEY` es un ejemplo: su valor no se imprime, no se commitea y se configura por entorno. Si se pierde, los tokens cifrados no se pueden descifrar; si se filtra, deben rotarse y revocarse los vínculos afectados.
+
+## 15. Criterios de cierre del capítulo
+
+- [ ] Cada clase de identidad tiene una tabla de qué prueba y qué no.
+- [ ] Las rutas de riesgo declaran la identidad y la política que aplican.
+- [ ] Las claves tienen procedimiento de generación, rotación y revocación.
+- [ ] Los tokens de terceros se cifran en reposo y se borran al revocar.
+- [ ] Existen pruebas negativas de autorización, no sólo caminos felices.
+- [ ] Los riesgos abiertos tienen responsable, fecha y condición de cierre.
+- [ ] Ninguna etiqueta “verificado” se aplica a un identificador introducido a mano.

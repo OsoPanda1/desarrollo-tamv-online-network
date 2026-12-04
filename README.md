@@ -1,18 +1,176 @@
 # TAMV Online Network
 
-TAMV Online Network es una plataforma en evolución para investigación, colaboración, gobernanza y preservación de evidencia digital. Este repositorio contiene una aplicación Next.js, APIs, componentes, bibliotecas de dominio, migraciones SQL y pruebas de contrato.
+**Infraestructura digital soberana para investigación, memoria territorial y evidencia verificable.**
 
-> **Límite de estado:** presencia de código o documentación no demuestra por sí sola que una función esté desplegada, configurada o validada en producción. Para cada entrega, vincular el SHA candidato con pruebas ejecutadas, migraciones verificadas y evidencia real del entorno.
+TAMV Online Network — *Tecnología Avanzada Mexicana Versátil · Territorio Autónomo de Memoria Viva* — es una iniciativa mexicana independiente que conecta investigación, software, comunidades digitales y memoria territorial viva. Este repositorio contiene la aplicación institucional bilingüe, sus contratos API, la capa de gobernanza y evidencia, las migraciones, las pruebas y la documentación técnica.
 
-## Inicio rápido
+> **Límite de estado:** la presencia de código o documentación no demuestra por sí sola que una función esté desplegada, configurada o validada en producción. Cada afirmación de este README se contrasta con el commit, la prueba o la observación que la respalda. El estado completo del corte está en la [auditoría de estado del repositorio](docs/audits/repository-state-2026-12-03.md).
 
-### Requisitos
+---
 
-- Node.js 22 o superior.
-- pnpm 12.16.1 (versión declarada en `package.json`).
-- PostgreSQL solo para comprobar rutas o funciones que dependen de persistencia.
+## 1. Qué es TAMV
 
-### Instalación y validación local
+TAMV es una plataforma en evolución para **investigar, colaborar, gobernar y preservar evidencia digital** sin separar el conocimiento de su procedencia. No es sólo un sitio web: es un conjunto de capas que intentan que una afirmación institucional, un dato de investigación o un recibo técnico puedan rastrearse hasta su fuente y su estado real.
+
+En una sola frase:
+
+> Un laboratorio abierto de infraestructura digital que trata la evidencia, la gobernanza y la memoria territorial como partes del mismo sistema.
+
+### Lo que TAMV no es
+
+- **No es una blockchain descentralizada.** MSR v2 implementa recibos y checkpoints locales; no hay consenso distribuido, testigos independientes ni anclaje externo.
+- **No es una inteligencia artificial consciente.** Isabella es una capa determinista de recuperación, síntesis y decisión acotada; la guía generativa es un componente separado y dependiente de configuración.
+- **No es una certificación ni una acreditación.** El marcador interno mide lo que el repositorio puede probar de sí mismo; no sustituye una auditoría externa.
+- **No es una plataforma de cobro activa.** Los planes están documentados, pero Stripe y las aprobaciones legales permanecen desactivados.
+- **No es un proyecto terminado.** Es un sistema con capacidades implementadas, capacidades probadas en local y capacidades que siguen bloqueadas por infraestructura, CI o aprobaciones.
+
+---
+
+## 2. Por qué existe
+
+TAMV nace en **Real del Monte / Mineral del Monte, Hidalgo, México**, como una iniciativa independiente de tecnología, investigación y memoria territorial. Su fundador y arquitecto principal es **Edwin Oswaldo Castillo Trejo**, con la firma creativa **Anubis Villaseñor**.
+
+El diagnóstico que motiva el proyecto es concreto:
+
+- Gran parte de la tecnología que se produce en América Latina se diseña, financia y evalúa fuera de los territorios que la usan.
+- La innovación local suele medirse con métricas importadas que no capturan memoria, procedencia, lengua ni capacidad comunitaria.
+- Las instituciones públicas y los equipos pequeños carecen de infraestructura accesible para gobernar datos, demostrar integridad y publicar evidencia sin depender de un proveedor que opaque el proceso.
+- La conversación sobre IA, evidencia y soberanía digital suele quedarse en declaraciones; falta infraestructura que separe lo declarado de lo probado.
+
+TAMV intenta responder a ese vacío con una plataforma que no promete autonomía por decreto: la construye como capacidad verificable, módulo por módulo.
+
+---
+
+## 3. Qué busca
+
+### Misión
+
+Convertir conocimiento, tecnología e identidad territorial en herramientas **examinables, mantenibles y útiles** para las personas a las que sirven.
+
+### Visión
+
+Una red digital soberana e interoperable en la que las personas puedan descubrir conocimiento, colaborar en tecnología e inspeccionar la evidencia detrás de las afirmaciones operativas, **sin sustituir pruebas por promesas**.
+
+### Principios operativos
+
+1. **Territorio antes que espectáculo.** La tecnología debe producir capacidad útil en las comunidades que la inspiran.
+2. **Evidencia antes que afirmación.** Se separan los estados declarado, especificado, implementado, probado, desplegado y revisado externamente.
+3. **La autoridad tiene límites.** Las acciones privilegiadas requieren autorización del servidor, política aplicable y supervisión humana.
+4. **Apertura responsable.** Se publica cuando hay derechos y condiciones adecuadas; privacidad, seguridad y protocolos culturales pueden exigir acceso limitado.
+5. **Interoperabilidad por contrato.** Compartir nombre o enlazar dominios no crea integración; cada puente requiere contrato, autorización, procedencia, idempotencia y pruebas.
+6. **Mejora basada en evidencia.** Una falla repetida debe terminar en causa raíz, corrección verificable y prueba de regresión.
+7. **Sostenibilidad transparente.** Las cuotas no se presentan como inversión, empleo, acreditación ni financiamiento garantizado.
+
+---
+
+## 4. Cómo intenta lograrlo
+
+TAMV organiza su propuesta en capas que se conectan por contratos, no por narrativa.
+
+### 4.1 Experiencia institucional bilingüe
+
+Una aplicación Next.js con navegación por audiencias (público general, investigadores, desarrolladores, instituciones y empresas), en español e inglés. Incluye portada, guía práctica, atlas territorial, HCU, investigación, gobernanza, formación, membresías, comunidad, foro y hub de soberanía digital.
+
+La interfaz no es un folleto: cada sección declara qué muestra, qué no prueba y qué depende de un sistema vivo.
+
+### 4.2 Investigación y participación
+
+Proyectos, publicaciones, perfiles opt-in, propuestas, consentimiento, evidencias, reenvío, apelación y moderación con controles de servidor. La investigación se publica con fuente, fecha, licencia y método; un registro es un puntero a evidencia, no una prueba de revisión por pares.
+
+### 4.3 Gobernanza ejecutable
+
+La gobernanza no vive sólo en un PDF. `lib/governance/` implementa:
+
+- **LATAMV 2.0** como evaluador local determinista con suelo *default-deny*.
+- **ClaimGuard** para bloquear afirmaciones prematuras de verificación, certificación o cumplimiento.
+- **LGS** como cadena de auditoría con hash encadenado y gates de ciclo de vida.
+- **Runtime de agentes gobernados** con contratos de capacidad, router de intención, kill switch, broker de credenciales, medidor de presupuesto y ejecutor que sólo actúa con veredicto `ALLOW`.
+
+El gate nunca convierte un `DENY` en `ALLOW`. La capa no firma, no persiste, no llama a red ni concede autorización productiva.
+
+### 4.4 Evidencia verificable (MSR v2)
+
+MSR v2 es una biblioteca y superficie HTTP para emitir y verificar recibos:
+
+- Canonicalización JCS y separación de dominio.
+- Firmas Ed25519 y conjuntos de firmas.
+- Merkle, checkpoints locales y pruebas de inclusión.
+- Recibos `MSR-RECEIPT-V2` verificables sin consultar la base de datos.
+- Políticas versionadas, máquina de estados con evidencia, idempotencia y errores RFC 9457.
+- Vectores reproducibles en `docs/specs/msr-v2-test-vectors/`.
+
+No es una blockchain. Los checkpoints son locales; no hay anclaje EVM, testigos independientes, RFC 3161, ML-DSA/SLH-DSA ni consenso distribuido.
+
+### 4.5 IA local y acotada
+
+`lib/isabella/` implementa cinco módulos deterministas, sin LLM externo y sin red:
+
+| Módulo | Función |
+|---|---|
+| **ORION** | Recuperación sobre corpus versionado, con citas y vacíos declarados. |
+| **SOPHIA** | Síntesis extractiva que separa hechos, interpretaciones y especulación. |
+| **ARGUS** | Simulación heurística de impacto; no predicción. |
+| **MNEMOS** | Memoria canónica con hash; efímera en proceso. |
+| **LUMEN** | Gobernanza fail-closed sobre datos, riesgo y consentimiento. |
+
+El corpus es reproducible (12 documentos versionados) y se valida con `npm run isabella:corpus:check`. La guía generativa de la web es un componente separado, con herramientas de solo lectura y dependencia de configuración de modelo y credenciales.
+
+### 4.6 API pública y federación
+
+Un contrato OpenAPI documenta 26 rutas: salud, investigación, HCU, exportaciones, ecosistema, procedencia, evidencia, estándar, logros, observabilidad, TAMV Pass y foro. El catálogo de ecosistema distingue `catalogued`, `contracted`, `adapter_implemented`, `contract_tested` y `verified`.
+
+Un endpoint documentado no es un endpoint desplegado. La federación se activa sólo con URL HTTPS verificada y contratos explícitos.
+
+### 4.7 Colaboración gobernada
+
+Identidad interna, CLA versionado, concesiones por rutas y vigencia, revisiones, escaneo heurístico, webhook GitHub y evidencia de migración/promoción. Foro comunitario y social relay.
+
+Las APIs de migración y promoción **sólo registran evidencia**; no ejecutan SQL ni despliegues. La migración `0008_collaboration_governance.sql` existe, pero no está aplicada; el webhook no está instalado y no hay aceptaciones CLA autenticadas de personas reales.
+
+### 4.8 HCU y visualización territorial
+
+El Observatorio HCU ofrece un grafo público declarativo con visualización interactiva, simulador y lectura alternativa. El `graph.js` del sitio estático es documental y **no se sincroniza automáticamente** con la aplicación. Las posiciones y métricas son codificaciones descriptivas: no son predicciones causales ni validación científica independiente. La persistencia PostgreSQL del grafo no está verificada en el despliegue observado.
+
+### 4.9 Membresías y pagos
+
+Los planes están documentados: **MXN 229/mes individual** y **MXN 699/mes business**. La página [`/apoyar`](https://desarrollo-tamv-online-network.vercel.app/apoyar) muestra un estado transparente cuando no hay proveedor de pagos y no simula transacciones ni solicita datos bancarios. El apoyo institucional se documenta por separado del billing.
+
+El cobro permanece **desactivado** hasta cumplir las puertas legales, fiscales, de reembolso y técnicas. La existencia de rutas de checkout no demuestra que Stripe esté configurado ni que se hayan completado pagos reales.
+
+---
+
+## 5. Qué está implementado y es reproducible
+
+Conteos del árbol actual, no de cifras históricas:
+
+| Artefacto | Cantidad |
+|---|---:|
+| Páginas (`app/**/page.tsx`) | 53 |
+| Route Handlers (`app/**/route.ts`) | 92 |
+| Archivos TypeScript de dominio (`lib/`) | 162 |
+| Componentes (`components/`) | 106 |
+| Migraciones SQL versionadas | 16 |
+| Archivos de prueba | 114 |
+| Documentos Markdown | 131 |
+| Rutas en OpenAPI | 26 |
+| Documentos del corpus Isabella | 12 |
+| Registros BibTeX de soberanía digital | 364 |
+
+### Puertas ejecutadas en el corte 2026-12-03
+
+| Comando | Resultado local |
+|---|---|
+| `npm test` | 760 pruebas, 760 aprobadas, 0 fallos |
+| `npm run typecheck` | Sin errores |
+| `npm run build` | Build de producción correcto |
+| `npm run env:check` | 79 variables documentadas, 78 leídas, 0 sin documentar, 0 sin uso |
+| `npm run isabella:corpus:check` | Corpus actualizado, 12 documentos |
+| `npm run docs:encyclopedia:check` | 7 pruebas aprobadas |
+| `npm run deploy:verify:check` | Evidencia de despliegue válida |
+
+Estos resultados son **locales** y corresponden a este corte. No equivalen a CI remoto verde.
+
+### Comandos base
 
 ```bash
 pnpm install --frozen-lockfile
@@ -22,196 +180,237 @@ pnpm typecheck
 pnpm build
 ```
 
-No se ha de interpretar un comando listado aquí como resultado de una ejecución. Registra el SHA, la fecha y el resultado real de cada comprobación. Para una validación de base de datos, empieza con `pnpm db:preflight` y `pnpm db:migrate` (plan de solo lectura). La aplicación de cambios requiere el digest de un plan revisado y la configuración autorizada del entorno.
+Comandos de dominio:
 
-## Navegación oficial
+```bash
+pnpm db:preflight          # lectura, sin aplicar cambios
+pnpm db:migrate:plan       # plan de migraciones
+pnpm deploy:verify         # comprobación HTTP en vivo
+pnpm deploy:verify:check   # valida la evidencia versionada sin red
+pnpm readiness:scorecard   # regenera el marcador
+pnpm isabella:corpus:check
+pnpm msr:v2:vectors:check
+pnpm security:secrets
+pnpm audit:gaps -- --strict
+```
 
-- [Índice canónico de toda la documentación](docs/README.md).
-- [Referencia técnica detallada](docs/overview/technical-reference.md): capítulos íntegros de arquitectura, módulos, APIs, seguridad, operaciones y limitaciones.
-- [Auditoría de repositorio — corte 2026-12-01](docs/audits/repository-audit-2026-12-01.md).
-- [Documentación de base de datos y migraciones](docs/database/migrations.md).
-- [Puertas de liberación](docs/security/release-gates.md).
-- [Verificación de despliegue](docs/production/deployment-verification.md).
-- [Contrato MSR v2](docs/architecture/msr-v2.md) y [API transaccional MSR](docs/architecture/msr-v2-transactional-api.md).
-- [Contrato TPVA Receipt v1](docs/specs/tpva-receipt-v1.md) y [vectores de prueba](docs/specs/tpva-test-vectors/README.md).
-- [Seguridad y reporte responsable de vulnerabilidades](SECURITY.md).
-- [Contribución](CONTRIBUTING.md), [conducta](CODE_OF_CONDUCT.md) y [licencias](LICENSES.md).
+---
 
-## Mapa del repositorio
+## 6. Qué está desplegado y verificado
+
+`docs/production/deployment-verification.json` registra una **observación puntual**:
+
+| Campo | Valor |
+|---|---|
+| URL | `https://desarrollo-tamv-online-network.vercel.app` |
+| Commit observado | `b062e18e1091569a1b304b2c75ef524f0dd1c752` |
+| Fecha | `2026-12-04T03:14:48.510Z` |
+| Comprobaciones | 11 de 11 aprobadas, 1 aviso |
+| Resultado | `ok: true` |
+
+Comprobado:
+
+- Evidencia de build servida y commit confirmado.
+- `GET /api/health` → HTTP 200, `status=ok`.
+- `GET /api/health/ready` → HTTP 503, `not_ready` (base de datos no configurada; aviso).
+- `GET /` → 200.
+- `GET /gobernanza` → 200.
+- `GET /arquitectura` → 200.
+- `GET /arquitectura/cuantica` → 200.
+- `GET /isabella` → 200.
+- `GET /estandar` → 200.
+- `GET /auditoria-creator` → 200.
+- `GET /soberania-digital` → 200.
+
+Lo desplegado y observado es una **superficie HTTP pública**. No se observó base de datos conectada, readiness 200, escritura, autenticación real, pagos, ORCID, foro o social relay contra PostgreSQL.
+
+La evidencia registrada se refiere a `b062e18`; no cubre los cambios documentales posteriores ni debe extrapolarse a ellos.
+
+---
+
+## 7. Qué no está verificado o sigue bloqueado
+
+| Elemento | Estado | Qué falta |
+|---|---|---|
+| CI verde sobre el SHA candidato | **Bloqueado** | GitHub Actions no arranca por facturación; los jobs se crean con 0 pasos. |
+| Migraciones aplicadas | **Bloqueado** | `DATABASE_URL`, preflight, plan, digest y aplicación de `0016`. |
+| Readiness 200 | **Bloqueado** | PostgreSQL y rate limit configurados; hoy responde 503. |
+| Restauración de backup | **Desconocido** | Simulacro con fechas, tamaños y conteos. |
+| Alertas en producción | **Desconocido** | Alerta de prueba recibida por una persona de guardia. |
+| Smoke test en staging | **Desconocido** | Salida JSON contra un staging identificado. |
+| Aprobaciones legales de cobro | **Desconocido** | Revisión jurídica, fiscal y de reembolsos firmada. |
+| Rollback e incidentes | **Declarado** | Simulacro medido y contactos publicados. |
+| ORCID operativo | **Bloqueado** | Retorno real, callback registrado y persistencia. |
+| Colaboración gobernada operativa | **Bloqueado** | Migración 0008 aplicada, webhook instalado y CLA aceptados. |
+| MSR v2 en producción | **No verificado** | Migraciones 0013/0015 aplicadas y pruebas contra PostgreSQL. |
+| Verificación externa | **Ausente** | Dictamen o certificación de un tercero. |
+
+### El marcador de preparación
+
+El marcador reproducible publica:
+
+- **65 % verificado** en el repositorio.
+- **15 % declarado**, sin ejecución comprobable.
+- **20 % desconocido**, dependiente de sistemas vivos.
+- **0 % ausente**.
+- **Techo condicional:** 80 % si cada elemento declarado se confirma con evidencia de ejecución.
+- **Estimación heurística:** 72,5 % (convención del proyecto, no una medición).
+
+El 100 % exigiría CI verde, migraciones aplicadas, restauración de backup probada, alertas probadas, smoke tests en staging y producción, y aprobaciones legales firmadas. **No se edita el marcador para convertir documentación en verificación.**
+
+---
+
+## 8. Por qué importa y qué aporta al ecosistema tecnológico global
+
+TAMV no afirma que la industria ya haya adoptado su modelo. Afirma que el repositorio implementa y expone a revisión un conjunto de mecanismos poco frecuentes en proyectos de su escala:
+
+### 8.1 Trazabilidad de estados de evidencia
+
+La mayoría de los proyectos mezcla “tenemos la función” con “la función está probada y desplegada”. TAMV separa explícitamente **declarado, especificado, implementado, probado, desplegado y revisado externamente**. Esa disciplina es reusable por cualquier institución que necesite publicar afirmaciones sin inflarlas.
+
+### 8.2 Gobernanza ejecutable, no decorativa
+
+LATAMV 2.0, ClaimGuard, LGS y el runtime de agentes convierten reglas en gates que pueden bloquear una acción. El enfoque *default-deny* y el kill switch son un patrón aplicable a IA institucional, automatización de políticas y sistemas de decisión.
+
+### 8.3 Recibos verificables sin blockchain
+
+MSR v2 demuestra que se puede ofrecer verificabilidad criptográfica —Ed25519, JCS, Merkle, verificación offline— sin prometer consenso distribuido ni anclaje externo. Es una alternativa sobria para auditoría, trazabilidad y evidencia portable en contextos con recursos limitados.
+
+### 8.4 IA local acotada y auditable
+
+Isabella separa recuperación, síntesis, simulación, memoria y gobernanza en módulos deterministas, con citas y vacíos declarados. Frente a la IA generativa opaca, ofrece un patrón de **IA que declara sus límites** y deja la decisión final a un gate humano.
+
+### 8.5 Memoria territorial como infraestructura
+
+El HCU y el Atlas conectan conocimiento, proyectos, fuentes y territorio en un grafo exploratorio. No es un gemelo digital validado ni un modelo causal, pero sí un intento de tratar la memoria situada como dato estructurado y no como folclore.
+
+### 8.6 Contratos abiertos y reproducibilidad
+
+OpenAPI, vectores de prueba, scripts deterministas, lockfile, corpus reproducible y evidencia de build con SHA-512. La reproducibilidad no es un adorno: es la condición para que un tercero pueda verificar lo que el proyecto dice.
+
+### 8.7 Diseño bilingüe y contexto latinoamericano
+
+La plataforma está construida en español e inglés, con navegación por audiencias, consentimiento de analítica y una narrativa institucional que no depende de una traducción posterior. Es un ejemplo de infraestructura pensada desde el territorio y no sólo adaptada a él.
+
+### 8.8 Sostenibilidad con puertas legales
+
+Los planes de membresía existen, pero el cobro está desactivado hasta que haya revisión jurídica, fiscal y de reembolsos. Es una postura incómoda y correcta: **no monetizar antes de poder rendir cuentas**.
+
+> **Alcance de esta sección:** estos son aportes de diseño verificables en el repositorio. No son una medición de impacto, una adopción sectorial ni una certificación. Su valor global depende de que terceros los revisen, los critiquen y los reutilicen.
+
+---
+
+## 9. Para quién es
+
+- **Investigadoras e investigadores** que necesitan publicar resultados con procedencia, licencia y estado de verificación.
+- **Comunidades y territorios** que quieren preservar memoria y datos sin cederlos a una plataforma opaca.
+- **Desarrolladores** que buscan contratos API, vectores de prueba y patrones de gobernanza reutilizables.
+- **Instituciones públicas y organizaciones pequeñas** que necesitan infraestructura de evidencia sin montar un equipo completo.
+- **Auditores y críticos** que quieren inspeccionar qué está implementado, qué está probado y qué sigue siendo una promesa.
+
+---
+
+## 10. Mapa del repositorio
 
 | Ruta | Responsabilidad |
 |---|---|
-| `app/` | Páginas y rutas de API del App Router. |
-| `components/` | Componentes visuales y de interacción. |
-| `lib/` | Dominio, autenticación, gobernanza, persistencia, verificación y servicios. |
+| `app/` | Páginas y Route Handlers del App Router. |
+| `components/` | Shell institucional, navegación, visualizaciones, portal y evidencia. |
+| `lib/` | Dominio, autenticación, gobernanza, persistencia, verificación, IA local y servicios. |
 | `migrations/` | Migraciones PostgreSQL versionadas e inmutables una vez aplicadas. |
 | `scripts/` | Validación, auditoría, generación de evidencia y operaciones controladas. |
-| `tests/` | Pruebas de contrato, unidad, integración local y regresión. |
-| `docs/` | Especificaciones, arquitectura, auditoría, operación y estrategia. |
-| `WEBINSTITUCIONAL-TAMVONLINE/` | Sitio estático institucional con herramientas y activos propios. |
-| `tamv-msr/` y `govcard_unified/` | Implementaciones auxiliares en Python con ciclos de prueba independientes. |
+| `tests/` | Contratos, unidad, integración local y regresión. |
+| `docs/` | Especificaciones, arquitectura, auditoría, operación, legal y enciclopedia. |
+| `WEBINSTITUCIONAL-TAMVONLINE/` | Sitio estático institucional con activos y pipeline propio. |
+| `govcard_unified/` | Arnés Python de gobernanza, separado del runtime Next.js. |
+| `tamv-msr/` | Implementación auxiliar del nodo MSR piloto. |
+| `public/` | OpenAPI, bibliografía, evidencia de build y activos públicos. |
+| `data/` | Corpus Isabella, semillas HCU, memoria operativa y bibliografía. |
 
-## Capítulos de la referencia técnica
+### Stack declarado
 
-Las siguientes anclas se conservan para enlaces existentes; el contenido completo reside en la [referencia técnica detallada](docs/overview/technical-reference.md).
+- **Runtime:** Node.js 22 o superior; `pnpm@12.16.1` como gestor fijado.
+- **Aplicación:** Next.js 16.4.6 (App Router), React 19.3.1 y TypeScript 7.0.2.
+- **Datos:** PostgreSQL con Drizzle ORM; migraciones SQL versionadas.
+- **Identidad y validación:** Better Auth, Zod, `jose` y `node:crypto`.
+- **IA:** AI SDK 7 para la guía generativa; Isabella local no depende de un LLM externo.
 
-## Cómo leer este repositorio
+Las versiones exactas se leen de `package.json` y del lockfile; esta lista no implica que cada integración esté activa en el despliegue.
 
-Consulta el [índice canónico](docs/README.md) para distinguir código actual, contratos, auditorías fechadas y objetivos.
+---
 
-## Qué es hoy
+## 11. Documentación canónica
 
-La versión vigente debe determinarse desde el commit y las pruebas que se ejecutan sobre él; no desde métricas históricas.
+- [Índice de documentación](docs/README.md).
+- [Referencia técnica detallada](docs/overview/technical-reference.md).
+- [Estado integral del repositorio — corte 2026-12-03](docs/audits/repository-state-2026-12-03.md).
+- [Auditoría de repositorio — corte 2026-12-01](docs/audits/repository-audit-2026-12-01.md).
+- [Marcador de preparación](docs/production/readiness-scorecard.md).
+- [Gates vivos pendientes](docs/production/live-gates-runbook.md).
+- [Verificación de despliegue](docs/production/deployment-verification.md).
+- [Puertas de liberación de seguridad](docs/security/release-gates.md).
+- [Contrato OpenAPI](public/openapi.yaml) y [guía de API](docs/api/public-api-quickstart.md).
+- [MSR v2](docs/architecture/msr-v2.md) y [API transaccional](docs/architecture/msr-v2-transactional-api.md).
+- [Contrato TPVA Receipt v1](docs/specs/tpva-receipt-v1.md) y [vectores](docs/specs/tpva-test-vectors/README.md).
+- [Enciclopedia de Conocimiento Nativo](docs/encyclopedia/README.md).
+- [Migraciones de base de datos](docs/database/migrations.md).
+- [Licenciamiento](LICENSES.md).
 
-## Arquitectura y stack
+---
 
-La arquitectura detallada y las fronteras entre módulos están en la [referencia técnica](docs/overview/technical-reference.md) y en los contratos por área.
+## 12. Estado del release
 
-### Organización del código
+| Dimensión | Estado |
+|---|---|
+| Aplicación y documentación | Implementadas |
+| Suite local | 760/760 en el corte |
+| Typecheck y build local | Correctos |
+| Despliegue observado | `b062e18`, 11/11 comprobaciones HTTP |
+| Readiness | 503 (base de datos no configurada) |
+| CI remoto | Bloqueado por facturación |
+| Migraciones aplicadas | No verificadas |
+| Cobros | Desactivados |
+| ORCID | Sin retorno real |
+| Auditoría externa | Ausente |
+| PQC | No implementada |
+| Consenso distribuido | No implementado |
+| Marcador | 65 % verificado / 80 % techo / 72,5 % heurístico |
 
-Consulta el mapa anterior y la [referencia técnica](docs/overview/technical-reference.md).
+**Conclusión:** el proyecto es serio en su ambición y honesto en sus límites. Lo que funciona hoy es una base institucional, documental y de gobernanza reproducible; lo que falta exige infraestructura viva, CI, staging, backup, alertas y aprobaciones. Ese es el trabajo pendiente, no un detalle retórico.
 
-## Superficies de la aplicación
+---
 
-Consulta el [inventario técnico detallado](docs/overview/technical-reference.md).
+## 13. Seguridad, licencias y contribución
 
-## HCU y visualización territorial
+### Seguridad
 
-Consulta la documentación de [arquitectura HCU](docs/architecture/hcu-observatory-v2.md), el Observatorio HCU y su mapa `graph.js` de visualización territorial, y el capítulo HCU de la [referencia técnica](docs/overview/technical-reference.md). El Observatorio HCU no se sincroniza automáticamente con la base de datos operativa.
+Nunca se comprometen secretos ni claves privadas. Consulta [SECURITY.md](SECURITY.md) y ejecuta:
 
-## Isabella — ISA-API v.GENESIS
+```bash
+pnpm security:secrets
+```
 
-Consulta el capítulo Isabella de la [referencia técnica](docs/overview/technical-reference.md) y las pruebas de contrato correspondientes.
+Si una credencial pudo exponerse, rótala en el proveedor, revoca la anterior, actualiza consumidores y revisa actividad. No publiques vulnerabilidades explotables, tokens, datos personales ni registros privados en issues públicos.
 
-## MSR — recibos verificables y gobernanza ejecutable
+### Licencias
 
-La documentación vigente es [MSR v2](docs/architecture/msr-v2.md), [API transaccional](docs/architecture/msr-v2-transactional-api.md) y [verificación HTTP](docs/architecture/msr-v2-http-verification.md).
+- **Licencia del código:** Apache-2.0 en `LICENSE`, aplicable al software original.
+- **Documentación narrativa original:** CC BY 4.0 en `LICENSE-DOCS`.
+- **Licenciamiento híbrido en revisión:** ODbL 1.0 sólo para bases de datos públicas con manifiesto individual y revisión de procedencia; la licencia privada TAMV permanece en borrador y no se anuncia como vigente.
+- **Activos de terceros, marca y datos personales:** conservan sus propios términos y requieren revisión específica.
 
-### Nodo piloto (`lib/msr/`)
+La separación de licencias no constituye una auditoría jurídica de cada archivo ni autoriza material de terceros. Consulta [LICENSES.md](LICENSES.md), el [estado de licenciamiento](docs/governance/licensing-status.md) y el [plan jurídico](docs/legal/LICENSING-IMPLEMENTATION-PLAN.md). Las notas de trabajo no equivalen a una opinión legal.
 
-Consulta el capítulo MSR de la [referencia técnica](docs/overview/technical-reference.md).
+### Contribuir
 
-### MSR v2 (`lib/msr/v2/`)
+Lee [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) y el [índice documental](docs/README.md). Explica el problema, la reproducción y el criterio de aceptación; añade pruebas; documenta cambios de API, migraciones, variables de entorno y riesgos; identifica origen, licencia y versión de materiales externos. No afirmes certificación, afiliación, titularidad ni cumplimiento sin evidencia.
 
-Consulta [MSR v2](docs/architecture/msr-v2.md) y su [API transaccional](docs/architecture/msr-v2-transactional-api.md).
+---
 
-## Soberanía digital y gobernanza de IA
+## 14. Una nota final
 
-Consulta [gobernanza](docs/governance/) y [seguridad](docs/security/).
+TAMV no pide que se crea en su narrativa. Pide que se inspeccione su evidencia.
 
-### Bibliografía y procedencia
+La ambición es global: demostrar que una iniciativa latinoamericana puede construir infraestructura de investigación, gobernanza y evidencia con estándares comparables a los mejores proyectos internacionales. La disciplina es local: cada afirmación debe poder ejecutarse, rastrearse o corregirse.
 
-Consulta [investigación y evidencias](docs/research/) y [estándares](docs/standards/).
-
-### Auditoría externa: límite operativo
-
-La existencia de un plan o solicitud de auditoría no demuestra una auditoría externa concluida. Ver [límites de liberación](docs/security/release-gates.md).
-
-## Gobernanza, procedencia y evidencia
-
-Consulta [governance/](docs/governance/), [evidence/](docs/evidence/) y [specs/](docs/specs/).
-
-### Unificación nativa
-
-Consulta la [documentación de evolución y unificación](docs/governance/operational-unification.md).
-
-### Runtime de agentes gobernados
-
-Consulta el código en `lib/governance/agent-runtime/` y su contrato en la [referencia técnica](docs/overview/technical-reference.md).
-
-### LATAMV 2.0
-
-Consulta [especificación LATAMV v2](docs/governance/latamv-v2-specification.md).
-
-### TPVA, CEV y estándar de integridad
-
-Consulta el [contrato TPVA Receipt v1](docs/specs/tpva-receipt-v1.md) y sus [vectores](docs/specs/tpva-test-vectors/README.md).
-
-### `govcard_unified`
-
-Consulta el [README del paquete](govcard_unified/README.md) y ejecuta su suite Python por separado.
-
-## API pública y federación
-
-Consulta el [contrato OpenAPI](docs/api/openapi-v1-ecosystem.yaml), la [guía pública](docs/api/public-api-quickstart.md) y la documentación de federación.
-
-### Snapshots de Hugging Face
-
-Consulta los snapshots y sus límites en [evidence/](docs/evidence/).
-
-## Base de datos y operaciones
-
-La secuencia de migraciones, el preflight y el mecanismo de confirmación están descritos en [database/migrations.md](docs/database/migrations.md).
-
-## Desarrollo local
-
-Sigue los comandos de inicio rápido al comienzo y el [runbook de producción](docs/production/).
-
-### Requisitos
-
-Node.js 22+ y pnpm 12.16.1; los proveedores externos y PostgreSQL dependen de la configuración del entorno.
-
-### Instalación y comandos
-
-Ejecuta la instalación bloqueada, después tests, typecheck y build; guarda los logs para el mismo SHA.
-
-### Variables de entorno
-
-Usa [.env.example](.env.example) como inventario; nunca copies valores secretos de un entorno real a documentación o al repositorio.
-
-## Colaboración gobernada
-
-Consulta [collaboration/](docs/collaboration/) y las rutas API registradas bajo `app/api/v1/collaboration/`.
-
-## Seguridad y preparación para producción
-
-El estado solo es válido para el SHA, el entorno y las pruebas observadas. Consulta [release gates](docs/security/release-gates.md), [verificación de despliegue](docs/production/deployment-verification.md) y [readiness](docs/production/readiness-scorecard.md).
-
-## Validación local histórica — no corresponde al head actual
-
-Los resultados fechados que siguen en documentos históricos son evidencia del corte que indican; no deben presentarse como ejecución del commit actual.
-
-### Marcador de preparación
-
-Consulta el [marcador generado](docs/production/readiness-scorecard.md) y la fecha/evidencia que lo acompaña.
-
-### Verificación de despliegue
-
-Consulta [deployment-verification.md](docs/production/deployment-verification.md).
-
-### Capa nativa de skills
-
-Consulta `lib/skills/` y las pruebas correspondientes.
-
-### Superficies cableadas en esta revisión
-
-Consulta el inventario de rutas y módulos en la [referencia técnica](docs/overview/technical-reference.md).
-
-## Membresías y pagos
-
-Consulta el [runbook de membresías y facturación](docs/production/membership-billing-runbook.md). La existencia de rutas de checkout no demuestra que Stripe esté configurado ni que se hayan completado transacciones reales. Para sostener la investigación independiente y el mantenimiento de herramientas digitales y documentación, consulta el apoyo institucional en `/apoyar` y las membresías en `/membresias`.
-
-## Pruebas visuales
-
-Las capturas y verificaciones visuales deben registrar navegador, viewport, fecha y SHA; una compilación correcta no sustituye pruebas visuales.
-
-## Licenciamiento híbrido y derechos
-
-La licencia del código original es Apache-2.0 (`LICENSE`) y la documentación propia se distribuye bajo CC BY 4.0 (`LICENSE-DOCS`). Consulta [LICENSES.md](LICENSES.md), [estado de licencias](docs/governance/licensing-status.md) y [plan jurídico](docs/legal/LICENSING-IMPLEMENTATION-PLAN.md). Las notas de trabajo no equivalen a una opinión legal.
-
-## Limitaciones conocidas
-
-Los límites de implementación, la deuda abierta y los gates de release deben leerse en la auditoría del corte actual y en cada contrato de módulo. No afirmar despliegue, consenso distribuido, anclaje externo o verificación independiente sin evidencia.
-
-## Seguridad de secretos y activos visuales
-
-Nunca comprometas secretos ni claves privadas. Consulta [SECURITY.md](SECURITY.md) y ejecuta `pnpm security:secrets`.
-
-## Contribuir
-
-Lee [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), el [índice documental](docs/README.md) y el [template de pull request](.github/PULL_REQUEST_TEMPLATE.md). Describe el comportamiento observado, el test añadido y cualquier gate aún pendiente.
-
-
-## Enciclopedia de conocimiento nativo
-
-Consulta la [Enciclopedia de Conocimiento Nativo de TAMV](docs/encyclopedia/README.md), con trazabilidad documental, registros de evidencia y límites de verificación.
+**Proyecto impulsado con colaboración de tecnología latinoamericana TAMV ONLINE NETWORK. Orgullosamente Realmontenses.**
