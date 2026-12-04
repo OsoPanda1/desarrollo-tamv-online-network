@@ -54,18 +54,35 @@ export function EncyclopediaLibrary({ locale }: { locale: Locale }) {
       </div>
     </div>
     <p className="encyclopedia-results" aria-live="polite">{english ? "Showing" : "Mostrando"} <strong>{filtered.length}</strong> {english ? "of" : "de"} {chapters.length} {english ? "chapters" : "capítulos"}</p>
-    <div className="membership-grid encyclopedia-chapter-grid">
-      {filtered.map((chapter) => <article className="membership-card encyclopedia-chapter-card" key={chapter.id}>
-        <span className="encyclopedia-chapter-number">{chapter.id}</span>
-        <p className="eyebrow">{english ? "CHAPTER" : "CAPÍTULO"} {chapter.id}</p>
-        <h3>{chapter.title}</h3>
-        <p>{chapter.description}</p>
-        <div className="encyclopedia-card-actions">
-          <Link className="text-link" href={`/enciclopedia/${CHAPTER_SLUGS[chapter.id]}`}>{english ? "Read online" : "Leer en línea"} <ArrowUpRight aria-hidden="true" /></Link>
-          <a className="encyclopedia-source-link" href={GITHUB_DOCS + chapter.href} target="_blank" rel="noopener noreferrer" title={english ? "View source Markdown on GitHub" : "Ver Markdown fuente en GitHub"}><ArrowDownToLine aria-hidden="true" /> {english ? "Source" : "Fuente"}</a>
+    {([
+      { id: "foundations", titleEs: "Fundamentos y mapa del ecosistema", titleEn: "Foundations and ecosystem map", descriptionEs: "Identidad, alcance y estructura de los espacios de conocimiento.", descriptionEn: "Identity, scope and structure of the knowledge spaces.", ids: ["00", "01", "02", "03"] },
+      { id: "architecture", titleEs: "Arquitectura, módulos y gobernanza", titleEn: "Architecture, modules and governance", descriptionEs: "Sistemas técnicos, seguridad, estándares y modelos alternativos.", descriptionEn: "Technical systems, security, standards and alternative models.", ids: ["04", "05", "07", "11", "12"] },
+      { id: "research", titleEs: "Investigación, fuentes y trazabilidad", titleEn: "Research, sources and traceability", descriptionEs: "Métodos, bibliografía, afirmaciones y protocolos de consolidación.", descriptionEn: "Methods, bibliography, claims and consolidation protocols.", ids: ["06", "08", "09", "13"] },
+      { id: "memory", titleEs: "Memoria, reconciliación y futuro", titleEn: "Memory, reconciliation and the future", descriptionEs: "Guía de consulta, Éxodo Brutal, respaldos y arquitectura multiuniverso.", descriptionEn: "Reader guide, Éxodo Brutal, backups and multi-universe architecture.", ids: ["10", "14", "15", "16"] },
+    ] as const).map((group) => {
+      const groupChapters = filtered.filter((chapter) => group.ids.includes(chapter.id))
+      if (groupChapters.length === 0) return null
+      return <section className="encyclopedia-chapter-group" key={group.id} aria-labelledby={"encyclopedia-group-" + group.id}>
+        <header className="encyclopedia-chapter-group__heading">
+          <p className="eyebrow">{english ? "THEMATIC COLLECTION" : "COLECCIÓN TEMÁTICA"}</p>
+          <h3 id={"encyclopedia-group-" + group.id}>{english ? group.titleEn : group.titleEs}</h3>
+          <p>{english ? group.descriptionEn : group.descriptionEs}</p>
+        </header>
+        <div className="membership-grid encyclopedia-chapter-grid">
+          {groupChapters.map((chapter) => <article className={"membership-card encyclopedia-chapter-card" + (chapter.id === "14" ? " encyclopedia-chapter-card--featured" : "")} key={chapter.id}>
+            <span className="encyclopedia-chapter-number">{chapter.id}</span>
+            <p className="eyebrow">{chapter.id === "14" ? (english ? "LATIN AMERICAN MANIFESTO" : "MANIFIESTO LATINOAMERICANO") : (english ? "CHAPTER" : "CAPÍTULO")} {chapter.id}</p>
+            <h3>{chapter.title}</h3>
+            <p>{chapter.description}</p>
+            {chapter.id === "14" && <p className="encyclopedia-exodo-note">{english ? "A cultural and programmatic text, presented separately from empirical and technical evidence." : "Un texto cultural y programático, diferenciado de la evidencia empírica y técnica."}</p>}
+            <div className="encyclopedia-card-actions">
+              <Link className="text-link" href={\`/enciclopedia/\${CHAPTER_SLUGS[chapter.id]}\`}>{english ? "Read online" : "Leer en línea"} <ArrowUpRight aria-hidden="true" /></Link>
+              <a className="encyclopedia-source-link" href={GITHUB_DOCS + chapter.href} target="_blank" rel="noopener noreferrer" title={english ? "View source Markdown on GitHub" : "Ver Markdown fuente en GitHub"}><ArrowDownToLine aria-hidden="true" /> {english ? "Source" : "Fuente"}</a>
+            </div>
+          </article>)}
         </div>
-      </article>)}
-    </div>
+      </section>
+    })}
     {filtered.length === 0 && <p className="empty-state">{english ? "No chapters match this search. Try another term or reset the filters." : "Ningún capítulo coincide con la búsqueda. Prueba otro término o limpia los filtros."}</p>}
     <p className="encyclopedia-source-note"><BookOpen aria-hidden="true" /> {english ? "The online reader is served by the same repository as the application. The original Markdown remains available for audit and version comparison." : "El lector en línea se sirve desde el mismo repositorio que la aplicación. El Markdown original permanece disponible para auditoría y comparación de versiones."}</p>
   </div>
