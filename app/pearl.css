@@ -3625,3 +3625,19 @@ body:has(.tamv-origins-page) .isabella-launcher > svg {
   .encyclopedia-page-step, .encyclopedia-filters button, .hcu-graph .hcu-edge-card, .hcu-graph .hcu-3d-control-deck button { transition: none !important; }
   .encyclopedia-page-step:hover, .hcu-graph .hcu-edge-card:hover, .hcu-graph .hcu-3d-control-deck button:hover { transform: none; }
 }
+
+.hcu-graph .hcu-3d-shell:fullscreen {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  max-height: 100vh;
+  border: 0;
+  border-radius: 0;
+  background: #020914;
+}
+.hcu-graph .hcu-3d-shell:fullscreen .hcu-3d-header { flex: 0 0 auto; }
+.hcu-graph .hcu-3d-shell:fullscreen .hcu-3d-stage { flex: 1 1 auto; min-height: 0; height: auto; max-height: none; }
+.hcu-graph .hcu-3d-shell:fullscreen .hcu-3d-control-deck { flex: 0 0 auto; max-height: 28vh; overflow: auto; border-radius: 0; }
+.hcu-graph .hcu-3d-shell:fullscreen .hcu-3d-caveat { flex: 0 0 auto; margin: 0; padding: 8px 16px; }
+.hcu-graph .hcu-3d-shell:fullscreen .hcu-3d-canvas { touch-action: none; }
