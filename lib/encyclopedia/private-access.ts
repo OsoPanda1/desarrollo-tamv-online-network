@@ -38,6 +38,7 @@ export async function listPublishedPrivateChapters() {
     .where(and(
       eq(encyclopediaPrivateContent.status, "published"),
       eq(encyclopediaPrivateContent.accessTier, "individual"),
+      eq(encyclopediaPrivateContent.rightsConfirmed, true),
     ))
     .orderBy(encyclopediaPrivateContent.updatedAt)
 }
