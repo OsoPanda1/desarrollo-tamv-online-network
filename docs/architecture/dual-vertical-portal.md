@@ -1,6 +1,6 @@
 # TAMV portal: dual vertical architecture
 
-**Status:** implemented in the feature branch; runtime and deployment validation pending.  
+**Status:** merged into `main`; runtime, test-suite and deployment validation remain pending.  
 **Scope:** public information architecture, not a change to legal ownership, research governance, authentication policy or repository licensing.
 
 ## Purpose
@@ -10,7 +10,7 @@ The portal has two explicit entry paths sharing the same TAMV identity and integ
 1. **TAMV Estudio e Investigación** — researchers, auditors, universities and institutional partners. It groups the knowledge atlas, HCU, encyclopedia, research publications, sources, governance, integrity standard, ecosystem metadata and public interfaces.
 2. **TAMV Online Network Community Devs** — developers, architects, designers, students and independent creators. It groups project discovery, developer interfaces, contribution paths, project submission and community discussion.
 
-The homepage presents the two routes immediately after the institutional banner. The study vertical also exposes the seven conceptual federations: Cognition, Identity, Vault, Governance, Persistence, Territory, and Education & Culture. The primary navigation and footer name both routes directly. The shared application shell also renders a persistent, responsive vertical switch and marks the active study or community route with `aria-current="page"`. The existing `/desarrolladores` page remains the technical API/quickstart reference; `/comunidad` is the broader contribution hub.
+The homepage presents the two routes immediately after the institutional banner. The study vertical renders the seven federation domains from the canonical `data/seed/hcu-federation-model.json` through `getHcuFederationModel()`: Identidad y confianza; Conocimiento e investigación; Gobernanza y responsabilidad; Inteligencia artificial; Aprendizaje y academia; Economía y participación; Territorio y comunidad. This keeps the study portal aligned with the HCU simulation contract rather than maintaining a second, divergent taxonomy. The primary navigation and footer name both routes directly. The shared application shell renders a persistent, responsive vertical switch. A client-side route classifier marks known study and community paths with `aria-current="page"`; routes outside either set remain unmarked unless a page explicitly supplies a vertical fallback. The existing `/desarrolladores` page remains the technical API/quickstart reference; `/comunidad` is the broader contribution hub.
 
 ## Shared foundation and bridge
 

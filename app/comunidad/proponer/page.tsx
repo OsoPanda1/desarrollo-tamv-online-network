@@ -11,8 +11,8 @@ type SearchParams = Promise<{ lang?: string }>
 export async function generateMetadata({ searchParams }: { searchParams: SearchParams }): Promise<Metadata> {
   const english = resolveLocale((await searchParams).lang) === "en"
   return english
-    ? { title: "Propose a Community Devs project | TAMV Online Network", description: "Submit a structured public project proposal for review in the TAMV community catalogue." }
-    : { title: "Proponer un proyecto | TAMV Online Network Community Devs", description: "Envía una propuesta pública estructurada para revisión en el catálogo comunitario TAMV." }
+    ? { title: "Propose an open-source project", description: "Submit a structured public project proposal for review in the TAMV community catalogue." }
+    : { title: "Proponer un proyecto abierto", description: "Envía una propuesta pública estructurada para revisión en el catálogo comunitario TAMV." }
 }
 
 export default async function CommunityProjectProposalPage({ searchParams }: { searchParams: SearchParams }) {

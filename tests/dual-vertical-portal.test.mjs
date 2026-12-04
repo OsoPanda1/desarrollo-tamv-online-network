@@ -19,7 +19,18 @@ test("study vertical links the evidence, governance, research and ecosystem area
   }
   assert.match(source, /no demuestra por sí sola/)
   assert.match(source, /Las siete federaciones/)
-  for (const domain of ["Cognición", "Identidad", "Bóveda", "Gobernanza", "Persistencia", "Territorio", "Educación y cultura"]) assert.ok(source.includes(domain), `missing federation: ${domain}`)
+  assert.match(source, /getHcuFederationModel\(\)\.domains/)
+  const seed = JSON.parse(read("../data/seed/hcu-federation-model.json"))
+  assert.equal(seed.domains.length, 7)
+  assert.deepEqual(seed.domains.map(({ nameEs }) => nameEs), [
+    "Identidad y confianza",
+    "Conocimiento e investigación",
+    "Gobernanza y responsabilidad",
+    "Inteligencia artificial",
+    "Aprendizaje y academia",
+    "Economía y participación",
+    "Territorio y comunidad",
+  ])
 })
 
 test("open-source community provides project discovery, contribution and submission paths", () => {
@@ -50,8 +61,15 @@ test("shared shell exposes both spaces and active-route semantics", () => {
   const community = read("../app/comunidad/page.tsx")
   const styles = read("../app/pearl.css")
   assert.match(shell, /tamv-vertical-switch/)
-  assert.match(shell, /vertical === "study"/)
-  assert.match(shell, /vertical === "community"/)
+  const switchComponent = read("../components/shared/tamv-vertical-switch.tsx")
+  assert.match(switchComponent, /usePathname\(\)/)
+  assert.match(switchComponent, /studyPrefixes/)
+  assert.match(switchComponent, /communityPrefixes/)
+  assert.match(switchComponent, /aria-current=\{activeVertical === "study" \? "page" : undefined\}/)
+  assert.match(switchComponent, /aria-current=\{activeVertical === "community" \? "page" : undefined\}/)
+  assert.match(switchComponent, /"\/atlas"/)
+  assert.match(switchComponent, /"\/gobernanza"/)
+  assert.match(switchComponent, /"\/desarrolladores"/)
   assert.match(study, /vertical="study"/)
   assert.match(community, /vertical="community"/)
   assert.match(styles, /@media \(max-width: 680px\)/)
