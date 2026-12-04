@@ -3899,7 +3899,7 @@ body:has(.tamv-origins-page) .isabella-launcher > svg {
   align-items: end;
   margin: 1rem 0 2rem;
 }
-.tamv-vertical-heading h1 {
+.tamv-vertical-heading h2 {
   max-width: 15ch;
   margin: 0;
   font-size: clamp(2.2rem, 5vw, 4.3rem);
