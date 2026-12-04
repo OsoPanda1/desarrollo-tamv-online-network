@@ -129,3 +129,12 @@ Búsquedas profundas de literatura activas en Undermind:
 - El modelo HCU federado contiene siete dominios, 21 átomos y 21 relaciones sintéticas/provisionales. La semilla histórica contiene seis dominios, 26 átomos y ocho hiperaristas y se etiqueta como no aplicada a la base de datos.
 - El grafo incluye procedencia y estados; no afirma que cada repositorio esté conectado en producción ni que la bibliografía esté plenamente verificada. No distribuye texto completo de artículos protegidos.
 - Estado de liberación: implementación y tests de regresión escritos; resultado de ejecución, build y despliegue pendiente de verificación por SHA.
+
+
+### Biblioteca privada y autorización de membresía
+
+- Biblioteca de acceso: `/enciclopedia/privado`.
+- API de catálogo protegido: `GET /api/encyclopedia/private`; API de capítulo: `GET /api/encyclopedia/private/:slug`.
+- La API verifica sesión Better Auth y suscripción individual `active` o `trialing` con periodo vigente; la ruta rechaza por defecto si la comprobación falla y responde con `Cache-Control: private, no-store`.
+- Los capítulos privados se almacenan en `encyclopedia_private_content` (migración `0017_encyclopedia_private_content.sql`), nunca en los Markdown públicos. Solo se sirven registros `published` del nivel `individual`.
+- **Estado de liberación:** código y migración añadidos; la migración debe aplicarse en el entorno, la tabla debe recibir contenido aprobado y las pruebas de integración/despliegue deben ejecutarse antes de considerar el acceso premium operativo. La biblioteca vacía no representa contenido premium ya disponible.
