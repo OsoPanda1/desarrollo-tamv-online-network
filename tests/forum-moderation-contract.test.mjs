@@ -62,5 +62,5 @@ test("compatibility migration reconciles topic-lock columns without destructive 
   assert.match(compatibility, /ADD COLUMN IF NOT EXISTS previous_status text/);
   assert.match(compatibility, /ADD COLUMN IF NOT EXISTS new_status text/);
   assert.match(compatibility, /forum_moderation_events_status_pair_ck/);
-  assert.doesNotMatch(compatibility, /DROP TABLE|DELETE FROM|TRUNCATE/i);
+  assert.doesNotMatch(compatibility, /DROP TABLE|DELETE FROM|TRUNCATE|UPDATE public\\.forum_moderation_events/i);
 });
