@@ -84,7 +84,7 @@ export async function reserveAiUsage(input: AiUsageInput): Promise<AiReservation
          WHERE (($1 = 'user' AND actor_user_id = $2)
            OR ($1 <> 'user' AND scope_type = $1 AND scope_id = $2))
            AND created_at >= ${periodStart}
-           AND status IN ('reserved', 'succeeded')`,
+           AND status IN ('reserved', 'succeeded', 'failed')`,
         [budget.scope_type, budget.scope_id],
       );
       const current = Number(spent.rows[0]?.spent ?? 0);
