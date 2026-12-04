@@ -3831,3 +3831,10 @@ body:has(.tamv-origins-page) .isabella-launcher > svg {
 .encyclopedia-private-document dt { color:#6a7d8e; font-size:.78rem; }
 .encyclopedia-private-document dd { margin:0; color:#314e65; font-size:.8rem; }
 @media(max-width:760px) { .encyclopedia-private-cta { flex-direction:column; align-items:flex-start; } .encyclopedia-private-layout { grid-template-columns:minmax(0,1fr); } }
+
+.encyclopedia-citation-card { display:flex; align-items:center; justify-content:space-between; gap:1.25rem; margin:1.5rem 0 2.25rem; padding:1.25rem 1.4rem; border:1px solid #d9e5ec; border-radius:15px; background:#f7fafc; }
+.encyclopedia-citation-card h2 { margin:.25rem 0 .55rem; color:#15334d; font-size:1.1rem; }
+.encyclopedia-citation-card p { margin:.25rem 0; color:#344f66; font-size:.86rem; line-height:1.65; }
+.encyclopedia-citation-card__note { color:#6a7e8e!important; font-size:.76rem!important; }
+.encyclopedia-citation-card > a { flex:0 0 auto; }
+@media(max-width:760px) { .encyclopedia-citation-card { align-items:flex-start; flex-direction:column; } }
