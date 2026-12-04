@@ -12,7 +12,12 @@
       "itemsIndexed": 0,
       "lastHttpStatus": null,
       "lastContentHashSha256": null,
-      "knownGaps": ["verify live canonical URL", "inspect robots.txt", "resolve sitemap and feed", "review rights"],
+      "knownGaps": [
+        "verify live canonical URL",
+        "inspect robots.txt",
+        "resolve sitemap and feed",
+        "review rights"
+      ],
       "state": "not-crawled"
     },
     "tamv-odoo-site": {
@@ -24,7 +29,10 @@
       "itemsIndexed": 0,
       "lastHttpStatus": null,
       "lastContentHashSha256": null,
-      "knownGaps": ["search engine discovery only; no repository snapshot created", "review claims and forecasts separately"],
+      "knownGaps": [
+        "search engine discovery only; no repository snapshot created",
+        "review claims and forecasts separately"
+      ],
       "state": "discovered-not-captured"
     },
     "tamv-blogspot": {
@@ -36,7 +44,10 @@
       "itemsIndexed": 0,
       "lastHttpStatus": null,
       "lastContentHashSha256": null,
-      "knownGaps": ["search engine discovery only; enumerate posts via permitted feed/API", "review old posts as historical statements"],
+      "knownGaps": [
+        "search engine discovery only; enumerate posts via permitted feed/API",
+        "review old posts as historical statements"
+      ],
       "state": "discovered-not-captured"
     },
     "tamv-github": {
@@ -48,7 +59,9 @@
       "itemsIndexed": 0,
       "lastHttpStatus": 200,
       "lastContentHashSha256": null,
-      "knownGaps": ["repository source inspected through GitHub connector, but no raw source snapshot stored in this knowledge corpus"],
+      "knownGaps": [
+        "repository source inspected through GitHub connector, but no raw source snapshot stored in this knowledge corpus"
+      ],
       "state": "metadata-inspected"
     },
     "tamv-linkedin": {
@@ -60,7 +73,10 @@
       "itemsIndexed": 0,
       "lastHttpStatus": null,
       "lastContentHashSha256": null,
-      "knownGaps": ["resolve canonical first-party profile and public post URLs", "no login-gated scraping"],
+      "knownGaps": [
+        "resolve canonical first-party profile and public post URLs",
+        "no login-gated scraping"
+      ],
       "state": "discovered-not-captured"
     },
     "tamv-youtube": {
@@ -72,22 +88,98 @@
       "itemsIndexed": 0,
       "lastHttpStatus": null,
       "lastContentHashSha256": null,
-      "knownGaps": ["channel discovered in public search; video inventory and API metadata not captured"],
+      "knownGaps": [
+        "channel discovered in public search; video inventory and API metadata not captured"
+      ],
       "state": "discovered-not-captured"
+    },
+    "tamv-mdx4-blogspot": {
+      "lastAttemptAt": "2026-12-04",
+      "lastSuccessAt": null,
+      "itemsCaptured": 0,
+      "itemsRightsCleared": 0,
+      "itemsReviewed": 0,
+      "itemsIndexed": 0,
+      "lastHttpStatus": null,
+      "lastContentHashSha256": null,
+      "knownGaps": [
+        "public search discovery only; enumerate posts and rights"
+      ],
+      "state": "discovered-not-captured"
+    },
+    "tamv-linkedin-profile": {
+      "lastAttemptAt": "2026-12-04",
+      "lastSuccessAt": null,
+      "itemsCaptured": 0,
+      "itemsRightsCleared": 0,
+      "itemsReviewed": 0,
+      "itemsIndexed": 0,
+      "lastHttpStatus": null,
+      "lastContentHashSha256": null,
+      "knownGaps": [
+        "public profile discovered; no platform API capture"
+      ],
+      "state": "discovered-not-captured"
+    },
+    "tamv-odoo-rdm-post": {
+      "lastAttemptAt": "2026-12-04",
+      "lastSuccessAt": null,
+      "itemsCaptured": 0,
+      "itemsRightsCleared": 0,
+      "itemsReviewed": 0,
+      "itemsIndexed": 0,
+      "lastHttpStatus": null,
+      "lastContentHashSha256": null,
+      "knownGaps": [
+        "search discovery only; claims require corroboration"
+      ],
+      "state": "discovered-not-captured"
+    },
+    "tamv-zenodo-record-19764563": {
+      "lastAttemptAt": "2026-12-04",
+      "lastSuccessAt": null,
+      "itemsCaptured": 0,
+      "itemsRightsCleared": 0,
+      "itemsReviewed": 0,
+      "itemsIndexed": 0,
+      "lastHttpStatus": null,
+      "lastContentHashSha256": null,
+      "knownGaps": [
+        "direct API metadata and record relevance not verified"
+      ],
+      "state": "registered-not-crawled"
+    },
+    "tamv-zenodo-record-22996122": {
+      "lastAttemptAt": "2026-12-04",
+      "lastSuccessAt": null,
+      "itemsCaptured": 0,
+      "itemsRightsCleared": 0,
+      "itemsReviewed": 0,
+      "itemsIndexed": 0,
+      "lastHttpStatus": null,
+      "lastContentHashSha256": null,
+      "knownGaps": [
+        "direct API metadata and license not verified; only canonical URL stored"
+      ],
+      "state": "registered-not-crawled"
     }
   },
   "summary": {
-    "registeredSources": 22,
+    "registeredSources": 27,
     "successfullyRetrievedSources": 0,
     "capturedItems": 0,
     "rightsClearedItems": 0,
     "reviewedItems": 0,
     "indexedItems": 0,
-    "unresolvedSourceIds": ["tamv-figshare-32135389", "tamv-figshare-32098846"],
+    "unresolvedSourceIds": [
+      "tamv-figshare-32135389",
+      "tamv-figshare-32098846"
+    ],
     "knownLimitations": [
       "No automated crawl has been run by this baseline.",
       "Search engine snippets are discovery evidence only and are not repository snapshots.",
-      "Source inventory is not guaranteed exhaustive."
+      "Source inventory is not guaranteed exhaustive.",
+      "Additional sources found during follow-up reconnaissance are registered but not captured: TAMV MD-X4 Blogspot, public LinkedIn profile, Odoo RDM Digital article, Zenodo records 19764563 and 22996122."
     ]
   }
 }
