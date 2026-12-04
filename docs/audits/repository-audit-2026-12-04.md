@@ -24,6 +24,10 @@ Corrección propuesta en esta rama: migración aditiva `0018_forum_moderation_au
 
 Los runs de CI, CodeQL, secret scanning y compliance del commit base aparecen como fallidos; la API de jobs devuelve `steps: null` y `logs_url: null`. Esto no permite atribuir la causa a una prueba, al código, a permisos o a la provisión de runners. El estado no se considera verde ni se declara una compilación de producción verificada.
 
+### P1 — Política CSP aún en modo Report-Only
+
+`next.config.mjs` emite `Content-Security-Policy-Report-Only`, no una política CSP de aplicación obligatoria. Esto permite observar violaciones, pero no bloquea por sí mismo scripts o recursos no autorizados. No se cambia automáticamente a modo enforce porque deben medirse las dependencias legítimas, nonces/estilos inline, fuentes y conexiones externas; la transición requiere pruebas de navegador y revisión de regresiones. El hallazgo queda abierto hasta obtener evidencia de una política aplicada y compatible.
+
 ### P1 — Entorno y secretos
 
 `.env.example` documenta variables y utiliza placeholders; la lectura estática no prueba que las variables de producción estén presentes, sean únicas o estén rotadas. El escáner de secretos versionado detecta patrones de alta confianza en archivos rastreados, pero no inspecciona por sí solo secretos del panel Vercel, historial de logs del proveedor ni credenciales que ya se hayan expuesto fuera de Git. No se ejecutó rotación.
