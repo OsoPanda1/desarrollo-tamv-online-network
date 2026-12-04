@@ -42,7 +42,7 @@ export const userNavigation: NavigationGroup[] = [
     links: [
       { href: "/guia", labelEs: "Guía práctica", labelEn: "Practical guide" },
       { href: "/formacion", labelEs: "Formación", labelEn: "Learning" },
-      { href: "/comunidad", labelEs: "Comunidad", labelEn: "Community" },
+      { href: "/comunidad", labelEs: "Community Devs", labelEn: "Community Devs" },
       { href: "/foro", labelEs: "Foro comunitario", labelEn: "Community forum" },
       { href: "/membresias", labelEs: "Membresías", labelEn: "Memberships" },
     ],
