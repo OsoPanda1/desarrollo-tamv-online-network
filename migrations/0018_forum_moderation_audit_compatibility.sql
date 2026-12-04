@@ -3,8 +3,6 @@
 -- CREATE TABLE IF NOT EXISTS for different schemas. This migration adds a nullable
 -- compatibility superset so either already-recorded history can be preserved.
 ALTER TABLE public.forum_moderation_events
-  ALTER COLUMN previous_status DROP NOT NULL,
-  ALTER COLUMN new_status DROP NOT NULL,
   ADD COLUMN IF NOT EXISTS entity_type text,
   ADD COLUMN IF NOT EXISTS entity_id text,
   ADD COLUMN IF NOT EXISTS action text,
@@ -12,6 +10,12 @@ ALTER TABLE public.forum_moderation_events
   ADD COLUMN IF NOT EXISTS new_state jsonb,
   ADD COLUMN IF NOT EXISTS previous_status text,
   ADD COLUMN IF NOT EXISTS new_status text;
+
+-- The alternate legacy schema made these fields mandatory; generalized visibility-only
+-- events do not have a lock transition and therefore require both fields to be nullable.
+ALTER TABLE public.forum_moderation_events
+  ALTER COLUMN previous_status DROP NOT NULL,
+  ALTER COLUMN new_status DROP NOT NULL;
 
 -- Historical audit rows are intentionally not rewritten: the append-only trigger
 -- added by 0017 must remain effective during and after schema reconciliation.
