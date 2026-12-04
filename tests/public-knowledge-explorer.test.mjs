@@ -17,6 +17,7 @@ test("public knowledge multiverse page is routed and discoverable", () => {
   assert.match(styles, /\.knowledge-observatory__hero/);
   assert.match(sitemap, /"\/enciclopedia"/);
   assert.match(sitemap, /"\/multiverso"/);
+  assert.match(sitemap, /"\/enciclopedia\/16-arquitectura-multiuniverso-conocimiento-abierto"/);
 });
 
 test("explorer loads the real JSON-LD endpoint and supports search, type filters and reload", () => {
