@@ -56,3 +56,11 @@ test("topic lock moderation writes the canonical shared event schema", () => {
   assert.match(topicModeration, /JSON\.stringify\(newState\)/);
   assert.match(topicModeration, /await client\.query\("COMMIT"\)/);
 });
+
+test("compatibility migration reconciles topic-lock columns without destructive operations", () => {
+  const compatibility = read("migrations/0018_forum_moderation_audit_compatibility.sql");
+  assert.match(compatibility, /ADD COLUMN IF NOT EXISTS previous_status text/);
+  assert.match(compatibility, /ADD COLUMN IF NOT EXISTS new_status text/);
+  assert.match(compatibility, /forum_moderation_events_status_pair_ck/);
+  assert.doesNotMatch(compatibility, /DROP TABLE|DELETE FROM|TRUNCATE/i);
+});
