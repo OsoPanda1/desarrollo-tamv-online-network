@@ -21,7 +21,7 @@ type JsonLdNode = Record<string, unknown> & { "@id": string; "@type": string }
 const BASE = "https://tamv.online/knowledge/"
 const CONTEXT = {
   schema: "https://schema.org/", xsd: "http://www.w3.org/2001/XMLSchema#", tamv: "https://tamv.online/vocab#",
-  name: "schema:name", nameEn: "tamv:nameEn", description: "schema:description", descriptionEn: "tamv:descriptionEn", url: { "@id": "schema:url", "@type": "@id" },
+  schemaVersion: "tamv:schemaVersion", name: "schema:name", nameEn: "tamv:nameEn", description: "schema:description", descriptionEn: "tamv:descriptionEn", url: { "@id": "schema:url", "@type": "@id" },
   publisher: "schema:publisher", authors: "schema:author", journal: "schema:isPartOf",
   year: { "@id": "schema:datePublished", "@type": "xsd:gYear" }, doi: "tamv:doi", themes: "schema:keywords",
   metadataFlags: "tamv:metadataFlags", status: "tamv:evidenceStatus", limitation: "tamv:limitation",
@@ -213,6 +213,6 @@ export function buildPublicKnowledgeGraph(sources: SourceRegisterInput, claims: 
 
   const allIds = [...nodes, ...relations].map((node) => node["@id"])
   assertRecord(new Set(allIds).size === allIds.length, "duplicate JSON-LD node id")
-  return { "@context": CONTEXT, "@id": BASE + "graph", "@type": "tamv:PublicKnowledgeGraph", snapshotDate: sources.snapshotDate ?? null,
+  return { "@context": CONTEXT, "@id": BASE + "graph", "@type": "tamv:PublicKnowledgeGraph", schemaVersion: "tamv-public-knowledge-graph/v1", snapshotDate: sources.snapshotDate ?? null,
     nodeCount: nodes.length, relationCount: relations.length, "@graph": [...nodes, ...relations] }
 }
