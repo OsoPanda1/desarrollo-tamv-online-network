@@ -25,6 +25,7 @@ const inputSchema = z.object({
   accessTier: z.literal("individual"),
   sourceUrl: z.string().trim().max(2000).optional().or(z.literal("")),
   license: z.string().trim().min(3).max(160),
+  rightsConfirmed: z.boolean().default(false),
 }).strict()
 
 async function authorizeEditor(request: Request) {
@@ -54,6 +55,9 @@ export async function GET(request: Request) {
         version: encyclopediaPrivateContent.version,
         sourceUrl: encyclopediaPrivateContent.sourceUrl,
         license: encyclopediaPrivateContent.license,
+        rightsConfirmed: encyclopediaPrivateContent.rightsConfirmed,
+        rightsConfirmedBy: encyclopediaPrivateContent.rightsConfirmedBy,
+        rightsConfirmedAt: encyclopediaPrivateContent.rightsConfirmedAt,
         publishedAt: encyclopediaPrivateContent.publishedAt,
         updatedAt: encyclopediaPrivateContent.updatedAt,
       }).from(encyclopediaPrivateContent).where(eq(encyclopediaPrivateContent.slug, slug)).limit(1)
@@ -68,6 +72,7 @@ export async function GET(request: Request) {
       accessTier: encyclopediaPrivateContent.accessTier,
       version: encyclopediaPrivateContent.version,
       license: encyclopediaPrivateContent.license,
+      rightsConfirmed: encyclopediaPrivateContent.rightsConfirmed,
       publishedAt: encyclopediaPrivateContent.publishedAt,
       updatedAt: encyclopediaPrivateContent.updatedAt,
     }).from(encyclopediaPrivateContent).orderBy(desc(encyclopediaPrivateContent.updatedAt)).limit(200)
@@ -107,6 +112,9 @@ export async function POST(request: Request) {
         return apiError("La URL de fuente no es válida.", 400)
       }
     }
+    if (input.status === "published" && !input.rightsConfirmed) {
+      return apiError("La publicación requiere confirmar los derechos de uso y la autorización del contenido.", 400)
+    }
     if (input.status === "published" && input.license === "TAMV-PRIVATE-CONTENT-DRAFT") {
       return apiError("No se puede publicar contenido con licencia provisional. Registra la licencia o autorización de uso.", 400)
     }
@@ -122,6 +130,9 @@ export async function POST(request: Request) {
       version: 1,
       sourceUrl,
       license: input.license,
+      rightsConfirmed: input.rightsConfirmed,
+      rightsConfirmedBy: input.rightsConfirmed ? access.user.id : null,
+      rightsConfirmedAt: input.rightsConfirmed ? now : null,
       publishedAt: input.status === "published" ? now : null,
       createdBy: access.user.id,
       createdAt: now,
@@ -137,6 +148,9 @@ export async function POST(request: Request) {
         version: sql`${encyclopediaPrivateContent.version} + 1`,
         sourceUrl,
         license: input.license,
+        rightsConfirmed: input.rightsConfirmed,
+        rightsConfirmedBy: input.rightsConfirmed ? access.user.id : null,
+        rightsConfirmedAt: input.rightsConfirmed ? now : null,
         publishedAt: input.status === "published" ? now : null,
         updatedAt: now,
       },
