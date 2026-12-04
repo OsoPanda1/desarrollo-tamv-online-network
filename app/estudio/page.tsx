@@ -37,7 +37,7 @@ const areas = [
 export default async function StudyPage({ searchParams }: { searchParams: SearchParams }) {
   const locale = resolveLocale((await searchParams).lang)
   const english = locale === "en"
-  return <TamvAppShell locale={locale}>
+  return <TamvAppShell locale={locale} vertical="study">
     <PageIntro number="01" eyebrow={english ? "TAMV STUDY & RESEARCH" : "TAMV ESTUDIO E INVESTIGACIÓN"} title={english ? "Architecture you can inspect." : "Una arquitectura que puedes examinar."} accent={english ? "Evidence, context and traceability." : "Evidencia, contexto y trazabilidad."} description={english ? "A focused space for researchers, auditors, universities and institutional partners to study the documented model, consult sources and inspect public interfaces." : "Un espacio especializado para investigadores, auditores, universidades y aliados institucionales que necesitan estudiar el modelo documentado, consultar fuentes y examinar interfaces públicas."} locale={locale} actions={<LanguageSwitch pathname="/estudio" locale={locale} />} />
     <section className="section">
       <div className="container">
