@@ -56,3 +56,11 @@ Antes de publicación académica formal, cotejar metadatos finales con editorial
 - [ ] Las pruebas cubren estados de suscripción y límites entre organizaciones.
 - [ ] Bibliografía y afirmaciones conservan procedencia, estado y límites de inferencia.
 - [ ] Se documentan SHA, resultados de pruebas y URL de despliegue tras ejecutar CI.
+
+## 6. Puerta técnica de contenido privado — actualización 2026-12-04
+
+Se incorporó una ruta de biblioteca privada separada de los capítulos públicos. El acceso al catálogo y a cada cuerpo de capítulo exige sesión Better Auth y una suscripción individual con estado `active` o `trialing` y fecha `currentPeriodEnd` futura. El plan empresarial no concede acceso implícito: necesita una política organizacional y de asientos que todavía no existe. Las respuestas se marcan `private, no-store`; la API no entrega contenido a solicitudes anónimas o sin entitlement.
+
+El esquema y la migración `0017_encyclopedia_private_content.sql` crean un repositorio de contenido Markdown privado en PostgreSQL con estado editorial (`draft`, `published`, `withdrawn`), nivel de acceso, versión, licencia y procedencia. El contenido solo se sirve si está publicado y marcado para membresía individual.
+
+**Limitaciones actuales:** no se ha insertado contenido premium; la migración no está confirmada como aplicada; no existe todavía un panel editorial de publicación/retiro; el acceso empresarial está denegado por diseño; y las pruebas de contrato no sustituyen pruebas de integración con base de datos, webhook real ni despliegue. Los 17 capítulos canónicos siguen siendo públicos y no deben rotularse como premium mientras continúen en Git público.
