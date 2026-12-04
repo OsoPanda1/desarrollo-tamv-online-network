@@ -116,3 +116,22 @@ test("entrypoint links to the native knowledge encyclopedia", () => {
   assert.match(rootReadme, /docs\/encyclopedia\/README\.md/);
   assert.match(docsReadme, /encyclopedia\/README\.md/);
 });
+
+
+test("deployed encyclopedia reader whitelists and resolves every canonical chapter", () => {
+  const route = readFileSync(resolve(root, "app/enciclopedia/[slug]/page.tsx"), "utf8");
+  const library = readFileSync(resolve(root, "components/encyclopedia/encyclopedia-library.tsx"), "utf8");
+  const index = readFileSync(resolve(encyclopediaRoot, "README.md"), "utf8");
+  assert.match(route, /generateStaticParams/);
+  assert.match(route, /join\(process\.cwd\(\), "docs", "encyclopedia", chapter\.file\)/);
+  assert.doesNotMatch(route, /dangerouslySetInnerHTML/);
+  for (let number = 0; number <= 15; number++) {
+    const id = String(number).padStart(2, "0");
+    const filenameMatch = index.match(new RegExp("\\[" + id + "\\.[^\\]]*\\]\\(([^)]+\\.md)\\)"));
+    assert.ok(filenameMatch, "chapter " + id + " must exist in the canonical index");
+    const filename = filenameMatch[1].split("/").pop();
+    assert.ok(existsSync(resolve(encyclopediaRoot, filename)), "chapter " + id + " source must exist: " + filename);
+    assert.ok(library.includes('id: "' + id + '"'), "chapter " + id + " must appear in the searchable library");
+    assert.ok(route.includes('id: "' + id + '"'), "chapter " + id + " must be whitelisted for the deployed reader");
+  }
+});
