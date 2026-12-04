@@ -10,6 +10,7 @@ const links = [
   ["/portal/moderacion", "Moderación"],
   ["/portal/moderacion/foro", "Foro · moderación"],
   ["/portal/colaboracion", "Colaboración"],
+  ["/portal/integraciones", "Integraciones"],
   ["/portal/social-relay", "Social Relay"],
 ] as const
 
