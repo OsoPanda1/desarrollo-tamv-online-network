@@ -215,7 +215,7 @@ export async function getAiUsageSnapshot() {
       COUNT(*) FILTER (WHERE status = 'denied')::int AS denied
       FROM public.ai_usage_events WHERE created_at >= date_trunc('month', now() AT TIME ZONE 'UTC') AT TIME ZONE 'UTC'`),
     pool.query(`SELECT id, provider, model, prompt_tokens, completion_tokens,
-      total_tokens, actual_cost_usd, estimated_cost_usd, status, denial_code, created_at
+      total_tokens, actual_cost_usd, estimated_cost_usd, actual_credits, estimated_credits, status, denial_code, created_at
       FROM public.ai_usage_events ORDER BY created_at DESC LIMIT 50`),
     pool.query(`SELECT granted_credits, consumed_credits, updated_at FROM public.ai_credit_pools WHERE scope_type = 'organization' AND scope_id = 'tamv' LIMIT 1`),
   ]);
