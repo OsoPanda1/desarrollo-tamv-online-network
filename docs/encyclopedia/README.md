@@ -108,3 +108,14 @@ Se incorpora el [capítulo 16: Arquitectura multiuniverso de conocimiento abiert
 Búsquedas profundas de literatura activas en Undermind:
 - [TAMV Open Knowledge Multi-Universe Architecture](https://app.undermind.ai/projects/35383148-1cf7-4662-8e78-a2ce27051a53?path=%2Finvestigacion-abierta%2FTAMV%20Open%20Knowledge%20Multi-Universe%20Architecture)
 - [TAMV Verifiable Governance and Reproducible Digital Twins](https://app.undermind.ai/projects/35383148-1cf7-4662-8e78-a2ce27051a53?path=%2Finvestigacion-abierta%2FTAMV%20Verifiable%20Governance%20and%20Reproducible%20Digital%20Twins)
+
+
+### Grafo público de evidencia en JSON-LD
+
+- Endpoint de solo lectura: `/api/public/knowledge-graph`.
+- Implementación: `lib/knowledge/public-graph.ts` y `app/api/public/knowledge-graph/route.ts`.
+- Incluye nodos de afirmaciones, fuentes internas y referencias externas, además de relaciones tipadas `supportedBy` entre afirmaciones y fuentes.
+- Proyección con campos permitidos, JSON-LD, caché HTTP, ETag SHA-256 y respuestas de error sin detalles internos.
+- Pruebas de regresión: `tests/public-knowledge-graph.test.mjs` (integrada en la suite general `pnpm test`).
+
+**Estado de evidencia:** código y pruebas añadidos al repositorio; ejecución de pruebas, build y despliegue todavía requieren confirmación por SHA. El hash detecta cambios en la representación, no valida la verdad de las afirmaciones.
