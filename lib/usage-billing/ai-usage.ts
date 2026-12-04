@@ -206,7 +206,7 @@ export async function recordAiUsageDenial(input: AiUsageInput, code: string): Pr
 }
 
 export async function getAiUsageSnapshot() {
-  const [budgets, totals, recent] = await Promise.all([
+  const [budgets, totals, recent, creditPool] = await Promise.all([
     pool.query(`SELECT id, scope_type, scope_id, period, limit_usd, hard_limit, active, updated_at
       FROM public.ai_usage_budgets ORDER BY scope_type, scope_id, period`),
     pool.query(`SELECT COUNT(*)::int AS requests,
@@ -217,6 +217,7 @@ export async function getAiUsageSnapshot() {
     pool.query(`SELECT id, provider, model, prompt_tokens, completion_tokens,
       total_tokens, actual_cost_usd, estimated_cost_usd, status, denial_code, created_at
       FROM public.ai_usage_events ORDER BY created_at DESC LIMIT 50`),
+    pool.query(`SELECT granted_credits, consumed_credits, updated_at FROM public.ai_credit_pools WHERE scope_type = 'organization' AND scope_id = 'tamv' LIMIT 1`),
   ]);
-  return { budgets: budgets.rows, month: totals.rows[0], recent: recent.rows };
+  return { budgets: budgets.rows, month: totals.rows[0], recent: recent.rows, creditPool: creditPool.rows[0] ?? null };
 }
