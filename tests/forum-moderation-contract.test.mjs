@@ -15,7 +15,7 @@ test("forum moderation route requires same-origin authenticated moderator and va
   assert.match(route, /forum_moderation_events/);
   assert.match(route, /export async function GET/);
   assert.match(route, /MODERATOR_ROLES\.has\(role\)/);
-  assert.match(route, /await client\.query\("COMMIT"\)/);
+  assert.match(route, /await client\.query\("COMMIT"\)/);\n  assert.match(route, /last_activity_at = now\(\) WHERE id = \$2 RETURNING id, status, last_activity_at AS "lastActivityAt"/);
 });
 
 test("forum moderation audit migration is append-only and retains actor, transition and reason", async () => {
