@@ -1,0 +1,148 @@
+import { and, desc, eq, sql } from "drizzle-orm"
+import { z } from "zod"
+import { auth } from "@/lib/auth"
+import { db } from "@/lib/db"
+import { encyclopediaPrivateContent } from "@/lib/db/schema"
+import { getAppRole } from "@/lib/auth-helpers"
+import { apiError, apiJson, isSameOriginRequest, readJsonBody, RequestBodyError } from "@/lib/http"
+
+export const runtime = "nodejs"
+export const dynamic = "force-dynamic"
+export const revalidate = 0
+
+const privateHeaders = {
+  "Cache-Control": "private, no-store, max-age=0",
+  "Vary": "Cookie, Authorization",
+  "X-Content-Type-Options": "nosniff",
+}
+
+const inputSchema = z.object({
+  slug: z.string().trim().min(3).max(120).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+  title: z.string().trim().min(5).max(240),
+  summary: z.string().trim().min(12).max(1200),
+  contentMarkdown: z.string().trim().min(50).max(180_000),
+  status: z.enum(["draft", "published", "withdrawn"]),
+  accessTier: z.literal("individual"),
+  sourceUrl: z.string().trim().max(2000).optional().or(z.literal("")),
+  license: z.string().trim().min(3).max(160),
+}).strict()
+
+async function authorizeEditor(request: Request) {
+  const session = await auth.api.getSession({ headers: request.headers })
+  if (!session?.user) return { error: "authentication_required" as const }
+  const role = await getAppRole(session.user.id)
+  if (role !== "admin" && role !== "editor") return { error: "editor_role_required" as const }
+  return { user: session.user }
+}
+
+export async function GET(request: Request) {
+  try {
+    const access = await authorizeEditor(request)
+    if ("error" in access) return Response.json({ error: access.error }, { status: access.error === "authentication_required" ? 401 : 403, headers: privateHeaders })
+    const slug = new URL(request.url).searchParams.get("slug")
+    if (slug) {
+      if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || slug.length > 120) {
+        return Response.json({ error: "not_found" }, { status: 404, headers: privateHeaders })
+      }
+      const [chapter] = await db.select({
+        slug: encyclopediaPrivateContent.slug,
+        title: encyclopediaPrivateContent.title,
+        summary: encyclopediaPrivateContent.summary,
+        contentMarkdown: encyclopediaPrivateContent.contentMarkdown,
+        status: encyclopediaPrivateContent.status,
+        accessTier: encyclopediaPrivateContent.accessTier,
+        version: encyclopediaPrivateContent.version,
+        sourceUrl: encyclopediaPrivateContent.sourceUrl,
+        license: encyclopediaPrivateContent.license,
+        publishedAt: encyclopediaPrivateContent.publishedAt,
+        updatedAt: encyclopediaPrivateContent.updatedAt,
+      }).from(encyclopediaPrivateContent).where(eq(encyclopediaPrivateContent.slug, slug)).limit(1)
+      if (!chapter) return Response.json({ error: "not_found" }, { status: 404, headers: privateHeaders })
+      return Response.json({ chapter }, { headers: privateHeaders })
+    }
+    const chapters = await db.select({
+      slug: encyclopediaPrivateContent.slug,
+      title: encyclopediaPrivateContent.title,
+      summary: encyclopediaPrivateContent.summary,
+      status: encyclopediaPrivateContent.status,
+      accessTier: encyclopediaPrivateContent.accessTier,
+      version: encyclopediaPrivateContent.version,
+      license: encyclopediaPrivateContent.license,
+      publishedAt: encyclopediaPrivateContent.publishedAt,
+      updatedAt: encyclopediaPrivateContent.updatedAt,
+    }).from(encyclopediaPrivateContent).orderBy(desc(encyclopediaPrivateContent.updatedAt)).limit(200)
+    return Response.json({ chapters }, { headers: privateHeaders })
+  } catch {
+    return Response.json({ error: "private_encyclopedia_unavailable" }, { status: 503, headers: privateHeaders })
+  }
+}
+
+export async function POST(request: Request) {
+  if (!isSameOriginRequest(request)) return apiError("Origen de solicitud no válido.", 403)
+  try {
+    const access = await authorizeEditor(request)
+    if ("error" in access) return apiError(access.error, access.error === "authentication_required" ? 401 : 403)
+    let body: unknown
+    try {
+      body = await readJsonBody(request, 200_000)
+    } catch (error) {
+      if (error instanceof RequestBodyError) {
+        const status = error.code === "payload_too_large" ? 413 : error.code === "unsupported_media_type" ? 415 : 400
+        return apiError(error.message, status)
+      }
+      return apiError("No se pudo leer la solicitud.", 400)
+    }
+    const parsed = inputSchema.safeParse(body)
+    if (!parsed.success) return apiError("El contenido no cumple el esquema editorial requerido.", 400)
+    const input = parsed.data
+    let sourceUrl: string | null = null
+    if (input.sourceUrl) {
+      try {
+        const candidate = new URL(input.sourceUrl)
+        if (candidate.protocol !== "https:" || candidate.username || candidate.password) {
+          return apiError("La fuente debe usar HTTPS y no incluir credenciales.", 400)
+        }
+        sourceUrl = candidate.toString()
+      } catch {
+        return apiError("La URL de fuente no es válida.", 400)
+      }
+    }
+    if (input.status === "published" && input.license === "TAMV-PRIVATE-CONTENT-DRAFT") {
+      return apiError("No se puede publicar contenido con licencia provisional. Registra la licencia o autorización de uso.", 400)
+    }
+
+    const now = new Date()
+    await db.insert(encyclopediaPrivateContent).values({
+      slug: input.slug,
+      title: input.title,
+      summary: input.summary,
+      contentMarkdown: input.contentMarkdown,
+      status: input.status,
+      accessTier: "individual",
+      version: 1,
+      sourceUrl,
+      license: input.license,
+      publishedAt: input.status === "published" ? now : null,
+      createdBy: access.user.id,
+      createdAt: now,
+      updatedAt: now,
+    }).onConflictDoUpdate({
+      target: encyclopediaPrivateContent.slug,
+      set: {
+        title: input.title,
+        summary: input.summary,
+        contentMarkdown: input.contentMarkdown,
+        status: input.status,
+        accessTier: "individual",
+        version: sql`${encyclopediaPrivateContent.version} + 1`,
+        sourceUrl,
+        license: input.license,
+        publishedAt: input.status === "published" ? now : null,
+        updatedAt: now,
+      },
+    })
+    return Response.json({ ok: true, slug: input.slug, status: input.status }, { status: 201, headers: privateHeaders })
+  } catch {
+    return Response.json({ error: "private_encyclopedia_unavailable" }, { status: 503, headers: privateHeaders })
+  }
+}
