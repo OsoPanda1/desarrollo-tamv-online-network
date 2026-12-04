@@ -11,7 +11,12 @@
       "url": "https://tamv.online/",
       "kind": "official-website",
       "authority": "primary",
-      "scope": ["institutional identity", "public product descriptions", "public navigation", "published policies"],
+      "scope": [
+        "institutional identity",
+        "public product descriptions",
+        "public navigation",
+        "published policies"
+      ],
       "capture": "metadata-and-permitted-text",
       "licenseStatus": "must-be-verified-per-asset",
       "cadence": "weekly",
@@ -24,7 +29,12 @@
       "url": "https://tamvonline-oficial.odoo.com/",
       "kind": "official-website-mirror-or-channel",
       "authority": "primary-with-conflict-review",
-      "scope": ["about", "news", "public offerings", "institutional history"],
+      "scope": [
+        "about",
+        "news",
+        "public offerings",
+        "institutional history"
+      ],
       "capture": "metadata-and-permitted-text",
       "licenseStatus": "must-be-verified-per-asset",
       "cadence": "weekly",
@@ -37,7 +47,12 @@
       "url": "https://tamvonlinenetwork.blogspot.com/",
       "kind": "official-blog",
       "authority": "primary-historical",
-      "scope": ["project history", "development notes", "public announcements", "historical claims"],
+      "scope": [
+        "project history",
+        "development notes",
+        "public announcements",
+        "historical claims"
+      ],
       "capture": "metadata-and-permitted-text",
       "licenseStatus": "must-be-verified-per-asset",
       "cadence": "weekly",
@@ -50,7 +65,11 @@
       "url": "https://portfolio-edwin.lovable.app/",
       "kind": "portfolio",
       "authority": "primary-with-review",
-      "scope": ["project summaries", "public demos", "portfolio claims"],
+      "scope": [
+        "project summaries",
+        "public demos",
+        "portfolio claims"
+      ],
       "capture": "metadata-and-permitted-text",
       "licenseStatus": "must-be-verified-per-asset",
       "cadence": "monthly",
@@ -63,7 +82,15 @@
       "url": "https://github.com/OsoPanda1/desarrollo-tamv-online-network",
       "kind": "source-code",
       "authority": "primary-implementation",
-      "scope": ["application source", "tests", "migrations", "architecture", "issues", "releases", "implementation evidence"],
+      "scope": [
+        "application source",
+        "tests",
+        "migrations",
+        "architecture",
+        "issues",
+        "releases",
+        "implementation evidence"
+      ],
       "capture": "git-history-and-metadata",
       "licenseStatus": "repository-license-and-per-file-notices",
       "cadence": "on-commit",
@@ -76,7 +103,12 @@
       "url": "https://github.com/OsoPanda1/ISABELLA-VERSION-TERMINUS-V6",
       "kind": "source-code",
       "authority": "primary-component",
-      "scope": ["Isabella runtime", "model gateway", "agent governance", "component tests"],
+      "scope": [
+        "Isabella runtime",
+        "model gateway",
+        "agent governance",
+        "component tests"
+      ],
       "capture": "git-history-and-metadata",
       "licenseStatus": "verify-repository-access-and-license",
       "cadence": "on-commit",
@@ -89,7 +121,11 @@
       "url": "https://lounge.ai/@tamvonline",
       "kind": "community-profile",
       "authority": "first-party-social",
-      "scope": ["public profile", "public posts", "public collaboration announcements"],
+      "scope": [
+        "public profile",
+        "public posts",
+        "public collaboration announcements"
+      ],
       "capture": "permalink-metadata-and-owned-content-only",
       "licenseStatus": "platform-terms-and-author-permissions",
       "cadence": "weekly",
@@ -102,7 +138,11 @@
       "url": "https://www.linkedin.com/",
       "kind": "professional-social",
       "authority": "first-party-social",
-      "scope": ["public announcements", "public technical statements", "public project posts"],
+      "scope": [
+        "public announcements",
+        "public technical statements",
+        "public project posts"
+      ],
       "capture": "permalink-metadata-and-owned-content-only",
       "licenseStatus": "platform-terms-and-author-permissions",
       "cadence": "weekly",
@@ -115,7 +155,12 @@
       "url": "https://www.researchgate.net/",
       "kind": "research-profile",
       "authority": "research-discovery",
-      "scope": ["publication metadata", "abstracts where permitted", "DOIs", "author-declared research"],
+      "scope": [
+        "publication metadata",
+        "abstracts where permitted",
+        "DOIs",
+        "author-declared research"
+      ],
       "capture": "metadata-and-permitted-text",
       "licenseStatus": "per-publication-license",
       "cadence": "monthly",
@@ -128,7 +173,11 @@
       "url": "https://orcid.org/0009-0008-5050-1539",
       "kind": "research-identity",
       "authority": "identity-and-work-metadata",
-      "scope": ["public researcher record", "work identifiers", "public affiliations and biography"],
+      "scope": [
+        "public researcher record",
+        "work identifiers",
+        "public affiliations and biography"
+      ],
       "capture": "public-api-metadata",
       "licenseStatus": "ORCID-terms-and-field-level-conditions",
       "cadence": "monthly",
@@ -141,7 +190,12 @@
       "url": "https://zenodo.org/records/19436662",
       "kind": "research-artifact",
       "authority": "published-artifact-metadata",
-      "scope": ["record metadata", "DOI", "files subject to license", "version and publication dates"],
+      "scope": [
+        "record metadata",
+        "DOI",
+        "files subject to license",
+        "version and publication dates"
+      ],
       "capture": "api-metadata-and-license-aware-files",
       "licenseStatus": "read-record-license-before-copying-files",
       "cadence": "monthly",
@@ -154,7 +208,12 @@
       "url": "https://zenodo.org/records/19562517",
       "kind": "research-artifact",
       "authority": "published-artifact-metadata",
-      "scope": ["record metadata", "DOI", "files subject to license", "version and publication dates"],
+      "scope": [
+        "record metadata",
+        "DOI",
+        "files subject to license",
+        "version and publication dates"
+      ],
       "capture": "api-metadata-and-license-aware-files",
       "licenseStatus": "read-record-license-before-copying-files",
       "cadence": "monthly",
@@ -166,7 +225,12 @@
       "url": "https://zenodo.org/records/19564367",
       "kind": "research-artifact",
       "authority": "published-artifact-metadata",
-      "scope": ["record metadata", "DOI", "files subject to license", "version and publication dates"],
+      "scope": [
+        "record metadata",
+        "DOI",
+        "files subject to license",
+        "version and publication dates"
+      ],
       "capture": "api-metadata-and-license-aware-files",
       "licenseStatus": "read-record-license-before-copying-files",
       "cadence": "monthly",
@@ -178,7 +242,12 @@
       "url": "https://zenodo.org/records/19414631",
       "kind": "research-artifact",
       "authority": "published-artifact-metadata",
-      "scope": ["record metadata", "DOI", "files subject to license", "version and publication dates"],
+      "scope": [
+        "record metadata",
+        "DOI",
+        "files subject to license",
+        "version and publication dates"
+      ],
       "capture": "api-metadata-and-license-aware-files",
       "licenseStatus": "read-record-license-before-copying-files",
       "cadence": "monthly",
@@ -190,7 +259,12 @@
       "url": "https://zenodo.org/records/19411506",
       "kind": "research-artifact",
       "authority": "published-artifact-metadata",
-      "scope": ["record metadata", "DOI", "files subject to license", "version and publication dates"],
+      "scope": [
+        "record metadata",
+        "DOI",
+        "files subject to license",
+        "version and publication dates"
+      ],
       "capture": "api-metadata-and-license-aware-files",
       "licenseStatus": "read-record-license-before-copying-files",
       "cadence": "monthly",
@@ -202,7 +276,12 @@
       "url": "https://doi.org/10.5281/zenodo.20606361",
       "kind": "research-artifact",
       "authority": "published-artifact-metadata",
-      "scope": ["DOI resolution", "record metadata", "version and publication dates", "license"],
+      "scope": [
+        "DOI resolution",
+        "record metadata",
+        "version and publication dates",
+        "license"
+      ],
       "capture": "doi-resolution-and-api-metadata",
       "licenseStatus": "read-record-license-before-copying-files",
       "cadence": "monthly",
@@ -214,7 +293,11 @@
       "url": "https://figshare.com/articles/",
       "kind": "research-artifact",
       "authority": "published-artifact-metadata",
-      "scope": ["record metadata", "DOI", "files subject to license"],
+      "scope": [
+        "record metadata",
+        "DOI",
+        "files subject to license"
+      ],
       "capture": "api-metadata-and-license-aware-files",
       "licenseStatus": "per-record-license",
       "cadence": "monthly",
@@ -227,7 +310,11 @@
       "url": "https://figshare.com/articles/",
       "kind": "research-artifact",
       "authority": "published-artifact-metadata",
-      "scope": ["record metadata", "DOI", "files subject to license"],
+      "scope": [
+        "record metadata",
+        "DOI",
+        "files subject to license"
+      ],
       "capture": "api-metadata-and-license-aware-files",
       "licenseStatus": "per-record-license",
       "cadence": "monthly",
@@ -240,7 +327,11 @@
       "url": "https://osf.io/T3WMY/",
       "kind": "research-project",
       "authority": "research-artifact",
-      "scope": ["project metadata", "registrations", "files with explicit license/access"],
+      "scope": [
+        "project metadata",
+        "registrations",
+        "files with explicit license/access"
+      ],
       "capture": "api-metadata-and-license-aware-files",
       "licenseStatus": "per-file-and-project-license",
       "cadence": "monthly",
@@ -252,7 +343,11 @@
       "url": "https://www.frontiersin.org/research-topics/87052/",
       "kind": "research-topic",
       "authority": "external-publication-context",
-      "scope": ["topic metadata", "submission requirements", "public deadlines and scope"],
+      "scope": [
+        "topic metadata",
+        "submission requirements",
+        "public deadlines and scope"
+      ],
       "capture": "metadata-and-permitted-text",
       "licenseStatus": "publisher-terms",
       "cadence": "monthly",
@@ -265,7 +360,11 @@
       "url": "https://skills.sh/p/mVfDzGTeWCQQHQFD",
       "kind": "skill-catalog",
       "authority": "published-distribution-metadata",
-      "scope": ["public listing metadata", "skill manifests", "version and repository links"],
+      "scope": [
+        "public listing metadata",
+        "skill manifests",
+        "version and repository links"
+      ],
       "capture": "metadata-and-license-aware-source",
       "licenseStatus": "per-repository-and-skill-license",
       "cadence": "monthly",
@@ -277,7 +376,13 @@
       "url": "https://www.youtube.com/@TAMVONLINE",
       "kind": "video-channel",
       "authority": "first-party-media",
-      "scope": ["video titles", "descriptions", dates", "captions only when permitted", "media provenance"],
+      "scope": [
+        "video titles",
+        "descriptions",
+        "dates",
+        "captions only when permitted",
+        "media provenance"
+      ],
       "capture": "public-metadata-and-authorized-transcripts",
       "licenseStatus": "platform-terms-and-per-video-rights",
       "cadence": "monthly",
