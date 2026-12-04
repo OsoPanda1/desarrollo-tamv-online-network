@@ -3,6 +3,8 @@
 -- CREATE TABLE IF NOT EXISTS for different schemas. This migration adds a nullable
 -- compatibility superset so either already-recorded history can be preserved.
 ALTER TABLE public.forum_moderation_events
+  ALTER COLUMN previous_status DROP NOT NULL,
+  ALTER COLUMN new_status DROP NOT NULL,
   ADD COLUMN IF NOT EXISTS entity_type text,
   ADD COLUMN IF NOT EXISTS entity_id text,
   ADD COLUMN IF NOT EXISTS action text,
