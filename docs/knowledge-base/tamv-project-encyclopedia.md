@@ -1,6 +1,6 @@
 # TAMV Project Encyclopedia and Knowledge Map
 
-**Version:** 1.0.0  
+**Version:** 1.1.0  
 **Cutoff:** 2026-12-04  
 **Purpose:** Consolidate project identity, concepts, subprojects, research records and evidence rules into one navigable repository document.
 
@@ -127,7 +127,22 @@ A maintainable TAMV knowledge corpus consists of:
 
 The present directory establishes the registry, baseline ledger, policy, schema, validator and initial public-web reconnaissance. It does **not** yet include a complete web crawl, full archive, vector index, or operational scheduler. Those remain explicit engineering tasks.
 
-## 9. Next steps
+## 9. Owner-supplied material and expanded bibliography
+
+The owner supplied additional source endpoints and a large inventory of artifact titles on 2026-12-04. They are catalogued in the companion document [Encyclopedia Extension — User-Supplied Sources and Artifacts](./encyclopedia-extension-2026-12-04.md).
+
+The extension records:
+- the RDM Digital Hub / LDTOCS repository as a priority companion codebase;
+- the TAMV Sovereign Core Lovable workspace as a project reference whose contents may require owner-authorized access;
+- the Google founder-name search as a discovery query, not an authoritative source;
+- the Zenodo “My uploads” URL as an authenticated account view, not a public crawl target;
+- supplied artifact names as discovery leads only until the underlying files/URLs are located and their contents inspected;
+- credential-like artifact names as security-sensitive intake warnings;
+- three supplied academic references with verified DOI/title metadata, while explicitly distinguishing bibliographic verification from TAMV relevance.
+
+The supplied scholarly references include one potentially relevant study on AI/social media and student outcomes, plus two papers on dinosaur egg taphonomy and exercise procrastination. The latter two are retained for bibliographic completeness but are not treated as evidence for TAMV's architecture or impact without a defensible connection.
+
+## 10. Next steps
 
 1. Verify every registered source and resolve canonical identifiers.
 2. Capture public metadata through official APIs and feeds.
@@ -137,3 +152,4 @@ The present directory establishes the registry, baseline ledger, policy, schema,
 6. Add tests and CI gates for provenance, license state, deduplication and coverage metrics.
 7. Generate a versioned knowledge index with citations to original sources and to the repository's implementation evidence.
 8. Publish a dated coverage report that states exactly what was fetched, what was omitted, why, and which sources remain unreviewed.
+9. Resolve and process the owner-supplied artifact inventory in batches, preserving original titles, file hashes, licenses, redaction status and evidence links. Never mark a title as ingested until its bytes have been accessed and parsed.
