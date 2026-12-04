@@ -314,3 +314,42 @@ Se añadió al repositorio un endpoint de solo lectura en `GET /api/public/knowl
 El endpoint usa una proyección de campos permitidos, JSON-LD, caché HTTP y ETag SHA-256; no devuelve textos completos de publicaciones ni resultados privados del catálogo. La ruta `/multiverso` ofrece una interfaz de consulta sobre la misma API con búsqueda, filtros, inspector y recorrido de relaciones registradas. Su contrato está documentado en [API pública de grafo de conocimiento v1](../api/public-knowledge-graph-v1.md).
 
 **Estado:** código y pruebas de regresión incorporados al repositorio. La ejecución real de tests, typecheck, build y despliegue asociado al SHA debe verificarse antes de declarar el endpoint operativo en producción. El ETag detecta cambios de representación; no demuestra verdad científica ni independencia de la fuente.
+
+
+## 15. Grafo de conocimiento, afirmaciones y referencias de software
+
+La literatura sobre el Open Research Knowledge Graph (ORKG) muestra un precedente para representar contribuciones científicas como conocimiento estructurado y comparable, en lugar de limitar la investigación a documentos enlazados. El modelo de TAMV debe mantener la referencia al artículo original y distinguir el resumen estructurado de la fuente primaria; un registro del grafo no sustituye el artículo ni valida automáticamente sus conclusiones. Véase Auer et al. (2023), [Organizing Scholarly Knowledge in the Open Research Knowledge Graph](https://doi.org/10.52825/cordi.v1i.272).
+
+El modelo de *micropublications* de Clark, Ciccarese y Goble describe relaciones semánticas entre afirmaciones, evidencia, argumentos y anotaciones. Como decisión de diseño para TAMV, cada afirmación relevante debería enlazar explícitamente:
+- la fuente que la apoya, contradice o contextualiza;
+- el fragmento o localizador que respalda la interpretación, cuando los derechos permitan conservarlo;
+- la fecha, versión, autoría declarada y método de evaluación;
+- las incertidumbres, excepciones y conflictos que continúen abiertos;
+- el estado de evidencia y la razón de cualquier cambio de estado.
+
+Referencia: Clark, T., Ciccarese, P., & Goble, C. (2014). *Micropublications: a semantic model for claims, evidence, arguments and annotations in biomedical communications*. *Journal of Biomedical Semantics, 5*, 28. [https://doi.org/10.1186/2041-1480-5-28](https://doi.org/10.1186/2041-1480-5-28).
+
+### 15.1 Versionado y cita de código
+
+La cita de software no debe reducirse a la URL de un repositorio que cambia con el tiempo. Di Cosmo, Gruenpeter y Zacchiroli explican por qué la identificación persistente de artefactos de código es una preocupación distinta, pero complementaria, de la cita académica. Para TAMV, cada informe reproducible debería fijar commit, release, artefactos, dependencias y entorno; los identificadores de Software Heritage pueden complementar la cita de la versión publicada cuando estén disponibles y se compruebe el registro.
+
+Referencia: Di Cosmo, R., Gruenpeter, M., & Zacchiroli, S. (2020). *Referencing Source Code Artifacts: A Separate Concern in Software Citation*. *Computing in Science & Engineering*. [https://doi.org/10.1109/MCSE.2019.2963148](https://doi.org/10.1109/MCSE.2019.2963148).
+
+### 15.2 Sostenibilidad de la infraestructura de conocimiento
+
+Los *Principles for Open Scholarly Infrastructures* proponen evaluar gobernanza, apertura, financiación, seguros de continuidad y control de la infraestructura. Para TAMV, eso se traduce en decisiones explícitas sobre titularidad del servicio, exportación de datos, copias, costes, sucesión operativa, publicación de cambios y salida de proveedores. Son criterios de diseño; no implican que exista financiación estable o gobernanza institucional externa.
+
+Referencia: Bilder, G., Lin, J., & Neylon, C. (2015). *Principles for Open Scholarly Infrastructures v1*. [https://doi.org/10.6084/m9.figshare.1314859.v1](https://doi.org/10.6084/m9.figshare.1314859.v1).
+
+### 15.3 Validación requerida antes de declarar el grafo científico operativo
+
+La API pública de TAMV ya proyecta registros tipados, pero la incorporación de ontologías de procedencia y reglas de validación es una fase posterior. Antes de publicar un release académico del grafo, se deben añadir o demostrar:
+
+1. Validación de esquema y relaciones (por ejemplo, JSON Schema y SHACL) en CI.
+2. Detección de referencias rotas, identificadores duplicados y DOI que resuelvan a metadatos discordantes.
+3. Registro de afirmaciones sin fuente, fuentes no utilizadas, contradicciones y citas que no respaldan directamente la afirmación.
+4. Exportación versionada con fecha de corte, commit de origen, licencia, manifiesto de integridad y changelog.
+5. Prueba de reconstrucción en entorno limpio del paquete de investigación, cuando existan código, datos legalmente reutilizables e instrucciones suficientes.
+6. Revisión humana de derechos, consentimiento y autoridad comunitaria antes de publicar datos territoriales o culturalmente sensibles.
+
+**Límite:** estos puntos son requisitos de evolución, no una declaración de que SHACL, PROV-O, Software Heritage o reconstrucción de experimentos estén integrados en producción. La evidencia de cada puerta debe adjuntarse a un commit y a una ejecución reproducible.
