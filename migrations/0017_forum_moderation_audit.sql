@@ -28,3 +28,8 @@ CREATE TRIGGER forum_moderation_events_no_update
 
 COMMENT ON TABLE public.forum_moderation_events IS
   'Append-only audit trail of moderator status changes. It records moderation actions, not the truth of user-submitted content.';
+
+DROP TRIGGER IF EXISTS forum_moderation_events_no_truncate ON public.forum_moderation_events;
+CREATE TRIGGER forum_moderation_events_no_truncate
+  BEFORE TRUNCATE ON public.forum_moderation_events
+  FOR EACH STATEMENT EXECUTE FUNCTION public.reject_forum_moderation_event_mutation();
