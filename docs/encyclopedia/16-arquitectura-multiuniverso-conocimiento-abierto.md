@@ -292,7 +292,7 @@ La arquitectura no debe declararse operacional hasta que existan evidencias de i
 - Page, M. J. et al. (2021). The PRISMA 2020 statement: an updated guideline for reporting systematic reviews. *BMJ, 372*, n71. https://doi.org/10.1136/bmj.n71
 
 
-- Aryani, A., Fenner, M., Manghi, P., Mannocci, A., & Stocker, M. (2020). Open Science Graphs Must Interoperate! https://doi.org/10.1007/978-3-030-55814-7_16
+- Aryani, A., Fenner, M., Manghi, P., Mannocci, A., & Stocker, M. (2020). Open Science Graphs Must Interoperate! *Communications in Computer and Information Science*. https://doi.org/10.1007/978-3-030-55814-7_16
 - Goble, C. et al. (2019). FAIR Computational Workflows. *Data Intelligence*. https://doi.org/10.1162/dint_a_00033
 - Kapteyn, M. G., Pretorius, J. V. R., & Willcox, K. (2021). A probabilistic graphical model foundation for enabling predictive digital twins at scale. *Nature Computational Science*. https://doi.org/10.1038/s43588-021-00069-0
 - Leo, S. et al. (2024). Recording provenance of workflow runs with RO-Crate. *PLOS ONE*. https://doi.org/10.1371/journal.pone.0309210
