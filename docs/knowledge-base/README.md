@@ -14,7 +14,6 @@ It is **not** a claim that the whole public internet has been downloaded. The we
 - `entity-registry.json`: canonical project/entity names, aliases, identifiers and source links.
 - `conflict-register.json`: structured register of conflicting public claims and the evidence required to resolve them.
 - `schemas/source-record.schema.json`: canonical metadata contract for every imported item.
-- `schemas/source-record.schema.json`: metadata contract for each future captured item.
 - `scripts/validate-knowledge-registry.mjs`: dependency-free validator for the registry and coverage ledger.
 - `scripts/ingest-tamv-public-sources.mjs`: bounded metadata collector with a network-free dry-run; it checks robots.txt, restricts redirects to the source host, applies timeouts/response limits and does not retain page bodies by default.
 - `tamv-project-encyclopedia.md`: consolidated project/component map with evidence-state rules.
@@ -42,6 +41,15 @@ The source registry covers:
 6. The records still requiring canonical URL resolution or access verification.
 
 The initial list contains 27 registered source entries assembled from project context and public-source reconnaissance on 2026-12-04. It is **not** a completed crawl. The `status` field must be updated only after a real retrieval and review.
+
+## Local commands
+
+```bash
+pnpm knowledge:validate
+pnpm knowledge:ingest --dry-run
+```
+
+The dry-run performs no network requests. A real ingestion run uses the registered source list, checks each origin's `robots.txt`, applies response/time limits and writes metadata-only records by default. Full page-body retention is disabled unless the operator explicitly requests it and the source has a cleared license status and compatible capture mode. A blocked or failed source must remain visible in the run report.
 
 ## How to contribute a source
 
