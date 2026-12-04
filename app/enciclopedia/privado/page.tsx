@@ -13,8 +13,8 @@ export const dynamic = "force-dynamic"
 export async function generateMetadata({ searchParams }: { searchParams: SearchParams }): Promise<Metadata> {
   const english = resolveLocale((await searchParams).lang) === "en"
   return english
-    ? { title: "Member research library | TAMV", description: "Authenticated, server-gated research materials for eligible TAMV individual members." }
-    : { title: "Biblioteca privada de investigación | TAMV", description: "Materiales de investigación autenticados y protegidos en el servidor para miembros individuales TAMV con membresía vigente." }
+    ? { title: "Member research library | TAMV", robots: { index: false, follow: false }, description: "Authenticated, server-gated research materials for eligible TAMV individual members." }
+    : { title: "Biblioteca privada de investigación | TAMV", robots: { index: false, follow: false }, description: "Materiales de investigación autenticados y protegidos en el servidor para miembros individuales TAMV con membresía vigente." }
 }
 
 export default async function PrivateEncyclopediaPage({ searchParams }: { searchParams: SearchParams }) {
