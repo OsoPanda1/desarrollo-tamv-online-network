@@ -32,7 +32,7 @@ Recuperación: los archivos originales están en la etiqueta git `archivo-encicl
 
 ## 18.3 Conflictos abiertos que no se resuelven aquí
 
-- **C-022:** DOI `10.5281/zenodo.19436662` con atribución contradictoria.
+- **C-022 (resuelto en su atribución el 2026-12-05):** DOI `10.5281/zenodo.19436662` corresponde al informe «Compendium of Technological Sovereignty» según el perfil ORCID del titular. La evaluación de Isabella es `10.5281/zenodo.20606360` (versión `20606361`). Pendiente: verificación externa en Zenodo y corrección de fuentes internas.
 - **C-049:** declaración de cierre "100 %" no ejecutada.
 - **C-051 (resuelto el 2026-12-05):** `data/operations/memory.json` tiene 41 registros con IDs únicos, verificado con conteo directo. El snapshot local de 42 no se adopta, según la decisión del análisis de brecha de 2026-12-03.
 
