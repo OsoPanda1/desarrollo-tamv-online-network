@@ -64,12 +64,12 @@ La ampliación documental añade afirmaciones nuevas al registro machine-readabl
 
 | ID | Afirmación delimitada | Fuente primaria | Evidencia/estado | Límites o acción pendiente |
 |---|---|---|---|---|
-| C-038 | La edición 0.5.0 incorpora el capítulo 16 como propuesta de arquitectura multiuniverso, no como despliegue validado. | docs/encyclopedia/16-arquitectura-multiuniverso.md; README de la enciclopedia | Declarado/propuesta | Requiere implementación, pruebas, despliegue y revisión externa por capa. |
+| C-038 | La edición 0.5.0 incorpora el capítulo 16 como propuesta de arquitectura multiuniverso, no como despliegue validado. | anexo 20.13 de docs/encyclopedia/20-anexos-no-canonicos-y-referencias.md (origen 16-arquitectura-multiuniverso.md); README de la enciclopedia | Declarado/propuesta | Requiere implementación, pruebas, despliegue y revisión externa por capa. |
 | C-039 | El discovery de ORCID no anuncia PKCE; se envía como defensa y el `state_hash` local queda ligado al verificador. | docs/architecture/orcid-oauth-config.md | Especificado/código relacionado | ORCID podría ignorar PKCE; no se declara conformidad del emisor. |
 | C-040 | Completar OAuth de ORCID no cambia `researcherProfiles.verificationStatus`; la acreditación es específica de la conexión. | docs/architecture/orcid-oauth-config.md; migrations/0016_orcid_oauth.sql | Especificado | No acredita empleo, afiliación ni titularidad de cada obra. |
 | C-041 | `0016_orcid_oauth.sql` existe en el árbol de trabajo pero no se aplicó en este entorno por falta de `DATABASE_URL`. | migrations/0016_orcid_oauth.sql; docs/production/live-gates-runbook.md | Estático/bloqueado | Requiere preflight, backup, aplicación en staging y verificación de esquema. |
 | C-042 | GitHub Actions se mantiene bloqueado por facturación; los runs se crean sin pasos ejecutados. | docs/production/live-gates-runbook.md; observación del historial de CI | Evidencia operativa del corte | Reconsultar el estado de facturación y conservar run IDs cuando se desbloquee. |
-| C-043 | El capítulo 16 se apoya en CARE, RO-Crate, TRUST, validación de modelos basados en agentes y PRISMA; ninguna de esas fuentes avala a TAMV. | docs/encyclopedia/16-arquitectura-multiuniverso.md; R-037 a R-041 | Referencia externa | Son marcos metodológicos; no certifican implementación ni calidad del proyecto. |
+| C-043 | El capítulo 16 se apoya en CARE, RO-Crate, TRUST, validación de modelos basados en agentes y PRISMA; ninguna de esas fuentes avala a TAMV. | anexo 20.13 de docs/encyclopedia/20-anexos-no-canonicos-y-referencias.md (origen 16-arquitectura-multiuniverso.md); R-037 a R-041 | Referencia externa | Son marcos metodológicos; no certifican implementación ni calidad del proyecto. |
 
 Estas filas no alteran las afirmaciones anteriores ni el marcador de readiness. La expansión documental no convierte un `declared` en `verified`.
 

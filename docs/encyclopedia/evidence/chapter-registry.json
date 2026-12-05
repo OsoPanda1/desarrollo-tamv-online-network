@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.0",
+  "schemaVersion": "1.1",
   "generatedAt": "2026-12-05",
-  "rule": "Número más alto entre fuentes: 18 capítulos canónicos (00 a 17). El capítulo 17 se asigna al archivo HCU porque el número 12 ya pertenece a Taxonomías alternativas.",
-  "canonicalCount": 18,
+  "rule": "21 capítulos canónicos (00 a 20). 00-17 son el cuerpo de la enciclopedia; 18 registra la integración y las decisiones; 19 contiene secciones heredadas pendientes de revisión; 20 contiene citas, referencias y anexos no canónicos. Los 13 archivos heredados se retiraron del árbol y su contenido íntegro está en el capítulo 20 (etiqueta git archivo-enciclopedia-antes-unificacion-2026-12-05).",
+  "canonicalCount": 21,
   "canonical": [
     {
       "number": "00",
@@ -93,99 +93,38 @@
       "number": "17",
       "title": "HCU: perfiles de grafo, modelo federativo y reproducibilidad",
       "file": "12-hcu-perfiles-y-reproducibilidad.md"
+    },
+    {
+      "number": "18",
+      "title": "Registro de integración y reconciliación",
+      "file": "18-registro-de-integracion-y-reconciliacion.md"
+    },
+    {
+      "number": "19",
+      "title": "Secciones pendientes de integración",
+      "file": "19-secciones-pendientes-de-integracion.md"
+    },
+    {
+      "number": "20",
+      "title": "Citas, referencias y anexos no canónicos",
+      "file": "20-anexos-no-canonicos-y-referencias.md"
     }
   ],
-  "legacy": [
-    {
-      "file": "00-prefacio-y-metodologia.md",
-      "number": "00",
-      "status": "legacy-retained",
-      "supersededBy": "00-prefacio-metodologia.md",
-      "note": "No enlazado desde el índice canónico. Conservado hasta comprobar enlaces, pruebas y consumidores externos (brecha 14 de known-gaps.md)."
-    },
-    {
-      "file": "01-taxonomia-ecosistema.md",
-      "number": "01",
-      "status": "legacy-retained",
-      "supersededBy": "01-taxonomia-del-ecosistema.md",
-      "note": "No enlazado desde el índice canónico. Conservado hasta comprobar enlaces, pruebas y consumidores externos (brecha 14 de known-gaps.md)."
-    },
-    {
-      "file": "02-arquitectura-heptafederada-y-variantes.md",
-      "number": "02",
-      "status": "legacy-retained",
-      "supersededBy": "02-federaciones-y-modelos-historicos.md",
-      "note": "No enlazado desde el índice canónico. Conservado hasta comprobar enlaces, pruebas y consumidores externos (brecha 14 de known-gaps.md)."
-    },
-    {
-      "file": "03-entidades-modulos-subproyectos.md",
-      "number": "03",
-      "status": "legacy-retained",
-      "supersededBy": "03-proyectos-y-subproyectos.md",
-      "note": "No enlazado desde el índice canónico. Conservado hasta comprobar enlaces, pruebas y consumidores externos (brecha 14 de known-gaps.md)."
-    },
-    {
-      "file": "04-librerias-estandares-referencias.md",
-      "number": "04",
-      "status": "legacy-retained",
-      "supersededBy": "04-modulos-tecnicos.md",
-      "note": "No enlazado desde el índice canónico. Conservado hasta comprobar enlaces, pruebas y consumidores externos (brecha 14 de known-gaps.md)."
-    },
-    {
-      "file": "05-matriz-trazabilidad-evidencia.md",
-      "number": "05",
-      "status": "legacy-retained",
-      "supersededBy": "05-gobernanza-identidad-seguridad.md",
-      "note": "No enlazado desde el índice canónico. Conservado hasta comprobar enlaces, pruebas y consumidores externos (brecha 14 de known-gaps.md)."
-    },
-    {
-      "file": "06-guia-consulta-usuarios.md",
-      "number": "06",
-      "status": "legacy-retained",
-      "supersededBy": "06-ciencia-abierta-evidencia.md",
-      "note": "No enlazado desde el índice canónico. Conservado hasta comprobar enlaces, pruebas y consumidores externos (brecha 14 de known-gaps.md)."
-    },
-    {
-      "file": "07-estado-madurez-y-glosario.md",
-      "number": "07",
-      "status": "legacy-retained",
-      "supersededBy": "07-librerias-estandares-plataformas.md",
-      "note": "No enlazado desde el índice canónico. Conservado hasta comprobar enlaces, pruebas y consumidores externos (brecha 14 de known-gaps.md)."
-    },
-    {
-      "file": "08-inventario-fisico-corpus.md",
-      "number": "08",
-      "status": "legacy-retained",
-      "supersededBy": "08-registro-bibliografico.md",
-      "note": "No enlazado desde el índice canónico. Conservado hasta comprobar enlaces, pruebas y consumidores externos (brecha 14 de known-gaps.md)."
-    },
-    {
-      "file": "09-auditoria-fuente-v3-y-registro-afirmaciones.md",
-      "number": "09",
-      "status": "legacy-retained",
-      "supersededBy": "09-matriz-trazabilidad.md",
-      "note": "No enlazado desde el índice canónico. Conservado hasta comprobar enlaces, pruebas y consumidores externos (brecha 14 de known-gaps.md)."
-    },
-    {
-      "file": "10-taxonomia-heptafederada-y-matriz-correspondencia.md",
-      "number": "10",
-      "status": "legacy-retained",
-      "supersededBy": "10-guia-consulta-y-glosario.md",
-      "note": "No enlazado desde el índice canónico. Conservado hasta comprobar enlaces, pruebas y consumidores externos (brecha 14 de known-gaps.md)."
-    },
-    {
-      "file": "11-doctrina-verificacion-operativa.md",
-      "number": "11",
-      "status": "legacy-retained",
-      "supersededBy": "11-inventario-y-mantenimiento.md",
-      "note": "No enlazado desde el índice canónico. Conservado hasta comprobar enlaces, pruebas y consumidores externos (brecha 14 de known-gaps.md)."
-    },
-    {
-      "file": "16-arquitectura-multiuniverso.md",
-      "number": "16",
-      "status": "legacy-retained",
-      "supersededBy": "16-arquitectura-multiuniverso-conocimiento-abierto.md",
-      "note": "No enlazado desde el índice canónico. Conservado hasta comprobar enlaces, pruebas y consumidores externos (brecha 14 de known-gaps.md)."
-    }
+  "legacy": [],
+  "archivedIn": "20-anexos-no-canonicos-y-referencias.md",
+  "archivedFiles": [
+    "00-prefacio-y-metodologia.md",
+    "01-taxonomia-ecosistema.md",
+    "02-arquitectura-heptafederada-y-variantes.md",
+    "03-entidades-modulos-subproyectos.md",
+    "04-librerias-estandares-referencias.md",
+    "05-matriz-trazabilidad-evidencia.md",
+    "06-guia-consulta-usuarios.md",
+    "07-estado-madurez-y-glosario.md",
+    "08-inventario-fisico-corpus.md",
+    "09-auditoria-fuente-v3-y-registro-afirmaciones.md",
+    "10-taxonomia-heptafederada-y-matriz-correspondencia.md",
+    "11-doctrina-verificacion-operativa.md",
+    "16-arquitectura-multiuniverso.md"
   ]
 }

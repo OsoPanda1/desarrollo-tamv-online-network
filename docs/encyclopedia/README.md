@@ -33,6 +33,9 @@ No otorga aprobación institucional, validez jurídica, acreditación académica
 | [15. Reconciliación, versiones y respaldos](15-reconciliacion-versiones-y-respaldo.md) | Gobernanza editorial, procedencia, estados de evidencia, conflictos, versiones y cierre verificable. |
 | [16. Arquitectura multiuniverso de conocimiento abierto](16-arquitectura-multiuniverso-conocimiento-abierto.md) | Arquitectura federada, grafo de evidencia, ciencia abierta, simulación reproducible y plan de implementación por fases. |
 | [17. HCU: perfiles de grafo, modelo federativo y reproducibilidad](12-hcu-perfiles-y-reproducibilidad.md) | Semilla histórica y perfil federativo sintético del HCU, reproducibilidad de la simulación y límites declarados. |
+| [18. Registro de integración y reconciliación](18-registro-de-integracion-y-reconciliacion.md) | Decisiones de fusión, numeración, conflictos abiertos y mapa de integración. |
+| [19. Secciones pendientes de integración](19-secciones-pendientes-de-integracion.md) | Secciones heredadas que aún no se han revisado contra la evidencia. No son canónicas. |
+| [20. Citas, referencias y anexos no canónicos](20-anexos-no-canonicos-y-referencias.md) | Referencias, citas y material de investigación íntegro, marcado como no canónico. |
 
 ## Acceso público y sostenibilidad
 
@@ -161,6 +164,6 @@ Se registra la [expansión bibliográfica del 2026-12-05](evidence/bibliography-
 
 ## Registro de capítulos
 
-La enciclopedia tiene **18 capítulos canónicos** (00 a 17). La tabla de navegación es la única lista canónica y coincide con `evidence/chapter-registry.json`, que es la fuente de verdad para el lector, el buscador y el sitemap.
+La enciclopedia tiene **21 capítulos** (00 a 20). Los capítulos 00 a 17 son el cuerpo canónico. El 18 registra la integración, el 19 reúne secciones pendientes de revisión y el 20 contiene citas, referencias y anexos no canónicos.
 
-Varios archivos conservan números repetidos (por ejemplo, dos versiones de 00 o 02). No figuran en la tabla y se consideran **legado**: se conservan hasta comprobar que ningún enlace, prueba ni consumidor externo depende de ellos. Su estado está en el mismo registro.
+Los 13 archivos que antes compartían número se fusionaron en el capítulo 20. La lista canónica de `evidence/chapter-registry.json` es la fuente de verdad para el lector, el buscador y el sitemap.

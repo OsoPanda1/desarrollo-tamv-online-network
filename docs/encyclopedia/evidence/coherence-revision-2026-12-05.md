@@ -34,3 +34,10 @@
 ## 4. Estado de publicación
 
 El PR #108 fue fusionado a `main` el 2026-12-05 a las 09:16 UTC por OsoPanda1 (merge commit `0df70f5`). Estos cambios de coherencia **no están publicados**: quedan en la rama local. Subirlos requiere un PR nuevo, que necesita aprobación explícita.
+
+## 5. Actualización: fusión de archivos heredados
+
+- Los 13 archivos heredados se retiraron del árbol. Su contenido íntegro está en el **capítulo 20** (anexos no canónicos), con etiqueta git `archivo-enciclopedia-antes-unificacion-2026-12-05` para recuperación.
+- Se añaden los capítulos **18** (registro de integración), **19** (177 secciones pendientes de revisión) y **20** (citas y anexos no canónicos). Total: **21 capítulos (00–20)**.
+- Referencias de trazabilidad C-038 y C-043 redirigidas al anexo 20.13.
+- Los registros JSON con fecha que citan rutas heredadas no se editaron: son instantáneas históricas.

@@ -11,9 +11,9 @@ const route = readFileSync(resolve(root, "app/enciclopedia/[slug]/page.tsx"), "u
 const library = readFileSync(resolve(root, "components/encyclopedia/encyclopedia-library.tsx"), "utf8");
 const sitemap = readFileSync(resolve(root, "app/sitemap.ts"), "utf8");
 
-test("registry lists 18 canonical chapters numbered 00 to 17 without gaps", () => {
-  assert.equal(registry.canonicalCount, 18);
-  assert.equal(registry.canonical.length, 18);
+test("registry lists 21 canonical chapters numbered 00 to 20 without gaps", () => {
+  assert.equal(registry.canonicalCount, 21);
+  assert.equal(registry.canonical.length, 21);
   registry.canonical.forEach((c, i) => assert.equal(c.number, String(i).padStart(2, "0")));
 });
 
@@ -31,9 +31,9 @@ test("README index links exactly the canonical files", () => {
   assert.deepEqual([...new Set(linked)].sort(), registry.canonical.map((c) => c.file).sort());
 });
 
-test("reader route, library and sitemap cover the same 18 slugs", () => {
+test("reader route, library and sitemap cover the same 21 slugs", () => {
   const slugs = [...route.matchAll(/slug: "([^"]+)"/g)].map((m) => m[1]);
-  assert.equal(slugs.length, 18);
+  assert.equal(slugs.length, 21);
   for (const c of registry.canonical) {
     const id = c.number;
     assert.ok(route.includes('id: "' + id + '"'), "route missing " + id);
@@ -44,20 +44,22 @@ test("reader route, library and sitemap cover the same 18 slugs", () => {
   assert.ok(sitemap.includes('"/enciclopedia/17-hcu-perfiles-reproducibilidad"'));
 });
 
-test("no document states a chapter count other than 18 for the canonical set", () => {
+test("no document states a stale chapter count", () => {
   const files = readdirSync(dir).filter((f) => f.endsWith(".md"));
   for (const f of files) {
     const text = readFileSync(resolve(dir, f), "utf8");
     assert.doesNotMatch(text, /\b19 (capítulos|chapters)\b/i, f + " states 19 chapters");
-    assert.doesNotMatch(text, /\b17 (capítulos|chapters)\b/i, f + " states 17 chapters (dated records excepted only if annotated)");
+    assert.doesNotMatch(text, /\b(17|18|19) (capítulos|chapters)\b/i, f + " states a stale chapter count");
   }
 });
 
-test("legacy files are retained and never linked from the canonical index", () => {
-  for (const l of registry.legacy) {
-    assert.ok(existsSync(resolve(dir, l.file)), "legacy file must still exist: " + l.file);
-    assert.ok(!readme.includes("(" + l.file + ")"), "legacy file linked from README: " + l.file);
+test("legacy files were retired and their full content is archived in chapter 20", () => {
+  const annex = readFileSync(resolve(dir, registry.archivedIn), "utf8");
+  for (const f of registry.archivedFiles) {
+    assert.ok(!existsSync(resolve(dir, f)), "retired file must not remain: " + f);
+    assert.ok(annex.includes("`" + f + "`"), "annex 20 must archive " + f);
   }
+  assert.equal(registry.legacy.length, 0);
 });
 
 test("HCU domain counts are always qualified as historical seed or federated profile", () => {
