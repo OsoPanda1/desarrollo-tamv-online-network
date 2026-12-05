@@ -1,0 +1,48 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "baseUrl": ".",
+    "paths": {
+      "@/lib/*": ["./src/lib/lib/*"],
+      "@/*": ["./src/*"]
+    },
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "types": [
+      "node",
+      "vitest/globals"
+    ],
+    "strict": true,
+    "noUncheckedIndexedAccess": false,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "forceConsistentCasingInFileNames": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "verbatimModuleSyntax": false,
+    "isolatedModules": true,
+    "noEmit": true
+  },
+  "include": [
+    "src",
+    "test",
+    "vitest.config.ts",
+    "netlify/functions"
+  ],
+  "exclude": [
+    "src/lib",
+    "src/authz-runtime",
+    "src/hypercore-runtime",
+    "src/components",
+    "src/hooks",
+    "src/core",
+    "node_modules",
+    "dist"
+  ]
+}
