@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAt": "2026-12-05",
+  "sourceKind": "reference-manager RIS export (2153 entries) plus rendered reference list",
+  "risEntries": 2153,
+  "importedRecords": 1247,
+  "byClass": {
+    "project-own": 5,
+    "academic": 1242
+  },
+  "excludedByReason": {
+    "sensitive": 22,
+    "non-bibliographic-file-or-media": 121,
+    "no-title": 0,
+    "no-authors-no-doi": 384,
+    "own-personal-file-not-publication": 1
+  },
+  "duplicatesMerged": 378,
+  "withDoi": 1016,
+  "withoutDoi": 231,
+  "typeCounts": {
+    "JOUR": 1236,
+    "RPRT": 6,
+    "CONF": 2,
+    "GEN": 3
+  },
+  "themeCounts": {
+    "digital-sovereignty": 145,
+    "ai-governance": 138,
+    "post-quantum-crypto": 89,
+    "open-science-provenance": 35,
+    "latam-global-south": 187,
+    "security-resilience": 114,
+    "open-source-licensing": 321,
+    "identity-trust": 65,
+    "ai-systems": 34,
+    "accessibility": 6
+  },
+  "yearCounts": {
+    "1961": 1,
+    "1996": 1,
+    "1998": 2,
+    "2000": 1,
+    "2002": 3,
+    "2003": 4,
+    "2004": 9,
+    "2005": 13,
+    "2006": 19,
+    "2007": 20,
+    "2008": 29,
+    "2009": 29,
+    "2010": 34,
+    "2011": 34,
+    "2012": 35,
+    "2013": 34,
+    "2014": 31,
+    "2015": 24,
+    "2016": 25,
+    "2017": 46,
+    "2018": 26,
+    "2019": 43,
+    "2020": 63,
+    "2021": 64,
+    "2022": 69,
+    "2023": 67,
+    "2024": 125,
+    "2025": 171,
+    "2026": 207,
+    "sin-año": 18
+  },
+  "renderedListDoiCount": 1020,
+  "importedDoiCount": 1016,
+  "doiOverlapWithExistingCorpus": 352,
+  "newDoiVsExistingCorpus": 664,
+  "renderedDoisNotInRis": 4,
+  "limitations": [
+    "Import is a candidate list, not a verified bibliography.",
+    "DOI presence does not prove resolution, authorship or quality.",
+    "Thematic tags are editorial inference from titles and keywords, not author keywords.",
+    "Project-own works are listed separately and must not be cited as independent evidence.",
+    "Sensitive entries were excluded and their values are not stored anywhere in the repository."
+  ]
+}
