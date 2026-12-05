@@ -12,7 +12,6 @@ import { redactSecrets, scanForSecrets } from "../../skills/output-gate.ts";
 import type { DataClass, RiskLevel } from "../types.ts";
 import { DEFAULT_ALLOWED_MODELS } from "./config.ts";
 import { callDeepSeek } from "./deepseek.ts";
-import { completeAiUsage, isAiBudgetEnforcementEnabled, recordAiUsageDenial, reserveAiUsage } from "@/lib/usage-billing/ai-usage";
 import type {
   DeepSeekConfig,
   DeepSeekModel,
@@ -404,16 +403,22 @@ export async function chatWithDeepSeek(
     promptTokens: estimatedPromptTokens,
     completionTokens: options.config.maxTokens,
   };
-  let reservation: Awaited<ReturnType<typeof reserveAiUsage>>;
-  try {
-    reservation = await reserveAiUsage(usageInput);
-  } catch {
-    reservation = { allowed: false, code: "database_unavailable" };
+  type BillingModule = typeof import("@/lib/usage-billing/ai-usage");
+  const billingEnabled = process.env.TAMV_AI_BILLING_ENFORCEMENT === "true";
+  let billing: BillingModule | null = null;
+  let reservation: Awaited<ReturnType<BillingModule["reserveAiUsage"]>> = { allowed: true, code: "billing_disabled" };
+  if (billingEnabled) {
+    billing = await import("@/lib/usage-billing/ai-usage");
+    try {
+      reservation = await billing.reserveAiUsage(usageInput);
+    } catch {
+      reservation = { allowed: false, code: "database_unavailable" };
+    }
   }
   if (!reservation.allowed) {
     const denialCode = reservation.code ?? "database_unavailable";
     try {
-      await recordAiUsageDenial(usageInput, denialCode);
+      await billing?.recordAiUsageDenial(usageInput, denialCode);
     } catch {
       // A denial must still be enforced even if the audit insert is unavailable.
     }
@@ -449,20 +454,22 @@ export async function chatWithDeepSeek(
   );
 
   try {
-    await completeAiUsage(
-      reservation.reservationId,
-      {
-        provider: "deepseek",
-        model,
-        promptTokens: result.ok && result.usage ? result.usage.prompt_tokens : estimatedPromptTokens,
-        completionTokens: result.ok && result.usage ? result.usage.completion_tokens : 0,
-      },
-      result.ok ? "succeeded" : "failed",
-    );
+    if (billing) {
+      await billing.completeAiUsage(
+        reservation.reservationId,
+        {
+          provider: "deepseek",
+          model,
+          promptTokens: result.ok && result.usage ? result.usage.prompt_tokens : estimatedPromptTokens,
+          completionTokens: result.ok && result.usage ? result.usage.completion_tokens : 0,
+        },
+        result.ok ? "succeeded" : "failed",
+      );
+    }
   } catch {
     // Provider inference already occurred; never expose database details in the response.
     // When enforcement is enabled, the reservation remains visible as reserved for reconciliation.
-    if (isAiBudgetEnforcementEnabled() && reservation.reservationId) {
+    if (billing?.isAiBudgetEnforcementEnabled() && reservation.reservationId) {
       return {
         ok: false,
         status: 503,

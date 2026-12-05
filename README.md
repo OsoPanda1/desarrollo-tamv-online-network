@@ -117,7 +117,7 @@ El corpus es reproducible (12 documentos versionados) y se valida con `npm run i
 
 ### 4.6 API pública y federación
 
-Un contrato OpenAPI documenta 26 rutas: salud, investigación, HCU, exportaciones, ecosistema, procedencia, evidencia, estándar, logros, observabilidad, TAMV Pass y foro. El catálogo de ecosistema distingue `catalogued`, `contracted`, `adapter_implemented`, `contract_tested` y `verified`.
+Un contrato OpenAPI documenta 27 rutas: salud, investigación, HCU, exportaciones, ecosistema, procedencia, evidencia, estándar, logros, observabilidad, TAMV Pass, foro, catálogo público de celdas y grafo público de conocimiento. El catálogo de ecosistema distingue `catalogued`, `contracted`, `adapter_implemented`, `contract_tested` y `verified`.
 
 Un endpoint documentado no es un endpoint desplegado. La federación se activa sólo con URL HTTPS verificada y contratos explícitos.
 

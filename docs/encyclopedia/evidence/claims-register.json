@@ -2,7 +2,7 @@
   "schemaVersion": "1.0",
   "title": "TAMV claim evidence register",
   "sourceCommit": "d600e3a77b233ac705329af850d347f31dd46fdf",
-  "claimCount": 46,
+  "claimCount": 65,
   "claims": [
     {
       "id": "C-001",
@@ -483,6 +483,204 @@
       "status": "reference_only",
       "limitation": "Son marcos metodológicos; no certifican implementación, calidad ni validación externa del proyecto.",
       "sourceCommit": "4a2439745e783ef2c0fd7ba1ffc83d9dee22bd16"
+    },
+    {
+      "id": "C-047",
+      "claim": "El corpus local de Downloads se registra como procedencia y brecha, no como evidencia de despliegue ni como cambio del marcador de preparación.",
+      "sourceIds": [
+        "S-043",
+        "S-044"
+      ],
+      "status": "documented",
+      "limitation": "Corpus fuera de Git; comparación heurística por título, DOI, encabezados y fragmentos; no se ejecutó ningún documento local.",
+      "sourceCommit": "592b4d11b44388f64ea40aeaf5283bc9937c3c86"
+    },
+    {
+      "id": "C-048",
+      "claim": "search-papers.bib coincide en 352 DOI con el corpus de 364 registros; all-papers.bib contiene 878 entradas sin coincidencia y no se importó en bloque.",
+      "sourceIds": [
+        "S-043",
+        "S-044"
+      ],
+      "status": "metadata_count",
+      "limitation": "La comparación fue por DOI y título normalizado; no sustituye la consulta a Crossref, DataCite o Zenodo.",
+      "sourceCommit": "592b4d11b44388f64ea40aeaf5283bc9937c3c86"
+    },
+    {
+      "id": "C-049",
+      "claim": "MANUAL-CIERRE-100.md declara un cierre 100, pero reconoce no haber ejecutado la suite ni el build; el repositorio conserva 65 % verificado, 80 % techo y 72,5 % heurístico.",
+      "sourceIds": [
+        "S-043",
+        "S-045"
+      ],
+      "status": "contradiction",
+      "limitation": "La cifra local no define si mide un subconjunto, un entorno o una noción distinta de preparación.",
+      "sourceCommit": "592b4d11b44388f64ea40aeaf5283bc9937c3c86"
+    },
+    {
+      "id": "C-050",
+      "claim": "La auditoría de 500 puntos y capabilities.json pertenecen a background/isabella-repo; sus 369 FALTA_IMPLEMENTACION no describen este repositorio.",
+      "sourceIds": [
+        "S-043",
+        "S-044"
+      ],
+      "status": "scope_limit",
+      "limitation": "Son artefactos de un proyecto hermano; transferir sus estados sería un error de alcance.",
+      "sourceCommit": "592b4d11b44388f64ea40aeaf5283bc9937c3c86"
+    },
+    {
+      "id": "C-051",
+      "claim": "El snapshot local extended_pkg_data_operations_memory.json tiene 42 registros frente a 41 del repositorio; no se sustituyó por IDs renombrados y un registro extra sin evidencia versionada.",
+      "sourceIds": [
+        "S-043",
+        "S-046"
+      ],
+      "status": "contradiction",
+      "limitation": "La memoria operativa no prueba la verdad del mundo; el registro extra carece de evidencia en el árbol.",
+      "sourceCommit": "592b4d11b44388f64ea40aeaf5283bc9937c3c86"
+    },
+    {
+      "id": "C-052",
+      "claim": "Enciclopedia_TAMV_final.md es una compilación local anterior; 19 encabezados únicos no aparecen en los capítulos canónicos 00–16 y no se trata como segunda versión canónica.",
+      "sourceIds": [
+        "S-043",
+        "S-044"
+      ],
+      "status": "legacy",
+      "limitation": "No se comparó línea por línea si esos encabezados contienen evidencia única o sólo una redacción anterior.",
+      "sourceCommit": "592b4d11b44388f64ea40aeaf5283bc9937c3c86"
+    },
+    {
+      "id": "C-053",
+      "claim": "El censo del 4 de diciembre de 2026 exploró 15.890 archivos (6.170,73 MB), 1.480 candidatos y 846 textos únicos tras deduplicar 627 copias, con 29.696.788 caracteres extraídos y 0 errores de extracción.",
+      "sourceIds": [
+        "S-047"
+      ],
+      "status": "metadata_count",
+      "limitation": "Los conteos describen el corpus físico fuera de Git. El volumen y la ausencia de errores de extracción no miden calidad, veracidad, licencia ni relevancia.",
+      "sourceCommit": "4c0c5fc57c703272ccd54ef5aa510443928d87f7"
+    },
+    {
+      "id": "C-054",
+      "claim": "De los 846 textos únicos, 40 fueron leídos semánticamente y 806 no; 6 quedaron solo en metadatos por sensibilidad y 7 se excluyeron sin texto (3 códigos de recuperación y 4 secretos sellados).",
+      "sourceIds": [
+        "S-047"
+      ],
+      "status": "scope_limit",
+      "limitation": "La lectura parcial no autoriza a describir el corpus como leído por completo ni la exclusión de secretos certifica que el entorno local esté limpio.",
+      "sourceCommit": "4c0c5fc57c703272ccd54ef5aa510443928d87f7"
+    },
+    {
+      "id": "C-055",
+      "claim": "Al menos 706 de los 846 textos (83,5 %) pertenecen a familias de proyectos hermanos o archivos de fondo: 326 de tamv-creator-intelligence, 161 de archivo de fondo, 105 de isabella-anubis, 71 de la web oficial y 43 de comercio; otros 133 están en la raíz de Downloads y no se clasifican como ajenos sin revisión individual.",
+      "sourceIds": [
+        "S-047"
+      ],
+      "status": "scope_limit",
+      "limitation": "La clasificación por familia y ruta es editorial. La cifra demuestra que la mayoría del corpus no describe este repositorio, no que esos documentos carezcan de valor para sus propios proyectos.",
+      "sourceCommit": "4c0c5fc57c703272ccd54ef5aa510443928d87f7"
+    },
+    {
+      "id": "C-056",
+      "claim": "El piloto MSR en TypeScript (lib/msr/ledger.ts) usa firmas Ed25519 y declara explícitamente que no implementa ML-DSA ni ZK-STARK.",
+      "sourceIds": [
+        "S-049"
+      ],
+      "status": "implemented_unverified",
+      "limitation": "Código y documentación local; no se verificó despliegue, auditoría externa, testigos independientes ni custodia de valor real.",
+      "sourceCommit": "4c0c5fc57c703272ccd54ef5aa510443928d87f7"
+    },
+    {
+      "id": "C-057",
+      "claim": "El piloto MSR en Python (tamv-msr/) exige firma híbrida Ed25519 + ML-DSA-65 y declara ID-NVIDA, Quantum-Split, reparación 2-de-3, BookPI y épocas Merkle; sigue siendo de un solo nodo y sin BFT, PoLE, multi-nodo ni anclaje Polygon/Ethereum.",
+      "sourceIds": [
+        "S-048"
+      ],
+      "status": "implemented_unverified",
+      "limitation": "La firma híbrida es una capacidad del piloto Python, no de toda la aplicación. No hay auditoría externa ni despliegue acreditado, y el propio README advierte que no debe custodiar valor real.",
+      "sourceCommit": "4c0c5fc57c703272ccd54ef5aa510443928d87f7"
+    },
+    {
+      "id": "C-058",
+      "claim": "MSR v2 añade recibos, checkpoints locales y gobernanza ejecutable, pero no tiene worker de outbox operativo, testigos independientes, anclaje RFC 3161, ML-DSA/SLH-DSA ni consenso distribuido; sus migraciones no se verificaron aplicadas en producción.",
+      "sourceIds": [
+        "S-051"
+      ],
+      "status": "specified",
+      "limitation": "La especificación y el código local no equivalen a integración desplegada ni a concurrencia probada contra PostgreSQL.",
+      "sourceCommit": "4c0c5fc57c703272ccd54ef5aa510443928d87f7"
+    },
+    {
+      "id": "C-059",
+      "claim": "TAMV_MSR_HYPER_DEFINITIVO_MODULO_COMPLETO.md propone PoLE, anclaje heptafederado, ZK-STARK y anclaje externo opcional, pero no coincide con ninguno de los pilotos MSR locales y no se trata como capacidad desplegada.",
+      "sourceIds": [
+        "S-047",
+        "S-048"
+      ],
+      "status": "declared_proposal",
+      "limitation": "El documento es una propuesta de diseño fuera de Git; no se ejecutó ni se contrastó su equivalencia con el código.",
+      "sourceCommit": "4c0c5fc57c703272ccd54ef5aa510443928d87f7"
+    },
+    {
+      "id": "C-060",
+      "claim": "La tesis/protocolo ISA-FLOW define hipótesis H1–H3, condiciones A–E y la suite T01–T20, pero su caso empírico declarado es tamv-creator-intelligence y la suite no se ejecutó en este repositorio.",
+      "sourceIds": [
+        "S-047"
+      ],
+      "status": "scope_limit",
+      "limitation": "No se localizaron resultados T01–T20 en este árbol. La ausencia de ejecución aquí no invalida el protocolo en su proyecto de origen.",
+      "sourceCommit": "4c0c5fc57c703272ccd54ef5aa510443928d87f7"
+    },
+    {
+      "id": "C-061",
+      "claim": "TAMV_ONEX_NATIVE_SPEC.md especifica nodos guiados por contratos, bus de eventos, registro durable, evidencia Ed25519/SHA y SQLite local, con anclaje MSR pendiente; no se localizó su implementación en este repositorio.",
+      "sourceIds": [
+        "S-047"
+      ],
+      "status": "specified",
+      "limitation": "La especificación tiene 2.797 caracteres y está fuera de Git. No se confundió con una capacidad implementada.",
+      "sourceCommit": "4c0c5fc57c703272ccd54ef5aa510443928d87f7"
+    },
+    {
+      "id": "C-062",
+      "claim": "UAGP-1/GAME OVER aparece como referencia parcial en components/tamv-architecture-reference.tsx y en documentos de gobierno de proyectos hermanos; el documento canónico está en background/isabella-repo.",
+      "sourceIds": [
+        "S-047"
+      ],
+      "status": "reference_only",
+      "limitation": "Una referencia de arquitectura y documentos ajenos no demuestran corte cognitiva, trust score ni auditoría BookPI operativos en este repositorio.",
+      "sourceCommit": "4c0c5fc57c703272ccd54ef5aa510443928d87f7"
+    },
+    {
+      "id": "C-063",
+      "claim": "EPO OPS solo se localizó en un mapa de auditoría de la web oficial ajena; constitution.json y una especificación de ocho fases del roadmap LATAMV no se localizaron en el repositorio ni en los 40 documentos leídos.",
+      "sourceIds": [
+        "S-047"
+      ],
+      "status": "not_localized",
+      "limitation": "No localizado no significa inexistente: el censo no leyó semánticamente 806 textos y el repositorio no agota el ecosistema.",
+      "sourceCommit": "4c0c5fc57c703272ccd54ef5aa510443928d87f7"
+    },
+    {
+      "id": "C-064",
+      "claim": "La facturación observada en este repositorio es de membresías y Stripe, no un motor ligado a BookPI; el BookPI del piloto registra evidencias y épocas Merkle sin WORM ni anclaje externo acreditados.",
+      "sourceIds": [
+        "S-049",
+        "S-051"
+      ],
+      "status": "open",
+      "limitation": "La integración BookPI–facturación no se localizó. Que no exista en este árbol no prueba que no exista en un proyecto hermano con otro contrato.",
+      "sourceCommit": "4c0c5fc57c703272ccd54ef5aa510443928d87f7"
+    },
+    {
+      "id": "C-065",
+      "claim": "TQAF existe como esquema de validación local con niveles N1–N3, criterios TQAF-01–TQAF-10 y estados verified/declared/partial/pending/external, además de una doctrina de cinco niveles operativos.",
+      "sourceIds": [
+        "S-050"
+      ],
+      "status": "implemented_unverified",
+      "limitation": "El esquema valida vocabulario y forma; no certifica evaluaciones, no sustituye revisión humana y no constituye acreditación externa.",
+      "sourceCommit": "4c0c5fc57c703272ccd54ef5aa510443928d87f7"
     }
   ]
 }

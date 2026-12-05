@@ -17,7 +17,7 @@ Fuentes: docs/production/readiness-scorecard.md, docs/production/deployment-veri
 
 ## Evidencia 2
 
-- 114 archivos de prueba automatizados en el repositorio.
+- 124 archivos de prueba automatizados en el repositorio.
 - Versión declarada del paquete: 1.0.0, con Node >=22.
 - GitHub Actions no ejecuta trabajos por un bloqueo de facturación de la cuenta.
 

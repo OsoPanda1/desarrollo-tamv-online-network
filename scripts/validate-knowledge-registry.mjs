@@ -33,7 +33,7 @@ if (registry) {
   const ids = new Set();
   for (const [index, source] of (registry.sources ?? []).entries()) {
     const label = `sources[${index}]`;
-    for (const field of ["id", "name", "url", "kind", "authority", "scope", "capture", "licenseStatus", "cadence", "status"]) {
+    for (const field of ["id", "name", "url", "kind", "authority", "capture", "licenseStatus", "cadence", "status"]) {
       if (typeof source[field] !== "string" || source[field].trim() === "") {
         errors.push(`${label}: missing or invalid ${field}`);
       }
