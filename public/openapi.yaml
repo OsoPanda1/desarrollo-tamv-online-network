@@ -847,6 +847,38 @@ paths:
           description: Topic not found or identifier malformed.
         "503":
           description: The forum database is temporarily unavailable.
+  /api/public/knowledge-cells:
+    get:
+      operationId: getPublicKnowledgeCells
+      summary: Public read-only catalogue of cell contracts without invoking cell services
+      responses:
+        "200":
+          description: Public cell contract catalogue.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "304":
+          description: Not modified; the submitted ETag matches the current catalogue.
+        "503":
+          description: The cell registry could not be read.
+  /api/public/knowledge-graph:
+    get:
+      operationId: getPublicKnowledgeGraph
+      summary: Public JSON-LD projection of curated claims, sources and bibliographic metadata
+      responses:
+        "200":
+          description: Public evidence graph.
+          content:
+            application/ld+json:
+              schema:
+                type: object
+                additionalProperties: true
+        "304":
+          description: Not modified; the submitted ETag matches the current graph.
+        "503":
+          description: The public evidence registers could not be validated.
 components:
   responses:
     CatalogUnavailable:

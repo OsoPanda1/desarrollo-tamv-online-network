@@ -26,8 +26,8 @@ const topicCatalog = await readFile(new URL("../components/research/topic-catalo
 const search = await readFile(new URL("../components/research-federated-search.tsx", import.meta.url), "utf8");
 
 test("central navigation separates audiences without changing server authorization", () => {
-  assert.deepEqual(primaryNavigation.map((link) => link.href), ["/proyectos", "/guia", "/comunidad", "/foro", "/origenes", "/atlas"]);
-  assert.equal(discoveryNavigation.length, 9);
+  assert.deepEqual(primaryNavigation.map((link) => link.href), ["/estudio", "/comunidad", "/proyectos", "/guia", "/foro", "/origenes", "/atlas"]);
+  assert.equal(discoveryNavigation.length, 10);
   assert.equal(discoveryNavigation.at(-1)?.href, "/soberania-digital");
   assert.equal(userNavigation.length, 4);
   assert.equal(organizationNavigation.length, 4);
@@ -35,8 +35,8 @@ test("central navigation separates audiences without changing server authorizati
   assert.equal(organizationNavigation.flatMap((group) => group.links).some((link) => link.href === "/gobernanza"), true);
   assert.equal(organizationNavigation.flatMap((group) => group.links).some((link) => link.href === "/auditoria-creator"), true);
   assert.equal(organizationNavigation.flatMap((group) => group.links).some((link) => link.href === "/arquitectura/cuantica"), true);
-  assert.equal(navigationLabel(primaryNavigation[0], "en"), "Projects");
-  assert.equal(navigationLabel(primaryNavigation[0], "es"), "Proyectos");
+  assert.equal(navigationLabel(primaryNavigation[0], "en"), "Study & research");
+  assert.equal(navigationLabel(primaryNavigation[0], "es"), "Estudio e investigación");
 });
 
 test("active navigation matches exact routes and nested routes without prefix collisions", () => {

@@ -298,6 +298,69 @@
       "kind": "live release gates runbook",
       "reviewed": true,
       "limitation": "Documents gates and blockers; does not accredit that any live gate has been closed."
+    },
+    {
+      "id": "S-043",
+      "path": "docs/audits/downloads-local-corpus-gap-analysis-2026-12-03.md",
+      "kind": "local Downloads corpus gap analysis",
+      "reviewed": true,
+      "limitation": "The corpus is outside Git. Comparison was heuristic (titles, DOI, headings, fragments); no local document was executed and no local figure was promoted to verified status."
+    },
+    {
+      "id": "S-044",
+      "path": "docs/encyclopedia/evidence/downloads-local-corpus-inventory-2026-12-03.json",
+      "kind": "local Downloads corpus provenance inventory",
+      "reviewed": true,
+      "limitation": "Hashes identify files; they do not prove authorship, license, veracity, currency or deployment. Sensitive recovery-code and sealed-secret files were excluded without reading their content."
+    },
+    {
+      "id": "S-045",
+      "path": "docs/audits/repository-state-2026-12-03.md",
+      "kind": "repository state audit",
+      "reviewed": true,
+      "limitation": "Static review plus local gates; not an independent audit, certification, penetration test or production verification."
+    },
+    {
+      "id": "S-046",
+      "path": "data/operations/memory.json; scripts/check-operations-memory.mjs",
+      "kind": "operational memory registry and gate",
+      "reviewed": true,
+      "limitation": "The gate checks schema, uniqueness, states and sanitization. It does not verify the truth of the world or that an owner action has been completed."
+    },
+    {
+      "id": "S-047",
+      "path": "docs/encyclopedia/evidence/downloads-local-corpus-inventory-2026-12-04.json",
+      "kind": "complete local Downloads corpus census",
+      "reviewed": true,
+      "limitation": "Supersedes the 2026-12-03 inventory. Hashes and counts identify files; only 40 of 846 texts were read semantically. The census does not prove authorship, license, veracity, currency, deployment or that the remaining corpus is irrelevant."
+    },
+    {
+      "id": "S-048",
+      "path": "tamv-msr/README.md; tamv-msr/msr/crypto.py",
+      "kind": "Python MSR single-node pilot",
+      "reviewed": true,
+      "limitation": "Documents and code show hybrid Ed25519 + ML-DSA-65, ID-NVIDA, Quantum-Split, BookPI and Merkle epochs. The pilot is single-node, has no external audit, no BFT/PoLE/Block-STM/multi-node and no EVM anchoring; it must not be presented as production or as PQC across the whole application."
+    },
+    {
+      "id": "S-049",
+      "path": "docs/production/adopted-capabilities.md; lib/msr/ledger.ts",
+      "kind": "TypeScript MSR pilot boundaries",
+      "reviewed": true,
+      "limitation": "The TypeScript pilot uses Ed25519 only and explicitly lacks ML-DSA and ZK-STARK. Local implementation and tests do not demonstrate deployment, staging, independent witnesses or external audit."
+    },
+    {
+      "id": "S-050",
+      "path": "lib/validation.ts; docs/encyclopedia/11-doctrina-verificacion-operativa.md",
+      "kind": "TQAF validation schema and operational doctrine",
+      "reviewed": true,
+      "limitation": "The schema and doctrine establish a local vocabulary and validation contract. They do not certify any assessment, prove external review or convert declared criteria into verified outcomes."
+    },
+    {
+      "id": "S-051",
+      "path": "docs/architecture/msr-v2.md; lib/msr/v2/",
+      "kind": "MSR v2 evidence layer specification and code",
+      "reviewed": true,
+      "limitation": "Provides receipts, checkpoints and local governance. There is no operational outbox worker, independent witness signatures, RFC 3161 anchoring, ML-DSA/SLH-DSA or distributed consensus, and the migrations were not verified as applied in production."
     }
   ],
   "externalReferences": [

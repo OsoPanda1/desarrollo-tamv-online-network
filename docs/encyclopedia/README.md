@@ -49,6 +49,9 @@ No otorga aprobación institucional, validez jurídica, acreditación académica
 - [Resumen del corpus bibliográfico](evidence/citation-corpus-summary.json)
 - [Repositorios públicos relacionados](evidence/related-public-repositories.json)
 - [Brechas conocidas](evidence/known-gaps.md)
+- [Censo completo del corpus local de Downloads (corte 2026-12-04)](evidence/downloads-local-corpus-inventory-2026-12-04.json)
+- [Inventario de procedencia del corpus local de Downloads (corte 2026-12-03, reemplazado por el censo)](evidence/downloads-local-corpus-inventory-2026-12-03.json)
+- [Análisis de brechas del corpus local de Downloads](../audits/downloads-local-corpus-gap-analysis-2026-12-03.md)
 
 ## Convenciones de evidencia
 
@@ -106,6 +109,10 @@ El lector renderiza Markdown mediante componentes React y no inyecta HTML arbitr
 
 Se incorpora el [capítulo 16: Arquitectura multiuniverso de conocimiento abierto](16-arquitectura-multiuniverso-conocimiento-abierto.md), que convierte literatura y estándares en una propuesta de arquitectura, criterios de aceptación, riesgos y fases de implementación. El término “multiuniverso” se usa aquí para describir espacios de conocimiento federados y modelos/simulaciones interoperables, no como afirmación sobre un multiverso físico. La propuesta no implica que todas las capas estén implementadas o desplegadas.
 
+También se auditó el corpus documental local de `Downloads`, conservado fuera de Git. El [informe de brechas](../audits/downloads-local-corpus-gap-analysis-2026-12-03.md) y el [inventario de procedencia](evidence/downloads-local-corpus-inventory-2026-12-03.json) registran qué estaba incorporado, qué es nuevo, qué contradice al repositorio y qué se excluyó por sensibilidad. El corpus no se versionó, no se ejecutó y no modifica el marcador de preparación.
+
+El censo del 4 de diciembre de 2026 amplía ese inventario a 15.890 archivos explorados, 846 textos únicos, 627 copias duplicadas y 40 documentos leídos semánticamente; los otros 806 no se evaluaron en profundidad. El censo completo está en [`downloads-local-corpus-inventory-2026-12-04.json`](evidence/downloads-local-corpus-inventory-2026-12-04.json) y el análisis en la sección 13.13 del capítulo 13. Distingue tres artefactos MSR con garantías distintas, confirma que ISA-FLOW y ONEX Native no se ejecutan en este repositorio y muestra que al menos 706 de los 846 textos pertenecen a proyectos hermanos o archivos de fondo. Leer un documento no lo convierte en capacidad desplegada.
+
 Búsquedas profundas de literatura activas en Undermind:
 - [TAMV Open Knowledge Multi-Universe Architecture](https://app.undermind.ai/projects/35383148-1cf7-4662-8e78-a2ce27051a53?path=%2Finvestigacion-abierta%2FTAMV%20Open%20Knowledge%20Multi-Universe%20Architecture)
 - [TAMV Verifiable Governance and Reproducible Digital Twins](https://app.undermind.ai/projects/35383148-1cf7-4662-8e78-a2ce27051a53?path=%2Finvestigacion-abierta%2FTAMV%20Verifiable%20Governance%20and%20Reproducible%20Digital%20Twins)
@@ -147,3 +154,5 @@ Búsquedas profundas de literatura activas en Undermind:
 
 - [Informe de validación editorial, referencias y puertas de liberación](evidence/implementation-validation-2026-12-04.md).
 
+
+Se registra la [expansión bibliográfica del 2026-12-05](evidence/bibliography-expansion-2026-12-05.md): 1247 registros candidatos importados desde un export de gestor de referencias, clasificados y deduplicados, con 664 DOI nuevos frente al corpus de soberanía digital. Son candidatos no verificados; no modifican los capítulos canónicos.

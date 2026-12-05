@@ -8,6 +8,8 @@ A public project record does not imply production readiness, peer review, accred
 
 1. Read the [README](README.md), [API guide](docs/api/public-api-quickstart.md), [federation boundaries](docs/architecture/federation-contract.md), [Code of Conduct](CODE_OF_CONDUCT.md), and community handbook.
 2. Review [licensing status](docs/governance/licensing-status.md), [license scope](LICENSES.md), and [asset map](LICENSES/README.md). Public availability does not grant permission to copy. In particular, see the initial [OsoPanda1 portfolio reuse triage](docs/community/repository-portfolio.md) before proposing a cross-repository port.
+
+Licensing: Apache-2.0 for original software (`LICENSE`) and CC BY 4.0 for original documentation (`LICENSE-DOCS`). Third-party material is not covered by either license.
 3. Pick one bounded issue: docs, language parity, accessibility, tests, source provenance, safe errors, or a focused feature.
 4. For broad changes, open a [community RFC](.github/ISSUE_TEMPLATE/community-rfc.yml) or issue first and agree on acceptance criteria.
 5. Reproduce the problem and record environment, steps, actual/expected results, and sanitized logs.
@@ -49,7 +51,7 @@ Some pages/APIs need PostgreSQL and a Better Auth secret. A successful build doe
 
 The existing governed-contribution workflow and its activation blockers are documented in [`docs/collaboration/README.md`](docs/collaboration/README.md). It describes a collaboration API/migration/webhook and formal review gates, but the migration and webhook are not reported as active there. Do not claim the workflow is operating until those prerequisites are independently confirmed. A public issue or PR may still be discussed through GitHub’s ordinary repository process; acceptance remains subject to maintainers, current permissions, applicable licensing, and review.
 
-Do not present any real person as having accepted a CLA without authenticated evidence. The repository CLA is not legal advice or an advanced electronic signature. Existing Apache-2.0/CC BY 4.0 scope is not silently extended to datasets, third-party repositories, trademarks, or assets.
+Do not present any real person as having accepted a CLA without authenticated evidence. The repository CLA is not legal advice or an advanced electronic signature. Existing scope — Apache-2.0 for original software and CC BY 4.0 for documentation — is not silently extended to datasets, third-party repositories, trademarks, or assets.
 
 ## Research integrity and provenance
 
@@ -68,6 +70,7 @@ A PR is not guaranteed acceptance or a response deadline. Reviewers should give 
 - Empieza por el README, la [guía comunitaria](docs/community/README.md), la [guía de API](docs/api/public-api-quickstart.md) y las licencias.
 - Elige una incidencia pequeña y reproducible; propone un RFC antes de una reescritura amplia.
 - Aporta pruebas, fuentes, procedencia, licencia y limitaciones; no presentes simulaciones como evidencia externa.
+- Licencias: Apache-2.0 para software original (`LICENSE`) y CC BY 4.0 para documentación propia (`LICENSE-DOCS`). El material de terceros no queda cubierto por ninguna de las dos.
 - No copies código, datos, imágenes o modelos de otros repositorios de OsoPanda1 sin verificar autorización por archivo.
 - No compartas secretos, datos personales, datos de participantes ni vulnerabilidades privadas.
 - Declara conflictos; pide revisión independiente para cambios sensibles y distingue pruebas locales de CI/despliegue.

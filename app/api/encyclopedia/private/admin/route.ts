@@ -89,7 +89,10 @@ export async function POST(request: Request) {
   if (!isSameOriginRequest(request)) return apiError("Origen de solicitud no válido.", 403)
   try {
     const access = await authorizeEditor(request)
-    if ("error" in access) return apiError(access.error, access.error === "authentication_required" ? 401 : 403)
+    const accessError = "error" in access ? access.error : undefined
+    if (accessError) return apiError(accessError, accessError === "authentication_required" ? 401 : 403)
+    const editor = access.user
+    if (!editor) return apiError("authentication_required", 401)
     let body: unknown
     try {
       body = await readJsonBody(request, 200_000)
@@ -134,10 +137,10 @@ export async function POST(request: Request) {
       sourceUrl,
       license: input.license,
       rightsConfirmed: input.rightsConfirmed,
-      rightsConfirmedBy: input.rightsConfirmed ? access.user.id : null,
+      rightsConfirmedBy: input.rightsConfirmed ? editor.id : null,
       rightsConfirmedAt: input.rightsConfirmed ? now : null,
       publishedAt: input.status === "published" ? now : null,
-      createdBy: access.user.id,
+      createdBy: editor.id,
       createdAt: now,
       updatedAt: now,
     }).onConflictDoUpdate({
@@ -152,7 +155,7 @@ export async function POST(request: Request) {
         sourceUrl,
         license: input.license,
         rightsConfirmed: input.rightsConfirmed,
-        rightsConfirmedBy: input.rightsConfirmed ? access.user.id : null,
+        rightsConfirmedBy: input.rightsConfirmed ? editor.id : null,
         rightsConfirmedAt: input.rightsConfirmed ? now : null,
         publishedAt: input.status === "published" ? now : null,
         updatedAt: now,

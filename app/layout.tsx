@@ -10,6 +10,7 @@ import './evidence.css'
 import './standard.css'
 import './pearl.css'
 import './navigation.css'
+import './portal/integraciones/integration-hub.css'
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteOrigin()),

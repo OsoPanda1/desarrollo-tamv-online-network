@@ -21,16 +21,15 @@ export interface AiReservation {
   code?: "billing_disabled" | "pricing_not_configured" | "budget_not_configured" | "budget_exceeded" | "credit_pool_not_configured" | "credit_pool_exhausted" | "database_unavailable";
 }
 
-function rate(name: string): number | null {
-  const raw = process.env[name];
+function rate(raw: string | undefined): number | null {
   if (!raw || raw.trim() === "") return null;
   const parsed = Number(raw);
   return Number.isFinite(parsed) && parsed >= 0 ? parsed : null;
 }
 
 export function calculateAiCostUsd(promptTokens: number, completionTokens: number): number | null {
-  const inputRate = rate("TAMV_AI_INPUT_USD_PER_MILLION_TOKENS");
-  const outputRate = rate("TAMV_AI_OUTPUT_USD_PER_MILLION_TOKENS");
+  const inputRate = rate(process.env.TAMV_AI_INPUT_USD_PER_MILLION_TOKENS);
+  const outputRate = rate(process.env.TAMV_AI_OUTPUT_USD_PER_MILLION_TOKENS);
   if (inputRate === null || outputRate === null) return null;
   if (!Number.isSafeInteger(promptTokens) || promptTokens < 0 ||
       !Number.isSafeInteger(completionTokens) || completionTokens < 0) return null;
@@ -51,7 +50,7 @@ export async function reserveAiUsage(input: AiUsageInput): Promise<AiReservation
     return { allowed: false, code: "database_unavailable" };
   }
   const estimatedCostUsd = calculateAiCostUsd(input.promptTokens, input.completionTokens);
-  const creditsPerUsd = rate("TAMV_AI_CREDITS_PER_USD");
+  const creditsPerUsd = rate(process.env.TAMV_AI_CREDITS_PER_USD);
   if (estimatedCostUsd === null || creditsPerUsd === null || creditsPerUsd <= 0) return { allowed: false, code: "pricing_not_configured" };
   const estimatedCredits = Number((estimatedCostUsd * creditsPerUsd).toFixed(6));
 
@@ -140,7 +139,7 @@ export async function completeAiUsage(
 ): Promise<void> {
   const actualCost = calculateAiCostUsd(input.promptTokens, input.completionTokens);
   if (reservationId) {
-    const creditsPerUsd = rate("TAMV_AI_CREDITS_PER_USD");
+    const creditsPerUsd = rate(process.env.TAMV_AI_CREDITS_PER_USD);
     const actualCredits = actualCost === null || creditsPerUsd === null
       ? null
       : Number((actualCost * creditsPerUsd).toFixed(6));
@@ -180,7 +179,7 @@ export async function completeAiUsage(
     }
     return;
   }
-  const creditsPerUsd = rate("TAMV_AI_CREDITS_PER_USD");
+  const creditsPerUsd = rate(process.env.TAMV_AI_CREDITS_PER_USD);
   const actualCredits = actualCost === null || creditsPerUsd === null || creditsPerUsd <= 0
     ? null
     : Number((actualCost * creditsPerUsd).toFixed(6));
@@ -196,7 +195,7 @@ export async function completeAiUsage(
        input.scopeId ?? "tamv", input.provider, input.model, input.promptTokens,
        input.completionTokens, actualCost, actualCredits, status],
     );
-    if (actualCredits !== null && status !== "denied") {
+    if (actualCredits !== null) {
       await client.query(
         `UPDATE public.ai_credit_pools SET consumed_credits = consumed_credits + $1, updated_at = now()
          WHERE scope_type = 'organization' AND scope_id = 'tamv'`,
@@ -214,7 +213,7 @@ export async function completeAiUsage(
 
 export async function recordAiUsageDenial(input: AiUsageInput, code: string): Promise<void> {
   const estimatedCost = calculateAiCostUsd(input.promptTokens, input.completionTokens);
-  const creditsPerUsd = rate("TAMV_AI_CREDITS_PER_USD");
+  const creditsPerUsd = rate(process.env.TAMV_AI_CREDITS_PER_USD);
   const estimatedCredits = estimatedCost === null || creditsPerUsd === null || creditsPerUsd <= 0
     ? null
     : Number((estimatedCost * creditsPerUsd).toFixed(6));

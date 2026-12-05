@@ -1,7 +1,7 @@
 # Gates vivos pendientes para producción
 
 **Estado:** checklist operativo. Este documento no es evidencia de que un gate haya pasado.
-**Corte:** 3 de diciembre de 2026. Candidato auditado inicialmente: `a208afa`. Mejoras de dependencias y evidencia desplegadas hasta `a56ac64`; el gate de CI sigue bloqueado.
+**Corte:** 4 de diciembre de 2026. Candidato actual del repositorio: `07b3758`. Evidencia de despliegue observada: `b062e18` (11/11 comprobaciones HTTP, con readiness en 503); no cubre el candidato actual. El gate de CI sigue bloqueado por facturación.
 **Marcador asociado:** `npm run readiness:scorecard` (65 % verificado, 80 % techo condicional).
 
 ## Regla de decisión

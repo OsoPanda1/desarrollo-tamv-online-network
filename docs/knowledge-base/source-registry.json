@@ -1,0 +1,504 @@
+{
+  "schemaVersion": "1.0.0",
+  "registryId": "TAMV-WEB-KNOWLEDGE-REGISTRY",
+  "lastReviewed": "2026-12-04",
+  "policy": "docs/knowledge-base/ingestion-policy.md",
+  "principle": "The repository stores provenance, licensed or permissioned snapshots, structured facts, and reproducible ingestion metadata. A public URL is not permission to republish its complete contents.",
+  "sources": [
+    {
+      "id": "tamv-primary-domain",
+      "name": "TAMV Online Network primary website",
+      "url": "https://tamv.online/",
+      "kind": "official-website",
+      "authority": "primary",
+      "scope": [
+        "institutional identity",
+        "public product descriptions",
+        "public navigation",
+        "published policies"
+      ],
+      "capture": "metadata-and-permitted-text",
+      "licenseStatus": "must-be-verified-per-asset",
+      "cadence": "weekly",
+      "status": "registered-not-crawled",
+      "notes": "Canonical domain is user-reported; verify DNS, redirects, robots.txt and current content during first ingestion."
+    },
+    {
+      "id": "tamv-odoo-site",
+      "name": "TAMVONLINE-OFICIAL Odoo website",
+      "url": "https://tamvonline-oficial.odoo.com/",
+      "kind": "official-website-mirror-or-channel",
+      "authority": "primary-with-conflict-review",
+      "scope": [
+        "about",
+        "news",
+        "public offerings",
+        "institutional history"
+      ],
+      "capture": "metadata-and-permitted-text",
+      "licenseStatus": "must-be-verified-per-asset",
+      "cadence": "weekly",
+      "status": "public-source-discovered",
+      "notes": "Public About page was discovered during initial reconnaissance. Claims such as progress percentages and market projections must be tagged as claims or forecasts, not verified facts."
+    },
+    {
+      "id": "tamv-blogspot",
+      "name": "TAMV Online Network development blog",
+      "url": "https://tamvonlinenetwork.blogspot.com/",
+      "kind": "official-blog",
+      "authority": "primary-historical",
+      "scope": [
+        "project history",
+        "development notes",
+        "public announcements",
+        "historical claims"
+      ],
+      "capture": "metadata-and-permitted-text",
+      "licenseStatus": "must-be-verified-per-asset",
+      "cadence": "weekly",
+      "status": "public-source-discovered",
+      "notes": "Archive pages and dated posts should be recorded individually; preserve publication date and page URL."
+    },
+    {
+      "id": "tamv-portfolio",
+      "name": "TAMV / founder portfolio",
+      "url": "https://portfolio-edwin.lovable.app/",
+      "kind": "portfolio",
+      "authority": "primary-with-review",
+      "scope": [
+        "project summaries",
+        "public demos",
+        "portfolio claims"
+      ],
+      "capture": "metadata-and-permitted-text",
+      "licenseStatus": "must-be-verified-per-asset",
+      "cadence": "monthly",
+      "status": "registered-not-crawled",
+      "notes": "Verify live destination and canonical ownership before treating it as authoritative."
+    },
+    {
+      "id": "tamv-github",
+      "name": "TAMV Online Network main software repository",
+      "url": "https://github.com/OsoPanda1/desarrollo-tamv-online-network",
+      "kind": "source-code",
+      "authority": "primary-implementation",
+      "scope": [
+        "application source",
+        "tests",
+        "migrations",
+        "architecture",
+        "issues",
+        "releases",
+        "implementation evidence"
+      ],
+      "capture": "git-history-and-metadata",
+      "licenseStatus": "repository-license-and-per-file-notices",
+      "cadence": "on-commit",
+      "status": "active-repository",
+      "notes": "Implementation status must be derived from code, tests and deployment evidence, not from public descriptions alone."
+    },
+    {
+      "id": "tamv-isabella-github",
+      "name": "Isabella Terminus V6 repository",
+      "url": "https://github.com/OsoPanda1/ISABELLA-VERSION-TERMINUS-V6",
+      "kind": "source-code",
+      "authority": "primary-component",
+      "scope": [
+        "Isabella runtime",
+        "model gateway",
+        "agent governance",
+        "component tests"
+      ],
+      "capture": "git-history-and-metadata",
+      "licenseStatus": "verify-repository-access-and-license",
+      "cadence": "on-commit",
+      "status": "registered-not-crawled",
+      "notes": "Track separately from the main TAMV repo; do not infer code parity or deployment parity."
+    },
+    {
+      "id": "tamv-lounge",
+      "name": "TAMV Lounge profile",
+      "url": "https://lounge.ai/@tamvonline",
+      "kind": "community-profile",
+      "authority": "first-party-social",
+      "scope": [
+        "public profile",
+        "public posts",
+        "public collaboration announcements"
+      ],
+      "capture": "permalink-metadata-and-owned-content-only",
+      "licenseStatus": "platform-terms-and-author-permissions",
+      "cadence": "weekly",
+      "status": "registered-not-crawled",
+      "notes": "Do not collect private messages, access-controlled content, or personal data unrelated to project documentation."
+    },
+    {
+      "id": "tamv-linkedin",
+      "name": "TAMV public LinkedIn publications",
+      "url": "https://www.linkedin.com/",
+      "kind": "professional-social",
+      "authority": "first-party-social",
+      "scope": [
+        "public announcements",
+        "public technical statements",
+        "public project posts"
+      ],
+      "capture": "permalink-metadata-and-owned-content-only",
+      "licenseStatus": "platform-terms-and-author-permissions",
+      "cadence": "weekly",
+      "status": "registered-not-crawled",
+      "notes": "Resolve exact canonical profile and post URLs during ingestion. Avoid scraping login-gated content."
+    },
+    {
+      "id": "tamv-researchgate",
+      "name": "TAMV research profile and publications",
+      "url": "https://www.researchgate.net/",
+      "kind": "research-profile",
+      "authority": "research-discovery",
+      "scope": [
+        "publication metadata",
+        "abstracts where permitted",
+        "DOIs",
+        "author-declared research"
+      ],
+      "capture": "metadata-and-permitted-text",
+      "licenseStatus": "per-publication-license",
+      "cadence": "monthly",
+      "status": "registered-not-crawled",
+      "notes": "Resolve the exact author profile. ResearchGate presence is not itself peer review or institutional endorsement."
+    },
+    {
+      "id": "tamv-orcid",
+      "name": "ORCID researcher record",
+      "url": "https://orcid.org/0009-0008-5050-1539",
+      "kind": "research-identity",
+      "authority": "identity-and-work-metadata",
+      "scope": [
+        "public researcher record",
+        "work identifiers",
+        "public affiliations and biography"
+      ],
+      "capture": "public-api-metadata",
+      "licenseStatus": "ORCID-terms-and-field-level-conditions",
+      "cadence": "monthly",
+      "status": "registered-not-crawled",
+      "notes": "Use public API where appropriate; distinguish author-entered data from independently verified affiliation."
+    },
+    {
+      "id": "tamv-zenodo-record-19436662",
+      "name": "Zenodo record 19436662",
+      "url": "https://zenodo.org/records/19436662",
+      "kind": "research-artifact",
+      "authority": "published-artifact-metadata",
+      "scope": [
+        "record metadata",
+        "DOI",
+        "files subject to license",
+        "version and publication dates"
+      ],
+      "capture": "api-metadata-and-license-aware-files",
+      "licenseStatus": "read-record-license-before-copying-files",
+      "cadence": "monthly",
+      "status": "registered-not-crawled",
+      "notes": "Preserve versioned record identifier and DOI; never assume all files in the record share the same reuse rights without checking."
+    },
+    {
+      "id": "tamv-zenodo-record-19562517",
+      "name": "Zenodo record 19562517",
+      "url": "https://zenodo.org/records/19562517",
+      "kind": "research-artifact",
+      "authority": "published-artifact-metadata",
+      "scope": [
+        "record metadata",
+        "DOI",
+        "files subject to license",
+        "version and publication dates"
+      ],
+      "capture": "api-metadata-and-license-aware-files",
+      "licenseStatus": "read-record-license-before-copying-files",
+      "cadence": "monthly",
+      "status": "registered-not-crawled"
+    },
+    {
+      "id": "tamv-zenodo-record-19564367",
+      "name": "Zenodo record 19564367",
+      "url": "https://zenodo.org/records/19564367",
+      "kind": "research-artifact",
+      "authority": "published-artifact-metadata",
+      "scope": [
+        "record metadata",
+        "DOI",
+        "files subject to license",
+        "version and publication dates"
+      ],
+      "capture": "api-metadata-and-license-aware-files",
+      "licenseStatus": "read-record-license-before-copying-files",
+      "cadence": "monthly",
+      "status": "registered-not-crawled"
+    },
+    {
+      "id": "tamv-zenodo-record-19414631",
+      "name": "Zenodo record 19414631",
+      "url": "https://zenodo.org/records/19414631",
+      "kind": "research-artifact",
+      "authority": "published-artifact-metadata",
+      "scope": [
+        "record metadata",
+        "DOI",
+        "files subject to license",
+        "version and publication dates"
+      ],
+      "capture": "api-metadata-and-license-aware-files",
+      "licenseStatus": "read-record-license-before-copying-files",
+      "cadence": "monthly",
+      "status": "registered-not-crawled"
+    },
+    {
+      "id": "tamv-zenodo-record-19411506",
+      "name": "Zenodo record 19411506",
+      "url": "https://zenodo.org/records/19411506",
+      "kind": "research-artifact",
+      "authority": "published-artifact-metadata",
+      "scope": [
+        "record metadata",
+        "DOI",
+        "files subject to license",
+        "version and publication dates"
+      ],
+      "capture": "api-metadata-and-license-aware-files",
+      "licenseStatus": "read-record-license-before-copying-files",
+      "cadence": "monthly",
+      "status": "registered-not-crawled"
+    },
+    {
+      "id": "tamv-zenodo-doi-20606361",
+      "name": "Zenodo DOI 10.5281/zenodo.20606361",
+      "url": "https://doi.org/10.5281/zenodo.20606361",
+      "kind": "research-artifact",
+      "authority": "published-artifact-metadata",
+      "scope": [
+        "DOI resolution",
+        "record metadata",
+        "version and publication dates",
+        "license"
+      ],
+      "capture": "doi-resolution-and-api-metadata",
+      "licenseStatus": "read-record-license-before-copying-files",
+      "cadence": "monthly",
+      "status": "registered-not-crawled"
+    },
+    {
+      "id": "tamv-figshare-32135389",
+      "name": "Figshare record 32135389",
+      "url": "https://figshare.com/articles/",
+      "kind": "research-artifact",
+      "authority": "published-artifact-metadata",
+      "scope": [
+        "record metadata",
+        "DOI",
+        "files subject to license"
+      ],
+      "capture": "api-metadata-and-license-aware-files",
+      "licenseStatus": "per-record-license",
+      "cadence": "monthly",
+      "status": "registered-record-id-needs-resolution",
+      "notes": "Resolve the exact canonical record URL for item 32135389 before ingestion."
+    },
+    {
+      "id": "tamv-figshare-32098846",
+      "name": "Figshare record 32098846",
+      "url": "https://figshare.com/articles/",
+      "kind": "research-artifact",
+      "authority": "published-artifact-metadata",
+      "scope": [
+        "record metadata",
+        "DOI",
+        "files subject to license"
+      ],
+      "capture": "api-metadata-and-license-aware-files",
+      "licenseStatus": "per-record-license",
+      "cadence": "monthly",
+      "status": "registered-record-id-needs-resolution",
+      "notes": "Resolve the exact canonical record URL for item 32098846 before ingestion."
+    },
+    {
+      "id": "tamv-osf-project",
+      "name": "OSF project T3WMY",
+      "url": "https://osf.io/T3WMY/",
+      "kind": "research-project",
+      "authority": "research-artifact",
+      "scope": [
+        "project metadata",
+        "registrations",
+        "files with explicit license/access"
+      ],
+      "capture": "api-metadata-and-license-aware-files",
+      "licenseStatus": "per-file-and-project-license",
+      "cadence": "monthly",
+      "status": "registered-not-crawled"
+    },
+    {
+      "id": "tamv-frontiers-topic",
+      "name": "Frontiers in Blockchain Research Topic 87052",
+      "url": "https://www.frontiersin.org/research-topics/87052/",
+      "kind": "research-topic",
+      "authority": "external-publication-context",
+      "scope": [
+        "topic metadata",
+        "submission requirements",
+        "public deadlines and scope"
+      ],
+      "capture": "metadata-and-permitted-text",
+      "licenseStatus": "publisher-terms",
+      "cadence": "monthly",
+      "status": "registered-not-crawled",
+      "notes": "Participation or correspondence must not be represented as acceptance, endorsement, or publication."
+    },
+    {
+      "id": "tamv-skills-sh",
+      "name": "TAMV Creator Intelligence on skills.sh",
+      "url": "https://skills.sh/p/mVfDzGTeWCQQHQFD",
+      "kind": "skill-catalog",
+      "authority": "published-distribution-metadata",
+      "scope": [
+        "public listing metadata",
+        "skill manifests",
+        "version and repository links"
+      ],
+      "capture": "metadata-and-license-aware-source",
+      "licenseStatus": "per-repository-and-skill-license",
+      "cadence": "monthly",
+      "status": "registered-not-crawled"
+    },
+    {
+      "id": "tamv-youtube",
+      "name": "TAMV public YouTube channel",
+      "url": "https://www.youtube.com/@TAMVONLINE",
+      "kind": "video-channel",
+      "authority": "first-party-media",
+      "scope": [
+        "video titles",
+        "descriptions",
+        "dates",
+        "captions only when permitted",
+        "media provenance"
+      ],
+      "capture": "public-metadata-and-authorized-transcripts",
+      "licenseStatus": "platform-terms-and-per-video-rights",
+      "cadence": "monthly",
+      "status": "public-source-discovered",
+      "notes": "Do not download or redistribute media without rights; preserve source URL and metadata."
+    },
+    {
+      "id": "tamv-mdx4-blogspot",
+      "name": "TAMV MD-X4 historical blog",
+      "url": "https://tamv-mdx4.blogspot.com/",
+      "kind": "official-blog",
+      "authority": "primary-historical",
+      "scope": [
+        "historical project descriptions",
+        "product vision",
+        "public announcements"
+      ],
+      "capture": "metadata-and-permitted-text",
+      "licenseStatus": "must-be-verified-per-asset",
+      "cadence": "weekly",
+      "status": "public-source-discovered",
+      "notes": "Discovered through public LinkedIn references. Treat historical claims and product language as attributed statements."
+    },
+    {
+      "id": "tamv-linkedin-profile",
+      "name": "Founder public LinkedIn profile",
+      "url": "https://mx.linkedin.com/in/edwin-oswaldo-castillo-aka-anubis-villase%C3%B1or-69a847376",
+      "kind": "professional-social",
+      "authority": "first-party-social",
+      "scope": [
+        "public professional profile",
+        "public project posts",
+        "public article links"
+      ],
+      "capture": "permalink-metadata-and-owned-content-only",
+      "licenseStatus": "platform-terms-and-author-permissions",
+      "cadence": "weekly",
+      "status": "public-source-discovered",
+      "notes": "Do not capture login-gated data or private messages; public profile claims remain source statements unless corroborated."
+    },
+    {
+      "id": "tamv-odoo-rdm-post",
+      "name": "Odoo article — Nodo Cero camino a Ecuador",
+      "url": "https://tamvonline-oficial.odoo.com/blog/noticias-2/nodo-cero-camino-a-ecuador-11",
+      "kind": "official-blog",
+      "authority": "primary-with-conflict-review",
+      "scope": [
+        "RDM Digital Hub narrative",
+        "CITIS 2026 claims",
+        "Zenodo and Figshare references"
+      ],
+      "capture": "metadata-and-permitted-text",
+      "licenseStatus": "must-be-verified-per-asset",
+      "cadence": "monthly",
+      "status": "public-source-discovered",
+      "notes": "Contains claims about event participation, affiliations and academic recognition; retain as attributed claims until independently verified."
+    },
+    {
+      "id": "tamv-zenodo-record-19764563",
+      "name": "Zenodo record 19764563",
+      "url": "https://zenodo.org/records/19764563",
+      "kind": "research-artifact",
+      "authority": "published-artifact-metadata",
+      "scope": [
+        "record metadata",
+        "DOI",
+        "version dates",
+        "license-aware files"
+      ],
+      "capture": "api-metadata-and-license-aware-files",
+      "licenseStatus": "read-record-license-before-copying-files",
+      "cadence": "monthly",
+      "status": "registered-not-crawled",
+      "notes": "Referenced by a public first-party article; verify exact record metadata and relevance before indexing."
+    },
+    {
+      "id": "tamv-zenodo-record-22996122",
+      "name": "Zenodo record 22996122",
+      "url": "https://zenodo.org/records/22996122",
+      "kind": "research-artifact",
+      "authority": "published-artifact-metadata",
+      "scope": [
+        "record metadata",
+        "DOI",
+        "version dates",
+        "license-aware files"
+      ],
+      "capture": "api-metadata-and-license-aware-files",
+      "licenseStatus": "read-record-license-before-copying-files",
+      "cadence": "monthly",
+      "status": "registered-not-crawled",
+      "notes": "A public profile post referenced this record using a signed/tokenized URL. Only the canonical public record URL is retained; never store access tokens or signed query parameters."
+    }
+  ],
+  "requiredRecordFields": [
+    "id",
+    "canonicalUrl",
+    "sourceType",
+    "retrievedAt",
+    "httpStatus",
+    "contentType",
+    "contentHashSha256",
+    "license",
+    "captureMode",
+    "provenance",
+    "reviewStatus"
+  ],
+  "statusVocabulary": [
+    "registered-not-crawled",
+    "public-source-discovered",
+    "registered-record-id-needs-resolution",
+    "metadata-captured",
+    "snapshot-captured",
+    "review-required",
+    "blocked-by-policy",
+    "unavailable",
+    "active-repository"
+  ]
+}
