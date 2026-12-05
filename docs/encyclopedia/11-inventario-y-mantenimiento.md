@@ -47,7 +47,7 @@ Los conflictos se registran con ID, fuentes, diferencias, impacto, decisión tem
 
 Conflictos iniciales:
 - seis mapas de federación históricos y un mapa canónico de portado;
-- seis dominios HCU frente a siete áreas de referencia;
+- seis dominios HCU históricos frente a siete áreas de referencia;
 - DOI 10.5281/zenodo.19436662 atribuido a más de un objeto;
 - nomenclatura/autoridad variable entre Isabella, TINA y Terminus;
 - inconsistencias de fases en la especificación CEV;
@@ -74,7 +74,7 @@ Todo cambio editorial debe identificar capítulo/claim IDs, fuente nueva o fuent
 Cada edición editorial debe producir una entrada como la siguiente, aunque no se publique como release:
 
 ```text
-Versión: 0.5.0
+Versión: 0.6.0
 Fecha de corte: 2026-12-03
 Commit base: <SHA>
 Cambios: capítulos 00–16 ampliados; capítulo 16 nuevo; registros actualizados

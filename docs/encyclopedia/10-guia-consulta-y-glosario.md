@@ -26,7 +26,7 @@ Usar los capítulos 06–09 y los registros de fuentes y afirmaciones. Exigir UR
 Las fuentes usan un modelo heptafederado y definen siete áreas de referencia para el portado. También preservan seis mapas históricos distintos. Esto no demuestra siete redes de ejecución independientes. La integración de runtimes se debe verificar con contratos, permisos, pruebas y evidencia de despliegue.
 
 ### ¿El HCU es el mismo sistema que las federaciones?
-No. La semilla del HCU documenta seis dominios, 26 átomos y ocho hiperaristas. La correspondencia con las siete áreas permanece abierta.
+No. La semilla histórica del HCU documenta seis dominios, 26 átomos y ocho hiperaristas. La correspondencia con las siete áreas permanece abierta.
 
 ### ¿Isabella es un modelo fundacional entrenado por TAMV?
 El README de Terminus V6 dice que el runtime orquesta LLM externos, no un modelo fundacional propio. El runtime nativo ML documentado en el núcleo es tabular y no genera conversaciones.
@@ -55,7 +55,7 @@ No. Las licencias difieren por repositorio, código, documentación, datos, fuen
 |---|---|---|
 | TAMV Online Network | Nombre principal de la iniciativa y del repositorio de referencia. | No establece por sí solo personalidad jurídica. |
 | Heptafederado | Modelo conceptual/organizativo de siete áreas o federaciones. | No implica siete servicios desplegados. |
-| HCU | Universo Cognitivo Hiperdimensional; grafo/simulador exploratorio documentado. | Su mapa de seis dominios no es el de siete áreas. |
+| HCU | Universo Cognitivo Hiperdimensional; grafo/simulador exploratorio documentado. | Su mapa histórico de seis dominios no es el de siete áreas. |
 | Isabella / Terminus / TINA | Familia de nombres de agentes, runtime y módulos de IA en fuentes diferentes. | No equivale a una única versión o producto integrado. |
 | LATAMV | Marco de gobernanza descrito en especificaciones del proyecto. | Evaluador local no significa consenso institucional distribuido. |
 | CROWN | Nombre asociado a reglas, inspector y gobernanza de decisiones. | Aplicación obligatoria debe verificarse por ruta y prueba. |

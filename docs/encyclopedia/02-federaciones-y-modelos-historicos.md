@@ -86,9 +86,9 @@ Por tanto:
 - ningún mapeo se completa de forma silenciosa;
 - no se declara una “federación” como servicio operacional sin contratos, permisos, separación de fallos, pruebas y despliegue verificable.
 
-## 5. HCU: seis dominios, no un mapa de siete federaciones
+## 5. HCU: seis dominios históricos, no un mapa de siete federaciones
 
-La fuente de reconciliación HCU documenta seis dominios en data seed:
+La fuente de reconciliación HCU histórico documenta seis dominios en data seed:
 1. IA y Cognición: cinco átomos; edu es provisional.
 2. Economía Soberana: cinco átomos; trab es provisional.
 3. Gobernanza: cuatro átomos.
@@ -100,7 +100,7 @@ El registro contiene 26 átomos y 8 hiperaristas. Ω Core es un agregado virtual
 
 El área “Economía y participación” del mapa de referencia es un placeholder documental sin átomos cuantificados. No participa en las simulaciones hasta que se definan indicadores revisados.
 
-**Pregunta abierta Q1:** la correspondencia entre los seis dominios HCU y las siete áreas de la gobernanza continúa sin resolución. No se proporciona una tabla de equivalencia en esta enciclopedia.
+**Pregunta abierta Q1:** la correspondencia entre los seis dominios HCU históricos y las siete áreas de la gobernanza continúa sin resolución. No se proporciona una tabla de equivalencia en esta enciclopedia.
 
 ## 6. Requisitos para resolver la discrepancia
 
@@ -144,7 +144,7 @@ Una correspondencia entre dos mapas debe ser una relación explícita, con méto
 | Mapa histórico 2 ↔ Mapa histórico 3 | Ambos mencionan educación y comercio/turismo | El mapa 2 parte de infraestructura (mesh, identidad, BookPI); el 3 parte de sectores de uso | `overlaps` parcial |
 | Mapa histórico 4 ↔ Mapa A | Ambos contienen identidad, economía y territorio | El mapa 4 añade gemelos digitales y resiliencia PQC; el Mapa A no | `overlaps` parcial |
 | Mapa histórico 5 ↔ Mapa histórico 6 | Ambos incluyen identidad, economía y territorio | El 5 es doctrinal (ética, soberanía); el 6 es de capas técnicas (ISNI, DOI, MD-X4) | `disjoint` a nivel de unidad |
-| HCU (6 dominios) ↔ Mapa A (7 áreas) | Coinciden en gobernanza, economía y seguridad | El HCU mide átomos y dominios temáticos; el Mapa A organiza superficies de producto | `unknown` (Q1 abierta) |
+| HCU histórico (6 dominios) ↔ Mapa A (7 áreas) | Coinciden en gobernanza, economía y seguridad | El HCU mide átomos y dominios temáticos; el Mapa A organiza superficies de producto | `unknown` (Q1 abierta) |
 
 La tabla no crea la correspondencia que declara ausente; sólo hace visible qué preguntas siguen abiertas y qué evidencia falta para cerrarlas.
 

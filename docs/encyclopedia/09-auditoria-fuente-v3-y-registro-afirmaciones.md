@@ -117,7 +117,7 @@ V3 identifica otros repositorios u obras que usan “TAMV”, incluidos proyecto
 | Tema | Fuente V3 | Estado del repositorio en el corte auditado | Resolución editorial |
 |---|---|---|---|
 | Mapa de federaciones | Identidad, memoria, economía, XR, gobernanza/DAO, cognición, educación/PQC | Mapa de referencia distinto: identidad/confianza, conocimiento/investigación, gobernanza/responsabilidad, IA, aprendizaje/academia, economía/participación, territorio/comunidad | Conservar ambas taxonomías; utilizar el capítulo 10 sin equivalencias implícitas |
-| HCU | V3 no desarrolla la nueva semilla federativa | Semilla histórica de 6 dominios más perfil sintético de 7 dominios | Ver capítulo 12 y `docs/architecture/hcu-reconciliation.md` |
+| HCU | V3 no desarrolla la nueva semilla federativa | Semilla histórica de 6 dominios más perfil sintético de 7 dominios | Ver capítulo 17 y `docs/architecture/hcu-reconciliation.md` |
 | Migraciones | 8 migraciones 0001–0008 | Rama de trabajo posterior llega a 0015 | Marcar cifra V3 como snapshot histórico |
 | Métricas de pruebas | 543 Node.js y 12 Python | CI posterior no proporciona logs ejecutables del corte actual | No declararlas como resultado vigente de CI |
 | Producción | Algunas filas de V3 usan “producción” o “integrado” | Living Testbed y varios gates externos abiertos | Exigir evidencia del entorno y commit por componente |

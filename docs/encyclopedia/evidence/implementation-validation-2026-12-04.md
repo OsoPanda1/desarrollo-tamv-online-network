@@ -1,5 +1,7 @@
 # Publicación de la Enciclopedia TAMV: validación técnica y editorial
 
+> Nota de coherencia (2026-12-05): este registro refleja 17 capítulos (00–16) a su fecha de corte. Desde 2026-12-05 la enciclopedia tiene 18 capítulos canónicos (00–17); ver `evidence/chapter-registry.json`.
+
 **Fecha de corte:** 2026-12-04  
 **Repositorio:** `OsoPanda1/desarrollo-tamv-online-network`  
 **Estado:** cambios de implementación escritos; build, pruebas completas, migración y despliegue pendientes de verificación.

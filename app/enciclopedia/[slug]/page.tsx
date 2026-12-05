@@ -28,6 +28,7 @@ const chapters: Chapter[] = [
   { slug: "14-exodo-brutal", file: "14-exodo-brutal-manifiesto-latinoamericano.md", id: "14", title: "Éxodo Brutal — manifiesto latinoamericano", titleEn: "Éxodo Brutal — Latin American manifesto", description: "Memoria cultural y testimonio programático con límites explícitos." },
   { slug: "15-reconciliacion-versiones-respaldo", file: "15-reconciliacion-versiones-y-respaldo.md", id: "15", title: "Reconciliación, versiones y respaldos", titleEn: "Reconciliation, versions and backups", description: "Procedencia, conflictos, versiones y cierre verificable." },
   { slug: "16-arquitectura-multiuniverso-conocimiento-abierto", file: "16-arquitectura-multiuniverso-conocimiento-abierto.md", id: "16", title: "Arquitectura multiuniverso de conocimiento abierto", titleEn: "Open knowledge multi-universe architecture", description: "Arquitectura federada, procedencia, FAIR/CARE, simulación reproducible y hoja de ruta verificable." },
+  { slug: "17-hcu-perfiles-reproducibilidad", file: "12-hcu-perfiles-y-reproducibilidad.md", id: "17", title: "HCU: perfiles de grafo y reproducibilidad", titleEn: "HCU: graph profiles and reproducibility", description: "Semilla histórica, perfil federativo sintético, reproducibilidad de la simulación y límites declarados." },
 ]
 const GITHUB_DOCS = "https://github.com/OsoPanda1/desarrollo-tamv-online-network/blob/main/docs/encyclopedia/"
 

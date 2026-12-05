@@ -1,4 +1,4 @@
-# 12. HCU: perfiles de grafo, modelo sintético federativo y reproducibilidad
+# 17. HCU: perfiles de grafo, modelo sintético federativo y reproducibilidad
 
 **Corte documental:** 2026-12-01  
 **Contrato fuente principal:** `docs/architecture/hcu-reconciliation.md`  

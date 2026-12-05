@@ -38,6 +38,7 @@ const publicPaths = [
   "/enciclopedia/14-exodo-brutal",
   "/enciclopedia/15-reconciliacion-versiones-respaldo",
   "/enciclopedia/16-arquitectura-multiuniverso-conocimiento-abierto",
+  "/enciclopedia/17-hcu-perfiles-reproducibilidad",
   "/gobernanza",
   "/soberania-digital",
   "/utamv",

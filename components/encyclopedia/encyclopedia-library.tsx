@@ -24,6 +24,7 @@ const chapters: Chapter[] = [
   { id: "14", title: "Éxodo Brutal — manifiesto latinoamericano", description: "Memoria cultural y testimonio programático con límites explícitos.", href: "14-exodo-brutal-manifiesto-latinoamericano.md" },
   { id: "15", title: "Reconciliación, versiones y respaldos", description: "Procedencia, conflictos, versiones y cierre verificable.", href: "15-reconciliacion-versiones-y-respaldo.md" },
   { id: "16", title: "Arquitectura multiuniverso de conocimiento abierto", description: "Arquitectura federada, procedencia, FAIR/CARE, simulación reproducible y hoja de ruta verificable.", href: "16-arquitectura-multiuniverso-conocimiento-abierto.md" },
+  { id: "17", title: "HCU: perfiles de grafo y reproducibilidad", description: "Semilla histórica, perfil federativo sintético y reproducibilidad de la simulación con límites declarados.", href: "12-hcu-perfiles-y-reproducibilidad.md" },
 ]
 
 const CHAPTER_SLUGS: Record<string, string> = {
@@ -32,12 +33,12 @@ const CHAPTER_SLUGS: Record<string, string> = {
   "06": "06-ciencia-abierta-evidencia", "07": "07-librerias-estandares-plataformas", "08": "08-registro-bibliografico",
   "09": "09-matriz-trazabilidad", "10": "10-guia-consulta-glosario", "11": "11-inventario-mantenimiento",
   "12": "12-taxonomias-alternativas", "13": "13-investigacion-consolidacion", "14": "14-exodo-brutal",
-  "15": "15-reconciliacion-versiones-respaldo", "16": "16-arquitectura-multiuniverso-conocimiento-abierto",
+  "15": "15-reconciliacion-versiones-respaldo", "16": "16-arquitectura-multiuniverso-conocimiento-abierto", "17": "17-hcu-perfiles-reproducibilidad",
 }
 const GITHUB_DOCS = "https://github.com/OsoPanda1/desarrollo-tamv-online-network/blob/main/docs/encyclopedia/"
 const groups = [
   { id: "foundations", ids: ["00", "01", "02", "03"], titleEs: "Fundamentos y mapa del ecosistema", titleEn: "Foundations and ecosystem map", descriptionEs: "Identidad, alcance y estructura de los espacios de conocimiento.", descriptionEn: "Identity, scope, and structure of the knowledge spaces." },
-  { id: "architecture", ids: ["04", "05", "07", "11", "12"], titleEs: "Arquitectura, módulos y gobernanza", titleEn: "Architecture, modules and governance", descriptionEs: "Sistemas técnicos, seguridad, estándares y modelos alternativos.", descriptionEn: "Technical systems, security, standards, and alternative models." },
+  { id: "architecture", ids: ["04", "05", "07", "11", "12", "17"], titleEs: "Arquitectura, módulos y gobernanza", titleEn: "Architecture, modules and governance", descriptionEs: "Sistemas técnicos, seguridad, estándares y modelos alternativos.", descriptionEn: "Technical systems, security, standards, and alternative models." },
   { id: "research", ids: ["06", "08", "09", "13"], titleEs: "Investigación, fuentes y trazabilidad", titleEn: "Research, sources and traceability", descriptionEs: "Métodos, bibliografía, afirmaciones y protocolos de consolidación.", descriptionEn: "Methods, bibliography, claims, and consolidation protocols." },
   { id: "memory", ids: ["10", "14", "15", "16"], titleEs: "Memoria, reconciliación y futuro", titleEn: "Memory, reconciliation and the future", descriptionEs: "Guía de consulta, memoria, versiones y arquitectura de conocimiento abierto.", descriptionEn: "Reader guide, memory, versions, and open knowledge architecture." },
 ] as const

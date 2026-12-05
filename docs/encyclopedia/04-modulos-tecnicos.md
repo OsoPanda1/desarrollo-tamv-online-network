@@ -48,7 +48,7 @@ El bridge de búsqueda institucional impone límites de URL/cuerpo/tiempo y rech
 
 La reconciliación de HCU distingue el grafo del prototipo HTML de la semilla JSON y del simulador de la aplicación. El modelo del repositorio usa escenarios baseline, conservative y collaborative. La fuente del prototipo usa A/B/C, parámetros gamma/delta/alfa, estados como Latente/Fluye/En error y métricas Omega/Kappa. No son el mismo modelo ni se debe presentar uno como reproducción exacta del otro.
 
-La semilla contiene seis dominios, 26 átomos y 8 hiperaristas. Los valores X/Y/Z, pesos, escenarios y respuestas simuladas son hipótesis declaradas, no medidas independientes ni predicción causal calibrada. El registro consultado señala que la semilla no se había aplicado a la base de datos del entorno y que faltaba traducir algunos campos a inglés antes de la carga. Economía y participación es un placeholder sin átomos cuantificados.
+La semilla histórica (`data/seed/hcu-graph.json`) contiene seis dominios, 26 átomos y 8 hiperaristas; el perfil federativo sintético (`data/seed/hcu-federation-model.json`) contiene siete dominios, 21 átomos y 21 relaciones. Los valores X/Y/Z, pesos, escenarios y respuestas simuladas son hipótesis declaradas, no medidas independientes ni predicción causal calibrada. El registro consultado señala que la semilla no se había aplicado a la base de datos del entorno y que faltaba traducir algunos campos a inglés antes de la carga. Economía y participación es un placeholder sin átomos cuantificados.
 
 El componente descrito como canvas 3D usa perspectiva en 2D en el corte documentado; no declarar motor WebGL sólo por el aspecto de la interfaz.
 
