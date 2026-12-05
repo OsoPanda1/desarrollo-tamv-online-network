@@ -34,7 +34,7 @@ Recuperación: los archivos originales están en la etiqueta git `archivo-encicl
 
 - **C-022:** DOI `10.5281/zenodo.19436662` con atribución contradictoria.
 - **C-049:** declaración de cierre "100 %" no ejecutada.
-- **C-051:** memoria operativa con 42 registros frente a 41.
+- **C-051 (resuelto el 2026-12-05):** `data/operations/memory.json` tiene 41 registros con IDs únicos, verificado con conteo directo. El snapshot local de 42 no se adopta, según la decisión del análisis de brecha de 2026-12-03.
 
 ## 18.4 Decisiones pendientes del propietario
 
