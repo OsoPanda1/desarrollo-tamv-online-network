@@ -1,6 +1,7 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
+import { ListenButton } from "@/components/shared/listen-button"
 import type { Locale } from "@/lib/i18n"
 import type { VideoSpec } from "@/lib/visuals/catalog"
 
@@ -24,6 +25,14 @@ export function VideoCapsule({
   const es = locale === "es"
   const [active, setActive] = useState(false)
   const [failed, setFailed] = useState(false)
+  const [reducedMotion, setReducedMotion] = useState(false)
+  useEffect(() => {
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const update = () => setReducedMotion(query.matches)
+    update()
+    query.addEventListener("change", update)
+    return () => query.removeEventListener("change", update)
+  }, [])
   const title = es ? video.titleEs : video.titleEn
   const summary = es ? video.summaryEs : video.summaryEn
   const method = es ? video.methodEs : video.methodEn
@@ -37,8 +46,8 @@ export function VideoCapsule({
             src={video.src}
             poster={video.poster}
             controls
-            autoPlay
-            loop
+            autoPlay={!reducedMotion}
+            loop={!reducedMotion}
             muted
             playsInline
             preload="metadata"
@@ -78,6 +87,7 @@ export function VideoCapsule({
       <figcaption className="video-caption">
         <div className="video-caption-head">
           <h3>{title}</h3>
+          <ListenButton text={`${title}. ${summary}`} label={es ? "Escuchar" : "Listen"} />
           <span className="video-code">{video.index}</span>
         </div>
         <p>{summary}</p>
