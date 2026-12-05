@@ -60,11 +60,11 @@ La asignación a capítulos es una **propuesta**. No modifica ningún capítulo 
 ## 5. Entradas que no deben citarse como evidencia independiente
 
 - **Propias del proyecto (5):** informes y tesis del propio equipo, incluido el DOI de Zenodo del reporte de arquitectura. Pueden citarse como trabajo propio, nunca como validación externa.
-- **Cuatro DOI renderizados que no están en el RIS** (pendientes de revisión y de incorporación):
-  - `10.1093/jiplp/jpn251`
-  - `10.1109/access.2026.3703321`
-  - `10.51302/rtss.2020.936`
-  - `10.65393/ipclrv5i13`
+- **Cuatro DOI renderizados que no están en el RIS.** Verificados el 2026-12-05 por búsqueda web: ninguno aparece con su título ni revista. Quedan como **no confirmados**, no como inexistentes:
+  - `10.1093/jiplp/jpn251`: sin coincidencia.
+  - `10.1109/access.2026.3703321`: sin coincidencia exacta; hay DOI vecinos de la misma serie, así que podría ser un error de transcripción.
+  - `10.51302/rtss.2020.936`: sin coincidencia.
+  - `10.65393/ipclrv5i13`: sin coincidencia.
 
 ## 6. Material excluido
 
@@ -93,4 +93,4 @@ Las reglas son deterministas: el mismo export produce la misma salida. El test `
 1. Verificar metadatos de una muestra de los 1247 registros contra Crossref.
 2. Revisar manualmente las etiquetas de los temas con mayor volumen y aquellas con menos de cinco registros.
 3. Decidir qué subconjunto alimenta cada capítulo y citarlo con DOI verificado.
-4. Revisar los cuatro DOI pendientes de la sección 5.
+4. Consultar Crossref y DataCite directamente para los cuatro DOI no confirmados de la sección 5; la búsqueda web no basta.
