@@ -7,6 +7,7 @@ import { TamvMindMap } from "./tamv-mind-map"
 import { TamvVisualSystems } from "./tamv-visual-systems"
 import { localizedPath, type Locale } from "@/lib/i18n"
 import { TamvLatinAmericanPride } from "@/components/shared/tamv-latin-american-pride"
+import { ListenButton } from "@/components/shared/listen-button"
 
 export function TamvInstitutionalSite({ locale = "es" }: { locale?: Locale }) {
   const english = locale === "en"
@@ -33,6 +34,12 @@ export function TamvInstitutionalSite({ locale = "es" }: { locale?: Locale }) {
               <h2 id="tamv-vertical-title">{english ? "Choose your TAMV space." : "Elige tu espacio en TAMV."}</h2>
               <p>{english ? "Explore the documented architecture and research, or join the people building open-source technology." : "Explora la arquitectura y la investigación documentadas, o únete a quienes construyen tecnología de código abierto."}</p>
             </div>
+            <ul className="tamv-posture" aria-label={english ? "Institutional posture" : "Postura institucional"}>
+              <li><strong>{english ? "Epistemic rigor" : "Rigor epistemológico"}</strong><span>{english ? "Every claim carries its maturity status: declared, specified, implemented, tested, deployed or externally verified." : "Cada afirmación lleva su estado de madurez: declarada, especificada, implementada, probada, desplegada o verificada externamente."}</span></li>
+              <li><strong>{english ? "Traceable knowledge" : "Conocimiento rastreable"}</strong><span>{english ? "Sources, provenance and limits stay visible. Nothing is presented as verified without an identifiable verifier." : "Fuentes, procedencia y límites siempre visibles. Nada se presenta como verificado sin un verificador identificable."}</span></li>
+              <li><strong>{english ? "Co-creation with people and AI" : "Cocreación con personas e inteligencias artificiales"}</strong><span>{english ? "Contributions are reviewable, attributed and logged, so humans and AI systems work from the same filtered base." : "Las aportaciones son revisables, tienen autoría y quedan registradas, para que personas y sistemas de IA trabajen desde la misma base filtrada."}</span></li>
+            </ul>
+            <ListenButton text={english ? "TAMV Online Network is an institutional research and community space. Three principles: epistemic rigor, traceable knowledge, and co-creation with people and AI systems." : "TAMV Online Network es un espacio institucional de investigación y comunidad. Tres principios: rigor epistemológico, conocimiento rastreable y cocreación con personas y sistemas de IA."} label={english ? "Listen to the principles" : "Escuchar los principios"} />
             <div className="tamv-vertical-grid">
               <a className="tamv-vertical-card tamv-vertical-card-study" href={english ? "/estudio?lang=en" : "/estudio"}>
                 <span className="tamv-vertical-index">01 / {english ? "STUDY & RESEARCH" : "ESTUDIO E INVESTIGACIÓN"}</span>

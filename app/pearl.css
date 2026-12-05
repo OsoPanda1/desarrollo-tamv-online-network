@@ -4256,3 +4256,10 @@ body:has(.tamv-origins-page) .isabella-launcher > svg {
 @media (max-width: 760px) {
   .community-submit-grid { grid-template-columns: 1fr; }
 }
+
+/* Institutional posture band on the homepage selector */
+.tamv-posture { list-style: none; margin: 0 0 28px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.tamv-posture li { border-top: 3px solid currentColor; padding-top: 12px; display: grid; gap: 6px; }
+.tamv-posture strong { font-size: 1.05rem; }
+.tamv-posture span { font-size: .95rem; line-height: 1.5; opacity: .9; }
+@media (max-width: 760px) { .tamv-posture { grid-template-columns: 1fr; } }
