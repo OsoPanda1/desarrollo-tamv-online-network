@@ -1,6 +1,10 @@
+import { register } from "node:module"
 import assert from "node:assert/strict"
 import test from "node:test"
-import { getPublicKnowledgeRepo, validateKnowledgeRepo, type KnowledgeRepo } from "../lib/knowledge/cell-registry.ts"
+import { getPublicKnowledgeRepo, validateKnowledgeRepo } from "../lib/knowledge/cell-registry.ts"
+
+// The route imports "@/lib/..."; register the alias resolver before it is loaded below.
+register("./alias-hooks.mjs", import.meta.url)
 
 test("the public cell registry satisfies its schema and dependency gates", () => {
   const repo = getPublicKnowledgeRepo()
@@ -9,7 +13,7 @@ test("the public cell registry satisfies its schema and dependency gates", () =>
 })
 
 test("invalid cell versions, endpoints, and missing dependencies are rejected", () => {
-  const invalid: KnowledgeRepo = {
+  const invalid = {
     aiExpertiseProfile: "profile",
     relations: [],
     cells: {
@@ -44,7 +48,7 @@ test("the public API is read-only, cached, conditional, and does not execute mic
   assert.equal(response.headers.get("access-control-allow-origin"), "*")
   const etag = response.headers.get("etag")
   assert.ok(etag)
-  const cached = await GET(new Request("https://example.test/api/public/knowledge-cells", { headers: { "if-none-match": etag! } }))
+  const cached = await GET(new Request("https://example.test/api/public/knowledge-cells", { headers: { "if-none-match": etag } }))
   assert.equal(cached.status, 304)
   assert.equal((await OPTIONS()).status, 204)
 })

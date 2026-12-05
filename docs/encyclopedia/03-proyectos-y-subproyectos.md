@@ -79,7 +79,7 @@ El catálogo no debe ser una tabla de nombres. Cada entrada requiere una ficha q
   "license": "<identificador SPDX o 'no consta'>",
   "identityDomain": "Better Auth / PostgreSQL",
   "dataCustody": ["perfiles", "contribuciones", "recibos"],
-  "exposedApis": ["/api/v1/ecosystem", "/api/v2/msr/receipts"],
+  "exposedApis": ["/api/v1/ecosystem", "/api/v2/msr/receipts/issue", "/api/v2/msr/receipts/verify"],
   "schemaVersion": "<migración máxima aplicada>",
   "testEvidence": ["comando", "fecha", "resultado"],
   "deployment": { "url": null, "servedCommit": null, "verifiedAt": null },
