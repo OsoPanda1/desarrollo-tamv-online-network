@@ -154,3 +154,5 @@ Búsquedas profundas de literatura activas en Undermind:
 
 - [Informe de validación editorial, referencias y puertas de liberación](evidence/implementation-validation-2026-12-04.md).
 
+
+Se registra la [expansión bibliográfica del 2026-12-05](evidence/bibliography-expansion-2026-12-05.md): 1247 registros candidatos importados desde un export de gestor de referencias, clasificados y deduplicados, con 664 DOI nuevos frente al corpus de soberanía digital. Son candidatos no verificados; no modifican los capítulos canónicos.

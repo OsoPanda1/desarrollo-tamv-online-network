@@ -5,6 +5,7 @@ import { ArrowUpRight } from "lucide-react"
 import { HcuGraph, type HcuGraphData } from "@/components/hcu/hcu-graph"
 import { HcuSimulator } from "@/components/hcu/hcu-simulator"
 import { HcuFederationModel } from "@/components/hcu/hcu-federation-model"
+import { HcuFlowView } from "@/components/hcu/hcu-flow-view"
 import type { Locale } from "@/lib/i18n"
 
 type ModelProfile = "federations-v1" | "public-graph-v1"
@@ -46,6 +47,7 @@ export function HcuExperience({ graph, federationGraph, loggedIn, locale, simula
       </div>
     </section>
     <div className="container"><HcuFederationModel graph={federationGraph} locale={locale} selectedProfile={simulationProfile} onUseAtom={(atomId) => useAtomInScenario(atomId, "federations-v1")} /></div>
+    <div className="container"><HcuFlowView graph={federationGraph} locale={locale} /></div>
     <section className="section hcu-simulation-section" id="simulador" aria-labelledby="hcu-simulation-heading">
       <div className="container">
         <div className="section-heading-row"><div><p className="eyebrow">{english ? "REPRODUCIBLE EXPLORATION" : "EXPLORACIÓN REPRODUCIBLE"}</p><h2 id="hcu-simulation-heading">{english ? "Test assumptions, not outcomes." : "Explora supuestos, no resultados."}</h2></div><p>{english ? "Each run stores its model version, seed, input digest, output digest, and annual percentile range in your private portal." : "Cada ejecución conserva versión del modelo, semilla, resumen de entrada, resumen de salida y rango anual en tu portal privado."}</p></div>
