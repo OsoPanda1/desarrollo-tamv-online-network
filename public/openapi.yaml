@@ -494,60 +494,6 @@ paths:
                         code: { type: string }
                         message: { type: string }
                   semantics: { type: string }
-  /api/public/knowledge-cells:
-    get:
-      operationId: getPublicKnowledgeCells
-      tags: [Knowledge]
-      summary: Public catalog of knowledge cells (contracts, not running services)
-      description: >-
-        Returns the registry of knowledge cells with their declared dependencies,
-        relations and test cases. The catalog describes contracts; it does not
-        execute or certify the services it names.
-      responses:
-        "200":
-          description: Knowledge cell registry as JSON.
-          content:
-            application/json:
-              schema:
-                type: object
-                required: [cells, relations]
-                properties:
-                  cells:
-                    type: object
-                    description: Registry indexed by cell id.
-                  relations:
-                    type: array
-                    items:
-                      type: object
-        "503":
-          description: Registry could not be validated; response carries no-store caching.
-  /api/public/knowledge-graph:
-    get:
-      operationId: getPublicKnowledgeGraph
-      tags: [Knowledge]
-      summary: Public knowledge graph as JSON-LD (tamv-public-knowledge-graph/v1)
-      description: >-
-        Publishes the public knowledge graph with nodeCount and relationCount.
-        Each node and relation carries its declared evidence status; inclusion
-        is not endorsement or certification.
-      responses:
-        "200":
-          description: JSON-LD graph with ETag caching.
-          content:
-            application/ld+json:
-              schema:
-                type: object
-                required: [schemaVersion, nodeCount, relationCount, "@graph"]
-                properties:
-                  schemaVersion:
-                    type: string
-                    example: tamv-public-knowledge-graph/v1
-                  nodeCount:
-                    type: integer
-                  relationCount:
-                    type: integer
-        "503":
-          description: Evidence registers could not be validated; response carries no-store caching.
   /api/v1/standard:
     get:
       operationId: getOpenIntegrityStandard
@@ -901,6 +847,38 @@ paths:
           description: Topic not found or identifier malformed.
         "503":
           description: The forum database is temporarily unavailable.
+  /api/public/knowledge-cells:
+    get:
+      operationId: getPublicKnowledgeCells
+      summary: Public read-only catalogue of cell contracts without invoking cell services
+      responses:
+        "200":
+          description: Public cell contract catalogue.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "304":
+          description: Not modified; the submitted ETag matches the current catalogue.
+        "503":
+          description: The cell registry could not be read.
+  /api/public/knowledge-graph:
+    get:
+      operationId: getPublicKnowledgeGraph
+      summary: Public JSON-LD projection of curated claims, sources and bibliographic metadata
+      responses:
+        "200":
+          description: Public evidence graph.
+          content:
+            application/ld+json:
+              schema:
+                type: object
+                additionalProperties: true
+        "304":
+          description: Not modified; the submitted ETag matches the current graph.
+        "503":
+          description: The public evidence registers could not be validated.
 components:
   responses:
     CatalogUnavailable:

@@ -278,3 +278,65 @@ La incorporación de CARE no convierte a TAMV en custodio autorizado de datos co
 - [ ] “Not found” se conserva como estado y no como inexistencia.
 - [ ] Las cifras públicas se etiquetan como declaradas hasta verificación.
 - [ ] Las relaciones DOI de concepto/versión se resuelven con metadatos.
+
+## 13.12 Corpus local de Downloads: procedencia y brechas (corte 2026-12-03)
+
+Se auditó el corpus documental que el titular conserva fuera del repositorio. El resultado se separa en dos piezas: el [informe de brechas](../audits/downloads-local-corpus-gap-analysis-2026-12-03.md) y el [inventario de procedencia](evidence/downloads-local-corpus-inventory-2026-12-03.json). El corpus no se versionó, no se copió en bloque y no se ejecutó.
+
+| Hallazgo | Efecto editorial |
+|---|---|
+| `search-papers.bib` coincide en 352 DOI con el corpus de 364 registros. | Confirma que la bibliografía del repositorio tiene una base local reconocible; no prueba que cada referencia sea correcta. |
+| `all-papers.bib` aporta 1.245 entradas, 878 sin coincidencia. | No se importó: faltan curación, deduplicación semántica y verificación por entrada. |
+| `MANUAL-CIERRE-100.md` declara un cierre 100 sin ejecutar la suite ni el build. | No se adopta la cifra. El repositorio mantiene 65 % verificado / 80 % techo / 72,5 % heurístico. |
+| La auditoría de 500 puntos y `capabilities.json` pertenecen a `background/isabella-repo`. | No se transfieren: son un proyecto hermano y sus estados no describen este repositorio. |
+| El snapshot local de memoria tiene 42 registros frente a 41. | No se sustituyó la memoria: IDs renombrados y registro extra sin evidencia versionada. |
+| `Enciclopedia_TAMV_final.md` conserva 19 encabezados únicos. | Se trata como legado; no se declara segunda versión canónica sin comparación línea por línea. |
+
+**Regla:** un hash identifica un archivo, no una capacidad. El corpus local puede aumentar la cobertura documental; no aumenta por sí solo la preparación, la validación externa ni el estado de despliegue. Las brechas de curación, licencias y comparación quedan registradas en [`known-gaps.md`](evidence/known-gaps.md).
+
+## 13.13 Censo completo del corpus local y hallazgos de alto valor (corte 2026-12-04)
+
+El inventario del 3 de diciembre se amplió a un censo completo, reproducible por hash, que lo reemplaza como referencia: [`downloads-local-corpus-inventory-2026-12-04.json`](evidence/downloads-local-corpus-inventory-2026-12-04.json). El censo no copia el corpus, no lo ejecuta y no lo incorpora a Git.
+
+| Métrica | Valor | Lectura |
+|---|---:|---|
+| Archivos explorados | 15.890 (6.170,73 MB) | Universo físico del directorio, no del repositorio. |
+| Registros candidatos | 1.480 | Texto extraíble y metadatos. |
+| Textos únicos tras SHA-256 | 846 | 627 copias duplicadas eliminadas. |
+| Caracteres extraídos | 29.696.788 | Volumen, no calidad ni veracidad. |
+| Documentos leídos semánticamente | 40 de 846 | 806 quedan sin evaluación semántica. |
+| Documentos solo-metadatos por sensibilidad | 6 | No se leyó su contenido. |
+| Excluidos sin texto | 7 | 3 códigos de recuperación y 4 secretos sellados. |
+| Errores de extracción | 0 | Solo indica que la extracción no falló. |
+
+**Familias:** 326 registros de `tamv-creator-intelligence`, 161 de archivo de fondo, 105 de `isabella-anubis`, 71 de la web oficial y 43 de comercio suman 706 de 846 textos (83,5 %). Otros 133 están en la raíz de `Downloads` y no se clasifican como ajenos sin revisión individual; el resto está disperso. La mayor parte del corpus no describe este repositorio y sus estados no se transfieren. [VERIFICADO: recuento del censo; el porcentaje es aritmética sobre ese recuento.]
+
+### Dónde acierta el proyecto
+
+| Hallazgo | Evidencia | Estado |
+|---|---|---|
+| TQAF existe como esquema de validación, no solo como doctrina | `lib/validation.ts` define `tqafLevel` N1–N3, los diez criterios `TQAF-01`–`TQAF-10` y estados `verified/declared/partial/pending/external`; el capítulo 11 adopta los cinco niveles operativos | CÓDIGO OBSERVADO + PRUEBA DOCUMENTADA; no es certificación externa |
+| El piloto MSR en Python sí usa firma híbrida | `tamv-msr/msr/crypto.py` exige Ed25519 y ML-DSA-65; el README declara ID-NVIDA, Quantum-Split, BookPI y épocas Merkle | CÓDIGO OBSERVADO + PRUEBA DOCUMENTADA; piloto de un solo nodo |
+| El repositorio reconoce los límites del piloto | `tamv-msr/README.md` declara ausencia de BFT, PoLE, Block-STM, multi-nodo, anclaje Polygon/Ethereum, ZK-STARK, HSM y auditoría externa | DECLARADO CON LÍMITE |
+| La separación entre diseño y capacidad se conserva | `TAMV_MSR_HYPER_DEFINITIVO_MODULO_COMPLETO.md` describe PoLE, anclaje heptafederado y ZK-STARK; no coincide con el piloto local | PROPUESTA, no implementación |
+
+### Dónde falla o se queda corto
+
+| Brecha | Evidencia | Estado |
+|---|---|---|
+| Hay tres artefactos MSR con garantías distintas | `lib/msr/ledger.ts` y `docs/production/adopted-capabilities.md` declaran Ed25519 solamente y ausencia de ML-DSA/ZK-STARK; `lib/msr/v2/` añade recibos y checkpoints locales, aún sin worker de outbox ni consenso; `tamv-msr/` (Python) sí usa ML-DSA-65 | DOS PILOTOS Y UNA CAPA DE EVIDENCIA, NO UNA CAPACIDAD ÚNICA; no debe generalizarse “PQC implementada” |
+| ISA-FLOW no se ejecutó en este repositorio | La tesis/protocolo de 68.131 caracteres define H1–H3, condiciones A–E y suite T01–T20, pero su caso empírico declarado es `tamv-creator-intelligence` | DECLARADO EN OTRO PROYECTO; sin suite ejecutada aquí |
+| ONEX Native es una especificación | `TAMV_ONEX_NATIVE_SPEC.md` (2.797 caracteres) describe nodos guiados por contratos, bus de eventos, registro durable, evidencia Ed25519/SHA y SQLite local; el anclaje MSR queda pendiente | ESPECIFICADO; implementación no localizada en el repositorio |
+| UAGP-1/GAME OVER no es una capacidad desplegada aquí | Aparece como referencia `partial` en `components/tamv-architecture-reference.tsx` y en documentos de gobierno de proyectos hermanos; el documento canónico está en `background/isabella-repo` | REFERENCIA PARCIAL; no desplegado |
+| EPO OPS y constitución ejecutable no están integrados | EPO OPS solo aparece en un mapa de auditoría de la web oficial ajena; `constitution.json` no se localizó | NO LOCALIZADO; la ausencia en 40 documentos leídos no prueba ausencia global |
+| La facturación no está ligada a BookPI | La facturación observada es de membresías/Stripe (`app/api/webhooks/stripe`, `lib/billing/`); el BookPI del piloto registra evidencias y épocas Merkle, sin WORM ni anclaje externo acreditados | AUSENTE LA INTEGRACIÓN BOOKPI–FACTURACIÓN; no se importa el modelo del proyecto hermano |
+| El corpus no tiene registro de licencias por documento | 846 textos de orígenes y licencias heterogéneas; el material de ciberseguridad conserva condiciones académicas/no comerciales | LICENCIA DESCONOCIDA POR ÍTEM; no se redistribuye |
+
+### Dónde sigue perdido
+
+- **Identidad y ORCID:** el perfil se conserva como fotografía declarada; no hay exportación completa, retorno OAuth real ni persistencia verificada.
+- **Canon editorial:** conviven el conjunto nativo 00–16, un conjunto legado en `docs/encyclopedia/` y compendios locales; no se declara una única versión canónica sin comparación línea por línea.
+- **Alcance de los proyectos hermanos:** `tamv-creator-intelligence`, `isabella-anubis`, `background/isabella-repo`, la web oficial y comercio aportan la mayor parte del corpus; sus auditorías, cifras y capacidades no son transferibles sin contrato y evidencia propios.
+- **“Ocho fases” del roadmap LATAMV:** no se localizó una especificación de ocho fases en el repositorio ni en los 40 documentos leídos; se registra como no localizado, no como inexistente.
+
+**Regla:** el censo mejora la cobertura y la trazabilidad; no cambia el marcador 65 % verificado / 80 % techo / 72,5 % heurístico ni convierte un documento en despliegue. La lectura de 40 documentos no autoriza a describir el corpus como leído por completo.

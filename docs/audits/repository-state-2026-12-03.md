@@ -40,7 +40,7 @@ Conteos obtenidos del árbol de trabajo, no de cifras históricas:
 | Migraciones SQL | 16 | `migrations/0001`–`0016` |
 | Archivos de prueba | 114 | `tests/*.test.mjs` |
 | Documentos Markdown | 131 | `docs/**/*.md` |
-| Rutas documentadas en OpenAPI | 26 | `public/openapi.yaml` |
+| Rutas documentadas en OpenAPI | 27 | `public/openapi.yaml` |
 | Documentos del corpus Isabella | 12 | `data/isabella/corpus.json` |
 | Registros BibTeX de soberanía digital | 364 | `public/research/soberania-digital/search-papers.bib` |
 
@@ -152,8 +152,8 @@ Superficie HTTP implementada:
 
 ### 4.6 API pública y federación
 
-- 26 rutas documentadas en `public/openapi.yaml`.
-- Health, research, HCU, exportaciones, ecosistema, procedencia, evidencia, estándar, logros, observabilidad, TAMV Pass y foro.
+- 27 rutas documentadas en `public/openapi.yaml`.
+- Health, research, HCU, exportaciones, ecosistema, procedencia, evidencia, estándar, logros, observabilidad, TAMV Pass, foro, catálogo público de celdas y grafo público de conocimiento.
 - Catálogo de ecosistema con estados `catalogued`, `contracted`, `adapter_implemented`, `contract_tested` y `verified`.
 - Snapshots de Hugging Face sin llamadas al Hub en runtime.
 - `GET /api/v1/governance/provenance` devuelve siempre `verified: false` y `status: "not-integrated"`.

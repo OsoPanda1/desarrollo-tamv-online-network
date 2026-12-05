@@ -30,10 +30,13 @@ const inputSchema = z.object({
 
 async function authorizeEditor(request: Request) {
   const session = await auth.api.getSession({ headers: request.headers })
-  if (!session?.user) return { error: "authentication_required" as const }
-  const role = await getAppRole(session.user.id)
+  const user = session?.user
+  if (!user || typeof user.id !== "string" || user.id.length === 0) {
+    return { error: "authentication_required" as const }
+  }
+  const role = await getAppRole(user.id)
   if (role !== "admin" && role !== "editor") return { error: "editor_role_required" as const }
-  return { user: session.user }
+  return { user }
 }
 
 export async function GET(request: Request) {
@@ -86,7 +89,10 @@ export async function POST(request: Request) {
   if (!isSameOriginRequest(request)) return apiError("Origen de solicitud no válido.", 403)
   try {
     const access = await authorizeEditor(request)
-    if ("error" in access) return apiError(access.error, access.error === "authentication_required" ? 401 : 403)
+    const accessError = "error" in access ? access.error : undefined
+    if (accessError) return apiError(accessError, accessError === "authentication_required" ? 401 : 403)
+    const editor = access.user
+    if (!editor) return apiError("authentication_required", 401)
     let body: unknown
     try {
       body = await readJsonBody(request, 200_000)
@@ -131,10 +137,10 @@ export async function POST(request: Request) {
       sourceUrl,
       license: input.license,
       rightsConfirmed: input.rightsConfirmed,
-      rightsConfirmedBy: input.rightsConfirmed ? access.user.id : null,
+      rightsConfirmedBy: input.rightsConfirmed ? editor.id : null,
       rightsConfirmedAt: input.rightsConfirmed ? now : null,
       publishedAt: input.status === "published" ? now : null,
-      createdBy: access.user.id,
+      createdBy: editor.id,
       createdAt: now,
       updatedAt: now,
     }).onConflictDoUpdate({
@@ -149,7 +155,7 @@ export async function POST(request: Request) {
         sourceUrl,
         license: input.license,
         rightsConfirmed: input.rightsConfirmed,
-        rightsConfirmedBy: input.rightsConfirmed ? access.user.id : null,
+        rightsConfirmedBy: input.rightsConfirmed ? editor.id : null,
         rightsConfirmedAt: input.rightsConfirmed ? now : null,
         publishedAt: input.status === "published" ? now : null,
         updatedAt: now,

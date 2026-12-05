@@ -1,10 +1,6 @@
-import { register } from "node:module"
 import assert from "node:assert/strict"
 import test from "node:test"
 import { getPublicKnowledgeRepo, validateKnowledgeRepo } from "../lib/knowledge/cell-registry.ts"
-
-// The route imports "@/lib/..."; register the alias resolver before it is loaded below.
-register("./alias-hooks.mjs", import.meta.url)
 
 test("the public cell registry satisfies its schema and dependency gates", () => {
   const repo = getPublicKnowledgeRepo()

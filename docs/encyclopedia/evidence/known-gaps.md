@@ -58,3 +58,31 @@ Una brecha sólo se cierra añadiendo evidencia al registro, no reescribiendo su
 18. Las nueve referencias académicas principales cuentan con DOI identificable; deben normalizarse los títulos exactos de Kleinwaks et al. (2023), Melo et al. (2022), Barzaghi et al. (2024) y Guerra González et al. (2022), y aclarar el año de la referencia RO-Crate.
 19. Los 31 identificadores de obras/versiones TAMV no encontrados en CitedEvidence no han sido declarados inexistentes. Requieren consulta directa de DataCite/Crossref y de las APIs de Zenodo, Figshare y OSF.
 20. La auditoría es parcial: no descarga todos los depósitos ni autentica una exportación ORCID completa.
+
+
+## E. Corpus local de Downloads (corte 2026-12-03)
+
+21. El corpus local no forma parte del árbol Git y no se versionó. Su inventario conserva hashes y rutas relativas, pero no prueba autoría, licencia, veracidad ni despliegue.
+22. `all-papers.bib` contiene 1.245 entradas; 878 no coinciden con el corpus del repositorio. No se importó en bloque por falta de curación y verificación por entrada.
+23. `Bibliografia_nucleo_5_0.bib` contiene 14 referencias; 13 no están incorporadas y 3 son DOI TAMV. Falta una ficha de decisión por entrada.
+24. `Enciclopedia_TAMV_final.md` conserva 19 encabezados únicos que no aparecen en los capítulos canónicos 00–16; no se comparó línea por línea si contienen evidencia única.
+25. `MANUAL-CIERRE-100.md` declara un cierre 100, pero reconoce no haber ejecutado la suite ni el build. La cifra no se adopta; el repositorio mantiene 65 % verificado / 80 % techo / 72,5 % heurístico.
+26. La auditoría de 500 puntos y `capabilities.json` pertenecen a `background/isabella-repo`; sus estados no describen este repositorio.
+27. El snapshot local de memoria operativa tiene 42 registros frente a 41; el registro extra no tiene evidencia versionada y los IDs fueron renombrados. No se sustituyó la memoria del repositorio.
+28. Los archivos de códigos de recuperación y los ejemplos de secretos sellados se excluyeron sin leer su contenido. Esa exclusión evita copiarlos; no certifica que el entorno local esté limpio.
+29. No hay registro de licencias por documento del corpus local. El material externo de ciberseguridad conserva condiciones académicas/no comerciales y licencias por ítem.
+30. La comparación bibliográfica fue por DOI y título normalizado; no sustituye la consulta a Crossref, DataCite y Zenodo.
+
+
+## F. Censo completo del corpus local (corte 2026-12-04)
+
+31. El censo del 4 de diciembre reemplaza al inventario del 3 de diciembre: 15.890 archivos, 1.480 candidatos, 846 textos únicos, 627 duplicados y 29.696.788 caracteres. Sólo 40 documentos se leyeron semánticamente; los otros 806 no se evaluaron en profundidad. No debe describirse el corpus como leído por completo.
+32. Seis documentos quedaron en solo-metadatos por sensibilidad y siete se excluyeron sin texto (3 códigos de recuperación y 4 secretos sellados). No leerlos evita copiarlos; no certifica que el entorno local esté limpio.
+33. Al menos 706 de los 846 textos pertenecen a proyectos hermanos o archivos de fondo (326 de `tamv-creator-intelligence`, 161 de archivo de fondo, 105 de `isabella-anubis`, 71 de la web oficial y 43 de comercio). Otros 133 están en la raíz de `Downloads` y no se clasifican como ajenos sin revisión individual. Sus estados no se transfieren a este repositorio.
+34. Existen tres artefactos MSR con garantías distintas: el piloto TypeScript `lib/msr/ledger.ts` (Ed25519, sin ML-DSA ni ZK-STARK), la capa `lib/msr/v2/` (recibos y checkpoints locales, sin outbox operativo, testigos, RFC 3161 ni consenso) y el piloto Python `tamv-msr/` (Ed25519 + ML-DSA-65, ID-NVIDA, Quantum-Split, BookPI). No deben presentarse como una sola capacidad ni como PQC global.
+35. `TAMV_MSR_HYPER_DEFINITIVO_MODULO_COMPLETO.md` propone PoLE, anclaje heptafederado y ZK-STARK; es diseño, no el piloto desplegado. El README de `tamv-msr/` declara ausencia de BFT, PoLE, Block-STM, multi-nodo y anclaje Polygon/Ethereum.
+36. ISA-FLOW define H1–H3, condiciones A–E y la suite T01–T20, pero su caso empírico es `tamv-creator-intelligence` y no se ejecutó en este repositorio. ONEX Native es una especificación de 2.797 caracteres sin implementación localizada; su anclaje MSR queda pendiente.
+37. UAGP-1/GAME OVER aparece como referencia `partial` y en documentos de gobierno de proyectos hermanos; no se acreditó como corte cognitiva, trust score o auditoría BookPI operativa en este repositorio.
+38. EPO OPS sólo se localizó en un mapa de auditoría de la web oficial ajena; `constitution.json` y una especificación de ocho fases del roadmap LATAMV no se localizaron. “No localizado” no equivale a inexistente.
+39. La facturación observada es de membresías/Stripe; no se localizó un motor de facturación ligado a BookPI. El BookPI del piloto registra evidencias y épocas Merkle, sin WORM ni anclaje externo acreditados.
+40. No hay registro de licencias por documento para los 846 textos. El material de ciberseguridad conserva condiciones académicas/no comerciales y licencias por ítem; no se redistribuye ni se indexan exploits.

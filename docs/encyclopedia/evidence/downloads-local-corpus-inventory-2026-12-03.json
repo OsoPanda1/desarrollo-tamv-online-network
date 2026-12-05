@@ -1,0 +1,264 @@
+{
+  "schemaVersion": "1.0",
+  "title": "Inventario de procedencia del corpus local de Downloads",
+  "snapshotDate": "2026-12-03",
+  "repositoryBaselineCommit": "592b4d11b44388f64ea40aeaf5283bc9937c3c86",
+  "rootLabel": "Downloads (fuera del repositorio)",
+  "method": "Barrido del arbol local; extraccion de texto a area temporal; deduplicacion por SHA-256 del texto extraido; comparacion por titulo, DOI, encabezados y fragmentos. No se leyo semanticamente cada documento.",
+  "totals": {
+    "filesScanned": 15890,
+    "approxSizeMB": 6170.73,
+    "candidateRecords": 1480,
+    "uniqueTexts": 846,
+    "duplicateCopies": 627,
+    "excludedSensitiveOrNonText": 7,
+    "extractionErrors": 0,
+    "textCharacters": 29696788,
+    "textsByExtension": {
+      ".md": 473,
+      ".json": 136,
+      ".txt": 51,
+      ".yaml": 43,
+      ".docx": 37,
+      ".html": 35,
+      ".yml": 35,
+      ".pdf": 27,
+      ".csv": 6,
+      ".bib": 3
+    }
+  },
+  "exclusions": [
+    {
+      "class": "recovery_codes",
+      "count": 3,
+      "handling": "Contenido no extraido, indexado ni copiado; solo se registro su existencia y hash como riesgo."
+    },
+    {
+      "class": "sealed_secret_examples",
+      "count": 4,
+      "handling": "Contenido no extraido, indexado ni copiado; solo se registro su existencia y hash como riesgo."
+    }
+  ],
+  "documents": [
+    {
+      "id": "D-001",
+      "basename": "Manual_Investigacion_TAMV_Compendio_5_0.docx",
+      "relativePath": "Manual_Investigacion_TAMV_Compendio_5_0.docx",
+      "sha256": "b322db2a3cc5171d302487f28a4ae5315e02f54d5674aeef844018761c60a3de",
+      "bytes": 321779,
+      "textCharacters": 65243,
+      "classification": "new_partial",
+      "repositoryEvidence": null,
+      "limitation": "Compendio metodologico; el repositorio no cita este archivo ni adopta todas sus cifras."
+    },
+    {
+      "id": "D-002",
+      "basename": "Dossier_TAMV_Frontiers_final.docx",
+      "relativePath": "Dossier_TAMV_Frontiers_final.docx",
+      "sha256": "987d0b27af75a44a1c435077dc9f884deb178eb827d26816528cedd24d6bf61e",
+      "bytes": 43771,
+      "textCharacters": 80344,
+      "classification": "new",
+      "repositoryEvidence": null,
+      "limitation": "Dossier editorial; no es evidencia de resultados ni de revision por pares."
+    },
+    {
+      "id": "D-003",
+      "basename": "manual-metodologico-protocolo-doctorado-tamv.md",
+      "relativePath": "manual-metodologico-protocolo-doctorado-tamv.md",
+      "sha256": "8fd3497309b52d4a35d5e33b5fbdd760949d54fd8d61571e8bf9f5051e917072",
+      "bytes": 30573,
+      "textCharacters": 29110,
+      "classification": "partial",
+      "repositoryEvidence": "docs/history/unificacion-hub-2026-11-23.md",
+      "limitation": "Declara tamv-creator-intelligence como implementacion canonica; el repositorio no lo trata como integracion."
+    },
+    {
+      "id": "D-004",
+      "basename": "MANUAL-CIERRE-100.md",
+      "relativePath": "MANUAL-CIERRE-100.md",
+      "sha256": "792c03c8ec45be8740c1febab708fafeba0d16d59683e30824b8603b0adad7bd",
+      "bytes": 17523,
+      "textCharacters": 17244,
+      "classification": "contradictory",
+      "repositoryEvidence": "docs/audits/repository-state-2026-12-03.md",
+      "limitation": "Presenta un cierre 100; el propio manual admite que no ejecuto la suite ni el build. El repositorio mantiene 65/80/72,5."
+    },
+    {
+      "id": "D-005",
+      "basename": "Auditoria_Integral_TAMV_Online_Network_2026-11-30.docx",
+      "relativePath": "Auditoria_Integral_TAMV_Online_Network_2026-11-30.docx",
+      "sha256": "e9e4737e2cea4e63b76b136e5ba97c964512fe64a280457ea5eee5bbeea514e8",
+      "bytes": 45006,
+      "textCharacters": 14620,
+      "classification": "incorporated_as_response",
+      "repositoryEvidence": "docs/governance/audit-2026-11-30-response.md",
+      "limitation": "Estimacion independiente del 60 por ciento; la respuesta versionada ya existe. El documento local es el insumo, no un hallazgo nuevo."
+    },
+    {
+      "id": "D-006",
+      "basename": "500-POINT-REAUDIT-V6.csv",
+      "relativePath": "background/isabella-repo/docs/audit/500-POINT-REAUDIT-V6.csv",
+      "sha256": "ae51a26ab3f082ce6ae4621c5b6934aff1bfd3d5519a819af65b74c3afc2a43d",
+      "bytes": 107373,
+      "textCharacters": 107355,
+      "classification": "foreign",
+      "repositoryEvidence": "background/isabella-repo/docs/audit/",
+      "limitation": "Auditoria de 500 puntos de un proyecto hermano; no describe este repositorio."
+    },
+    {
+      "id": "D-007",
+      "basename": "capabilities.json",
+      "relativePath": "capabilities.json",
+      "sha256": "07ed7e373babbee18b11ff261156b02613356b2299b21c60a6db01eb71e8c2d2",
+      "bytes": 12329,
+      "textCharacters": 12329,
+      "classification": "foreign",
+      "repositoryEvidence": null,
+      "limitation": "Inventario de 50 capacidades del proyecto hermano; 0 autonomous_production."
+    },
+    {
+      "id": "D-008",
+      "basename": "extended_pkg_data_operations_memory.json",
+      "relativePath": "extended_pkg_data_operations_memory.json",
+      "sha256": "1fdf3b3ba1d22cbd13a2825acf0c85278251b64aabdd1ca1cc1db8ff92e9145e",
+      "bytes": 37249,
+      "textCharacters": 37025,
+      "classification": "contradictory",
+      "repositoryEvidence": "data/operations/memory.json",
+      "limitation": "Snapshot local de 42 registros frente a 41 del repositorio; IDs renombrados y registro extra sin evidencia versionada."
+    },
+    {
+      "id": "D-009",
+      "basename": "all-papers.bib",
+      "relativePath": "all-papers.bib",
+      "sha256": "73bb4964c0d2e5c6c6050376b781b04d89c175fbe7d7eeb5443b608780ae0496",
+      "bytes": 350294,
+      "textCharacters": 348525,
+      "classification": "new",
+      "repositoryEvidence": null,
+      "limitation": "1245 entradas y 1005 DOI unicos; 878 sin coincidencia con el corpus del repositorio. No importado por falta de curacion."
+    },
+    {
+      "id": "D-010",
+      "basename": "search-papers.bib",
+      "relativePath": "search-papers.bib",
+      "sha256": "366fdc0e2ac88fdd5766965d0ee031378919fa7d26170b5b50aaad5003d23eed",
+      "bytes": 100646,
+      "textCharacters": 99957,
+      "classification": "incorporated",
+      "repositoryEvidence": "public/research/soberania-digital/search-papers.bib",
+      "limitation": "364 entradas y 352 DOI; coincide casi totalmente con el corpus bibliografico del repositorio."
+    },
+    {
+      "id": "D-011",
+      "basename": "Bibliografia_nucleo_5_0.bib",
+      "relativePath": "Bibliografia_nucleo_5_0.bib",
+      "sha256": "886e2c800264cf138751f68b8efb904ed1c5a8246f6eb4fac39b3a8d965db562",
+      "bytes": 3753,
+      "textCharacters": 3736,
+      "classification": "new",
+      "repositoryEvidence": null,
+      "limitation": "14 referencias nucleo; 13 no incorporadas y 3 DOI TAMV. Requiere cotejo individual."
+    },
+    {
+      "id": "D-012",
+      "basename": "analisis total de la informacion contenida en nues.md",
+      "relativePath": "analisis total de la informacion contenida en nues.md",
+      "sha256": "8bcdf96def1d83d44692d8e732ea1d6461a3ca7d96eac96ba349e7f1dbf87338",
+      "bytes": 873932,
+      "textCharacters": 840782,
+      "classification": "partial",
+      "repositoryEvidence": "lib/isabella/; lib/skills/",
+      "limitation": "Propone cinco skills, ISA-API, Zenoh/Ditto y Heptafederacion. El repositorio implemento una ISA-API mas estrecha; no se localizo Zenoh/Ditto."
+    },
+    {
+      "id": "D-013",
+      "basename": "paquetefinal.md",
+      "relativePath": "paquetefinal.md",
+      "sha256": "3ef346e782729c042078f45c7b8e25776477c2429b45312d5bad3bc94fbd7590",
+      "bytes": 1035276,
+      "textCharacters": 1016811,
+      "classification": "new_not_adopted",
+      "repositoryEvidence": null,
+      "limitation": "Diseno de AudioCore, MusicGen, BullMQ y DSP; no se localizo codigo equivalente en este repositorio."
+    },
+    {
+      "id": "D-014",
+      "basename": "Enciclopedia_TAMV_final.md",
+      "relativePath": "Enciclopedia_TAMV_final.md",
+      "sha256": "8185c0ac915c8120b0bcd84f4d41f7951ed2a49bad4150d4e1f11863b47919f5",
+      "bytes": 200126,
+      "textCharacters": 196735,
+      "classification": "legacy",
+      "repositoryEvidence": "docs/encyclopedia/00-16",
+      "limitation": "Compilacion local anterior; 19 encabezados unicos no aparecen en los capitulos canonicos 00-16."
+    },
+    {
+      "id": "D-015",
+      "basename": "Matriz_normativa_y_limites.csv",
+      "relativePath": "Matriz_normativa_y_limites.csv",
+      "sha256": "a24ef612e274b56eab38c5b93a4f0375eb4e876dcf18f8d72375241df904550f",
+      "bytes": 1022,
+      "textCharacters": 1004,
+      "classification": "new",
+      "repositoryEvidence": null,
+      "limitation": "Separa marcos normativos de cualquier declaracion de cumplimiento; no importada como matriz canonica."
+    },
+    {
+      "id": "D-016",
+      "basename": "Matriz_fuentes_e_identificadores_5_0.csv",
+      "relativePath": "Matriz_fuentes_e_identificadores_5_0.csv",
+      "sha256": "fadcd28779595880f29c3e83534aa55eaec06fa6a4c22a487eb2edb43cd15887",
+      "bytes": 2412,
+      "textCharacters": 2387,
+      "classification": "new",
+      "repositoryEvidence": null,
+      "limitation": "Matriz de fuentes e identificadores; requiere verificacion directa en registradores."
+    },
+    {
+      "id": "D-017",
+      "basename": "Protocolos_experimentales_TAMV.csv",
+      "relativePath": "Protocolos_experimentales_TAMV.csv",
+      "sha256": "2fd480dec0392915353dcb4f7d1a0d7e710d1b6c1fa992ebf2a2c254f772959d",
+      "bytes": 6199,
+      "textCharacters": 6103,
+      "classification": "new",
+      "repositoryEvidence": null,
+      "limitation": "Protocolos T01-T20; no integrados en la metodologia versionada ni ejecutados en este corte."
+    },
+    {
+      "id": "D-018",
+      "basename": "Manifiesto_integridad_5_0.json",
+      "relativePath": "Manifiesto_integridad_5_0.json",
+      "sha256": "c9d56f38840eacd55494095fcf7325884cc8c4fe889e36cd796ccd380a65b556",
+      "bytes": 1260,
+      "textCharacters": 1259,
+      "classification": "new",
+      "repositoryEvidence": null,
+      "limitation": "Manifiesto de integridad del paquete local; prueba correspondencia de archivos, no correccion cientifica."
+    }
+  ],
+  "notIncorporated": [
+    "Manual_Investigacion_TAMV_Compendio_5_0.docx",
+    "Dossier_TAMV_Frontiers_final.docx",
+    "MANUAL-CIERRE-100.md",
+    "500-POINT-REAUDIT-V6.csv",
+    "capabilities.json",
+    "extended_pkg_data_operations_memory.json",
+    "all-papers.bib",
+    "Bibliografia_nucleo_5_0.bib",
+    "paquetefinal.md",
+    "Enciclopedia_TAMV_final.md",
+    "Matriz_normativa_y_limites.csv",
+    "Matriz_fuentes_e_identificadores_5_0.csv",
+    "Protocolos_experimentales_TAMV.csv",
+    "Manifiesto_integridad_5_0.json"
+  ],
+  "limits": [
+    "El corpus local no es parte del arbol Git ni evidencia de despliegue.",
+    "El hash identifica un archivo; no prueba autoria, licencia, vigencia ni calidad.",
+    "La comparacion bibliografica fue por DOI y titulo normalizado; no sustituye Crossref, DataCite o Zenodo.",
+    "No se ejecuto ningun documento local ni se promovio ninguna cifra local a resultado verificado."
+  ]
+}

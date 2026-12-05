@@ -51,7 +51,7 @@ Some pages/APIs need PostgreSQL and a Better Auth secret. A successful build doe
 
 The existing governed-contribution workflow and its activation blockers are documented in [`docs/collaboration/README.md`](docs/collaboration/README.md). It describes a collaboration API/migration/webhook and formal review gates, but the migration and webhook are not reported as active there. Do not claim the workflow is operating until those prerequisites are independently confirmed. A public issue or PR may still be discussed through GitHub’s ordinary repository process; acceptance remains subject to maintainers, current permissions, applicable licensing, and review.
 
-Do not present any real person as having accepted a CLA without authenticated evidence. The repository CLA is not legal advice or an advanced electronic signature. Existing Apache-2.0/CC BY 4.0 scope is not silently extended to datasets, third-party repositories, trademarks, or assets.
+Do not present any real person as having accepted a CLA without authenticated evidence. The repository CLA is not legal advice or an advanced electronic signature. Existing scope — Apache-2.0 for original software and CC BY 4.0 for documentation — is not silently extended to datasets, third-party repositories, trademarks, or assets.
 
 ## Research integrity and provenance
 

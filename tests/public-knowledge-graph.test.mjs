@@ -42,8 +42,8 @@ test("public knowledge graph exposes the complete allowlisted public knowledge i
   assert.equal(countType(graph, "tamv:HcuAtom"), hcuFederation.atoms.length + legacyAtoms.length);
   assert.equal(countType(graph, "tamv:HcuHypothesisEdge"), hcuFederation.hyperedges.length + legacyEdges.length);
   assert.equal(graph["@graph"].length, graph.nodeCount + graph.relationCount);
-  assert.equal(graph.nodeCount, 681, "expected node count for the 2026-12-04 source snapshot (registers added in 20d419a and c1e805b)");
-  assert.equal(graph.relationCount, 694, "expected relation count for the 2026-12-04 source snapshot");
+  assert.equal(graph.nodeCount, 709, "expected node count for the 2026-12-04 source snapshot");
+  assert.equal(graph.relationCount, 721, "expected relation count for the 2026-12-04 source snapshot");
 });
 
 test("public graph has unique identifiers and every relationship endpoint resolves", () => {
@@ -96,7 +96,6 @@ test("public graph excludes private repository candidates and uses a field allow
 
 test("public knowledge graph endpoint aggregates all canonical datasets with caching and safe errors", () => {
   const route = readFileSync(resolve(root, "app/api/public/knowledge-graph/route.ts"), "utf8");
-  const routeSources = route + readFileSync(resolve(root, "docs/encyclopedia/evidence/public-knowledge-graph-inputs.ts"), "utf8");
   assert.match(route, /application\/ld\+json/);
   assert.match(route, /createHash\("sha256"\)/);
   assert.match(route, /if-none-match/);
@@ -104,12 +103,13 @@ test("public knowledge graph endpoint aggregates all canonical datasets with cac
   assert.ok(route.includes("tag.replace("));
   assert.match(route, /Cache-Control/);
   assert.match(route, /public_knowledge_graph_unavailable/);
-  assert.match(route, /relatedPublicRepositories/);
-  assert.match(routeSources, /related-public-repositories\.json/);
-  assert.match(routeSources, /external-discovery-register\.json/);
-  assert.match(routeSources, /digital-sovereignty-bibliography\.json/);
-  assert.match(routeSources, /hcu-federation-model\.json/);
-  assert.match(routeSources, /hcu-graph\.json/);
+  assert.match(route, /public-knowledge-graph-inputs/);
+  const inputs = readFileSync(resolve(root, "docs/encyclopedia/evidence/public-knowledge-graph-inputs.ts"), "utf8");
+  assert.match(inputs, /related-public-repositories\.json/);
+  assert.match(inputs, /external-discovery-register\.json/);
+  assert.match(route, /digital-sovereignty-bibliography\.json/);
+  assert.match(route, /hcu-federation-model\.json/);
+  assert.match(route, /hcu-graph\.json/);
   assert.match(route, /buildPublicKnowledgeGraph/);
   assert.match(route, /export async function OPTIONS/);
   assert.match(route, /Access-Control-Allow-Headers/);

@@ -5,6 +5,7 @@
 - Migrations are forward-only, versioned SQL files named `NNNN_description.sql` in `migrations/`.
 - Never edit a migration after it has been applied. The runner stores the SHA-256 digest and refuses to rerun a file whose content changed.
 - Generate a read-only plan with `pnpm db:migrate:plan`; apply only with `pnpm db:migrate:apply --plan-digest DIGEST_DEL_PLAN` from a trusted operator environment. CI and application startup must not mutate production schema automatically.
+- The repository inventory is not a live database status. Only a fresh plan against the explicitly identified database can establish which migrations are pending.
 - The runner uses a PostgreSQL advisory lock and a transaction per migration. It logs filenames and safe status only; it does not print DATABASE_URL.
 - Keep a tested backup and a reviewed rollback/recovery plan before any production migration.
 
@@ -29,6 +30,7 @@ La secuencia actual del repositorio debe permanecer única y ordenada:
 | 0013 | `0013_msr_v2_transactional.sql` |
 | 0014 | `0014_isabella_native_ml_registry.sql` |
 | 0015 | `0015_msr_gasless_checkpoints.sql` |
+| 0016 | `0016_community_forum_moderation.sql` |
 
 El contrato del migrador rechaza dos nombres con el mismo prefijo de cuatro cifras. Una colisión detectada en revisión se resolvió asignando la secuencia `0015` al archivo de checkpoints MSR antes de validación en esta rama; el archivo de Isabella conserva `0014`.
 
@@ -36,7 +38,7 @@ El contrato del migrador rechaza dos nombres con el mismo prefijo de cuatro cifr
 
 Se añadió una prueba de regresión para cargar el directorio real `migrations/` y comprobar que los identificadores numéricos sean únicos, además de las pruebas unitarias del contrato del plan.
 
-## Read-only preflight
+## Community forum moderation\n\nSee [`docs/architecture/community-forum-moderation.md`](../architecture/community-forum-moderation.md) for the permission model, audit trail, migration ordering and verification gates. Migration `0016_community_forum_moderation.sql` is additive and defaults existing topics and replies to `visible`; it must be applied and verified before deploying code that queries the new columns.\n\n## Read-only preflight
 
 Run `pnpm db:preflight` against the intended database before any migration. It verifies required table/column presence and reports orphan/duplicate counts without printing row contents or changing data. Use `pnpm db:preflight -- --strict` to return a failing exit code when integrity findings exist. A non-strict run is diagnostic only; warnings still require review.
 

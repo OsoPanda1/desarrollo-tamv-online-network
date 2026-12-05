@@ -4,7 +4,7 @@
 
 TAMV Online Network — *Tecnología Avanzada Mexicana Versátil · Territorio Autónomo de Memoria Viva* — es una iniciativa mexicana independiente que conecta investigación, software, comunidades digitales y memoria territorial viva. Este repositorio contiene la aplicación institucional bilingüe, sus contratos API, la capa de gobernanza y evidencia, las migraciones, las pruebas y la documentación técnica.
 
-> **Límite de estado:** la presencia de código o documentación no demuestra por sí sola que una función esté desplegada, configurada o validada en producción. Cada afirmación de este README se contrasta con el commit, la prueba o la observación que la respalda. El estado completo del corte está en la [auditoría de estado del repositorio](docs/audits/repository-state-2026-12-03.md).
+> **Límite de estado:** la presencia de código o documentación no demuestra por sí sola que una función esté desplegada, configurada o validada en producción. Cada afirmación de este README se contrasta con el commit, la prueba o la observación que la respalda. El estado completo del corte está en la [auditoría de estado del repositorio](docs/audits/repository-audit-2026-12-04.md).
 
 ---
 
@@ -117,7 +117,7 @@ El corpus es reproducible (12 documentos versionados) y se valida con `npm run i
 
 ### 4.6 API pública y federación
 
-Un contrato OpenAPI documenta 26 rutas: salud, investigación, HCU, exportaciones, ecosistema, procedencia, evidencia, estándar, logros, observabilidad, TAMV Pass y foro. El catálogo de ecosistema distingue `catalogued`, `contracted`, `adapter_implemented`, `contract_tested` y `verified`.
+Un contrato OpenAPI documenta 27 rutas: salud, investigación, HCU, exportaciones, ecosistema, procedencia, evidencia, estándar, logros, observabilidad, TAMV Pass, foro, catálogo público de celdas y grafo público de conocimiento. El catálogo de ecosistema distingue `catalogued`, `contracted`, `adapter_implemented`, `contract_tested` y `verified`.
 
 Un endpoint documentado no es un endpoint desplegado. La federación se activa sólo con URL HTTPS verificada y contratos explícitos.
 
@@ -145,18 +145,18 @@ Conteos del árbol actual, no de cifras históricas:
 
 | Artefacto | Cantidad |
 |---|---:|
-| Páginas (`app/**/page.tsx`) | 53 |
-| Route Handlers (`app/**/route.ts`) | 92 |
-| Archivos TypeScript de dominio (`lib/`) | 162 |
-| Componentes (`components/`) | 106 |
-| Migraciones SQL versionadas | 16 |
-| Archivos de prueba | 114 |
-| Documentos Markdown | 131 |
+| Páginas (`app/**/page.tsx`) | 59 |
+| Route Handlers (`app/**/route.ts`) | 99 |
+| Archivos TypeScript de dominio (`lib/`) | 165 |
+| Componentes (`components/`) | 113 |
+| Migraciones SQL versionadas | 20 |
+| Archivos de prueba | 121 |
+| Documentos Markdown | 161 |
 | Rutas en OpenAPI | 26 |
 | Documentos del corpus Isabella | 12 |
 | Registros BibTeX de soberanía digital | 364 |
 
-### Puertas ejecutadas en el corte 2026-12-03
+### Última validación local registrada — corte 2026-12-03 (histórica; no valida el commit actual)
 
 | Comando | Resultado local |
 |---|---|
@@ -168,7 +168,7 @@ Conteos del árbol actual, no de cifras históricas:
 | `npm run docs:encyclopedia:check` | 7 pruebas aprobadas |
 | `npm run deploy:verify:check` | Evidencia de despliegue válida |
 
-Estos resultados son **locales** y corresponden a este corte. No equivalen a CI remoto verde.
+Estos resultados son **locales e históricos**: corresponden al árbol de trabajo del 2026-12-03, no al commit actual ni a la rama de correcciones de esta auditoría. No equivalen a CI remoto verde. El corte actual contiene cambios posteriores y requiere volver a ejecutar todas las puertas.
 
 ### Comandos base
 
@@ -232,9 +232,9 @@ La evidencia registrada se refiere a `b062e18`; no cubre los cambios documentale
 
 | Elemento | Estado | Qué falta |
 |---|---|---|
-| CI verde sobre el SHA candidato | **Bloqueado** | GitHub Actions no arranca por facturación; los jobs se crean con 0 pasos. |
-| Migraciones aplicadas | **Bloqueado** | `DATABASE_URL`, preflight, plan, digest y aplicación de `0016`. |
-| Readiness 200 | **Bloqueado** | PostgreSQL y rate limit configurados; hoy responde 503. |
+| CI verde sobre el SHA candidato | **No verificado** | Los runs recientes fallan o quedan en cola sin pasos/logs accesibles; no se ha confirmado la causa raíz. |
+| Migraciones aplicadas | **No verificadas** | Falta acceso al ledger PostgreSQL, preflight, plan y digest revisado para las migraciones pendientes. No aplicar por inferencia. |
+| Readiness 200 | **No verificado en el commit actual** | La última evidencia registrada corresponde a `b062e18` y no demuestra el estado del despliegue actual. |
 | Restauración de backup | **Desconocido** | Simulacro con fechas, tamaños y conteos. |
 | Alertas en producción | **Desconocido** | Alerta de prueba recibida por una persona de guardia. |
 | Smoke test en staging | **Desconocido** | Salida JSON contra un staging identificado. |
@@ -414,3 +414,23 @@ TAMV no pide que se crea en su narrativa. Pide que se inspeccione su evidencia.
 La ambición es global: demostrar que una iniciativa latinoamericana puede construir infraestructura de investigación, gobernanza y evidencia con estándares comparables a los mejores proyectos internacionales. La disciplina es local: cada afirmación debe poder ejecutarse, rastrearse o corregirse.
 
 **Proyecto impulsado con colaboración de tecnología latinoamericana TAMV ONLINE NETWORK. Orgullosamente Realmontenses.**
+
+---
+
+## Knowledge base and public-source provenance
+
+The repository includes a governed knowledge base for public information about TAMV: [source registry](docs/knowledge-base/source-registry.json), [coverage ledger](docs/knowledge-base/coverage-ledger.json), [ingestion policy](docs/knowledge-base/ingestion-policy.md), [project encyclopedia](docs/knowledge-base/tamv-project-encyclopedia.md), and [initial public-web reconnaissance](docs/knowledge-base/initial-reconnaissance-2026-12-04.md), [canonical entity registry](docs/knowledge-base/entity-registry.json), and [conflict register](docs/knowledge-base/conflict-register.json).
+
+The first registry baseline contains 27 discovered source entries spanning project websites and blogs, GitHub repositories, public profiles, research identifiers and public distribution listings. **Registered does not mean captured, rights-cleared, reviewed or indexed.** The coverage ledger intentionally records those gaps. Full-content snapshots are stored only where licensing, permission and security checks permit them.
+
+Validate the machine-readable registry and coverage ledger, then preview the source list without network access:
+
+```bash
+pnpm knowledge:validate
+pnpm knowledge:ingest --dry-run
+```
+
+The metadata collector uses the checked-in source allowlist, checks each site's `robots.txt`, limits response sizes and timeouts, keeps requests sequential, and writes item-level metadata with an observed-response SHA-256 fingerprint. Its default mode does **not** retain page bodies. Full-content retention requires an explicit flag and a source whose license state and capture mode have been approved. Review the first real crawl source by source before committing generated snapshots.
+
+The policy explicitly rejects the claim that every byte on the public internet has been archived. Instead, it requires measurable coverage, item-level provenance, SHA-256 hashes, rights review, conflict tracking and explicit reporting of inaccessible or unreviewed sources.
+
