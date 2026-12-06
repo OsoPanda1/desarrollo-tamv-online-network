@@ -4263,3 +4263,55 @@ body:has(.tamv-origins-page) .isabella-launcher > svg {
 .tamv-posture strong { font-size: 1.05rem; }
 .tamv-posture span { font-size: .95rem; line-height: 1.5; opacity: .9; }
 @media (max-width: 760px) { .tamv-posture { grid-template-columns: 1fr; } }
+
+/* ---- Living Atlas home: briefing, pillars, glossary tooltips ---- */
+.tamv-briefing { padding: 3rem 0; }
+.tamv-briefing h2 { margin: 0.25rem 0 1rem; }
+.tamv-briefing-eyebrow { font-size: 0.75rem; letter-spacing: 0.12em; opacity: 0.7; margin: 0; }
+.tamv-briefing-limit { font-style: italic; opacity: 0.85; }
+
+.tamv-term { position: relative; border-bottom: 1px dotted currentColor; cursor: help; }
+.tamv-term:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.tamv-term-tip {
+  display: none; position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 20;
+  width: min(22rem, 80vw); padding: 0.6rem 0.75rem; border-radius: 0.5rem;
+  background: #111; color: #f5f5f5; font-size: 0.85rem; line-height: 1.4; font-style: normal;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+.tamv-term:hover .tamv-term-tip,
+.tamv-term:focus-visible .tamv-term-tip { display: block; }
+
+.tamv-pillars { padding: 2rem 0 3rem; }
+.tamv-pillars-title { margin: 0 0 0.5rem; }
+.tamv-pillars-grid { display: grid; gap: 1rem; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 1.25rem; }
+.tamv-pillar { border: 1px solid rgba(127, 127, 127, 0.35); border-radius: 1rem; padding: 1.25rem; }
+.tamv-pillar h3 { margin: 0 0 0.5rem; }
+.tamv-pillar ul { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.4rem; }
+.tamv-pillar a { text-decoration: underline; }
+@media (max-width: 820px) { .tamv-pillars-grid { grid-template-columns: 1fr; } }
+
+/* ---- Territorial sandbox (synthetic data) ---- */
+.tamv-sandbox { padding: 3rem 0; }
+.tamv-sandbox h2 { margin: 0.25rem 0 0.75rem; }
+.tamv-sandbox-eyebrow { font-size: 0.75rem; letter-spacing: 0.12em; opacity: 0.7; margin: 0; }
+.tamv-sandbox-note { font-style: italic; opacity: 0.85; }
+.tamv-sandbox-layers { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; border: 0; padding: 0; margin: 1.25rem 0; }
+.tamv-sandbox-layers label { display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer; }
+.tamv-sandbox-timeline { display: grid; gap: 0.5rem; margin: 1rem 0; }
+.tamv-sandbox-timeline input[type="range"] { width: 100%; }
+.tamv-sandbox-readout { display: flex; gap: 1rem; align-items: baseline; flex-wrap: wrap; }
+.tamv-sandbox-readout strong { font-size: 1.5rem; }
+.tamv-sandbox-bars {
+  list-style: none; display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 3px;
+  height: 160px; align-items: end; padding: 0; margin: 1rem 0 1.75rem;
+}
+.tamv-sandbox-bars li { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; }
+.tamv-sandbox-bars li span { display: block; background: rgba(127, 127, 127, 0.5); border-radius: 3px 3px 0 0; }
+.tamv-sandbox-bars li.is-current span { background: currentColor; }
+.tamv-sandbox-bars small { position: absolute; bottom: -1.4rem; left: 0; right: 0; text-align: center; font-size: 0.7rem; }
+
+/* ---- Alliances page ---- */
+.alianzas-page { max-width: 760px; margin: 0 auto; padding: 2rem 1rem; }
+.alianzas-section { margin-bottom: 2rem; }
+.alianzas-steps { padding-left: 1.25rem; display: grid; gap: 0.5rem; }
+.alianzas-steps a, .alianzas-link { text-decoration: underline; }
