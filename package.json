@@ -46,7 +46,9 @@
     "presentation:check": "node --experimental-strip-types scripts/build-presentation.mjs --check",
     "docs:encyclopedia:check": "node --test tests/encyclopedia-native.test.mjs",
     "knowledge:validate": "node scripts/validate-knowledge-registry.mjs",
-    "knowledge:ingest": "node scripts/ingest-tamv-public-sources.mjs"
+    "knowledge:ingest": "node scripts/ingest-tamv-public-sources.mjs",
+    "context:index": "node scripts/context-index.mjs",
+    "context:index:json": "node scripts/context-index.mjs --json"
   },
   "dependencies": {
     "@ai-sdk/react": "^4.0.192",
