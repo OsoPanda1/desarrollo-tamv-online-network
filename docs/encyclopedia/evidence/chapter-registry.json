@@ -1,0 +1,130 @@
+{
+  "schemaVersion": "1.1",
+  "generatedAt": "2026-12-05",
+  "rule": "21 capítulos canónicos (00 a 20). 00-17 son el cuerpo de la enciclopedia; 18 registra la integración y las decisiones; 19 contiene secciones heredadas pendientes de revisión; 20 contiene citas, referencias y anexos no canónicos. Los 13 archivos heredados se retiraron del árbol y su contenido íntegro está en el capítulo 20 (etiqueta git archivo-enciclopedia-antes-unificacion-2026-12-05).",
+  "canonicalCount": 21,
+  "canonical": [
+    {
+      "number": "00",
+      "title": "Prefacio y metodología",
+      "file": "00-prefacio-metodologia.md"
+    },
+    {
+      "number": "01",
+      "title": "Taxonomía general",
+      "file": "01-taxonomia-del-ecosistema.md"
+    },
+    {
+      "number": "02",
+      "title": "Federaciones y mapas históricos",
+      "file": "02-federaciones-y-modelos-historicos.md"
+    },
+    {
+      "number": "03",
+      "title": "Proyectos y subproyectos",
+      "file": "03-proyectos-y-subproyectos.md"
+    },
+    {
+      "number": "04",
+      "title": "Módulos técnicos",
+      "file": "04-modulos-tecnicos.md"
+    },
+    {
+      "number": "05",
+      "title": "Gobernanza, identidad y seguridad",
+      "file": "05-gobernanza-identidad-seguridad.md"
+    },
+    {
+      "number": "06",
+      "title": "Ciencia abierta y evidencia",
+      "file": "06-ciencia-abierta-evidencia.md"
+    },
+    {
+      "number": "07",
+      "title": "Librerías, estándares y plataformas",
+      "file": "07-librerias-estandares-plataformas.md"
+    },
+    {
+      "number": "08",
+      "title": "Registro bibliográfico",
+      "file": "08-registro-bibliografico.md"
+    },
+    {
+      "number": "09",
+      "title": "Matriz de trazabilidad",
+      "file": "09-matriz-trazabilidad.md"
+    },
+    {
+      "number": "10",
+      "title": "Guía de consulta y glosario",
+      "file": "10-guia-consulta-y-glosario.md"
+    },
+    {
+      "number": "11",
+      "title": "Inventario y mantenimiento",
+      "file": "11-inventario-y-mantenimiento.md"
+    },
+    {
+      "number": "12",
+      "title": "Taxonomías alternativas",
+      "file": "12-propuestas-documentales-no-canonicas.md"
+    },
+    {
+      "number": "13",
+      "title": "Investigación externa y protocolo de consolidación",
+      "file": "13-investigacion-y-protocolo-de-consolidacion.md"
+    },
+    {
+      "number": "14",
+      "title": "Éxodo Brutal — manifiesto latinoamericano",
+      "file": "14-exodo-brutal-manifiesto-latinoamericano.md"
+    },
+    {
+      "number": "15",
+      "title": "Reconciliación, versiones y respaldos",
+      "file": "15-reconciliacion-versiones-y-respaldo.md"
+    },
+    {
+      "number": "16",
+      "title": "Arquitectura multiuniverso de conocimiento abierto",
+      "file": "16-arquitectura-multiuniverso-conocimiento-abierto.md"
+    },
+    {
+      "number": "17",
+      "title": "HCU: perfiles de grafo, modelo federativo y reproducibilidad",
+      "file": "12-hcu-perfiles-y-reproducibilidad.md"
+    },
+    {
+      "number": "18",
+      "title": "Registro de integración y reconciliación",
+      "file": "18-registro-de-integracion-y-reconciliacion.md"
+    },
+    {
+      "number": "19",
+      "title": "Secciones pendientes de integración",
+      "file": "19-secciones-pendientes-de-integracion.md"
+    },
+    {
+      "number": "20",
+      "title": "Citas, referencias y anexos no canónicos",
+      "file": "20-anexos-no-canonicos-y-referencias.md"
+    }
+  ],
+  "legacy": [],
+  "archivedIn": "20-anexos-no-canonicos-y-referencias.md",
+  "archivedFiles": [
+    "00-prefacio-y-metodologia.md",
+    "01-taxonomia-ecosistema.md",
+    "02-arquitectura-heptafederada-y-variantes.md",
+    "03-entidades-modulos-subproyectos.md",
+    "04-librerias-estandares-referencias.md",
+    "05-matriz-trazabilidad-evidencia.md",
+    "06-guia-consulta-usuarios.md",
+    "07-estado-madurez-y-glosario.md",
+    "08-inventario-fisico-corpus.md",
+    "09-auditoria-fuente-v3-y-registro-afirmaciones.md",
+    "10-taxonomia-heptafederada-y-matriz-correspondencia.md",
+    "11-doctrina-verificacion-operativa.md",
+    "16-arquitectura-multiuniverso.md"
+  ]
+}

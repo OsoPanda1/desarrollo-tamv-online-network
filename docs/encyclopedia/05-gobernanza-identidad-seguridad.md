@@ -59,7 +59,7 @@ La aplicación institucional describe registros TAMV ID y ORCID OAuth; un ORCID 
 
 ## 7. Conflicto de atribución DOI
 
-El identificador 10.5281/zenodo.19436662 aparece asignado en fuentes internas a más de un objeto: Atlas, una evaluación de consistencia conceptual de Isabella y TAMV Paradigm & RDM Digital Hub. Otro documento asigna la evaluación al DOI 10.5281/zenodo.20606361. Estado: **EN CONFLICTO**. No citar el DOI como evidencia de una afirmación concreta hasta comprobar el registro, título, versión, autoría y relación con el artefacto.
+Atribución verificada contra el perfil ORCID del autor (`0009-0008-5050-1539`, declarado titular de los DOI de su listado): el identificador 10.5281/zenodo.19436662 corresponde a «Compendium of Technological Sovereignty: The TAMV MD-X4 Heptafederated Kernel» (informe). La evaluación pública de consistencia conceptual de Isabella corresponde a 10.5281/zenodo.20606360, con versión 10.5281/zenodo.20606361. Las atribuciones anteriores a Atlas y a TAMV Paradigm & RDM Digital Hub no coinciden con el perfil y deben corregirse en las fuentes internas. Estado: **RESUELTO por el perfil ORCID; la verificación externa en Zenodo sigue pendiente**.
 
 ## 8. Privacidad, consentimiento y derechos
 

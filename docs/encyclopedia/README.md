@@ -1,6 +1,6 @@
 # Enciclopedia de Conocimiento Nativo de TAMV Online Network
 
-**Versión editorial:** 0.5.0  
+**Versión editorial:** 0.6.0  
 **Corte de fuentes internas inicial:** commit `d600e3a77b233ac705329af850d347f31dd46fdf`  
 **Actualización de investigación y reconciliación:** 3 de diciembre de 2026  
 **Estado:** borrador curado y trazable; requiere revisión editorial y validación automatizada antes de declararse publicación canónica. La edición 0.5.0 incorpora el capítulo 16 y ampliaciones técnicas en todos los capítulos; no cambia la naturaleza declarada, especificada o pendiente de las capacidades descritas.
@@ -32,6 +32,10 @@ No otorga aprobación institucional, validez jurídica, acreditación académica
 | [14. Éxodo Brutal — manifiesto latinoamericano](14-exodo-brutal-manifiesto-latinoamericano.md) | Testimonio programático y memoria cultural; las afirmaciones cuantitativas conservan su estado declarado. |
 | [15. Reconciliación, versiones y respaldos](15-reconciliacion-versiones-y-respaldo.md) | Gobernanza editorial, procedencia, estados de evidencia, conflictos, versiones y cierre verificable. |
 | [16. Arquitectura multiuniverso de conocimiento abierto](16-arquitectura-multiuniverso-conocimiento-abierto.md) | Arquitectura federada, grafo de evidencia, ciencia abierta, simulación reproducible y plan de implementación por fases. |
+| [17. HCU: perfiles de grafo, modelo federativo y reproducibilidad](12-hcu-perfiles-y-reproducibilidad.md) | Semilla histórica y perfil federativo sintético del HCU, reproducibilidad de la simulación y límites declarados. |
+| [18. Registro de integración y reconciliación](18-registro-de-integracion-y-reconciliacion.md) | Decisiones de fusión, numeración, conflictos abiertos y mapa de integración. |
+| [19. Secciones pendientes de integración](19-secciones-pendientes-de-integracion.md) | Secciones heredadas que aún no se han revisado contra la evidencia. No son canónicas. |
+| [20. Citas, referencias y anexos no canónicos](20-anexos-no-canonicos-y-referencias.md) | Referencias, citas y material de investigación íntegro, marcado como no canónico. |
 
 ## Acceso público y sostenibilidad
 
@@ -156,3 +160,10 @@ Búsquedas profundas de literatura activas en Undermind:
 
 
 Se registra la [expansión bibliográfica del 2026-12-05](evidence/bibliography-expansion-2026-12-05.md): 1247 registros candidatos importados desde un export de gestor de referencias, clasificados y deduplicados, con 664 DOI nuevos frente al corpus de soberanía digital. Son candidatos no verificados; no modifican los capítulos canónicos.
+
+
+## Registro de capítulos
+
+La enciclopedia tiene **21 capítulos** (00 a 20). Los capítulos 00 a 17 son el cuerpo canónico. El 18 registra la integración, el 19 reúne secciones pendientes de revisión y el 20 contiene citas, referencias y anexos no canónicos.
+
+Los 13 archivos que antes compartían número se fusionaron en el capítulo 20. La lista canónica de `evidence/chapter-registry.json` es la fuente de verdad para el lector, el buscador y el sitemap.

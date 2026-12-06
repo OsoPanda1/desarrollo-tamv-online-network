@@ -74,7 +74,7 @@ Se utiliza **[NO CONSTA EN FUENTES]** cuando no hay soporte suficiente. Se utili
 5. No se demostró despliegue de esta rama en Vercel; el conector informó que el repositorio no tenía proyecto enlazado en el team consultado.
 6. No se verificaron individualmente los 364 registros bibliográficos contra los sitios de editoriales.
 7. No se resolvió la atribución conflictiva de DOI 10.5281/zenodo.19436662.
-8. No se ha definido la correspondencia entre las siete áreas de referencia y los seis dominios HCU.
+8. No se ha definido la correspondencia entre las siete áreas de referencia y los seis dominios HCU históricos.
 9. No se completó una auditoría legal de licencias, marcas, contenido académico, imágenes, fuentes tipográficas y assets.
 
 ## 8. Criterio de publicación
