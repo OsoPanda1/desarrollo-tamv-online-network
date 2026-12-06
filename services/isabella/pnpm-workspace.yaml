@@ -30,3 +30,6 @@ overrides:
   "body-parser@>=2.0.0 <2.4.0": 2.4.0
   "undici@>=7.0.0 <7.30.1": 7.30.1
   "fast-uri@>=3.0.0 <3.1.9": 3.1.9
+  # GHSA-ghv9-86vm-4v8m / CVE-2026-137199: cross-spawn <7.1.0 permite inyección
+  # de comandos en Windows al invocar .bat/.cmd. 7.1.1 es el parche publicado.
+  "cross-spawn@<7.1.0": 7.1.1
