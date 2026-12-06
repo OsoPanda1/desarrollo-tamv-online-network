@@ -34,7 +34,7 @@ test("canonicalJson is key-order independent and hashes are deterministic", () =
 
 test("DecisionRecord hashes the payload and marks signatures as not implemented", () => {
   const record = createDecisionRecord(baseInput())
-  assert.match(record.decisionId, /^[0-9a-f-]{36}$/)
+  assert.match(record.decisionId, /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/)
   assert.equal(record.timestamp, "2026-12-06T00:00:00.000Z")
   assert.equal(record.event.payloadHash, sha256Hex({ text: "hola", lang: "es" }))
   assert.equal(record.event.payload, undefined)
