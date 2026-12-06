@@ -24,6 +24,9 @@ yarn-error.log*
 .env*
 !.env.example
 
+# local AI/editor tooling may contain workstation paths, prompts, and execution instructions
+**/.qoder/
+
 # vercel
 .vercel
 
