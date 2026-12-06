@@ -121,7 +121,7 @@ MSR v2 es una biblioteca y una superficie HTTP para emitir y verificar recibos:
 
 No es una blockchain. Los checkpoints son locales; no hay anclaje EVM, testigos independientes, RFC 3161, ML-DSA/SLH-DSA ni consenso distribuido.
 
-El **ledger híbrido de evidencia TTS** (`tamv-msr/tts/`) es un piloto local separado de MSR v2 y de Isabella: dos ramas (evidencia y política), árbol Merkle SHA-256, compromiso híbrido y umbral de firmas Ed25519. No guarda texto en claro, no tiene consenso ni persistencia durable y no cambia el marcador de readiness. Contrato, métricas y límites en [`docs/specs/tts-hybrid-ledger/README.md`](docs/specs/tts-hybrid-ledger/README.md).
+El **ledger híbrido de evidencia TTS** es un piloto local separado de MSR v2 y de Isabella: dos ramas (evidencia y política), árbol Merkle SHA-256, compromiso híbrido y umbral de firmas Ed25519. No guarda texto en claro, no tiene consenso ni persistencia durable y no cambia el marcador de readiness. La referencia está en `tamv-msr/tts/` (Python) y el port ejecutable del sitio en `lib/tts-ledger/` (TypeScript), con paridad byte a byte comprobada por vectores de conformidad. La ruta interna `/api/v1/tts-ledger/*` es fail-closed, requiere `TAMV_INTERNAL_API_TOKEN` y solo valida, verifica y prueba inclusión; no firma ni persiste. Contrato, métricas y límites en [`docs/specs/tts-hybrid-ledger/README.md`](docs/specs/tts-hybrid-ledger/README.md).
 
 ### 4.9 IA local y acotada
 
@@ -337,7 +337,8 @@ TAMV no afirma que la industria ya haya adoptado su modelo. Afirma que el reposi
 | `WEBINSTITUCIONAL-TAMVONLINE/` | Sitio estático institucional con activos y pipeline propio. |
 | `govcard_unified/` | Arnés Python de gobernanza, separado del runtime Next.js. |
 | `tamv-msr/` | Implementación auxiliar del nodo MSR piloto. |
-| `tamv-msr/tts/` | Ledger híbrido de evidencia TTS: piloto local en Python, sin consenso ni texto en claro. |
+| `tamv-msr/tts/` | Ledger híbrido de evidencia TTS: referencia local en Python, sin consenso ni texto en claro. |
+| `lib/tts-ledger/` | Port TypeScript byte-compatible y API interna verify-only. |
 | `public/` | OpenAPI, bibliografía, evidencia de build y activos públicos. |
 | `data/` | Corpus Isabella, semillas HCU, memoria operativa y bibliografía. |
 

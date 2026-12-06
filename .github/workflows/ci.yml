@@ -131,6 +131,8 @@ jobs:
           python-version: "3.12"
       - name: Install dependencies
         run: python -m pip install --disable-pip-version-check -r tamv-msr/tts/requirements-dev.txt
+      - name: Check cross-language conformance vectors
+        run: python tamv-msr/tts/tools/build_vectors.py --check
       - name: Run TTS ledger tests
         run: python -m pytest tamv-msr/tts/tests -q
       - name: Run reproducible stress check

@@ -36,6 +36,8 @@
     "msr:v2:vectors": "node --experimental-strip-types scripts/msr-v2-vectors.mjs",
     "msr:v2:vectors:check": "node --experimental-strip-types scripts/msr-v2-vectors.mjs --check",
     "msr:v2:verify": "node --experimental-strip-types scripts/msr-v2-verify.mjs",
+    "tts:ledger:demo": "node --experimental-strip-types scripts/tts-ledger-demo.mjs",
+    "tts:ledger:test": "node --experimental-strip-types --test tests/tts-ledger.test.mjs",
     "deploy:verify": "node scripts/verify-deployment.mjs",
     "deploy:verify:write": "node scripts/verify-deployment.mjs --write",
     "deploy:verify:check": "node scripts/verify-deployment.mjs --check-evidence",

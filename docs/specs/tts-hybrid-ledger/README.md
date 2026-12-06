@@ -1,6 +1,8 @@
 # Ledger híbrido de evidencia TTS — piloto local
 
-**Corte:** 2026-12-05. **Versión del módulo:** `0.1.0`. **Ubicación:** `tamv-msr/tts/`.
+**Corte:** 2026-12-05. **Versión del contrato:** `0.2.0`. **Referencia Python:** `0.1.0`
+en `tamv-msr/tts/`. **Implementación ejecutable en el sitio:** `lib/tts-ledger/`
+(TypeScript) con ruta interna `/api/v1/tts-ledger/*`.
 
 Este documento describe un piloto local de registro de evidencia para el módulo TTS de
 Isabella Cero. No es producción, no es una red distribuida, no tiene consenso, no custodia
@@ -11,7 +13,7 @@ repositorio.
 
 | Clasificación | Qué incluye |
 |---|---|
-| **Verificado localmente** | 48 pruebas Python; cadena de dos ramas; Merkle con pruebas de inclusión; firmas Ed25519 con umbral; rechazo con menos de `t` firmas; firmante ajeno; firma repetida; detección de 50/50 manipulaciones; export/import JSON verificado. |
+| **Verificado localmente** | 52 pruebas Python y 12 pruebas Node; paridad byte a byte Python↔TypeScript en canonicalización, claves Ed25519, Merkle, bloque y cadena mediante vectores de conformidad; cadena de dos ramas; Merkle con pruebas de inclusión; firmas Ed25519 con umbral; rechazo con menos de `t` firmas; firmante ajeno; firma repetida; detección de 50/50 manipulaciones; export/import JSON verificado; API interna fail-closed sin token (503) y sin autorización (401). |
 | **Declarado por el titular** | La política `isabella-tts-gate:v1` y la fuente `owner-confirmed`. La alerta TIME UP al correo organizacional. La marca y el eslogan. |
 | **Desconocido / no medido** | Comportamiento en red, consenso, disponibilidad, latencia entre nodos, resistencia a colusión, seguridad de la custodia de claves, tasa de falsos positivos. |
 | **Ausente** | Persistencia durable, backup, replicación, rotación/revocación de claves, HSM, anclaje externo, testigos independientes, auditoría criptográfica externa, motor TTS real, envío de alertas, parámetros `lang`/`rate`/`pitch`, umbrales TIME UP, decisión de retención A/B, Docker construido. |
@@ -118,6 +120,55 @@ python -m tts_ledger stress --blocks 2 --items 5 --validators 3 --threshold 2 --
 `stress` acepta `--blocks`, `--items`, `--validators`, `--threshold`, `--tamper`, `--seed`,
 `--json` y `--out`.
 
+Además, los vectores de conformidad se comprueban con:
+
+```bash
+python tamv-msr/tts/tools/build_vectors.py --check
+```
+
+## Implementación TypeScript y API interna
+
+`lib/tts-ledger/` es un port byte-compatible del módulo Python:
+
+- `canonical.ts`: JSON canónico restringido y `u64`/`lp`.
+- `merkle.ts`: hoja `0x00`, nodo `0x01`, nodo impar que asciende.
+- `keys.ts`: Ed25519 desde semilla de 32 bytes.
+- `chain.ts`: ramas A/B, compromiso híbrido, umbral y export/import.
+- `bridge.ts`: contrato `EvidenceRecord`, `PolicyState` y `EvidenceAnchor`.
+- `api.ts`: API HTTP interna sin estado.
+
+La paridad no se declara: se prueba contra
+[`vectors/conformance.json`](vectors/conformance.json), generado por
+`tamv-msr/tts/tools/build_vectors.py`. Si cualquiera de las dos implementaciones cambia,
+`npm run tts:ledger:test`, `python -m pytest` o `build_vectors.py --check` fallan.
+
+### Endpoints internos
+
+Ruta: `/api/v1/tts-ledger/*`. Requiere `Authorization: Bearer <TAMV_INTERNAL_API_TOKEN>`.
+
+| Método | Ruta | Función |
+|---|---|---|
+| `GET` | `manifest` | Declara esquema, política, capacidades y límites. |
+| `POST` | `validate` | Canonicaliza un registro y descarta texto/audio/transcripción. |
+| `POST` | `verify` | Verifica una cadena exportada, sus firmas y su umbral. |
+| `POST` | `prove` | Genera una prueba de inclusión Merkle sobre un bloque. |
+| `POST` | `verify-proof` | Comprueba una prueba de inclusión. |
+
+La API es **verify-only**: no firma, no custodia claves y no persiste. El anclaje firmado
+sigue ocurriendo en el módulo Python local. Sin token configurado responde `503`; con token
+inválido responde `401`; el cuerpo JSON está limitado a 1 MiB.
+
+### Demostración local
+
+```bash
+npm run tts:ledger:demo
+npm run tts:ledger:test
+```
+
+`tts:ledger:demo` genera claves efímeras, ancla cinco registros sintéticos, exporta e
+importa la cadena, verifica el umbral y produce una prueba de inclusión. No usa secretos del
+entorno ni escribe claves privadas.
+
 ## Medición de este corte
 
 Archivo: [`measurements.json`](measurements.json). Comando exacto:
@@ -171,12 +222,17 @@ como artefacto no verificado.
 ```bash
 cd tamv-msr/tts
 python -m pytest -q
-# 48 passed
+# 52 passed
+
+cd ../..
+npm run tts:ledger:test
+# 12 passed
 ```
 
-La suite cubre cadena válida, umbral, firmante ajeno, firma repetida, alteración de
+La suite Python cubre cadena válida, umbral, firmante ajeno, firma repetida, alteración de
 payload/estado/firma/hash/cabeza, separación de dominios, pruebas Merkle pares e impares,
-export/import, canonicalización, contrato del puente TTS y CLI.
+export/import, canonicalización, contrato del puente TTS, CLI y vectores de conformidad. La
+suite Node vuelve a ejecutar los mismos vectores desde TypeScript y cubre la API interna.
 
 ## Límites y no-propiedades
 
@@ -201,14 +257,20 @@ Este módulo es independiente de:
 - `tamv-msr/msr/` (nodo MSR piloto en Python, SHA3-256 y Ed25519 + ML-DSA-65),
 - `lib/isabella/` y `services/isabella/` (Isabella local y runtime Terminus).
 
-No hay endpoint HTTP público ni conexión al sitio Next.js en este corte. Si se expone,
-necesita autenticación, rate limit, límite de cuerpo, timeout y telemetría; nada de eso se
-implementa aquí.
+La implementación TypeScript comparte contratos con Python, pero no se mezcla con
+`lib/msr/v2/`, `tamv-msr/msr/`, `lib/isabella/` ni `services/isabella/`. La ruta
+`/api/v1/tts-ledger/*` es privada, requiere el token interno y no se anuncia como API
+pública. No hay rate limit propio ni telemetría; ambos quedan pendientes antes de cualquier
+exposición externa. El runtime desplegado no está verificado para este corte.
 
 ## Artefactos
 
 - `docs/specs/tts-hybrid-ledger/README.md`: este contrato.
 - `docs/specs/tts-hybrid-ledger/measurements.json`: medición reproducible.
+- `docs/specs/tts-hybrid-ledger/vectors/conformance.json`: vectores Python↔TypeScript.
 - `docs/specs/tts-hybrid-ledger/diagrama_flujo.png`: diagrama de flujo.
 - `docs/specs/tts-hybrid-ledger/TAMV_MSR_Isabella_Documento_Final.pdf`: documento final.
-- `tamv-msr/tts/README.md`: guía operativa del módulo.
+- `tamv-msr/tts/README.md`: guía operativa del módulo Python.
+- `lib/tts-ledger/`: implementación TypeScript.
+- `app/api/v1/tts-ledger/[...path]/route.ts`: ruta interna.
+- `tests/tts-ledger.test.mjs`: pruebas Node.

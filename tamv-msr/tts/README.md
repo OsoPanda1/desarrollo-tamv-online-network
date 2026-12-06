@@ -8,6 +8,11 @@ y firmas Ed25519 con umbral `t`-de-`n`.
 producción, no es una red distribuida, no tiene consenso, no custodia claves, no
 está auditado externamente y no debe usarse con valor real.
 
+Este módulo Python es la referencia del contrato. El sitio Next.js incluye un port
+byte-compatible en `lib/tts-ledger/` (TypeScript) y la ruta interna
+`/api/v1/tts-ledger/*`. Ambos se comprueban con los mismos vectores:
+`python tamv-msr/tts/tools/build_vectors.py --check` y `npm run tts:ledger:test`.
+
 ## Qué hace
 
 | Capacidad | Estado en 0.1.0 |
