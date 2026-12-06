@@ -37,23 +37,38 @@ export function TamvHomeBriefing({ locale = "es" }: { locale?: Locale }) {
   const english = locale === "en"
   return (
     <section className="tamv-briefing" aria-labelledby="tamv-briefing-title" lang={locale}>
-      <div className="container">
-        <p className="tamv-briefing-eyebrow">{english ? "IN ONE MINUTE" : "EN UN MINUTO"}</p>
-        <h2 id="tamv-briefing-title">{english ? "What TAMV is, and what it is not yet." : "Qué es TAMV, y qué aún no es."}</h2>
-        {english ? (
-          <p>
-            TAMV Online Network is an open research and technology network, originated in Mineral del Monte, Hidalgo. It documents its architecture (seven federations, cryptographic verification and governance) and labels how mature each claim is. Its verification tools work with <Term id="sha512" locale={locale} /> digests and <Term id="ed25519" locale={locale} /> signatures, and its public records use <Term id="doi" locale={locale} /> identifiers. Verified items are marked as verified; everything else is declared, specified or in testing.
+      <div className="container tamv-briefing-grid">
+        <div className="tamv-briefing-copy">
+          <p className="tamv-briefing-eyebrow">{english ? "IN ONE MINUTE" : "EN UN MINUTO"}</p>
+          <h2 id="tamv-briefing-title">{english ? "What TAMV is, and what it is not yet." : "Qué es TAMV, y qué aún no es."}</h2>
+          {english ? (
+            <p>
+              TAMV Online Network is an open research and technology network, originated in Mineral del Monte, Hidalgo. It documents its architecture (seven federations, cryptographic verification and governance) and labels how mature each claim is. Its verification tools work with <Term id="sha512" locale={locale} /> digests and <Term id="ed25519" locale={locale} /> signatures, and its public records use <Term id="doi" locale={locale} /> identifiers. Verified items are marked as verified; everything else is declared, specified or in testing.
+            </p>
+          ) : (
+            <p>
+              TAMV Online Network es una red abierta de investigación y tecnología, originada en Mineral del Monte, Hidalgo. Documenta su arquitectura (siete federaciones, verificación criptográfica y gobernanza) y declara el nivel de madurez de cada afirmación. Sus herramientas de verificación trabajan con huellas <Term id="sha512" locale={locale} /> y firmas <Term id="ed25519" locale={locale} />, y sus registros públicos usan identificadores <Term id="doi" locale={locale} />. Lo verificado se marca como tal; lo demás está declarado, especificado o en pruebas.
+            </p>
+          )}
+          <p className="tamv-briefing-limit">
+            {english
+              ? "It is an independent initiative. This site shows no confirmed third-party endorsement or signed institutional agreement."
+              : "Es una iniciativa independiente. Este sitio no muestra respaldo confirmado de terceros ni convenio institucional firmado."}
           </p>
-        ) : (
-          <p>
-            TAMV Online Network es una red abierta de investigación y tecnología, originada en Mineral del Monte, Hidalgo. Documenta su arquitectura (siete federaciones, verificación criptográfica y gobernanza) y declara el nivel de madurez de cada afirmación. Sus herramientas de verificación trabajan con huellas <Term id="sha512" locale={locale} /> y firmas <Term id="ed25519" locale={locale} />, y sus registros públicos usan identificadores <Term id="doi" locale={locale} />. Lo verificado se marca como tal; lo demás está declarado, especificado o en pruebas.
-          </p>
-        )}
-        <p className="tamv-briefing-limit">
-          {english
-            ? "It is an independent initiative. This site shows no confirmed third-party endorsement or signed institutional agreement."
-            : "Es una iniciativa independiente. Este sitio no muestra respaldo confirmado de terceros ni convenio institucional firmado."}
-        </p>
+        </div>
+        <figure className="tamv-briefing-emblem">
+          <img
+            src="/brand/tamv-emblem.jpg"
+            width={1600}
+            height={900}
+            loading="lazy"
+            decoding="async"
+            alt={english
+              ? "TAMV Online Network emblem: a globe connecting the Americas, colonial and Mesoamerican heritage, research and technology, with the words 'Proudly Latin American'."
+              : "Emblema de TAMV Online Network: un globo que conecta las Américas, patrimonio colonial y mesoamericano, investigación y tecnología, con la frase 'Orgullosamente latinoamericanos'."}
+          />
+          <figcaption>{english ? "Research · Technology · Heritage" : "Investigación · Tecnología · Herencia"}</figcaption>
+        </figure>
       </div>
     </section>
   )
