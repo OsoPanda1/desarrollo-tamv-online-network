@@ -290,7 +290,7 @@ python -m pytest -v
 python demo_end_to_end.py
 ```
 
-El build ejecuta `write-build-evidence.mjs --clear && next build && write-build-evidence.mjs`. [`public/build-evidence.json`](../../public/build-evidence.json) contiene un SHA-512 sobre los bytes de `BUILD_ID` y manifiestos seleccionados. No es un digest del despliegue completo ni una firma.
+El build ejecuta `write-build-evidence.mjs --clear && next build && write-build-evidence.mjs`. El archivo generado `public/build-evidence.json` está ignorado por Git y contiene un SHA-512 sobre los bytes de `BUILD_ID` y manifiestos seleccionados. No es un digest del despliegue completo ni una firma.
 
 ### Variables de entorno
 

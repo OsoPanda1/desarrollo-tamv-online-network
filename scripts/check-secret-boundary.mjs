@@ -5,7 +5,8 @@ import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const PATTERNS = [
-  { id: "private-key", pattern: /-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----/gu },
+  // Require an actual base64 body; bare markers appear in documentation and are not credentials.
+  { id: "private-key", pattern: /-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----\s*(?:[A-Za-z0-9+/=]{40,}\s*)+/gu },
   { id: "github-token", pattern: /gh[pousr]_[A-Za-z0-9]{36,}/gu },
   { id: "aws-access-key", pattern: /AKIA[0-9A-Z]{16}/gu },
   { id: "stripe-live-secret", pattern: /sk_live_[0-9A-Za-z]{20,}/gu },
@@ -15,6 +16,17 @@ const PATTERNS = [
 ];
 
 const ALLOWED_FILES = new Set();
+
+// Canonical documentation/test placeholders. They are shaped like credentials but
+// contain obvious example markers, so they must not be reported as live secrets.
+const PLACEHOLDER_MARKERS = {
+  "aws-access-key": /(?:EXAMPLE|1234567890)/u,
+  "stripe-live-secret": /(?:xxxx|abcdefghijklmnop)/u,
+};
+
+function isDocumentedPlaceholder(id, match) {
+  return PLACEHOLDER_MARKERS[id]?.test(match) ?? false;
+}
 
 function trackedFiles() {
   try {
@@ -45,6 +57,7 @@ export function scanTrackedFiles(files = trackedFiles()) {
     for (const { id, pattern } of PATTERNS) {
       pattern.lastIndex = 0;
       for (const match of source.matchAll(pattern)) {
+        if (isDocumentedPlaceholder(id, match[0])) continue;
         const line = source.slice(0, match.index).split(/\r?\n/u).length;
         findings.push({ id, file, line, sample: redact(match[0]) });
       }

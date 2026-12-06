@@ -176,26 +176,26 @@ Las cifras de horas de desarrollo que aparecen en publicaciones del autor son **
 
 ## 6. Qué está implementado y es reproducible
 
-Conteos del árbol de trabajo de la última auditoría (corte 2026-12-03; no revalidados en esta edición):
+Conteos del árbol de trabajo de la última auditoría (corte 2026-12-05; recalculados en este corte):
 
 | Artefacto | Cantidad |
 |---|---:|
 | Páginas (`app/**/page.tsx`) | 62 |
 | Route Handlers (`app/**/route.ts`) | 100 |
-| Archivos TypeScript de dominio (`lib/`) | 167 |
-| Componentes (`components/`) | 115 |
+| Archivos TypeScript de dominio (`lib/`) | 168 |
+| Componentes (`components/`) | 117 |
 | Migraciones SQL versionadas | 21 archivos (19 secuencias; dos colisiones históricas documentadas) |
-| Archivos de prueba | 124 |
-| Documentos Markdown versionados | 169 |
+| Archivos de prueba | 132 |
+| Documentos Markdown versionados | 257 |
 | Rutas en OpenAPI | 28 |
 | Documentos del corpus Isabella | 12 |
 | Registros BibTeX de soberanía digital | 364 |
 
-### Última validación local registrada — corte 2026-12-04 (histórica; no valida el commit actual)
+### Última validación local registrada — corte 2026-12-05 (histórica; no valida el commit actual)
 
 | Comando | Resultado local |
 |---|---|
-| `npm test` | 810 pruebas, 810 aprobadas, 0 fallos |
+| `npm test` | 845 pruebas, 845 aprobadas, 0 fallos |
 | `npm run typecheck` | Sin errores |
 | `npm run build` | Build de producción correcto |
 | `npm run env:check` | 83 variables documentadas, 82 leídas, 0 sin documentar, 0 sin uso |
@@ -205,7 +205,7 @@ Conteos del árbol de trabajo de la última auditoría (corte 2026-12-03; no rev
 | `npm run security:secrets` | Sin credenciales de alta confianza en archivos rastreados |
 | `npm run deploy:verify:check` | Evidencia de despliegue válida |
 
-Estos resultados son **locales e históricos**: corresponden al árbol de trabajo del 2026-12-04 usado para preparar este corte, no al commit publicado ni a CI remoto. No equivalen a CI remoto verde. Un commit posterior o un despliegue distinto requieren volver a ejecutar todas las compuertas.
+Estos resultados son **locales e históricos**: corresponden al árbol de trabajo del 2026-12-05 usado para preparar este corte, no al commit publicado ni a CI remoto. No equivalen a CI remoto verde. Un commit posterior o un despliegue distinto requieren volver a ejecutar todas las compuertas.
 
 ### Comandos base
 
@@ -375,7 +375,7 @@ Las versiones exactas se leen de `package.json` y del lockfile; esta lista no im
 | Dimensión | Estado |
 |---|---|
 | Aplicación y documentación | Implementadas |
-| Suite local | 810/810 en el corte local del 2026-12-04 |
+| Suite local | 845/845 en el corte local del 2026-12-05 |
 | Typecheck y build local | Correctos |
 | Despliegue observado | `b062e18`, 11/11 comprobaciones HTTP |
 | Readiness | 503 (base de datos no configurada) |
