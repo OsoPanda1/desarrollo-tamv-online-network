@@ -86,3 +86,13 @@ Solo después de G0–G4:
 5. No hay evidencia de staging, smoke tests ni rollback.
 
 **Decisión actual: NO DESPLEGAR A PRODUCCIÓN.** La estimación de calendario debe recalcularse cuando G0 se desbloquee; no hay base para prometer una fecha de lanzamiento.
+
+
+### Actualización tras la limpieza de archivos locales
+
+El commit de documentación/limpieza `bc08e5adb1b4b992b02dbbf4358c2a475bc111c4` generó nuevas ejecuciones push:
+- CI: run `47599893796` — `failure`.
+- Secret scanning: run `47599893769` — `failure`.
+- CodeQL: run `47599893755` — `failure`.
+
+Los jobs consultados siguen sin pasos interpretables (`steps: null`). Esto mantiene G0 bloqueada; no es evidencia de un escaneo limpio. No se debe continuar hacia despliegue hasta recuperar logs/causa y obtener resultados verificables.
