@@ -25,6 +25,7 @@
     "governance:audit-check": "node scripts/check-audit-response.mjs",
     "governance:ledger-check": "node scripts/ledger-integrity-check.mjs",
     "security:secrets": "node scripts/check-secret-boundary.mjs",
+    "security:history": "node scripts/scan-secret-history.mjs",
     "audit:gaps": "node scripts/audit-repository-gaps.mjs",
     "evolution:check": "node scripts/check-evolution-registry.mjs",
     "readiness:scorecard": "node scripts/production-readiness-report.mjs --write",
