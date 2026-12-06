@@ -1,0 +1,74 @@
+import "server-only"
+
+import { pool } from "@/lib/db"
+
+export const FORUM_CATEGORIES = ["general", "research", "projects", "community"] as const
+export type ForumCategory = (typeof FORUM_CATEGORIES)[number]
+export type ForumStatus = "open" | "locked"
+
+export type ForumTopic = {
+  id: string
+  userId: string
+  title: string
+  body: string
+  category: ForumCategory
+  status: ForumStatus
+  createdAt: string
+  lastActivityAt: string
+  authorName: string
+  replyCount: number
+}
+
+export type PublicForumTopic = Omit<ForumTopic, "userId">
+
+const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
+
+function isoString(value: unknown): string {
+  if (value instanceof Date) return value.toISOString()
+  if (typeof value === "string") return value
+  const parsed = new Date(String(value))
+  return Number.isNaN(parsed.getTime()) ? new Date(0).toISOString() : parsed.toISOString()
+}
+
+export function isValidForumId(value: string): boolean {
+  return UUID_PATTERN.test(value)
+}
+
+/** Read one public, visible forum conversation. Hidden and removed topics are never returned. */
+export async function getVisibleTopic(id: string): Promise<ForumTopic | null> {
+  if (!isValidForumId(id)) return null
+  const result = await pool.query(
+    `SELECT t.id, t.user_id AS "userId", t.title, t.body, t.category, t.status,
+            t.created_at AS "createdAt", t.last_activity_at AS "lastActivityAt",
+            u.name AS "authorName", COUNT(r.id)::int AS "replyCount"
+       FROM public.forum_topics t
+       JOIN public."user" u ON u.id = t.user_id
+       LEFT JOIN public.forum_replies r
+         ON r.topic_id = t.id AND r.moderation_status = 'visible'
+      WHERE t.id = $1 AND t.moderation_status = 'visible'
+      GROUP BY t.id, u.name
+      LIMIT 1`,
+    [id],
+  )
+  const row = result.rows[0]
+  if (!row) return null
+  return {
+    ...row,
+    createdAt: isoString(row.createdAt),
+    lastActivityAt: isoString(row.lastActivityAt),
+  } as ForumTopic
+}
+
+export function toPublicTopic(topic: ForumTopic): PublicForumTopic {
+  return {
+    id: topic.id,
+    title: topic.title,
+    body: topic.body,
+    category: topic.category,
+    status: topic.status,
+    createdAt: topic.createdAt,
+    lastActivityAt: topic.lastActivityAt,
+    authorName: topic.authorName,
+    replyCount: topic.replyCount,
+  }
+}

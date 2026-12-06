@@ -2,18 +2,27 @@
 
 import { useCallback, useEffect, useState } from "react";
 
+type Visibility = "visible" | "hidden" | "removed";
 type Topic = {
   id: string; title: string; body: string; category: string; status: "open" | "locked";
-  moderationStatus: "visible" | "hidden" | "removed"; moderationReason: string | null;
+  moderationStatus: Visibility; moderationReason: string | null;
   createdAt: string; lastActivityAt: string; authorName: string; replyCount: number;
+};
+type Reply = {
+  id: string; body: string; moderationStatus: Visibility; moderationReason: string | null;
+  createdAt: string; authorName: string;
 };
 
 export function ForumModerationBoard() {
   const [topics, setTopics] = useState<Topic[]>([]);
   const [reasons, setReasons] = useState<Record<string, string>>({});
-  const [visibility, setVisibility] = useState<Record<string, Topic["moderationStatus"]>>({});
+  const [visibility, setVisibility] = useState<Record<string, Visibility>>({});
   const [lockStatus, setLockStatus] = useState<Record<string, Topic["status"]>>({});
+  const [repliesByTopic, setRepliesByTopic] = useState<Record<string, Reply[]>>({});
+  const [replyReasons, setReplyReasons] = useState<Record<string, string>>({});
+  const [replyVisibility, setReplyVisibility] = useState<Record<string, Visibility>>({});
   const [loading, setLoading] = useState(true);
+  const [loadingReplies, setLoadingReplies] = useState<string | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
@@ -31,6 +40,18 @@ export function ForumModerationBoard() {
   }, []);
 
   useEffect(() => { void refresh(); }, [refresh]);
+
+  async function loadReplies(topic: Topic) {
+    setLoadingReplies(topic.id); setError("");
+    try {
+      const response = await fetch(`/api/forum/moderation?topicId=${encodeURIComponent(topic.id)}`, { cache: "no-store", credentials: "same-origin" });
+      const payload = await response.json() as { replies?: Reply[]; error?: string };
+      if (!response.ok) throw new Error(payload.error ?? "No se pudieron cargar las respuestas.");
+      setRepliesByTopic((current) => ({ ...current, [topic.id]: payload.replies ?? [] }));
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "No se pudieron cargar las respuestas.");
+    } finally { setLoadingReplies(null); }
+  }
 
   async function moderate(topic: Topic) {
     const reason = (reasons[topic.id] ?? "").trim();
@@ -51,6 +72,27 @@ export function ForumModerationBoard() {
       await refresh();
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "No se pudo aplicar la moderación.");
+    } finally { setBusyId(null); }
+  }
+
+  async function moderateReply(topic: Topic, reply: Reply) {
+    const reason = (replyReasons[reply.id] ?? "").trim();
+    if (reason.length < 3) { setError("Escribe una justificación de al menos tres caracteres."); return; }
+    setBusyId(reply.id); setError(""); setNotice("");
+    try {
+      const response = await fetch("/api/forum/moderation", {
+        method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          entityType: "reply", entityId: reply.id, reason,
+          visibility: replyVisibility[reply.id] ?? reply.moderationStatus,
+        }),
+      });
+      const payload = await response.json() as { error?: string };
+      if (!response.ok) throw new Error(payload.error ?? "No se pudo moderar la respuesta.");
+      setNotice(`Respuesta de ${reply.authorName} moderada en «${topic.title}».`);
+      await loadReplies(topic);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "No se pudo moderar la respuesta.");
     } finally { setBusyId(null); }
   }
 
@@ -77,7 +119,7 @@ export function ForumModerationBoard() {
         {topic.moderationReason && <p className="mt-3 text-xs text-muted-foreground">Justificación anterior: {topic.moderationReason}</p>}
         <div className="mt-5 grid gap-3 md:grid-cols-3">
           <label className="grid gap-1 text-sm">Visibilidad
-            <select className="rounded-lg border border-border bg-background px-3 py-2" value={visibility[topic.id] ?? topic.moderationStatus} onChange={(event) => setVisibility((state) => ({ ...state, [topic.id]: event.target.value as Topic["moderationStatus"] }))}>
+            <select className="rounded-lg border border-border bg-background px-3 py-2" value={visibility[topic.id] ?? topic.moderationStatus} onChange={(event) => setVisibility((state) => ({ ...state, [topic.id]: event.target.value as Visibility }))}>
               <option value="visible">Visible</option><option value="hidden">Oculta</option><option value="removed">Retirada</option>
             </select>
           </label>
@@ -90,7 +132,31 @@ export function ForumModerationBoard() {
             <input className="rounded-lg border border-border bg-background px-3 py-2" value={reasons[topic.id] ?? ""} onChange={(event) => setReasons((state) => ({ ...state, [topic.id]: event.target.value }))} minLength={3} maxLength={1000} placeholder="Justificación auditable" />
           </label>
         </div>
-        <button className="mt-4 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground disabled:opacity-60" type="button" disabled={busyId !== null} onClick={() => void moderate(topic)}>{busyId === topic.id ? "Guardando…" : "Registrar decisión"}</button>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <button className="rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground disabled:opacity-60" type="button" disabled={busyId !== null} onClick={() => void moderate(topic)}>{busyId === topic.id ? "Guardando…" : "Registrar decisión"}</button>
+          <button className="rounded-full border border-border px-4 py-2 text-sm" type="button" disabled={loadingReplies !== null} onClick={() => void loadReplies(topic)}>{loadingReplies === topic.id ? "Cargando respuestas…" : "Revisar respuestas"}</button>
+        </div>
+        {repliesByTopic[topic.id] && <div className="mt-5 border-t border-border pt-4">
+          <h3 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">Respuestas ({repliesByTopic[topic.id].length})</h3>
+          {repliesByTopic[topic.id].length === 0 ? <p className="mt-2 text-sm text-muted-foreground">Esta conversación no tiene respuestas.</p> : <div className="mt-3 grid gap-3">
+            {repliesByTopic[topic.id].map((reply) => <div className="rounded-xl border border-border p-4" key={reply.id}>
+              <div className="flex flex-wrap items-center justify-between gap-2"><span className="text-xs text-muted-foreground">{reply.authorName} · {new Date(reply.createdAt).toLocaleString("es-MX")}</span><span className="rounded-full border border-border px-2 py-0.5 text-xs">{reply.moderationStatus}</span></div>
+              <p className="mt-2 whitespace-pre-wrap text-sm leading-6">{reply.body}</p>
+              {reply.moderationReason && <p className="mt-2 text-xs text-muted-foreground">Justificación anterior: {reply.moderationReason}</p>}
+              <div className="mt-3 grid gap-2 sm:grid-cols-[auto_1fr_auto] sm:items-end">
+                <label className="grid gap-1 text-xs font-medium">Visibilidad
+                  <select className="rounded-lg border border-border bg-background px-3 py-2 text-sm" value={replyVisibility[reply.id] ?? reply.moderationStatus} onChange={(event) => setReplyVisibility((state) => ({ ...state, [reply.id]: event.target.value as Visibility }))}>
+                    <option value="visible">Visible</option><option value="hidden">Oculta</option><option value="removed">Retirada</option>
+                  </select>
+                </label>
+                <label className="grid gap-1 text-xs font-medium">Motivo
+                  <input className="rounded-lg border border-border bg-background px-3 py-2 text-sm" value={replyReasons[reply.id] ?? ""} onChange={(event) => setReplyReasons((state) => ({ ...state, [reply.id]: event.target.value }))} minLength={3} maxLength={1000} placeholder="Justificación auditable" />
+                </label>
+                <button className="rounded-full border border-border px-4 py-2 text-sm disabled:opacity-60" type="button" disabled={busyId !== null} onClick={() => void moderateReply(topic, reply)}>{busyId === reply.id ? "Guardando…" : "Moderar respuesta"}</button>
+              </div>
+            </div>)}
+          </div>}
+        </div>}
       </article>)}
     </div>}
   </section>;

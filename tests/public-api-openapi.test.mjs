@@ -112,6 +112,7 @@ test("the public contract uses an explicit allowlist for every GET route", () =>
     "/api/public/knowledge-graph",
     "/api/tamv-pass/metadata",
     "/api/forum/topics",
+    "/api/forum/topics/[id]",
     "/api/forum/topics/[id]/replies",
     "/api/v1/achievements",
     "/api/v1/ecosystem",

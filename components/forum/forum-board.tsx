@@ -2,35 +2,46 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { authClient } from "@/lib/auth-client";
 
 type Topic = {
   id: string; title: string; body: string; category: "general" | "research" | "projects" | "community";
   status: "open" | "locked"; createdAt: string; lastActivityAt: string; authorName: string; replyCount: number;
 };
 type Reply = { id: string; body: string; createdAt: string; authorName: string };
+type Category = Topic["category"];
 type ListResponse = { topics?: Topic[]; nextOffset?: number | null; error?: string };
-type RepliesResponse = { replies?: Reply[]; error?: string };
+type RepliesResponse = { replies?: Reply[]; nextOffset?: number | null; error?: string };
 
 const labels = {
   general: "General", research: "Investigación", projects: "Proyectos", community: "Comunidad",
 } as const;
+const categories = Object.keys(labels) as Category[];
+const PAGE_SIZE = 20;
 
 function readableDate(value: string) {
   const date = new Date(value);
   return Number.isNaN(date.getTime()) ? "Fecha no disponible" : date.toLocaleString("es-MX", { dateStyle: "medium", timeStyle: "short" });
 }
 
-export function ForumBoard() {
+export function ForumBoard({ canModerate = false }: { canModerate?: boolean }) {
+  const { data: session, isPending } = authClient.useSession();
+  const authenticated = Boolean(session?.user);
   const [topics, setTopics] = useState<Topic[]>([]);
   const [nextOffset, setNextOffset] = useState<number | null>(null);
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
-  const [category, setCategory] = useState<Topic["category"]>("general");
+  const [category, setCategory] = useState<Category>("general");
+  const [categoryFilter, setCategoryFilter] = useState<Category | "all">("all");
+  const [searchInput, setSearchInput] = useState("");
+  const [searchQuery, setSearchQuery] = useState("");
   const [replyDrafts, setReplyDrafts] = useState<Record<string, string>>({});
   const [repliesByTopic, setRepliesByTopic] = useState<Record<string, Reply[]>>({});
+  const [replyOffsets, setReplyOffsets] = useState<Record<string, number | null>>({});
   const [expanded, setExpanded] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [loadingReplies, setLoadingReplies] = useState<string | null>(null);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
 
@@ -38,7 +49,10 @@ export function ForumBoard() {
     setLoading(true);
     setError("");
     try {
-      const response = await fetch(`/api/forum/topics?offset=${offset}`, { cache: "no-store" });
+      const params = new URLSearchParams({ offset: String(offset) });
+      if (categoryFilter !== "all") params.set("category", categoryFilter);
+      if (searchQuery.length >= 2) params.set("q", searchQuery);
+      const response = await fetch(`/api/forum/topics?${params.toString()}`, { cache: "no-store" });
       const payload = await response.json() as ListResponse;
       if (!response.ok) throw new Error(payload.error ?? "No fue posible cargar el foro.");
       const rows = payload.topics ?? [];
@@ -49,21 +63,33 @@ export function ForumBoard() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [categoryFilter, searchQuery]);
 
   useEffect(() => { void loadTopics(); }, [loadTopics]);
 
-  async function loadReplies(topicId: string) {
+  async function loadReplies(topicId: string, offset = 0, append = false) {
+    setLoadingReplies(topicId);
     setError("");
     try {
-      const response = await fetch(`/api/forum/topics/${topicId}/replies`, { cache: "no-store" });
+      const response = await fetch(`/api/forum/topics/${topicId}/replies?limit=${PAGE_SIZE}&offset=${offset}`, { cache: "no-store" });
       const payload = await response.json() as RepliesResponse;
       if (!response.ok) throw new Error(payload.error ?? "No fue posible cargar las respuestas.");
-      setRepliesByTopic((current) => ({ ...current, [topicId]: payload.replies ?? [] }));
+      const rows = payload.replies ?? [];
+      setRepliesByTopic((current) => ({ ...current, [topicId]: append ? [...(current[topicId] ?? []), ...rows] : rows }));
+      setReplyOffsets((current) => ({ ...current, [topicId]: payload.nextOffset ?? null }));
       setExpanded(topicId);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Error al cargar respuestas.");
+    } finally {
+      setLoadingReplies(null);
     }
+  }
+
+  function search(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const nextQuery = searchInput.trim();
+    if (nextQuery === searchQuery) void loadTopics();
+    else setSearchQuery(nextQuery);
   }
 
   async function submitTopic(event: FormEvent<HTMLFormElement>) {
@@ -115,9 +141,12 @@ export function ForumBoard() {
       <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">Foro comunitario</h1>
       <p className="mt-4 max-w-3xl leading-7 text-[#4e606e]">Conversaciones persistentes sobre investigación, proyectos y comunidad. Leer es público; abrir conversaciones y responder requiere una cuenta. La participación no implica aceptación de propuestas ni validación editorial.</p>
       <div className="mt-6 flex flex-wrap gap-3">
-        <Link className="rounded-full bg-[#17324a] px-5 py-3 text-sm font-semibold text-white" href="/sign-up?next=%2Fforo">Crear cuenta</Link>
-        <Link className="rounded-full border border-[#c8c5bc] px-5 py-3 text-sm font-semibold text-[#17324a]" href="/sign-in?next=%2Fforo">Iniciar sesión</Link>
+        {authenticated ? <Link className="rounded-full bg-[#17324a] px-5 py-3 text-sm font-semibold text-white" href="/portal">Ir a mi portal</Link> : <>
+          <Link className="rounded-full bg-[#17324a] px-5 py-3 text-sm font-semibold text-white" href="/sign-up?next=%2Fforo">Crear cuenta</Link>
+          <Link className="rounded-full border border-[#c8c5bc] px-5 py-3 text-sm font-semibold text-[#17324a]" href="/sign-in?next=%2Fforo">Iniciar sesión</Link>
+        </>}
         <Link className="rounded-full border border-[#c8c5bc] px-5 py-3 text-sm font-semibold text-[#17324a]" href="/comunidad">Directorio comunitario</Link>
+        {canModerate && <Link className="rounded-full border border-[#c8c5bc] px-5 py-3 text-sm font-semibold text-[#17324a]" href="/portal/moderacion/foro">Consola de moderación</Link>}
       </div>
     </header>
 
@@ -126,36 +155,64 @@ export function ForumBoard() {
 
     <section className="mt-8 rounded-2xl border border-border bg-card p-5 sm:p-7" aria-labelledby="forum-compose-title">
       <h2 id="forum-compose-title" className="text-2xl font-semibold">Abrir una conversación</h2>
-      <p className="mt-2 text-sm text-muted-foreground">Acción autenticada. No incluyas datos personales sensibles ni secretos.</p>
-      <form className="mt-5 grid gap-4" onSubmit={submitTopic}>
-        <label className="grid gap-2 text-sm font-medium">Título
-          <input className="rounded-lg border border-border bg-background px-3 py-2" value={title} onChange={(event) => setTitle(event.target.value)} minLength={5} maxLength={180} required />
-        </label>
-        <label className="grid gap-2 text-sm font-medium">Categoría
-          <select className="rounded-lg border border-border bg-background px-3 py-2" value={category} onChange={(event) => setCategory(event.target.value as Topic["category"])}>
-            {Object.entries(labels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-          </select>
-        </label>
-        <label className="grid gap-2 text-sm font-medium">Mensaje
-          <textarea className="min-h-32 rounded-lg border border-border bg-background px-3 py-2" value={body} onChange={(event) => setBody(event.target.value)} minLength={10} maxLength={6000} required />
-        </label>
-        <p className="text-xs text-muted-foreground">{body.length}/6000 · Máximo cinco conversaciones nuevas por cuenta cada hora.</p>
-        <button className="w-fit rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground disabled:opacity-60" type="submit" disabled={busy}>{busy ? "Guardando…" : "Publicar conversación"}</button>
-      </form>
+      {isPending ? <p className="mt-3 text-sm text-muted-foreground">Comprobando sesión…</p> : !authenticated ? <div className="mt-3">
+        <p className="text-sm text-muted-foreground">Necesitas una cuenta para abrir conversaciones y responder. Puedes leer todo el foro sin iniciar sesión.</p>
+        <div className="mt-4 flex flex-wrap gap-3">
+          <Link className="rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground" href="/sign-in?next=%2Fforo">Iniciar sesión</Link>
+          <Link className="rounded-full border border-border px-5 py-3 text-sm font-semibold" href="/sign-up?next=%2Fforo">Crear cuenta</Link>
+        </div>
+      </div> : <>
+        <p className="mt-2 text-sm text-muted-foreground">Acción autenticada. No incluyas datos personales sensibles ni secretos.</p>
+        <form className="mt-5 grid gap-4" onSubmit={submitTopic}>
+          <label className="grid gap-2 text-sm font-medium">Título
+            <input className="rounded-lg border border-border bg-background px-3 py-2" value={title} onChange={(event) => setTitle(event.target.value)} minLength={5} maxLength={180} required />
+          </label>
+          <label className="grid gap-2 text-sm font-medium">Categoría
+            <select className="rounded-lg border border-border bg-background px-3 py-2" value={category} onChange={(event) => setCategory(event.target.value as Category)}>
+              {categories.map((value) => <option key={value} value={value}>{labels[value]}</option>)}
+            </select>
+          </label>
+          <label className="grid gap-2 text-sm font-medium">Mensaje
+            <textarea className="min-h-32 rounded-lg border border-border bg-background px-3 py-2" value={body} onChange={(event) => setBody(event.target.value)} minLength={10} maxLength={6000} required />
+          </label>
+          <p className="text-xs text-muted-foreground">{body.length}/6000 · Máximo cinco conversaciones nuevas por cuenta cada hora.</p>
+          <button className="w-fit rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground disabled:opacity-60" type="submit" disabled={busy}>{busy ? "Guardando…" : "Publicar conversación"}</button>
+        </form>
+      </>}
     </section>
 
     <section className="mt-10" aria-labelledby="forum-topics-title">
       <div className="flex flex-wrap items-end justify-between gap-3"><div><p className="text-sm font-medium text-[#875638]">Debate público</p><h2 id="forum-topics-title" className="text-3xl font-semibold">Conversaciones recientes</h2></div><button className="rounded-full border border-border px-4 py-2 text-sm" type="button" onClick={() => void loadTopics()}>Actualizar</button></div>
-      {loading && topics.length === 0 ? <p className="mt-5 text-sm text-muted-foreground">Cargando conversaciones…</p> : topics.length === 0 ? <p className="mt-5 rounded-xl border border-dashed border-border p-8 text-center text-muted-foreground">Todavía no hay conversaciones. Puedes abrir la primera arriba.</p> : <div className="mt-5 grid gap-4">
+      <div className="mt-5 flex flex-wrap items-end gap-3">
+        <form className="flex flex-1 flex-wrap items-end gap-2" onSubmit={search} role="search">
+          <label className="grid min-w-52 flex-1 gap-1 text-sm font-medium">Buscar
+            <input className="rounded-lg border border-border bg-background px-3 py-2" type="search" value={searchInput} onChange={(event) => setSearchInput(event.target.value)} minLength={2} maxLength={120} placeholder="Título o mensaje" />
+          </label>
+          <button className="rounded-full border border-border px-4 py-2 text-sm" type="submit">Buscar</button>
+          {searchQuery && <button className="rounded-full border border-border px-4 py-2 text-sm" type="button" onClick={() => { setSearchInput(""); setSearchQuery(""); }}>Limpiar</button>}
+        </form>
+        <label className="grid gap-1 text-sm font-medium">Categoría
+          <select className="rounded-lg border border-border bg-background px-3 py-2" value={categoryFilter} onChange={(event) => setCategoryFilter(event.target.value as Category | "all")}>
+            <option value="all">Todas</option>
+            {categories.map((value) => <option key={value} value={value}>{labels[value]}</option>)}
+          </select>
+        </label>
+      </div>
+      {loading && topics.length === 0 ? <p className="mt-5 text-sm text-muted-foreground">Cargando conversaciones…</p> : topics.length === 0 ? <p className="mt-5 rounded-xl border border-dashed border-border p-8 text-center text-muted-foreground">{searchQuery || categoryFilter !== "all" ? "No hay conversaciones que coincidan con el filtro." : "Todavía no hay conversaciones. Puedes abrir la primera arriba."}</p> : <div className="mt-5 grid gap-4">
         {topics.map((topic) => <article className="rounded-2xl border border-border bg-card p-5 sm:p-7" key={topic.id}>
           <div className="flex flex-wrap items-center justify-between gap-3"><span className="rounded-full border border-border px-3 py-1 text-xs">{labels[topic.category]}</span><span className="text-xs text-muted-foreground">{topic.status === "open" ? "Abierta" : "Cerrada"}</span></div>
-          <h3 className="mt-4 text-xl font-semibold">{topic.title}</h3>
+          <h3 className="mt-4 text-xl font-semibold"><Link className="underline-offset-4 hover:underline" href={`/foro/${topic.id}`}>{topic.title}</Link></h3>
           <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-muted-foreground">{topic.body}</p>
           <p className="mt-4 text-xs text-muted-foreground">Por {topic.authorName} · {readableDate(topic.createdAt)} · {topic.replyCount} respuestas</p>
-          <button className="mt-4 rounded-full border border-border px-4 py-2 text-sm" type="button" onClick={() => expanded === topic.id ? setExpanded(null) : void loadReplies(topic.id)}>{expanded === topic.id ? "Ocultar respuestas" : "Ver / responder"}</button>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <button className="rounded-full border border-border px-4 py-2 text-sm" type="button" disabled={loadingReplies !== null} onClick={() => expanded === topic.id ? setExpanded(null) : void loadReplies(topic.id)}>{expanded === topic.id ? "Ocultar respuestas" : "Ver / responder"}</button>
+            <Link className="rounded-full border border-border px-4 py-2 text-sm" href={`/foro/${topic.id}`}>Conversación completa</Link>
+          </div>
           {expanded === topic.id && <div className="mt-5 border-t border-border pt-5">
             {(repliesByTopic[topic.id] ?? []).map((reply) => <div className="border-b border-border py-3 last:border-0" key={reply.id}><p className="whitespace-pre-wrap text-sm">{reply.body}</p><p className="mt-2 text-xs text-muted-foreground">{reply.authorName} · {readableDate(reply.createdAt)}</p></div>)}
-            {topic.status === "open" ? <form className="mt-4 grid gap-3" onSubmit={(event) => void submitReply(event, topic)}><label className="grid gap-2 text-sm font-medium">Tu respuesta<textarea className="min-h-24 rounded-lg border border-border bg-background px-3 py-2" value={replyDrafts[topic.id] ?? ""} onChange={(event) => setReplyDrafts((current) => ({ ...current, [topic.id]: event.target.value }))} maxLength={4000} required /></label><p className="text-xs text-muted-foreground">Máximo veinte respuestas por cuenta cada hora.</p><button className="w-fit rounded-full bg-primary px-4 py-2 text-sm text-primary-foreground disabled:opacity-60" type="submit" disabled={busy}>Responder</button></form> : <p className="mt-4 text-sm text-muted-foreground">Esta conversación está cerrada.</p>}
+            {loadingReplies === topic.id && <p className="py-3 text-sm text-muted-foreground">Cargando respuestas…</p>}
+            {replyOffsets[topic.id] !== null && replyOffsets[topic.id] !== undefined && <button className="mt-3 rounded-full border border-border px-4 py-2 text-sm" type="button" disabled={loadingReplies !== null} onClick={() => void loadReplies(topic.id, replyOffsets[topic.id] ?? 0, true)}>Cargar más respuestas</button>}
+            {topic.status === "open" ? authenticated ? <form className="mt-4 grid gap-3" onSubmit={(event) => void submitReply(event, topic)}><label className="grid gap-2 text-sm font-medium">Tu respuesta<textarea className="min-h-24 rounded-lg border border-border bg-background px-3 py-2" value={replyDrafts[topic.id] ?? ""} onChange={(event) => setReplyDrafts((current) => ({ ...current, [topic.id]: event.target.value }))} minLength={2} maxLength={4000} required /></label><p className="text-xs text-muted-foreground">Máximo veinte respuestas por cuenta cada hora.</p><button className="w-fit rounded-full bg-primary px-4 py-2 text-sm text-primary-foreground disabled:opacity-60" type="submit" disabled={busy}>Responder</button></form> : <p className="mt-4 text-sm text-muted-foreground"><Link className="underline underline-offset-4" href={`/sign-in?next=${encodeURIComponent(`/foro/${topic.id}`)}`}>Inicia sesión</Link> para responder.</p> : <p className="mt-4 text-sm text-muted-foreground">Esta conversación está cerrada.</p>}
           </div>}
         </article>)}
       </div>}

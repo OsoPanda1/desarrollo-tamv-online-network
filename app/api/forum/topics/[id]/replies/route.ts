@@ -7,9 +7,22 @@ export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
-export async function GET(_request: Request, context: { params: Promise<{ id: string }> }) {
+function parseOffset(value: string | null): number {
+  const offset = Number(value ?? 0);
+  return Number.isSafeInteger(offset) && offset >= 0 ? Math.min(offset, 100_000) : 0;
+}
+
+function parseLimit(value: string | null): number {
+  const limit = Number(value ?? 50);
+  return Number.isSafeInteger(limit) ? Math.min(Math.max(limit, 1), 100) : 50;
+}
+
+export async function GET(request: Request, context: { params: Promise<{ id: string }> }) {
   const { id } = await context.params;
   if (!UUID_PATTERN.test(id)) return apiError("Conversación no encontrada.", 404);
+  const url = new URL(request.url);
+  const offset = parseOffset(url.searchParams.get("offset"));
+  const limit = parseLimit(url.searchParams.get("limit"));
   try {
     const topic = await pool.query(
       "SELECT id FROM public.forum_topics WHERE id=$1 AND moderation_status='visible'",
@@ -22,10 +35,14 @@ export async function GET(_request: Request, context: { params: Promise<{ id: st
          JOIN public."user" u ON u.id = r.user_id
         WHERE r.topic_id = $1 AND r.moderation_status = 'visible'
         ORDER BY r.created_at ASC, r.id ASC
-        LIMIT 500`,
-      [id],
+        LIMIT $2 OFFSET $3`,
+      [id, limit + 1, offset],
     );
-    return apiJson({ replies: result.rows });
+    const hasMore = result.rows.length > limit;
+    return apiJson({
+      replies: result.rows.slice(0, limit),
+      nextOffset: hasMore ? offset + limit : null,
+    });
   } catch (error) {
     console.error("Community forum replies list failed", error instanceof Error ? error.message : "unknown error");
     return apiError("No fue posible cargar las respuestas.", 503);

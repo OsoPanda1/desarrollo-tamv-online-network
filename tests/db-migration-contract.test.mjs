@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { auditRepositoryGaps } from "../scripts/audit-repository-gaps.mjs";
-import { createMigrationPlan, loadMigrationFiles } from "../scripts/db-migration-contract.mjs";
+import { createMigrationPlan, DOCUMENTED_LEGACY_COLLISIONS, loadMigrationFiles } from "../scripts/db-migration-contract.mjs";
 
 const identity = {
   database: "tamv_test",

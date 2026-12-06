@@ -104,10 +104,14 @@ export function buildCodeContextIndex(projectRoot = ROOT) {
     try { source = readFileSync(file.absolute, "utf8"); } catch { continue; }
     if (source.includes("\u0000")) continue;
     indexedFiles += 1;
+    const extension = extname(file.path).toLowerCase();
+    const isPython = extension === ".py";
     const lines = source.replace(/\r\n/gu, "\n").split("\n");
     const digest = createHash("sha256").update(source, "utf8").digest("hex");
     for (let index = 0; index < lines.length; index += 1) {
       for (const declaration of DECLARATIONS) {
+        // Python and JavaScript share the `class` keyword but not the symbol kind.
+        if (isPython ? (declaration.kind === "class" || declaration.kind === "function") : (declaration.kind === "python-class" || declaration.kind === "python-function")) continue;
         const match = declaration.regex.exec(lines[index]);
         if (!match) continue;
         symbols.push({

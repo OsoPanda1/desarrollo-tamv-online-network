@@ -796,6 +796,20 @@ paths:
             minimum: 0
             maximum: 100000
             default: 0
+        - name: category
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [general, research, projects, community]
+        - name: q
+          in: query
+          required: false
+          description: Case-insensitive text filter over topic title and body (2–120 characters).
+          schema:
+            type: string
+            minLength: 2
+            maxLength: 120
       responses:
         "200":
           description: Public forum topic page.
@@ -803,7 +817,7 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [topics, nextOffset]
+                required: [topics, nextOffset, filters]
                 properties:
                   topics:
                     type: array
@@ -812,17 +826,27 @@ paths:
                   nextOffset:
                     type: integer
                     nullable: true
+                  filters:
+                    type: object
+                    required: [category, q]
+                    properties:
+                      category:
+                        type: string
+                        nullable: true
+                        enum: [general, research, projects, community]
+                      q:
+                        type: string
         "503":
           description: The forum database is temporarily unavailable.
-  /api/forum/topics/{id}/replies:
+  /api/forum/topics/{id}:
     get:
-      operationId: listCommunityForumReplies
+      operationId: getCommunityForumTopic
       tags: [Community]
-      summary: List replies for a community forum topic
+      summary: Read one community forum topic
       description: >-
-        Public, read-only replies for one conversation, ordered by creation time
-        and bounded at 500 records. A malformed or unknown topic identifier
-        returns 404. Database unavailability returns 503 instead of partial data.
+        Public, read-only conversation metadata. Hidden and removed topics return
+        404 so their existence is not disclosed. Database unavailability returns
+        503 instead of partial data.
       parameters:
         - name: id
           in: path
@@ -832,17 +856,76 @@ paths:
             format: uuid
       responses:
         "200":
-          description: Public forum replies.
+          description: Public forum topic with viewer flags.
           content:
             application/json:
               schema:
                 type: object
-                required: [replies]
+                required: [topic, viewer]
+                properties:
+                  topic:
+                    $ref: "#/components/schemas/ForumTopic"
+                  viewer:
+                    type: object
+                    required: [authenticated, isAuthor]
+                    properties:
+                      authenticated:
+                        type: boolean
+                      isAuthor:
+                        type: boolean
+        "404":
+          description: Topic not found, hidden or identifier malformed.
+        "503":
+          description: The forum database is temporarily unavailable.
+  /api/forum/topics/{id}/replies:
+    get:
+      operationId: listCommunityForumReplies
+      tags: [Community]
+      summary: List replies for a community forum topic
+      description: >-
+        Public, read-only replies for one conversation, ordered by creation time
+        and paginated at up to 100 replies per page; `nextOffset` is null when no
+        further page exists. A malformed or unknown topic identifier returns 404.
+        Database unavailability returns 503 instead of partial data.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: offset
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 0
+            maximum: 100000
+            default: 0
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 50
+      responses:
+        "200":
+          description: Public forum reply page.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [replies, nextOffset]
                 properties:
                   replies:
                     type: array
                     items:
                       $ref: "#/components/schemas/ForumReply"
+                  nextOffset:
+                    type: integer
+                    nullable: true
         "404":
           description: Topic not found or identifier malformed.
         "503":

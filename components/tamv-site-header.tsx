@@ -1,18 +1,23 @@
 "use client"
 
 import Link from "next/link"
-import { usePathname } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
 import { ArrowUpRight, Menu, Search, UserRound, X } from "lucide-react"
 import { useEffect, useState } from "react"
 import { LanguageSwitch } from "@/components/shared/language-switch"
 import { TamvDonationCTA } from "@/components/shared/tamv-donation-cta"
+import { authClient } from "@/lib/auth-client"
 import { localizedPath, type Locale } from "@/lib/i18n"
 import { discoveryNavigation, isNavigationPathActive, navigationLabel, primaryNavigation } from "@/lib/navigation"
 import { TamvAssistant } from "@/components/tamv-assistant"
 
 export function TamvSiteHeader({ locale = "es" }: { locale?: Locale }) {
   const pathname = usePathname()
+  const router = useRouter()
   const [menuOpen, setMenuOpen] = useState(false)
+  const [signingOut, setSigningOut] = useState(false)
+  const { data: session } = authClient.useSession()
+  const account = session?.user
   const english = locale === "en"
   const homeHash = pathname === "/" ? "#inicio" : `${localizedPath("/", locale)}#inicio`
   const contactHash = pathname === "/" ? "#contacto" : `${localizedPath("/", locale)}#contacto`
@@ -21,6 +26,22 @@ export function TamvSiteHeader({ locale = "es" }: { locale?: Locale }) {
 
   useEffect(() => { setMenuOpen(false) }, [pathname])
   function closeMenu() { setMenuOpen(false) }
+
+  async function signOut() {
+    if (signingOut) return
+    setSigningOut(true)
+    try {
+      const result = await authClient.signOut()
+      if (result.error) return
+      closeMenu()
+      router.push("/")
+      router.refresh()
+    } catch {
+      // Keep the current session visible; the next navigation retries the request.
+    } finally {
+      setSigningOut(false)
+    }
+  }
 
   return <>
     <header className="site-header" lang={locale}>
@@ -35,8 +56,13 @@ export function TamvSiteHeader({ locale = "es" }: { locale?: Locale }) {
           </div>
           <div className="nav-actions">
             {!pathname.startsWith("/portal") && <LanguageSwitch pathname={pathname} locale={locale} />}
-            <Link className="nav-profile" href={signInHref} aria-label={english ? "Sign in to my profile" : "Iniciar sesión en mi perfil"} onClick={closeMenu}><UserRound aria-hidden="true" /><span>{english ? "Sign in" : "Iniciar sesión"}</span></Link>
-            <Link className="nav-portal" href={signUpHref} onClick={closeMenu}>{english ? "Create account" : "Crear cuenta"} <ArrowUpRight aria-hidden="true" /></Link>
+            {account ? <>
+              <Link className="nav-profile nav-profile-account" href={localizedPath("/portal", locale)} aria-label={english ? "Open my portal" : "Abrir mi portal"} onClick={closeMenu}><UserRound aria-hidden="true" /><span className="nav-profile-name">{account.name || account.email}</span></Link>
+              <button className="nav-sign-out" type="button" onClick={() => void signOut()} disabled={signingOut}>{signingOut ? (english ? "Signing out…" : "Saliendo…") : (english ? "Sign out" : "Cerrar sesión")}</button>
+            </> : <>
+              <Link className="nav-profile" href={signInHref} aria-label={english ? "Sign in to my profile" : "Iniciar sesión en mi perfil"} onClick={closeMenu}><UserRound aria-hidden="true" /><span>{english ? "Sign in" : "Iniciar sesión"}</span></Link>
+              <Link className="nav-portal" href={signUpHref} onClick={closeMenu}>{english ? "Create account" : "Crear cuenta"} <ArrowUpRight aria-hidden="true" /></Link>
+            </>}
             <Link className="nav-portal nav-portal-primary" href={localizedPath("/portal", locale)} onClick={closeMenu}>{english ? "Portal" : "Portal"} <ArrowUpRight aria-hidden="true" /></Link>
           </div>
           <div className="nav-secondary">

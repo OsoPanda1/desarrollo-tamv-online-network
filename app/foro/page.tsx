@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { TamvAppShell } from "@/components/tamv-app-shell";
 import { ForumBoard } from "@/components/forum/forum-board";
-import { ForumModerationPanel } from "@/components/forum/forum-moderation-panel";
 import { getAppRole, getServerSession } from "@/lib/auth-helpers";
 
 export const metadata: Metadata = {
@@ -16,7 +15,6 @@ export default async function ForumPage() {
   const canModerate = ["admin", "editor", "reviewer"].includes(role);
 
   return <TamvAppShell>
-    {canModerate && <ForumModerationPanel />}
-    <ForumBoard />
+    <ForumBoard canModerate={canModerate} />
   </TamvAppShell>;
 }

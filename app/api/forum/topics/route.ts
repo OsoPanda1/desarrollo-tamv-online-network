@@ -14,23 +14,41 @@ function parseOffset(value: string | null): number {
 
 export async function GET(request: Request) {
   try {
-    const offset = parseOffset(new URL(request.url).searchParams.get("offset"));
-    const result = await pool.query(
-      `SELECT t.id, t.title, t.body, t.category, t.status,
+    const url = new URL(request.url);
+    const offset = parseOffset(url.searchParams.get("offset"));
+    const categoryParam = url.searchParams.get("category");
+    const category = typeof categoryParam === "string" && categories.includes(categoryParam as (typeof categories)[number])
+      ? categoryParam
+      : null;
+    const query = (url.searchParams.get("q") ?? "").trim().replace(/\s+/g, " ").slice(0, 120);
+    const values: unknown[] = [];
+    let sql = `SELECT t.id, t.title, t.body, t.category, t.status,
               t.created_at AS "createdAt", t.last_activity_at AS "lastActivityAt",
               u.name AS "authorName", COUNT(r.id)::int AS "replyCount"
          FROM public.forum_topics t
          JOIN public."user" u ON u.id = t.user_id
          LEFT JOIN public.forum_replies r
            ON r.topic_id = t.id AND r.moderation_status = 'visible'
-        WHERE t.moderation_status = 'visible'
-        GROUP BY t.id, u.name
+        WHERE t.moderation_status = 'visible'`;
+    if (category) {
+      values.push(category);
+      sql += ` AND t.category = $${values.length}`;
+    }
+    if (query.length >= 2) {
+      values.push(`%${query}%`);
+      sql += ` AND (t.title ILIKE $${values.length} OR t.body ILIKE $${values.length})`;
+    }
+    values.push(offset);
+    sql += ` GROUP BY t.id, u.name
         ORDER BY t.last_activity_at DESC, t.id DESC
-        LIMIT 51 OFFSET $1`,
-      [offset],
-    );
+        LIMIT 51 OFFSET $${values.length}`;
+    const result = await pool.query(sql, values);
     const hasMore = result.rows.length > 50;
-    return apiJson({ topics: result.rows.slice(0, 50), nextOffset: hasMore ? offset + 50 : null });
+    return apiJson({
+      topics: result.rows.slice(0, 50),
+      nextOffset: hasMore ? offset + 50 : null,
+      filters: { category, q: query },
+    });
   } catch (error) {
     console.error("Community forum list failed", error instanceof Error ? error.message : "unknown error");
     return apiError("El foro no está disponible temporalmente.", 503);

@@ -13,6 +13,32 @@ type EntityType = "topic" | "reply";
 export async function GET(request: Request) {
   const moderator = await requireModeratorRequest(request.headers);
   if (!moderator) return apiError("Se requieren permisos editoriales para consultar la cola de moderación.", 403);
+  const topicId = new URL(request.url).searchParams.get("topicId");
+  if (topicId !== null) {
+    if (!UUID_PATTERN.test(topicId)) return apiError("El identificador de la conversación no es válido.", 400);
+    try {
+      const topic = await pool.query(
+        "SELECT id, title FROM public.forum_topics WHERE id=$1 LIMIT 1",
+        [topicId],
+      );
+      if (!topic.rowCount) return apiError("La conversación no existe.", 404);
+      const replies = await pool.query(
+        `SELECT r.id, r.body, r.moderation_status AS "moderationStatus",
+                r.moderation_reason AS "moderationReason",
+                r.created_at AS "createdAt", u.name AS "authorName"
+           FROM public.forum_replies r
+           JOIN public."user" u ON u.id=r.user_id
+          WHERE r.topic_id=$1
+          ORDER BY r.created_at ASC, r.id ASC
+          LIMIT 500`,
+        [topicId],
+      );
+      return apiJson({ topic: topic.rows[0], replies: replies.rows });
+    } catch (error) {
+      console.error("Community forum reply moderation queue failed", error instanceof Error ? error.message : "unknown error");
+      return apiError("No fue posible cargar las respuestas de la conversación.", 503);
+    }
+  }
   try {
     const result = await pool.query(
       `SELECT t.id, t.title, t.body, t.category, t.status,
