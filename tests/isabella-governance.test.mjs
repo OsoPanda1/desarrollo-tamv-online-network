@@ -235,3 +235,20 @@ test("a non-boolean detectorBlock is reported separately from missing dataType o
   assert.ok(result.reasons.includes("detectorBlock must be a boolean when present"))
   assert.ok(!result.reasons.includes("request lacks a string dataType or jurisdiction"))
 })
+
+test("policy-provided methods cannot suppress a matching block", () => {
+  const blocking = { policyId: "hard-stop", conditions: [{ dataType: "x", jurisdiction: ["MX"] }], actions: { block: true } }
+  blocking.conditions.some = () => false
+  assert.equal(evaluateFirewall({ dataType: "x", jurisdiction: "MX", confidence: 0.99 }, [blocking]).level, 3)
+  const jurisdictionOverride = { policyId: "hard-stop", conditions: [{ dataType: "x", jurisdiction: ["MX"] }], actions: { block: true } }
+  jurisdictionOverride.conditions[0].jurisdiction.includes = () => false
+  assert.equal(evaluateFirewall({ dataType: "x", jurisdiction: "MX", confidence: 0.99 }, [jurisdictionOverride]).level, 3)
+})
+
+test("a policy getter is read once, so validation and matching agree", () => {
+  let reads = 0
+  const tricky = { policyId: "tricky", conditions: [{ dataType: "x", jurisdiction: ["MX"] }], actions: {} }
+  Object.defineProperty(tricky.actions, "block", { enumerable: true, get: () => (reads++ === 0 ? false : true) })
+  evaluateFirewall({ dataType: "x", jurisdiction: "MX", confidence: 0.99 }, [tricky])
+  assert.equal(reads, 1, "a policy field is read once, so validation and matching see the same value")
+})

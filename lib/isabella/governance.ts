@@ -248,6 +248,57 @@ const LEVEL_OUTCOMES: Record<FirewallLevel, FirewallOutcome> = {
   3: "block_and_escalate",
 };
 
+/** Copies the slots of a bounded array by index. Holes become undefined. Never calls methods on the source. */
+function copySlots(list: unknown[]): unknown[] {
+  const copy: unknown[] = [];
+  for (let index = 0; index < list.length; index++) copy.push(list[index]);
+  return copy;
+}
+
+/**
+ * Reads one policy into fresh objects, so validation and matching see the same data.
+ * Policy-provided getters or overridden methods cannot change the outcome after this point.
+ * Shapes that cannot be copied safely become undefined, which validation rejects.
+ */
+function snapshotPolicy(policy: unknown): FirewallPolicy {
+  if (!policy || typeof policy !== "object") return policy as FirewallPolicy;
+  const source = policy as Record<string, unknown>;
+  const rawConditions = source.conditions;
+  const conditions =
+    Array.isArray(rawConditions) && rawConditions.length <= MAX_LIST_LENGTH
+      ? copySlots(rawConditions).map((condition) => snapshotCondition(condition))
+      : undefined;
+  const rawActions = source.actions;
+  const actionsPrototype = rawActions && typeof rawActions === "object" ? Object.getPrototypeOf(rawActions) : undefined;
+  const actionsArePlain =
+    !!rawActions &&
+    typeof rawActions === "object" &&
+    !Array.isArray(rawActions) &&
+    (actionsPrototype === Object.prototype || actionsPrototype === null);
+  const actions = actionsArePlain ? snapshotActions(rawActions as Record<string, unknown>) : undefined;
+  return { policyId: source.policyId, conditions, actions } as unknown as FirewallPolicy;
+}
+
+function snapshotCondition(condition: unknown): { dataType: unknown; jurisdiction: unknown } {
+  const source = condition && typeof condition === "object" ? (condition as Record<string, unknown>) : {};
+  const rawJurisdiction = source.jurisdiction;
+  return {
+    dataType: source.dataType,
+    jurisdiction:
+      Array.isArray(rawJurisdiction) && rawJurisdiction.length <= MAX_LIST_LENGTH
+        ? copySlots(rawJurisdiction)
+        : undefined,
+  };
+}
+
+function snapshotActions(source: Record<string, unknown>): Record<string, unknown> {
+  return {
+    requireConsent: source.requireConsent,
+    block: source.block,
+    escalateIfConfidenceBelow: source.escalateIfConfidenceBelow,
+  };
+}
+
 /**
  * Ethical firewall. Returns the highest level required by any matching policy.
  * Invalid input never yields level 0: it is deferred to human review (fail closed).
@@ -255,10 +306,17 @@ const LEVEL_OUTCOMES: Record<FirewallLevel, FirewallOutcome> = {
 export function evaluateFirewall(request: FirewallRequest, policies: FirewallPolicy[]): FirewallResult {
   // An explicit detector block survives every fail-closed path: it is never downgraded.
   const detectorBlocked = request?.detectorBlock === true;
-  const policiesAreList = Array.isArray(policies);
-  const invalid = policiesAreList
-    ? policies.flatMap((policy) => validatePolicy(policy).map((issue) => `${policyIdOf(policy)}: ${issue}`))
-    : ["policy set must be an array"];
+  const policyListIssue = !Array.isArray(policies)
+    ? "policy set must be an array"
+    : policies.length > MAX_LIST_LENGTH
+      ? `policy set must have at most ${MAX_LIST_LENGTH} policies`
+      : null;
+  // Validate and match the same copies, never the caller's objects.
+  const snapshots = policyListIssue === null ? copySlots(policies).map((policy) => snapshotPolicy(policy)) : [];
+  const invalid =
+    policyListIssue !== null
+      ? [policyListIssue]
+      : snapshots.flatMap((policy) => validatePolicy(policy).map((issue) => `${policyIdOf(policy)}: ${issue}`));
   const requestIsObject = !!request && typeof request === "object";
   const fieldsAreValid =
     requestIsObject &&
@@ -294,7 +352,7 @@ export function evaluateFirewall(request: FirewallRequest, policies: FirewallPol
     raise(2, "confidence missing or invalid");
   }
 
-  for (const policy of policies) {
+  for (const policy of snapshots) {
     const matches = policy.conditions.some(
       (condition) => condition.dataType === request.dataType && condition.jurisdiction.includes(request.jurisdiction),
     );
