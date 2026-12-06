@@ -21,7 +21,7 @@
 
 .navigation-rail-toggle svg { width: 17px; height: 17px; }
 .navigation-rail-toggle span { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-.navigation-rail-toggle-left { left: 0; border-left: 0; border-radius: 0 12px 12px 0; }
+.navigation-rail-toggle-left { left: 0; border-left: 0; border-radius: 0 12px 12px 0; transform: translateY(-50%) rotate(180deg); }
 .navigation-rail-toggle-right { right: 0; border-right: 0; border-radius: 12px 0 0 12px; }
 .navigation-rail-toggle:hover { background: #f3e5da; box-shadow: 0 12px 34px rgba(15, 31, 42, .18); }
 
@@ -130,4 +130,74 @@
   .navigation-accordion h3 button svg {
     transition: none;
   }
+}
+
+/* ---- Header layout (consolidated). Loaded last, so it wins over the older overrides. ---- */
+.nav-links,
+.nav-secondary { display: contents; }
+
+.site-header .nav-actions .nav-portal.nav-portal-primary {
+  padding: 9px 14px;
+  border-color: #17384b;
+  background: #17384b !important;
+  color: #fffefa !important;
+}
+.site-header .nav-actions .nav-portal.nav-portal-primary:hover { background: #102c40 !important; }
+.site-header .nav-actions .nav-portal.nav-portal-primary svg { color: #fffefa; }
+
+@media (min-width: 1181px) {
+  .site-header .header-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-areas:
+      "brand search actions"
+      "links links links"
+      "secondary secondary secondary";
+    align-items: center;
+    column-gap: clamp(18px, 2.2vw, 36px);
+    row-gap: 0;
+    min-height: 0;
+    padding-block: 12px 0;
+  }
+  .site-header .brand-lockup { grid-area: brand; justify-self: start; }
+  .site-header .header-search { grid-area: search; flex: none; width: 420px; justify-self: center; }
+  .site-header .primary-navigation { display: contents; }
+  .site-header .nav-actions { grid-area: actions; justify-self: end; width: auto; flex-wrap: nowrap; gap: 10px; }
+  .site-header .nav-links {
+    display: flex;
+    grid-area: links;
+    align-items: center;
+    justify-content: center;
+    justify-self: stretch;
+    width: 100%;
+    gap: clamp(12px, 1.5vw, 26px);
+    min-width: 0;
+    margin-top: 8px;
+    padding-block: 9px;
+    border-top: 1px solid rgba(179, 194, 199, .5);
+  }
+  .site-header .nav-secondary {
+    display: flex;
+    grid-area: secondary;
+    align-items: center;
+    justify-self: end;
+    gap: 14px;
+    margin-top: 0;
+    padding-block: 8px 10px;
+  }
+  .site-header .menu-toggle { display: none; }
+  .site-header .nav-actions a,
+  .site-header .nav-secondary a { white-space: nowrap; }
+}
+
+@media (min-width: 1181px) {
+  .site-header .nav-links { padding-block: 4px; }
+  .site-header .nav-links a { min-height: 30px; padding: 2px 0; }
+  .site-header .nav-secondary { padding-block: 4px 6px; }
+  .site-header .header-inner { padding-block: 10px 0; }
+}
+
+/* Both side tabs share one height so they read as a symmetric pair on desktop. */
+@media (min-width: 761px) {
+  .navigation-rail-toggle { width: 52px; height: 250px; min-height: 250px; justify-content: flex-start; padding-block: 16px; }
 }
