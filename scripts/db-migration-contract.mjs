@@ -18,6 +18,22 @@ function compareNames(left, right) {
   return left < right ? -1 : left > right ? 1 : 0;
 }
 
+// Numeric prefixes that were already used by two files before the sequence rule
+// was enforced. The files are immutable: the migrator records each one by name and
+// SHA-256, so renaming them would make recorded migrations look pending. Any other
+// collision must still fail. Changing this list requires a reviewed baseline decision.
+export const DOCUMENTED_LEGACY_COLLISIONS = Object.freeze([
+  Object.freeze({ sequence: "0016", names: Object.freeze(["0016_community_forum_moderation.sql", "0016_orcid_oauth.sql"]) }),
+  Object.freeze({ sequence: "0017", names: Object.freeze(["0017_encyclopedia_private_content.sql", "0017_forum_moderation_audit.sql"]) }),
+]);
+
+export function isDocumentedLegacyCollision(sequence, names) {
+  const sorted = [...names].sort();
+  return DOCUMENTED_LEGACY_COLLISIONS.some(
+    (entry) => entry.sequence === sequence && entry.names.length === sorted.length && entry.names.every((name, index) => name === sorted[index]),
+  );
+}
+
 export async function loadMigrationFiles(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
   const names = entries

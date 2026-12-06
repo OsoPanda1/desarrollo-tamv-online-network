@@ -175,10 +175,10 @@ test("checked-in migration directory permits only the documented immutable legac
   const collisions = [...bySequence.entries()]
     .filter(([, names]) => names.length > 1)
     .map(([sequence, names]) => [sequence, names.sort()]);
-  assert.deepEqual(collisions, [
-    ["0016", ["0016_community_forum_moderation.sql", "0016_orcid_oauth.sql"]],
-    ["0017", ["0017_encyclopedia_private_content.sql", "0017_forum_moderation_audit.sql"]],
-  ]);
+  assert.deepEqual(
+    collisions,
+    DOCUMENTED_LEGACY_COLLISIONS.map(({ sequence, names }) => [sequence, [...names].sort()]),
+  );
   assert.ok(files.some(({ name }) => name === "0018_forum_moderation_audit_compatibility.sql"));
 });
 
