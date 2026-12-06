@@ -52,6 +52,22 @@ test("DecisionRecord rejects invalid confidence, unknown action and incomplete p
   )
 })
 
+test("canonical hashing rejects non-JSON values instead of colliding them with empty values", () => {
+  assert.throws(() => sha256Hex([undefined]), GovernanceValidationError)
+  assert.throws(() => sha256Hex({ a: undefined }), GovernanceValidationError)
+  assert.throws(() => sha256Hex(Number.NaN), GovernanceValidationError)
+  assert.notEqual(sha256Hex([null]), sha256Hex([]))
+})
+
+test("policy match keys must be strings, so typed mismatches cannot silently disable a policy", () => {
+  assert.ok(validatePolicy({ policyId: "p", conditions: [{ dataType: 7, jurisdiction: ["MX"] }], actions: {} }).length > 0)
+  assert.ok(validatePolicy({ policyId: "p", conditions: [{ dataType: "x", jurisdiction: [1] }], actions: {} }).length > 0)
+  const numericPolicy = { policyId: "p", conditions: [{ dataType: 7, jurisdiction: ["MX"] }], actions: { requireConsent: true } }
+  const result = evaluateFirewall({ dataType: "7", jurisdiction: "MX", confidence: 0.99 }, [numericPolicy])
+  assert.equal(result.level, 2)
+  assert.notEqual(result.outcome, "allow")
+})
+
 test("policy validation reports malformed DSL entries", () => {
   assert.deepEqual(validatePolicy(privacyPolicy()), [])
   const issues = validatePolicy({ policyId: "", conditions: [], actions: { escalateIfConfidenceBelow: 2 } })

@@ -74,7 +74,16 @@ const DECISION_ACTIONS: readonly DecisionAction[] = ["respond", "allow", "requir
 
 /** Deterministic JSON: object keys sorted recursively, so equal data hashes equally. */
 export function canonicalJson(value: unknown): string {
-  if (value === null || typeof value !== "object") return JSON.stringify(value);
+  if (value === null) return "null";
+  if (typeof value === "string" || typeof value === "boolean") return JSON.stringify(value);
+  if (typeof value === "number") {
+    if (!Number.isFinite(value)) throw new GovernanceValidationError(["non-finite numbers are not JSON values"]);
+    return JSON.stringify(value);
+  }
+  if (typeof value !== "object") {
+    // undefined, functions, symbols and bigints have no JSON form; hashing them would collide.
+    throw new GovernanceValidationError([`value of type ${typeof value} is not a JSON value`]);
+  }
   if (Array.isArray(value)) return `[${value.map(canonicalJson).join(",")}]`;
   const entries = Object.keys(value as Record<string, unknown>)
     .sort()
@@ -130,9 +139,13 @@ export function validatePolicy(policy: FirewallPolicy): string[] {
     issues.push("conditions must be a non-empty array");
   } else {
     policy.conditions.forEach((condition, index) => {
-      if (!condition.dataType) issues.push(`conditions[${index}].dataType is required`);
-      if (!Array.isArray(condition.jurisdiction) || condition.jurisdiction.length === 0) {
+      if (typeof condition?.dataType !== "string" || condition.dataType === "") {
+        issues.push(`conditions[${index}].dataType must be a non-empty string`);
+      }
+      if (!Array.isArray(condition?.jurisdiction) || condition.jurisdiction.length === 0) {
         issues.push(`conditions[${index}].jurisdiction must be a non-empty array`);
+      } else if (condition.jurisdiction.some((code) => typeof code !== "string" || code === "")) {
+        issues.push(`conditions[${index}].jurisdiction entries must be non-empty strings`);
       }
     });
   }
@@ -176,8 +189,8 @@ export function evaluateFirewall(request: FirewallRequest, policies: FirewallPol
   if (invalid.length > 0) {
     return { level: 2, outcome: LEVEL_OUTCOMES[2], matchedPolicies: [], reasons: ["invalid policy set", ...invalid] };
   }
-  if (!request.dataType || !request.jurisdiction) {
-    return { level: 2, outcome: LEVEL_OUTCOMES[2], matchedPolicies: [], reasons: ["request lacks dataType or jurisdiction"] };
+  if (typeof request.dataType !== "string" || !request.dataType || typeof request.jurisdiction !== "string" || !request.jurisdiction) {
+    return { level: 2, outcome: LEVEL_OUTCOMES[2], matchedPolicies: [], reasons: ["request lacks a string dataType or jurisdiction"] };
   }
 
   let level: FirewallLevel = 0;
