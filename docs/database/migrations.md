@@ -38,6 +38,15 @@ El contrato del migrador rechaza dos nombres con el mismo prefijo de cuatro cifr
 
 Se añadió una prueba de regresión para cargar el directorio real `migrations/` y comprobar que los identificadores numéricos sean únicos, además de las pruebas unitarias del contrato del plan.
 
+## Colisiones legadas documentadas (0016 y 0017)
+
+Dos prefijos aparecen en dos archivos cada uno. Son inmutables: el migrador registra cada archivo por nombre y SHA-256, y renombrarlos haría que las migraciones ya registradas parezcan pendientes. La lista vive en `DOCUMENTED_LEGACY_COLLISIONS` (`scripts/db-migration-contract.mjs`) y la usan tanto la prueba de regresión como `pnpm audit:gaps`. Cualquier colisión fuera de esa lista sigue siendo de severidad alta y bloquea `--strict`.
+
+- `0016_community_forum_moderation.sql` y `0016_orcid_oauth.sql`
+- `0017_encyclopedia_private_content.sql` y `0017_forum_moderation_audit.sql`
+
+Reconciliar la línea base de la base compartida (cuáles nombres están registrados) requiere inspeccionar `public.tamv_schema_migrations` en cada entorno. Hasta entonces, no se renombran ni se reordenan estos archivos.
+
 ## Community forum moderation\n\nSee [`docs/architecture/community-forum-moderation.md`](../architecture/community-forum-moderation.md) for the permission model, audit trail, migration ordering and verification gates. Migration `0016_community_forum_moderation.sql` is additive and defaults existing topics and replies to `visible`; it must be applied and verified before deploying code that queries the new columns.\n\n## Read-only preflight
 
 Run `pnpm db:preflight` against the intended database before any migration. It verifies required table/column presence and reports orphan/duplicate counts without printing row contents or changing data. Use `pnpm db:preflight -- --strict` to return a failing exit code when integrity findings exist. A non-strict run is diagnostic only; warnings still require review.

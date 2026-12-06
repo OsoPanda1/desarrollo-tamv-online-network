@@ -2,6 +2,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, extname, join, relative, resolve, sep } from "node:path";
 import { pathToFileURL } from "node:url";
+import { isDocumentedLegacyCollision } from "./db-migration-contract.mjs";
 
 const ROOT = process.cwd();
 const EXCLUDED_DIRS = new Set(["node_modules", ".next", ".git", ".vercel", "coverage", "dist"]);
@@ -172,7 +173,11 @@ export function auditRepositoryGaps() {
     const identifier = Number(match[1]);
     const previousName = sequenceOwners.get(identifier);
     if (previousName) {
-      add("high", "duplicate-migration-sequence", `migration sequence ${match[1]} is used by both ${previousName} and ${name}`);
+      if (isDocumentedLegacyCollision(match[1], [previousName, name])) {
+        add("info", "documented-legacy-migration-collision", `migration sequence ${match[1]} is a documented immutable collision: ${previousName} and ${name}`);
+      } else {
+        add("high", "duplicate-migration-sequence", `migration sequence ${match[1]} is used by both ${previousName} and ${name}`);
+      }
       continue;
     }
     sequenceOwners.set(identifier, name);
