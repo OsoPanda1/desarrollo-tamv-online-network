@@ -137,7 +137,16 @@ export function buildCodeContextIndex(projectRoot = ROOT) {
 }
 
 export function searchCodeContext(index, query, limit = 30) {
-  const queryTokens = [...new Set(tokenize(query))];
+  const baseTokens = tokenize(query);
+  const expandedTokens = new Set(baseTokens);
+  for (const group of TERM_GROUPS) {
+    if (group.some((term) => baseTokens.includes(term))) {
+      for (const term of group) {
+        for (const token of tokenize(term)) expandedTokens.add(token);
+      }
+    }
+  }
+  const queryTokens = [...expandedTokens];
   if (queryTokens.length === 0) return [];
   const ranked = [];
   for (const symbol of index.symbols) {
