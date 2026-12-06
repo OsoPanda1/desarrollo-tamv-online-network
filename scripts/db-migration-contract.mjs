@@ -9,7 +9,7 @@ const SHA256_PATTERN = /^[a-f0-9]{64}$/;
 // Keep their exact filenames for already-applied database ledgers; all new migrations
 // must use a unique sequence. Remove this compatibility exception only after a
 // separately planned ledger-baseline migration, never by renaming applied files.
-const LEGACY_SEQUENCE_COLLISIONS = new Map([
+export const LEGACY_SEQUENCE_COLLISIONS = new Map([
   ["0016", new Set(["0016_community_forum_moderation.sql", "0016_orcid_oauth.sql"])],
   ["0017", new Set(["0017_encyclopedia_private_content.sql", "0017_forum_moderation_audit.sql"])],
 ]);

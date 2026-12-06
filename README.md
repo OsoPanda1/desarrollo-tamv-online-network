@@ -4,7 +4,7 @@
 
 TAMV Online Network — *Tecnología Avanzada Mexicana Versátil* — es una iniciativa independiente que conecta investigación, software, ciencia abierta, comunidades digitales y memoria territorial. Este repositorio contiene la aplicación institucional bilingüe, sus contratos de API, la capa de gobernanza y evidencia, el módulo de recibos verificables (MSR v2), la base de conocimiento, las migraciones, las pruebas y la documentación técnica.
 
-> **Límite de estado.** La presencia de código o documentación no demuestra por sí sola que una función esté desplegada, configurada o validada en producción. Cada afirmación de este README se contrasta con el commit, la prueba o la observación que la respalda. El estado completo del corte está en la [auditoría de estado del repositorio](docs/audits/repository-audit-2026-12-04.md).
+> **Límite de estado.** La presencia de código o documentación no demuestra por sí sola que una función esté desplegada, configurada o validada en producción. Cada afirmación de este README se contrasta con el commit, la prueba o la observación que la respalda. Las auditorías de referencia son el [estado integral del 2026-12-03](docs/audits/repository-state-2026-12-03.md) y la [auditoría de contratos y migraciones del 2026-12-04](docs/audits/repository-audit-2026-12-04.md); ninguna sustituye la ejecución sobre el SHA actual.
 
 ---
 
@@ -137,7 +137,7 @@ El corpus es reproducible (12 documentos versionados) y se valida con `npm run i
 
 ### 4.10 API pública y federación
 
-Un contrato OpenAPI documenta 27 rutas: salud, investigación, HCU, exportaciones, ecosistema, procedencia, evidencia, estándar, logros, observabilidad, TAMV Pass, foro, catálogo público de celdas y grafo público de conocimiento. El catálogo de ecosistema distingue `catalogued`, `contracted`, `adapter_implemented`, `contract_tested` y `verified`.
+Un contrato OpenAPI documenta 28 rutas: salud, investigación, HCU, exportaciones, ecosistema, procedencia, evidencia, estándar, logros, observabilidad, TAMV Pass, foro, catálogo público de celdas y grafo público de conocimiento. El catálogo de ecosistema distingue `catalogued`, `contracted`, `adapter_implemented`, `contract_tested` y `verified`.
 
 Un endpoint documentado no es un endpoint desplegado. La federación se activa sólo con URL HTTPS verificada y contratos explícitos.
 
@@ -180,30 +180,32 @@ Conteos del árbol de trabajo de la última auditoría (corte 2026-12-03; no rev
 
 | Artefacto | Cantidad |
 |---|---:|
-| Páginas (`app/**/page.tsx`) | 59 |
-| Route Handlers (`app/**/route.ts`) | 99 |
-| Archivos TypeScript de dominio (`lib/`) | 165 |
-| Componentes (`components/`) | 113 |
-| Migraciones SQL versionadas | 20 |
-| Archivos de prueba | 121 |
-| Documentos Markdown | 161 |
-| Rutas en OpenAPI | 26 |
+| Páginas (`app/**/page.tsx`) | 62 |
+| Route Handlers (`app/**/route.ts`) | 100 |
+| Archivos TypeScript de dominio (`lib/`) | 167 |
+| Componentes (`components/`) | 115 |
+| Migraciones SQL versionadas | 21 archivos (19 secuencias; dos colisiones históricas documentadas) |
+| Archivos de prueba | 124 |
+| Documentos Markdown versionados | 169 |
+| Rutas en OpenAPI | 28 |
 | Documentos del corpus Isabella | 12 |
 | Registros BibTeX de soberanía digital | 364 |
 
-### Última validación local registrada — corte 2026-12-03 (histórica; no valida el commit actual)
+### Última validación local registrada — corte 2026-12-04 (histórica; no valida el commit actual)
 
 | Comando | Resultado local |
 |---|---|
-| `npm test` | 760 pruebas, 760 aprobadas, 0 fallos |
+| `npm test` | 810 pruebas, 810 aprobadas, 0 fallos |
 | `npm run typecheck` | Sin errores |
 | `npm run build` | Build de producción correcto |
-| `npm run env:check` | 79 variables documentadas, 78 leídas, 0 sin documentar, 0 sin uso |
+| `npm run env:check` | 83 variables documentadas, 82 leídas, 0 sin documentar, 0 sin uso |
 | `npm run isabella:corpus:check` | Corpus actualizado, 12 documentos |
-| `npm run docs:encyclopedia:check` | 7 pruebas aprobadas |
+| `npm run docs:encyclopedia:check` | 12 pruebas aprobadas |
+| `npm run audit:gaps -- --strict` | 0 hallazgos altos; 2 avisos de colisiones históricas documentadas |
+| `npm run security:secrets` | Sin credenciales de alta confianza en archivos rastreados |
 | `npm run deploy:verify:check` | Evidencia de despliegue válida |
 
-Estos resultados son **locales e históricos**: corresponden al árbol de trabajo del 2026-12-03, no al commit actual. No equivalen a CI remoto verde. El corte actual contiene cambios posteriores y requiere volver a ejecutar todas las compuertas.
+Estos resultados son **locales e históricos**: corresponden al árbol de trabajo del 2026-12-04 usado para preparar este corte, no al commit publicado ni a CI remoto. No equivalen a CI remoto verde. Un commit posterior o un despliegue distinto requieren volver a ejecutar todas las compuertas.
 
 ### Comandos base
 
@@ -373,8 +375,8 @@ Las versiones exactas se leen de `package.json` y del lockfile; esta lista no im
 | Dimensión | Estado |
 |---|---|
 | Aplicación y documentación | Implementadas |
-| Suite local | 760/760 en el corte 2026-12-03 |
-| Typecheck y build local | Correctos en el corte |
+| Suite local | 810/810 en el corte local del 2026-12-04 |
+| Typecheck y build local | Correctos |
 | Despliegue observado | `b062e18`, 11/11 comprobaciones HTTP |
 | Readiness | 503 (base de datos no configurada) |
 | CI remoto | Bloqueado por facturación |
@@ -438,7 +440,7 @@ Validate the machine-readable registry and coverage ledger, then preview the sou
 
 ```bash
 pnpm knowledge:validate
-pnpm knowledge:ingest --dry-run
+pnpm knowledge:ingest -- --dry-run
 ```
 
 The metadata collector uses the checked-in source allowlist, checks each site's `robots.txt`, limits response sizes and timeouts, keeps requests sequential, and writes item-level metadata with an observed-response SHA-256 fingerprint. Its default mode does **not** retain page bodies. Full-content retention requires an explicit flag and a source whose license state and capture mode have been approved.

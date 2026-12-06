@@ -146,7 +146,7 @@ Capa nueva de evidencia verificable:
 | Idempotencia single-process | `lib/msr/v2/idempotency.ts` | `tests/msr-v2-governance.test.mjs` |
 | Errores RFC 9457 | `lib/msr/v2/errors.ts` | `tests/msr-v2-primitives.test.mjs` |
 | Vectores reproducibles | `docs/specs/msr-v2-test-vectors/` | `tests/msr-v2-vectors.test.mjs` |
-| Verificador CLI | `scripts/msr-v2-verify.mjs` | `pnpm msr:v2:verify` |
+| Verificador CLI | `scripts/msr-v2-verify.mjs` | `pnpm msr:v2:verify <bundle.json>` |
 
 Límites actuales: ya existen endpoints de emisión, consulta, verificación y preparación de checkpoints locales. La migración 0013 define una restricción `UNIQUE` para idempotencia y una tabla outbox escrita en la transacción de emisión; la migración 0015 define checkpoints locales. No se verificó que dichas migraciones estén aplicadas en el entorno de producción ni que la concurrencia haya pasado pruebas de integración contra PostgreSQL. No existe aún un worker de outbox operativo, testigos independientes con firmas verificadas, anclaje RFC 3161, ML-DSA/SLH-DSA implementados ni consenso distribuido. La especificación completa está en [`docs/architecture/msr-v2.md`](../architecture/msr-v2.md).
 

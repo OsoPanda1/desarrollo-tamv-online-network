@@ -273,7 +273,7 @@ Comandos adicionales:
 ```bash
 pnpm db:preflight
 pnpm db:migrate:plan
-pnpm standard:check
+pnpm standard:check -- examples/standard-declaration.json --reference-date 2026-12-04
 pnpm hf:snapshot
 pnpm hf:governance-snapshot
 pnpm isabella:corpus:check

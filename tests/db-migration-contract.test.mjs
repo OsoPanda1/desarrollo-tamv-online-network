@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
+import { auditRepositoryGaps } from "../scripts/audit-repository-gaps.mjs";
 import { createMigrationPlan, loadMigrationFiles } from "../scripts/db-migration-contract.mjs";
 
 const identity = {
@@ -179,4 +180,14 @@ test("checked-in migration directory permits only the documented immutable legac
     ["0017", ["0017_encyclopedia_private_content.sql", "0017_forum_moderation_audit.sql"]],
   ]);
   assert.ok(files.some(({ name }) => name === "0018_forum_moderation_audit_compatibility.sql"));
+});
+
+test("repository gap audit warns about documented legacy collisions instead of failing strict mode", () => {
+  const { findings } = auditRepositoryGaps();
+  const migrationHigh = findings.filter(({ severity, code }) => severity === "high" && code.includes("migration"));
+  const legacy = findings.filter(({ code }) => code === "documented-legacy-migration-sequence");
+
+  assert.deepEqual(migrationHigh, []);
+  assert.equal(legacy.length, 2);
+  assert.ok(legacy.every(({ severity }) => severity === "medium"));
 });

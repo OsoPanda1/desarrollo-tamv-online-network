@@ -79,7 +79,7 @@ test("provenance API rejects invalid UTF-8 without reflecting request bytes", as
   const result = await response.json();
   assert.equal(response.status, 400);
   assert.equal(result.error, "invalid_utf8");
-  assert.equal(JSON.stringify(result).includes("�"), false);
+  assert.equal(JSON.stringify(result).includes("\ufffd"), false);
 });
 
 test("provenance API returns validation issues without echoing submitted payload", async () => {
