@@ -46,6 +46,20 @@ const DECLARATIONS = [
   { kind: "java-method", regex: /^\s*(?:(?:public|protected|private|static|final|synchronized|abstract|native|override|virtual|async|\w+)\s+)+[\w<>?,.\[\]]+\s+([\p{L}_$][\p{L}\p{N}_$]*)\s*\(/u },
 ];
 
+const TERM_GROUPS = [
+  ["registro", "ledger", "bitacora", "libro"],
+  ["firma", "signature", "sign", "ed25519"],
+  ["cobro", "pago", "payment", "billing"],
+  ["identidad", "identity", "did", "nvida"],
+  ["memoria", "memory", "mnemos", "contexto"],
+  ["gobernanza", "governance", "crown", "policy"],
+  ["conocimiento", "knowledge", "grafo", "graph"],
+  ["seguridad", "security", "secret", "credential"],
+  ["evidencia", "evidence", "prueba", "test", "verificacion", "verify"],
+  ["busqueda", "search", "consulta", "query"],
+  ["modelo", "model", "inferencia", "inference"],
+  ["ruta", "route", "endpoint", "api"],
+];
 const posix = (value) => value.split(sep).join("/");
 const tokenize = (value) => value
   .replace(/([a-z\d])([A-Z])/gu, "$1 $2")

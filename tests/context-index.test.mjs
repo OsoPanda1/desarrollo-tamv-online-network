@@ -41,7 +41,7 @@ test("search ranks matching symbols and supports compound/case-insensitive terms
     const index = buildCodeContextIndex(root);
     const results = searchCodeContext(index, "ledger verifier");
     assert.ok(results.length > 0);
-    assert.ok(results.some((item) => item.name === "LedgerVerifier"));
+    assert.ok(results.some((item) => item.name === "LedgerVerifier"));\n    const spanishResults = searchCodeContext(index, "registro");\n    assert.ok(spanishResults.some((item) => item.name === "LedgerVerifier"), "Spanish query should find ledger symbols");
     assert.ok(results.every((item) => Number.isInteger(item.score) && item.score > 0));
   } finally { rmSync(root, { recursive: true, force: true }); }
 });
