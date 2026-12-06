@@ -1,9 +1,31 @@
-import { getRequestSession } from "@/lib/auth-helpers"
-import { getVisibleTopic, isValidForumId, toPublicTopic } from "@/lib/forum/read"
-import { apiError, apiJson } from "@/lib/http"
+import { getAppRole, getRequestSession } from "@/lib/auth-helpers"
+import { isValidForumId, getVisibleTopic, toPublicTopic } from "@/lib/forum/read"
+import { removeForumTopic } from "@/lib/forum/removal"
+import { apiError, apiJson, isSameOriginRequest, readOptionalJsonBody, RequestBodyError } from "@/lib/http"
 
 export const dynamic = "force-dynamic"
 export const runtime = "nodejs"
+
+export async function DELETE(request: Request, context: { params: Promise<{ id: string }> }) {
+  if (!isSameOriginRequest(request)) return apiError("Origen no autorizado.", 403)
+  const session = await getRequestSession(request.headers)
+  if (!session?.user) return apiError("Inicia sesión para eliminar una conversación.", 401)
+
+  const { id } = await context.params
+  if (!isValidForumId(id)) return apiError("Conversación no encontrada.", 404)
+
+  let input: unknown
+  try {
+    input = await readOptionalJsonBody(request)
+  } catch (error) {
+    return apiError(error instanceof RequestBodyError ? error.message : "Solicitud no válida.", 400)
+  }
+
+  const role = await getAppRole(session.user.id)
+  const result = await removeForumTopic({ id: session.user.id, role }, id, input)
+  if (!result.ok) return apiError(result.error, result.status)
+  return apiJson({ removed: true, id })
+}
 
 export async function GET(request: Request, context: { params: Promise<{ id: string }> }) {
   const { id } = await context.params

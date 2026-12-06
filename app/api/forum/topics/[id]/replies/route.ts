@@ -29,14 +29,16 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
       [id],
     );
     if (!topic.rowCount) return apiError("Conversación no encontrada.", 404);
+    const session = await getRequestSession(request.headers);
     const result = await pool.query(
-      `SELECT r.id, r.body, r.created_at AS "createdAt", u.name AS "authorName"
+      `SELECT r.id, r.body, r.created_at AS "createdAt", u.name AS "authorName",
+              COALESCE(r.user_id = $4::text, false) AS "isOwn"
          FROM public.forum_replies r
          JOIN public."user" u ON u.id = r.user_id
         WHERE r.topic_id = $1 AND r.moderation_status = 'visible'
         ORDER BY r.created_at ASC, r.id ASC
         LIMIT $2 OFFSET $3`,
-      [id, limit + 1, offset],
+      [id, limit + 1, offset, session?.user?.id ?? null],
     );
     const hasMore = result.rows.length > limit;
     return apiJson({

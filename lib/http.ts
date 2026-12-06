@@ -181,3 +181,9 @@ export function apiError(message: string, status: number) {
 export function apiJson<T>(data: T, status = 200) {
   return NextResponse.json(data, { status, headers: { "Cache-Control": "no-store" } })
 }
+
+/** A request may carry no body; when a Content-Type is sent, the body must be JSON. */
+export async function readOptionalJsonBody(request: Request, maxBytes = 2_048): Promise<unknown> {
+  if (!request.headers.get("content-type")) return {}
+  return readJsonBody(request, maxBytes)
+}

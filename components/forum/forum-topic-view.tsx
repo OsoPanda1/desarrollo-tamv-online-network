@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { authClient } from "@/lib/auth-client";
 
@@ -15,7 +16,7 @@ type Topic = {
   authorName: string;
   replyCount: number;
 };
-type Reply = { id: string; body: string; createdAt: string; authorName: string };
+type Reply = { id: string; body: string; createdAt: string; authorName: string; isOwn?: boolean };
 type TopicResponse = { topic?: Topic; viewer?: { authenticated: boolean; isAuthor: boolean }; error?: string };
 type RepliesResponse = { replies?: Reply[]; nextOffset?: number | null; error?: string };
 
@@ -33,6 +34,7 @@ function readableDate(value: string) {
 
 export function ForumTopicView({ topicId }: { topicId: string }) {
   const { data: session } = authClient.useSession();
+  const router = useRouter();
   const authenticated = Boolean(session?.user);
   const [topic, setTopic] = useState<Topic | null>(null);
   const [replies, setReplies] = useState<Reply[]>([]);
@@ -43,6 +45,7 @@ export function ForumTopicView({ topicId }: { topicId: string }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [isAuthor, setIsAuthor] = useState(false);
 
   const loadReplies = useCallback(async (offset = 0) => {
     setLoadingReplies(true);
@@ -72,6 +75,7 @@ export function ForumTopicView({ topicId }: { topicId: string }) {
         if (!response.ok || !payload.topic) throw new Error(payload.error ?? "Conversación no encontrada.");
         if (!active) return;
         setTopic(payload.topic);
+        setIsAuthor(Boolean(payload.viewer?.isAuthor));
         await loadReplies(0);
       } catch (cause) {
         if (active) setError(cause instanceof Error ? cause.message : "No fue posible cargar la conversación.");
@@ -82,6 +86,53 @@ export function ForumTopicView({ topicId }: { topicId: string }) {
     void load();
     return () => { active = false; };
   }, [loadReplies, topicId]);
+
+  async function removeTopic() {
+    if (!topic) return;
+    if (!window.confirm("¿Eliminar tu conversación? Dejará de mostrarse en el foro. La acción queda registrada.")) return;
+    setBusy(true);
+    setError("");
+    setNotice("");
+    try {
+      const response = await fetch(`/api/forum/topics/${topicId}`, {
+        method: "DELETE",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: "{}",
+      });
+      const payload = await response.json() as { error?: string };
+      if (!response.ok) throw new Error(payload.error ?? "No fue posible eliminar la conversación.");
+      router.push("/foro");
+      router.refresh();
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "No fue posible eliminar la conversación.");
+      setBusy(false);
+    }
+  }
+
+  async function removeReply(reply: Reply) {
+    if (!window.confirm("¿Eliminar tu respuesta? Dejará de mostrarse. La acción queda registrada.")) return;
+    setBusy(true);
+    setError("");
+    setNotice("");
+    try {
+      const response = await fetch(`/api/forum/topics/${topicId}/replies/${reply.id}`, {
+        method: "DELETE",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: "{}",
+      });
+      const payload = await response.json() as { error?: string };
+      if (!response.ok) throw new Error(payload.error ?? "No fue posible eliminar la respuesta.");
+      setReplies((current) => current.filter((item) => item.id !== reply.id));
+      setTopic((current) => current ? { ...current, replyCount: Math.max(0, current.replyCount - 1) } : current);
+      setNotice("Respuesta eliminada.");
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "No fue posible eliminar la respuesta.");
+    } finally {
+      setBusy(false);
+    }
+  }
 
   async function submitReply(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -127,6 +178,7 @@ export function ForumTopicView({ topicId }: { topicId: string }) {
       <h1 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">{topic.title}</h1>
       <p className="mt-3 whitespace-pre-wrap text-sm leading-7 text-muted-foreground">{topic.body}</p>
       <p className="mt-4 text-xs text-muted-foreground">Por {topic.authorName} · {readableDate(topic.createdAt)} · {topic.replyCount} respuestas</p>
+      {isAuthor && <button className="mt-4 rounded-full border border-border px-4 py-2 text-sm" type="button" disabled={busy} onClick={() => void removeTopic()}>Eliminar mi conversación</button>}
     </header>
 
     {error && <p className="mt-5 rounded-xl border border-red-300 bg-red-50 p-4 text-sm text-red-900" role="alert">{error}</p>}
@@ -138,6 +190,7 @@ export function ForumTopicView({ topicId }: { topicId: string }) {
         {replies.map((reply) => <li className="rounded-xl border border-border bg-card p-4" key={reply.id}>
           <p className="whitespace-pre-wrap text-sm leading-6">{reply.body}</p>
           <p className="mt-2 text-xs text-muted-foreground">{reply.authorName} · {readableDate(reply.createdAt)}</p>
+          {reply.isOwn && <button className="mt-2 rounded-full border border-border px-3 py-1 text-xs" type="button" disabled={busy} onClick={() => void removeReply(reply)}>Eliminar mi respuesta</button>}
         </li>)}
       </ol>}
       {nextOffset !== null && <button className="mt-4 rounded-full border border-border px-5 py-3 text-sm" type="button" disabled={loadingReplies} onClick={() => void loadReplies(nextOffset)}>{loadingReplies ? "Cargando…" : "Cargar más respuestas"}</button>}

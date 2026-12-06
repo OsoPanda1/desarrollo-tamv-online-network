@@ -21,10 +21,13 @@ export async function GET(request: Request) {
       ? categoryParam
       : null;
     const query = (url.searchParams.get("q") ?? "").trim().replace(/\s+/g, " ").slice(0, 120);
-    const values: unknown[] = [];
+    const session = await getRequestSession(request.headers);
+    // $1 is the viewer id (or null). Only the boolean "isOwn" leaves the server, never user ids.
+    const values: unknown[] = [session?.user?.id ?? null];
     let sql = `SELECT t.id, t.title, t.body, t.category, t.status,
               t.created_at AS "createdAt", t.last_activity_at AS "lastActivityAt",
-              u.name AS "authorName", COUNT(r.id)::int AS "replyCount"
+              u.name AS "authorName", COUNT(r.id)::int AS "replyCount",
+              COALESCE(t.user_id = $1::text, false) AS "isOwn"
          FROM public.forum_topics t
          JOIN public."user" u ON u.id = t.user_id
          LEFT JOIN public.forum_replies r

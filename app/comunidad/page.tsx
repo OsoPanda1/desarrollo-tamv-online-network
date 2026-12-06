@@ -6,6 +6,7 @@ import { TamvSectionMedia } from "@/components/tamv-section-media"
 import { LanguageSwitch } from "@/components/shared/language-switch"
 import { PageIntro } from "@/components/shared/page-intro"
 import { resolveLocale } from "@/lib/i18n"
+import { listRecentVisibleTopics, type RecentForumTopic } from "@/lib/forum/read"
 
 type SearchParams = Promise<{ lang?: string }>
 
@@ -25,6 +26,13 @@ const paths = [
 export default async function CommunityPage({ searchParams }: { searchParams: SearchParams }) {
   const locale = resolveLocale((await searchParams).lang)
   const english = locale === "en"
+  // Live forum activity. null means the database is unavailable; the page still renders.
+  let recentTopics: RecentForumTopic[] | null = null
+  try {
+    recentTopics = await listRecentVisibleTopics(5)
+  } catch {
+    console.error("Community landing forum read failed")
+  }
   return <TamvAppShell locale={locale} vertical="community">
     <PageIntro number="02" eyebrow={english ? "TAMV ONLINE NETWORK · COMMUNITY DEVS" : "TAMV ONLINE NETWORK · COMMUNITY DEVS"} title={english ? "Build in the open." : "Construye en abierto."} accent={english ? "Projects, people and shared resources." : "Proyectos, talento y recursos compartidos."} description={english ? "A practical space for developers, software architects, designers, students and independent creators to discover work, contribute skills and submit projects." : "Un espacio práctico para desarrolladores, arquitectos de software, diseñadores, estudiantes y creadores independientes que quieren descubrir proyectos, aportar talento y presentar sus propios trabajos."} locale={locale} actions={<LanguageSwitch pathname="/comunidad" locale={locale} />} />
     <section className="section">
@@ -36,6 +44,21 @@ export default async function CommunityPage({ searchParams }: { searchParams: Se
         <div className="community-dev-paths">
           {paths.map((item) => { const Icon = item.icon; return <article className="community-dev-path" key={item.number}><div className="community-dev-path-top"><span>{item.number}</span><Icon aria-hidden="true" /></div><h2>{english ? item.titleEn : item.titleEs}</h2><p>{english ? item.bodyEn : item.bodyEs}</p><Link href={item.href}>{english ? item.actionEn : item.actionEs} <ArrowRight aria-hidden="true" /></Link></article> })}
         </div>
+        <section className="community-dev-resource" aria-labelledby="community-forum-title">
+          <div>
+            <p className="eyebrow">{english ? "COMMUNITY FORUM" : "FORO COMUNITARIO"}</p>
+            <h2 id="community-forum-title">{english ? "Latest conversations" : "Conversaciones recientes"}</h2>
+            {recentTopics === null ? <p>{english ? "The forum is temporarily unavailable." : "El foro no está disponible temporalmente."}</p>
+              : recentTopics.length === 0 ? <p>{english ? "No conversations yet. Open the first one from the forum." : "Todavía no hay conversaciones. Abre la primera desde el foro."}</p>
+              : <ol className="community-forum-recent">
+                {recentTopics.map((topic) => <li key={topic.id}>
+                  <Link href={`/foro/${topic.id}`}>{topic.title}</Link>
+                  <span> · {topic.replyCount} {english ? "replies" : "respuestas"} · {new Date(topic.lastActivityAt).toLocaleDateString(english ? "en-US" : "es-MX", { dateStyle: "medium" })}</span>
+                </li>)}
+              </ol>}
+          </div>
+          <div className="community-dev-resource-links"><Link href="/foro">{english ? "Open the forum" : "Abrir el foro"} <ArrowUpRight aria-hidden="true" /></Link></div>
+        </section>
         <section className="community-dev-resource" aria-labelledby="community-resources-title"><div><p className="eyebrow">{english ? "DEVELOPER RESOURCES" : "RECURSOS PARA DESARROLLADORES"}</p><h2 id="community-resources-title">{english ? "Use the interfaces that already exist." : "Aprovecha las interfaces disponibles."}</h2><p>{english ? "Inspect the API quickstart, open data exports, HCU graph and public ecosystem metadata. Each interface describes its access conditions and limitations." : "Consulta la guía de API, las exportaciones de datos abiertos, el grafo HCU y los metadatos públicos del ecosistema. Cada interfaz describe sus condiciones de acceso y limitaciones."}</p></div><div className="community-dev-resource-links"><Link href="/desarrolladores">API y guía de inicio <ArrowUpRight aria-hidden="true" /></Link><Link href="/proyectos">Catálogo de proyectos <ArrowUpRight aria-hidden="true" /></Link><a href="https://github.com/OsoPanda1/desarrollo-tamv-online-network" target="_blank" rel="noopener noreferrer">Repositorio principal <ArrowUpRight aria-hidden="true" /></a><a href="https://lounge.ai/@tamvonline" target="_blank" rel="noopener noreferrer">TAMV en AI Lounge <ArrowUpRight aria-hidden="true" /></a></div></section>
         <section className="community-dev-sustainability"><div><Users aria-hidden="true" /><h2>{english ? "Creator sustainability" : "Sostenibilidad de quienes crean"}</h2></div><p>{english ? "The community can explore sponsorships, services and mixed licensing, but revenue-sharing percentages and payout rules must be published as formal terms before being represented as an active benefit. No automatic creator fund or 75/25 distribution is claimed by this page." : "La comunidad puede explorar patrocinios, servicios y licencias híbridas, pero los porcentajes de reparto y las reglas de pago deben publicarse como condiciones formales antes de presentarse como un beneficio activo. Esta página no afirma que exista un fondo automático ni una distribución 75/25 operativa."}</p><Link href="/apoyar">{english ? "Explore support options" : "Consultar formas de apoyo"} <ArrowUpRight aria-hidden="true" /></Link></section>
         <div className="community-dev-bridge"><div><BookOpen aria-hidden="true" /><div><h2>{english ? "From a working project to citable research" : "De un proyecto funcional a investigación citable"}</h2><p>{english ? "When a project has stable documentation, traceable sources and a reviewable release, it can be proposed for study and research review. Promotion is a review path, not an automatic status change." : "Cuando un proyecto dispone de documentación estable, fuentes trazables y una versión revisable, puede proponerse para evaluación en estudio e investigación. La promoción es una ruta de revisión, no un cambio de estado automático."}</p></div></div><Link href={english ? "/estudio?lang=en" : "/estudio"}>{english ? "Visit study and research" : "Visitar estudio e investigación"} <ArrowUpRight aria-hidden="true" /></Link></div>

@@ -6,9 +6,9 @@ import { authClient } from "@/lib/auth-client";
 
 type Topic = {
   id: string; title: string; body: string; category: "general" | "research" | "projects" | "community";
-  status: "open" | "locked"; createdAt: string; lastActivityAt: string; authorName: string; replyCount: number;
+  status: "open" | "locked"; createdAt: string; lastActivityAt: string; authorName: string; replyCount: number; isOwn?: boolean;
 };
-type Reply = { id: string; body: string; createdAt: string; authorName: string };
+type Reply = { id: string; body: string; createdAt: string; authorName: string; isOwn?: boolean };
 type Category = Topic["category"];
 type ListResponse = { topics?: Topic[]; nextOffset?: number | null; error?: string };
 type RepliesResponse = { replies?: Reply[]; nextOffset?: number | null; error?: string };
@@ -135,6 +135,43 @@ export function ForumBoard({ canModerate = false }: { canModerate?: boolean }) {
     }
   }
 
+  async function removeTopic(topic: Topic) {
+    if (!window.confirm("¿Eliminar tu conversación? Dejará de mostrarse en el foro. La acción queda registrada.")) return;
+    setBusy(true); setError(""); setNotice("");
+    try {
+      const response = await fetch(`/api/forum/topics/${topic.id}`, {
+        method: "DELETE", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: "{}",
+      });
+      const payload = await response.json() as { error?: string };
+      if (!response.ok) throw new Error(payload.error ?? "No fue posible eliminar la conversación.");
+      setTopics((current) => current.filter((item) => item.id !== topic.id));
+      setNotice("Conversación eliminada.");
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "No fue posible eliminar la conversación.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function removeReply(topic: Topic, reply: Reply) {
+    if (!window.confirm("¿Eliminar tu respuesta? Dejará de mostrarse. La acción queda registrada.")) return;
+    setBusy(true); setError(""); setNotice("");
+    try {
+      const response = await fetch(`/api/forum/topics/${topic.id}/replies/${reply.id}`, {
+        method: "DELETE", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: "{}",
+      });
+      const payload = await response.json() as { error?: string };
+      if (!response.ok) throw new Error(payload.error ?? "No fue posible eliminar la respuesta.");
+      setRepliesByTopic((current) => ({ ...current, [topic.id]: (current[topic.id] ?? []).filter((item) => item.id !== reply.id) }));
+      setTopics((current) => current.map((item) => item.id === topic.id ? { ...item, replyCount: Math.max(0, item.replyCount - 1) } : item));
+      setNotice("Respuesta eliminada.");
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "No fue posible eliminar la respuesta.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
   return <div className="mx-auto w-full max-w-6xl px-5 py-10 sm:px-8">
     <header className="rounded-3xl border border-[#ddd9d0] bg-gradient-to-br from-[#fffefa] via-[#f7f6f2] to-[#eaf0f2] p-7 text-[#162a3c] sm:p-10">
       <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#875638]">TAMV · Comunidad y conversación</p>
@@ -206,10 +243,10 @@ export function ForumBoard({ canModerate = false }: { canModerate?: boolean }) {
           <p className="mt-4 text-xs text-muted-foreground">Por {topic.authorName} · {readableDate(topic.createdAt)} · {topic.replyCount} respuestas</p>
           <div className="mt-4 flex flex-wrap gap-2">
             <button className="rounded-full border border-border px-4 py-2 text-sm" type="button" disabled={loadingReplies !== null} onClick={() => expanded === topic.id ? setExpanded(null) : void loadReplies(topic.id)}>{expanded === topic.id ? "Ocultar respuestas" : "Ver / responder"}</button>
-            <Link className="rounded-full border border-border px-4 py-2 text-sm" href={`/foro/${topic.id}`}>Conversación completa</Link>
+            <Link className="rounded-full border border-border px-4 py-2 text-sm" href={`/foro/${topic.id}`}>Conversación completa</Link>{topic.isOwn && <button className="rounded-full border border-border px-4 py-2 text-sm" type="button" disabled={busy} onClick={() => void removeTopic(topic)}>Eliminar mi conversación</button>}
           </div>
           {expanded === topic.id && <div className="mt-5 border-t border-border pt-5">
-            {(repliesByTopic[topic.id] ?? []).map((reply) => <div className="border-b border-border py-3 last:border-0" key={reply.id}><p className="whitespace-pre-wrap text-sm">{reply.body}</p><p className="mt-2 text-xs text-muted-foreground">{reply.authorName} · {readableDate(reply.createdAt)}</p></div>)}
+            {(repliesByTopic[topic.id] ?? []).map((reply) => <div className="border-b border-border py-3 last:border-0" key={reply.id}><p className="whitespace-pre-wrap text-sm">{reply.body}</p><p className="mt-2 text-xs text-muted-foreground">{reply.authorName} · {readableDate(reply.createdAt)}</p>{reply.isOwn && <button className="mt-2 rounded-full border border-border px-3 py-1 text-xs" type="button" disabled={busy} onClick={() => void removeReply(topic, reply)}>Eliminar mi respuesta</button>}</div>)}
             {loadingReplies === topic.id && <p className="py-3 text-sm text-muted-foreground">Cargando respuestas…</p>}
             {replyOffsets[topic.id] !== null && replyOffsets[topic.id] !== undefined && <button className="mt-3 rounded-full border border-border px-4 py-2 text-sm" type="button" disabled={loadingReplies !== null} onClick={() => void loadReplies(topic.id, replyOffsets[topic.id] ?? 0, true)}>Cargar más respuestas</button>}
             {topic.status === "open" ? authenticated ? <form className="mt-4 grid gap-3" onSubmit={(event) => void submitReply(event, topic)}><label className="grid gap-2 text-sm font-medium">Tu respuesta<textarea className="min-h-24 rounded-lg border border-border bg-background px-3 py-2" value={replyDrafts[topic.id] ?? ""} onChange={(event) => setReplyDrafts((current) => ({ ...current, [topic.id]: event.target.value }))} minLength={2} maxLength={4000} required /></label><p className="text-xs text-muted-foreground">Máximo veinte respuestas por cuenta cada hora.</p><button className="w-fit rounded-full bg-primary px-4 py-2 text-sm text-primary-foreground disabled:opacity-60" type="submit" disabled={busy}>Responder</button></form> : <p className="mt-4 text-sm text-muted-foreground"><Link className="underline underline-offset-4" href={`/sign-in?next=${encodeURIComponent(`/foro/${topic.id}`)}`}>Inicia sesión</Link> para responder.</p> : <p className="mt-4 text-sm text-muted-foreground">Esta conversación está cerrada.</p>}

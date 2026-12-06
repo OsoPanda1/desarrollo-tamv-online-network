@@ -72,3 +72,36 @@ export function toPublicTopic(topic: ForumTopic): PublicForumTopic {
     replyCount: topic.replyCount,
   }
 }
+
+export type RecentForumTopic = Pick<
+  PublicForumTopic,
+  "id" | "title" | "category" | "createdAt" | "lastActivityAt" | "authorName" | "replyCount"
+>
+
+/** Latest visible conversations for the community landing. Bodies are not selected. */
+export async function listRecentVisibleTopics(limit = 5): Promise<RecentForumTopic[]> {
+  const bounded = Math.min(Math.max(Math.trunc(limit), 1), 10)
+  const result = await pool.query(
+    `SELECT t.id, t.title, t.category,
+            t.created_at AS "createdAt", t.last_activity_at AS "lastActivityAt",
+            u.name AS "authorName", COUNT(r.id)::int AS "replyCount"
+       FROM public.forum_topics t
+       JOIN public."user" u ON u.id = t.user_id
+       LEFT JOIN public.forum_replies r
+         ON r.topic_id = t.id AND r.moderation_status = 'visible'
+      WHERE t.moderation_status = 'visible'
+      GROUP BY t.id, u.name
+      ORDER BY t.last_activity_at DESC, t.id DESC
+      LIMIT $1`,
+    [bounded],
+  )
+  return result.rows.map((row) => ({
+    id: row.id,
+    title: row.title,
+    category: row.category,
+    createdAt: isoString(row.createdAt),
+    lastActivityAt: isoString(row.lastActivityAt),
+    authorName: row.authorName,
+    replyCount: row.replyCount,
+  }))
+}
