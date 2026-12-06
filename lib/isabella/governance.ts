@@ -84,7 +84,21 @@ export function canonicalJson(value: unknown): string {
     // undefined, functions, symbols and bigints have no JSON form; hashing them would collide.
     throw new GovernanceValidationError([`value of type ${typeof value} is not a JSON value`]);
   }
-  if (Array.isArray(value)) return `[${value.map(canonicalJson).join(",")}]`;
+  if (Array.isArray(value)) {
+    const items: string[] = [];
+    for (let index = 0; index < value.length; index += 1) {
+      // Sparse holes have no value; encoding them as null would still be ambiguous, so reject.
+      if (!(index in value)) throw new GovernanceValidationError([`array hole at index ${index} is not a JSON value`]);
+      items.push(canonicalJson(value[index]));
+    }
+    return `[${items.join(",")}]`;
+  }
+  // Only plain objects (or null-prototype objects) are JSON data. Date, Map, Set and class
+  // instances would enumerate as {} and collide, so reject them.
+  const prototype = Object.getPrototypeOf(value);
+  if (prototype !== Object.prototype && prototype !== null) {
+    throw new GovernanceValidationError([`non-plain object ${(value as object).constructor?.name ?? "unknown"} is not a JSON value`]);
+  }
   const entries = Object.keys(value as Record<string, unknown>)
     .sort()
     .map((key) => `${JSON.stringify(key)}:${canonicalJson((value as Record<string, unknown>)[key])}`);
@@ -99,6 +113,13 @@ function isUnitInterval(value: unknown): value is number {
   return typeof value === "number" && Number.isFinite(value) && value >= 0 && value <= 1;
 }
 
+function policyIdOf(policy: unknown): string {
+  if (policy && typeof policy === "object" && typeof (policy as { policyId?: unknown }).policyId === "string") {
+    return (policy as { policyId: string }).policyId || "?";
+  }
+  return "?";
+}
+
 /** Validates the input and returns a DecisionRecord with hashed payload and an explicit unsigned status. */
 export function createDecisionRecord(input: DecisionRecordInput): DecisionRecord {
   const issues: string[] = [];
@@ -109,15 +130,27 @@ export function createDecisionRecord(input: DecisionRecordInput): DecisionRecord
   if (!DECISION_ACTIONS.includes(input.decision?.action)) issues.push("decision.action is not a known action");
   if (!isUnitInterval(input.decision?.confidence)) issues.push("decision.confidence must be a number in [0,1]");
   if (!input.decision?.explanation?.trim()) issues.push("decision.explanation is required");
-  input.plan?.forEach((step, index) => {
-    if (!step.stepId || !step.tool || !step.inputHash) issues.push(`plan[${index}] needs stepId, tool and inputHash`);
-  });
+  if (!Array.isArray(input.plan)) {
+    issues.push("plan must be an array");
+  } else {
+    input.plan.forEach((step, index) => {
+      if (!step || typeof step !== "object" || !step.stepId || !step.tool || !step.inputHash) {
+        issues.push(`plan[${index}] needs stepId, tool and inputHash`);
+      }
+    });
+  }
+  let payloadHash = "";
+  try {
+    payloadHash = sha256Hex(input.event?.payload);
+  } catch (error) {
+    issues.push(error instanceof GovernanceValidationError ? `event.payload: ${error.issues.join(", ")}` : "event.payload must be JSON");
+  }
   if (issues.length > 0) throw new GovernanceValidationError(issues);
 
   return {
     decisionId: randomUUID(),
     timestamp: (input.now ?? new Date()).toISOString(),
-    event: { type: input.event.type, actorId: input.event.actorId, payloadHash: sha256Hex(input.event.payload) },
+    event: { type: input.event.type, actorId: input.event.actorId, payloadHash },
     context: {
       profileId: input.context.profileId,
       memorySnapshot: input.context.memorySnapshot ?? null,
@@ -149,11 +182,21 @@ export function validatePolicy(policy: FirewallPolicy): string[] {
       }
     });
   }
-  const threshold = policy.actions?.escalateIfConfidenceBelow;
-  if (threshold !== undefined && !isUnitInterval(threshold)) {
-    issues.push("actions.escalateIfConfidenceBelow must be in [0,1]");
+  const actions: unknown = policy.actions;
+  if (!actions || typeof actions !== "object" || Array.isArray(actions)) {
+    issues.push("actions must be an object");
+  } else {
+    const typed = actions as PolicyActions;
+    if (typed.requireConsent !== undefined && typeof typed.requireConsent !== "boolean") {
+      issues.push("actions.requireConsent must be boolean");
+    }
+    if (typed.block !== undefined && typeof typed.block !== "boolean") {
+      issues.push("actions.block must be boolean");
+    }
+    if (typed.escalateIfConfidenceBelow !== undefined && !isUnitInterval(typed.escalateIfConfidenceBelow)) {
+      issues.push("actions.escalateIfConfidenceBelow must be in [0,1]");
+    }
   }
-  if (!policy.actions || typeof policy.actions !== "object") issues.push("actions is required");
   return issues;
 }
 
@@ -185,12 +228,27 @@ const LEVEL_OUTCOMES: Record<FirewallLevel, FirewallOutcome> = {
  * Invalid input never yields level 0: it is deferred to human review (fail closed).
  */
 export function evaluateFirewall(request: FirewallRequest, policies: FirewallPolicy[]): FirewallResult {
-  const invalid = policies.flatMap((policy) => validatePolicy(policy).map((issue) => `${policy.policyId || "?"}: ${issue}`));
-  if (invalid.length > 0) {
-    return { level: 2, outcome: LEVEL_OUTCOMES[2], matchedPolicies: [], reasons: ["invalid policy set", ...invalid] };
-  }
-  if (typeof request.dataType !== "string" || !request.dataType || typeof request.jurisdiction !== "string" || !request.jurisdiction) {
-    return { level: 2, outcome: LEVEL_OUTCOMES[2], matchedPolicies: [], reasons: ["request lacks a string dataType or jurisdiction"] };
+  // An explicit detector block survives every fail-closed path: it is never downgraded.
+  const detectorBlocked = request?.detectorBlock === true;
+  const policiesAreList = Array.isArray(policies);
+  const invalid = policiesAreList
+    ? policies.flatMap((policy) => validatePolicy(policy).map((issue) => `${policyIdOf(policy)}: ${issue}`))
+    : ["policy set must be an array"];
+  const requestIsValid =
+    !!request &&
+    typeof request === "object" &&
+    typeof request.dataType === "string" &&
+    request.dataType !== "" &&
+    typeof request.jurisdiction === "string" &&
+    request.jurisdiction !== "";
+
+  if (invalid.length > 0 || !requestIsValid) {
+    const level: FirewallLevel = detectorBlocked ? 3 : 2;
+    const reasons: string[] = [];
+    if (invalid.length > 0) reasons.push("invalid policy set", ...invalid);
+    if (!requestIsValid) reasons.push("request lacks a string dataType or jurisdiction");
+    if (detectorBlocked) reasons.push("detector requested block");
+    return { level, outcome: LEVEL_OUTCOMES[level], matchedPolicies: [], reasons };
   }
 
   let level: FirewallLevel = 0;

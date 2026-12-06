@@ -3,7 +3,7 @@
 **Estado:** implementación parcial, sin integrar a rutas públicas ni a producción. Probada con `node --test` en el repositorio; no se ha ejecutado `next build` ni el typecheck completo del proyecto en este cambio.
 
 **Código:** `lib/isabella/governance.ts`
-**Pruebas:** `tests/isabella-governance.test.mjs` (13 pruebas)
+**Pruebas:** `tests/isabella-governance.test.mjs` (21 pruebas)
 
 ## Implementado
 

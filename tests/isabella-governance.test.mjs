@@ -152,3 +152,48 @@ test("persona override allows tone and verbosity but rejects role or voice chang
   assert.equal(radical.profile.voiceModel, "v1")
   assert.equal(radical.rejected.length, 3)
 })
+
+test("canonical hashing rejects sparse arrays and non-plain objects", () => {
+  const sparse = [1, , 3] // eslint-disable-line no-sparse-arrays
+  assert.throws(() => sha256Hex(sparse), GovernanceValidationError)
+  assert.throws(() => sha256Hex({ at: new Date(0) }), GovernanceValidationError)
+  assert.throws(() => sha256Hex(new Map([["a", 1]])), GovernanceValidationError)
+  assert.notEqual(sha256Hex(new Date(0).toISOString()), sha256Hex({}))
+})
+
+test("policy shape must be a plain object and flags must be real booleans", () => {
+  assert.ok(validatePolicy({ policyId: "p", conditions: [{ dataType: "x", jurisdiction: ["MX"] }], actions: [] }).length > 0)
+  assert.ok(validatePolicy({ policyId: "p", conditions: [{ dataType: "x", jurisdiction: ["MX"] }], actions: { block: "false" } }).length > 0)
+  assert.ok(validatePolicy({ policyId: "p", conditions: [{ dataType: "x", jurisdiction: ["MX"] }], actions: { requireConsent: 1 } }).length > 0)
+  const stringBlock = { policyId: "p", conditions: [{ dataType: "x", jurisdiction: ["MX"] }], actions: { block: "false" } }
+  const result = evaluateFirewall({ dataType: "x", jurisdiction: "MX", confidence: 0.99 }, [stringBlock])
+  assert.equal(result.level, 2)
+  assert.notEqual(result.outcome, "block_and_escalate")
+})
+
+test("a null policy in the set defers instead of throwing", () => {
+  const result = evaluateFirewall({ dataType: "x", jurisdiction: "MX", confidence: 0.99 }, [null])
+  assert.equal(result.level, 2)
+})
+
+test("an explicit detector block is preserved when the policy set is invalid", () => {
+  const result = evaluateFirewall({ dataType: "x", jurisdiction: "MX", confidence: 0.99, detectorBlock: true }, [{ policyId: "bad" }])
+  assert.equal(result.level, 3)
+  assert.equal(result.outcome, "block_and_escalate")
+})
+
+test("a null or malformed request fails closed without throwing", () => {
+  assert.equal(evaluateFirewall(null, []).level, 2)
+  assert.equal(evaluateFirewall(undefined, []).level, 2)
+  assert.equal(evaluateFirewall(null, [], ).level, 2)
+  assert.equal(evaluateFirewall({ dataType: "x", jurisdiction: "MX", confidence: 0.99, detectorBlock: true }, []).level, 3)
+})
+
+test("a decision record rejects a non-array plan instead of crashing", () => {
+  const input = baseInput()
+  input.plan = undefined
+  assert.throws(
+    () => createDecisionRecord(input),
+    (error) => error instanceof GovernanceValidationError && error.issues.includes("plan must be an array"),
+  )
+})
