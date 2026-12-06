@@ -1,0 +1,299 @@
+{
+  "block": {
+    "hybrid_hash": "855c5d9ab8099611853e6eba8cea104ff23410fd4b38333b8ff056fc7369a574",
+    "index": 0,
+    "md_a": "084fb258718c011cae009a2cbe9368c70fd1ec0f8f38e356e0e845d3726da8ff",
+    "md_b": "060f3a1fd89f64d98f8617c749ebee7178b250ae17308b2c2557e3af0513c6bb",
+    "merkle_root": "0c9acf66351f0b8934dd56d92a51ffd730021da6d97bdea4d31eb3672d6061dd",
+    "payload": [
+      "{\"actorId\":\"actor-000\",\"decision\":\"ALLOW\",\"fftPeakBin\":40,\"quarantine\":[],\"reason\":\"POLICY_ALLOW\",\"requestId\":\"req-00000000\",\"textHash\":\"933c07f4423b7da401da30c1598651495e8760a55201f48da36768887b6570e2\",\"timestamp\":\"2026-12-05T12:00:00.000Z\"}",
+      "{\"actorId\":\"actor-001\",\"decision\":\"DENY\",\"fftPeakBin\":41,\"quarantine\":[\"REVIEW\"],\"reason\":\"POLICY_DENY\",\"requestId\":\"req-00000001\",\"textHash\":\"536b39f470b15318323e30b054fed6bb446cd9f9bc636a802098140386d29584\",\"timestamp\":\"2026-12-05T12:00:01.000Z\"}",
+      "{\"actorId\":\"actor-002\",\"decision\":\"ALLOW\",\"fftPeakBin\":42,\"quarantine\":[],\"reason\":\"POLICY_ALLOW\",\"requestId\":\"req-00000002\",\"textHash\":\"0ee4215c82e8cce7b0b884707fd6a2e8c1ce52fd049e8ee57607e2066f10363c\",\"timestamp\":\"2026-12-05T12:00:02.000Z\"}"
+    ],
+    "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "signatures": {
+      "3b6a27bcceb6a42d62a3a8d02a6f0d73653215771de243a63ac048a18b59da29": "59031631ed0d8e6aac306dd60706a2c7e0bc8df2656fa9af901cc274f71c27ac1679d0e4e35135af793ff5416556ed65fed5590d433b03c92719642f5429f409",
+      "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c": "5a3669da6ca4a708914e45234c78f0f8756d71b302d9a402cc416f6fb95fb63ff8909b83b9007277fe0a92cb6a13dd863488bb670955a20f86531cb40504d904"
+    },
+    "state": [
+      "{\"alert_recipient\":\"tamvonlinenetwork@outlook.es\",\"asset_capability\":\"NONE\",\"policy\":\"isabella-tts-gate:v1\",\"retention\":\"PENDING_OWNER_DECISION\",\"rules_source\":\"owner-confirmed\",\"schema\":\"tamv-tts-policy/v1\",\"time_up_thresholds\":\"PENDING\",\"voice_parameters\":\"PENDING\"}",
+      "{\"batch\":3,\"schema\":\"tamv-tts-batch/v1\"}"
+    ],
+    "timestamp_ms": 1764936000000
+  },
+  "canonical": [
+    {
+      "json": "{\"a\":1,\"b\":2,\"n\":null,\"t\":true,\"z\":[1,\"á\",\"•\"]}",
+      "value": {
+        "a": 1,
+        "b": 2,
+        "n": null,
+        "t": true,
+        "z": [
+          1,
+          "á",
+          "•"
+        ]
+      }
+    },
+    {
+      "json": "{\"escape\":\"línea\\nsalto\\t\\\"comillas\\\"\\\\\",\"unicode\":\"ñandú — ≥ ×\"}",
+      "value": {
+        "escape": "línea\nsalto\t\"comillas\"\\",
+        "unicode": "ñandú — ≥ ×"
+      }
+    },
+    {
+      "json": "{\"array\":[null,false,true,0,-1,9007199254740991]}",
+      "value": {
+        "array": [
+          null,
+          false,
+          true,
+          0,
+          -1,
+          9007199254740991
+        ]
+      }
+    }
+  ],
+  "export": {
+    "blocks": [
+      {
+        "hybrid_hash": "855c5d9ab8099611853e6eba8cea104ff23410fd4b38333b8ff056fc7369a574",
+        "index": 0,
+        "md_a": "084fb258718c011cae009a2cbe9368c70fd1ec0f8f38e356e0e845d3726da8ff",
+        "md_b": "060f3a1fd89f64d98f8617c749ebee7178b250ae17308b2c2557e3af0513c6bb",
+        "merkle_root": "0c9acf66351f0b8934dd56d92a51ffd730021da6d97bdea4d31eb3672d6061dd",
+        "payload": [
+          "{\"actorId\":\"actor-000\",\"decision\":\"ALLOW\",\"fftPeakBin\":40,\"quarantine\":[],\"reason\":\"POLICY_ALLOW\",\"requestId\":\"req-00000000\",\"textHash\":\"933c07f4423b7da401da30c1598651495e8760a55201f48da36768887b6570e2\",\"timestamp\":\"2026-12-05T12:00:00.000Z\"}",
+          "{\"actorId\":\"actor-001\",\"decision\":\"DENY\",\"fftPeakBin\":41,\"quarantine\":[\"REVIEW\"],\"reason\":\"POLICY_DENY\",\"requestId\":\"req-00000001\",\"textHash\":\"536b39f470b15318323e30b054fed6bb446cd9f9bc636a802098140386d29584\",\"timestamp\":\"2026-12-05T12:00:01.000Z\"}",
+          "{\"actorId\":\"actor-002\",\"decision\":\"ALLOW\",\"fftPeakBin\":42,\"quarantine\":[],\"reason\":\"POLICY_ALLOW\",\"requestId\":\"req-00000002\",\"textHash\":\"0ee4215c82e8cce7b0b884707fd6a2e8c1ce52fd049e8ee57607e2066f10363c\",\"timestamp\":\"2026-12-05T12:00:02.000Z\"}"
+        ],
+        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "signatures": {
+          "3b6a27bcceb6a42d62a3a8d02a6f0d73653215771de243a63ac048a18b59da29": "59031631ed0d8e6aac306dd60706a2c7e0bc8df2656fa9af901cc274f71c27ac1679d0e4e35135af793ff5416556ed65fed5590d433b03c92719642f5429f409",
+          "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c": "5a3669da6ca4a708914e45234c78f0f8756d71b302d9a402cc416f6fb95fb63ff8909b83b9007277fe0a92cb6a13dd863488bb670955a20f86531cb40504d904"
+        },
+        "state": [
+          "{\"alert_recipient\":\"tamvonlinenetwork@outlook.es\",\"asset_capability\":\"NONE\",\"policy\":\"isabella-tts-gate:v1\",\"retention\":\"PENDING_OWNER_DECISION\",\"rules_source\":\"owner-confirmed\",\"schema\":\"tamv-tts-policy/v1\",\"time_up_thresholds\":\"PENDING\",\"voice_parameters\":\"PENDING\"}",
+          "{\"batch\":3,\"schema\":\"tamv-tts-batch/v1\"}"
+        ],
+        "timestamp_ms": 1764936000000
+      },
+      {
+        "hybrid_hash": "eb23019a7a2a49a4cfe8404bb73dae8d13505f6ecff838117dd605817b0999c0",
+        "index": 1,
+        "md_a": "cdc0f10a5419fa0df2c1f4fa2179a1f9fe16ec0dc14494267e3d5870eb934db6",
+        "md_b": "0f70c4653d4d206d82726a91d76b8fb400528f6566c52f14d5f8a94773a85f27",
+        "merkle_root": "2819e132b62c676070385b5b53a0e25c2acc615be165e41f6342792e517d461e",
+        "payload": [
+          "{\"actorId\":\"actor-003\",\"decision\":\"ALLOW\",\"fftPeakBin\":43,\"quarantine\":[],\"reason\":\"POLICY_ALLOW\",\"requestId\":\"req-00000003\",\"textHash\":\"33b7476bbf79cea41cbb43e3506633bcfd7a146e0036b5868496c0f30383b2f4\",\"timestamp\":\"2026-12-05T12:00:03.000Z\"}"
+        ],
+        "prev_hash": "855c5d9ab8099611853e6eba8cea104ff23410fd4b38333b8ff056fc7369a574",
+        "signatures": {
+          "8139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394": "7884c590622c37e56cb5cadfb6e0463034537db90438ec38ad3deb7e3db6eff774ae7c3690bc94cb972bec90780fdf63deb622729cc59fe7386453485179cd05",
+          "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c": "707e72a77cbaa13376dc5415960054f5031b6219aa82547a5030391f5924e4498046a0567394f21a63e7ce3c5f5dfa26f6dbe280a656105438ea996efce6be0a"
+        },
+        "state": [
+          "{\"alert_recipient\":\"tamvonlinenetwork@outlook.es\",\"asset_capability\":\"NONE\",\"policy\":\"isabella-tts-gate:v1\",\"retention\":\"PENDING_OWNER_DECISION\",\"rules_source\":\"owner-confirmed\",\"schema\":\"tamv-tts-policy/v1\",\"time_up_thresholds\":\"PENDING\",\"voice_parameters\":\"PENDING\"}",
+          "{\"batch\":1,\"schema\":\"tamv-tts-batch/v1\"}"
+        ],
+        "timestamp_ms": 1764936000001
+      }
+    ],
+    "head": "eb23019a7a2a49a4cfe8404bb73dae8d13505f6ecff838117dd605817b0999c0",
+    "note": "Export verificable. No contiene claves privadas.",
+    "schema": "tamv-tts-hybrid-ledger/v1",
+    "threshold": 2,
+    "validators": [
+      "3b6a27bcceb6a42d62a3a8d02a6f0d73653215771de243a63ac048a18b59da29",
+      "8139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394",
+      "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c"
+    ]
+  },
+  "genesis_prev": "0000000000000000000000000000000000000000000000000000000000000000",
+  "heads": {
+    "block_0": "855c5d9ab8099611853e6eba8cea104ff23410fd4b38333b8ff056fc7369a574",
+    "block_1": "eb23019a7a2a49a4cfe8404bb73dae8d13505f6ecff838117dd605817b0999c0"
+  },
+  "inclusion_proof": {
+    "block": 0,
+    "hybrid_hash": "855c5d9ab8099611853e6eba8cea104ff23410fd4b38333b8ff056fc7369a574",
+    "item": "{\"actorId\":\"actor-001\",\"decision\":\"DENY\",\"fftPeakBin\":41,\"quarantine\":[\"REVIEW\"],\"reason\":\"POLICY_DENY\",\"requestId\":\"req-00000001\",\"textHash\":\"536b39f470b15318323e30b054fed6bb446cd9f9bc636a802098140386d29584\",\"timestamp\":\"2026-12-05T12:00:01.000Z\"}",
+    "item_index": 1,
+    "merkle_root": "0c9acf66351f0b8934dd56d92a51ffd730021da6d97bdea4d31eb3672d6061dd",
+    "proof": [
+      {
+        "left": true,
+        "sibling": "db2ae0b9c023bc3fa9a1709f7f56f4920638fe0e521af5d1d522351e0664cf81"
+      },
+      {
+        "left": false,
+        "sibling": "08fc5784845c53d1aeac616d90c26774903d8c7d1740f75d38de2c62aafe145d"
+      }
+    ],
+    "schema": "tamv-tts-inclusion-proof/v1"
+  },
+  "keys": [
+    {
+      "public_key": "3b6a27bcceb6a42d62a3a8d02a6f0d73653215771de243a63ac048a18b59da29",
+      "seed": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "public_key": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+      "seed": "0101010101010101010101010101010101010101010101010101010101010101"
+    },
+    {
+      "public_key": "8139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394",
+      "seed": "0202020202020202020202020202020202020202020202020202020202020202"
+    }
+  ],
+  "ledger_schema": "tamv-tts-hybrid-ledger/v1",
+  "merkle": {
+    "proofs": [
+      {
+        "index": 0,
+        "steps": [
+          {
+            "left": false,
+            "sibling": "bbbbd0f710a05edd99a11ffb6cb927058537af6b8c61de5ea7de9255265b012e"
+          },
+          {
+            "left": false,
+            "sibling": "caaf51ef7a1908f124072f7188521732121c21610ea679b1318f1d43cc72e24c"
+          },
+          {
+            "left": false,
+            "sibling": "e23537b050e84af2cbaab46f2f83d8d3b5febc8e5ac6200d306284f687d46924"
+          }
+        ],
+        "valid": true
+      },
+      {
+        "index": 1,
+        "steps": [
+          {
+            "left": true,
+            "sibling": "db2ae0b9c023bc3fa9a1709f7f56f4920638fe0e521af5d1d522351e0664cf81"
+          },
+          {
+            "left": false,
+            "sibling": "caaf51ef7a1908f124072f7188521732121c21610ea679b1318f1d43cc72e24c"
+          },
+          {
+            "left": false,
+            "sibling": "e23537b050e84af2cbaab46f2f83d8d3b5febc8e5ac6200d306284f687d46924"
+          }
+        ],
+        "valid": true
+      },
+      {
+        "index": 2,
+        "steps": [
+          {
+            "left": false,
+            "sibling": "2a158d8afd48e3f88cb4195dfdb2a9e4817d95fa57fd34440d93f9aae5c4f82b"
+          },
+          {
+            "left": true,
+            "sibling": "87dbaa100b5f8fd866e5139c4e66c1f88675541951e53273078dbca15b531aa9"
+          },
+          {
+            "left": false,
+            "sibling": "e23537b050e84af2cbaab46f2f83d8d3b5febc8e5ac6200d306284f687d46924"
+          }
+        ],
+        "valid": true
+      },
+      {
+        "index": 3,
+        "steps": [
+          {
+            "left": true,
+            "sibling": "08fc5784845c53d1aeac616d90c26774903d8c7d1740f75d38de2c62aafe145d"
+          },
+          {
+            "left": true,
+            "sibling": "87dbaa100b5f8fd866e5139c4e66c1f88675541951e53273078dbca15b531aa9"
+          },
+          {
+            "left": false,
+            "sibling": "e23537b050e84af2cbaab46f2f83d8d3b5febc8e5ac6200d306284f687d46924"
+          }
+        ],
+        "valid": true
+      },
+      {
+        "index": 4,
+        "steps": [
+          {
+            "left": true,
+            "sibling": "7f51cb7294ef25c533fc6da49741119f9721d601a5f7733643f06999fd6d1d2f"
+          }
+        ],
+        "valid": true
+      }
+    ],
+    "root": "53fdab35b18cfdb2fb7c84f6a5aa3059ed2128ec7ffb4791599d01270dcf5ab5",
+    "values_hex": [
+      "7b226163746f724964223a226163746f722d303030222c226465636973696f6e223a22414c4c4f57222c226666745065616b42696e223a34302c2271756172616e74696e65223a5b5d2c22726561736f6e223a22504f4c4943595f414c4c4f57222c22726571756573744964223a227265712d3030303030303030222c227465787448617368223a2239333363303766343432336237646134303164613330633135393836353134393565383736306135353230316634386461333637363838383762363537306532222c2274696d657374616d70223a22323032362d31322d30355431323a30303a30302e3030305a227d",
+      "7b226163746f724964223a226163746f722d303031222c226465636973696f6e223a2244454e59222c226666745065616b42696e223a34312c2271756172616e74696e65223a5b22524556494557225d2c22726561736f6e223a22504f4c4943595f44454e59222c22726571756573744964223a227265712d3030303030303031222c227465787448617368223a2235333662333966343730623135333138333233653330623035346665643662623434366364396639626336333661383032303938313430333836643239353834222c2274696d657374616d70223a22323032362d31322d30355431323a30303a30312e3030305a227d",
+      "7b226163746f724964223a226163746f722d303032222c226465636973696f6e223a22414c4c4f57222c226666745065616b42696e223a34322c2271756172616e74696e65223a5b5d2c22726561736f6e223a22504f4c4943595f414c4c4f57222c22726571756573744964223a227265712d3030303030303032222c227465787448617368223a2230656534323135633832653863636537623062383834373037666436613265386331636535326664303439653865653537363037653230363666313033363363222c2274696d657374616d70223a22323032362d31322d30355431323a30303a30322e3030305a227d",
+      "616c706861",
+      "62657461"
+    ]
+  },
+  "notice": "Vectores de prueba. No usar fuera de tests.",
+  "payloads": [
+    "{\"actorId\":\"actor-000\",\"decision\":\"ALLOW\",\"fftPeakBin\":40,\"quarantine\":[],\"reason\":\"POLICY_ALLOW\",\"requestId\":\"req-00000000\",\"textHash\":\"933c07f4423b7da401da30c1598651495e8760a55201f48da36768887b6570e2\",\"timestamp\":\"2026-12-05T12:00:00.000Z\"}",
+    "{\"actorId\":\"actor-001\",\"decision\":\"DENY\",\"fftPeakBin\":41,\"quarantine\":[\"REVIEW\"],\"reason\":\"POLICY_DENY\",\"requestId\":\"req-00000001\",\"textHash\":\"536b39f470b15318323e30b054fed6bb446cd9f9bc636a802098140386d29584\",\"timestamp\":\"2026-12-05T12:00:01.000Z\"}",
+    "{\"actorId\":\"actor-002\",\"decision\":\"ALLOW\",\"fftPeakBin\":42,\"quarantine\":[],\"reason\":\"POLICY_ALLOW\",\"requestId\":\"req-00000002\",\"textHash\":\"0ee4215c82e8cce7b0b884707fd6a2e8c1ce52fd049e8ee57607e2066f10363c\",\"timestamp\":\"2026-12-05T12:00:02.000Z\"}"
+  ],
+  "policy": {
+    "alert_recipient": "tamvonlinenetwork@outlook.es",
+    "asset_capability": "NONE",
+    "policy": "isabella-tts-gate:v1",
+    "retention": "PENDING_OWNER_DECISION",
+    "rules_source": "owner-confirmed",
+    "schema": "tamv-tts-policy/v1",
+    "time_up_thresholds": "PENDING",
+    "voice_parameters": "PENDING"
+  },
+  "records": [
+    {
+      "actorId": "actor-000",
+      "decision": "ALLOW",
+      "fftPeakBin": 40,
+      "quarantine": [],
+      "reason": "POLICY_ALLOW",
+      "requestId": "req-00000000",
+      "textHash": "933c07f4423b7da401da30c1598651495e8760a55201f48da36768887b6570e2",
+      "timestamp": "2026-12-05T12:00:00.000Z"
+    },
+    {
+      "actorId": "actor-001",
+      "decision": "DENY",
+      "fftPeakBin": 41,
+      "quarantine": [
+        "REVIEW"
+      ],
+      "reason": "POLICY_DENY",
+      "requestId": "req-00000001",
+      "textHash": "536b39f470b15318323e30b054fed6bb446cd9f9bc636a802098140386d29584",
+      "timestamp": "2026-12-05T12:00:01.000Z"
+    },
+    {
+      "actorId": "actor-002",
+      "decision": "ALLOW",
+      "fftPeakBin": 42,
+      "quarantine": [],
+      "reason": "POLICY_ALLOW",
+      "requestId": "req-00000002",
+      "textHash": "0ee4215c82e8cce7b0b884707fd6a2e8c1ce52fd049e8ee57607e2066f10363c",
+      "timestamp": "2026-12-05T12:00:02.000Z"
+    }
+  ],
+  "schema": "tamv-tts-conformance-vectors/v1",
+  "timestamp_ms": 1764936000000
+}

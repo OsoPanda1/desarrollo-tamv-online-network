@@ -46,7 +46,7 @@ The initial list contains 27 registered source entries assembled from project co
 
 ```bash
 pnpm knowledge:validate
-pnpm knowledge:ingest --dry-run
+pnpm knowledge:ingest -- --dry-run
 ```
 
 The dry-run performs no network requests. A real ingestion run uses the registered source list, checks each origin's `robots.txt`, applies response/time limits and writes metadata-only records by default. Full page-body retention is disabled unless the operator explicitly requests it and the source has a cleared license status and compatible capture mode. A blocked or failed source must remain visible in the run report.
@@ -66,6 +66,8 @@ The dry-run performs no network requests. A real ingestion run uses the register
 When a capture is permitted, store it under a stable hierarchy, for example:
 
 `knowledge/snapshots/<source-id>/<YYYY>/<YYYY-MM-DD>/<item-id>/metadata.json`
+
+Los archivos generados bajo `knowledge/snapshots/` están ignorados por Git por defecto. Para versionar un registro concreto hace falta revisar derechos, licencia y contenido, y añadirlo de forma explícita; la ejecución del colector no debe convertir una captura automática en contenido publicado.
 
 Text/HTML or downloaded files belong beside metadata only if their rights and security review permit storage. Large binaries should not be committed by default; use a controlled artifact store or a Git LFS policy after approval. Every snapshot must include a checksum and provenance manifest.
 

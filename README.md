@@ -4,7 +4,7 @@
 
 TAMV Online Network — *Tecnología Avanzada Mexicana Versátil* — es una iniciativa independiente que conecta investigación, software, ciencia abierta, comunidades digitales y memoria territorial. Este repositorio contiene la aplicación institucional bilingüe, sus contratos de API, la capa de gobernanza y evidencia, el módulo de recibos verificables (MSR v2), la base de conocimiento, las migraciones, las pruebas y la documentación técnica.
 
-> **Límite de estado.** La presencia de código o documentación no demuestra por sí sola que una función esté desplegada, configurada o validada en producción. Cada afirmación de este README se contrasta con el commit, la prueba o la observación que la respalda. El estado completo del corte está en la [auditoría de estado del repositorio](docs/audits/repository-audit-2026-12-04.md).
+> **Límite de estado.** La presencia de código o documentación no demuestra por sí sola que una función esté desplegada, configurada o validada en producción. Cada afirmación de este README se contrasta con el commit, la prueba o la observación que la respalda. Las auditorías de referencia son el [estado integral del 2026-12-03](docs/audits/repository-state-2026-12-03.md) y la [auditoría de contratos y migraciones del 2026-12-04](docs/audits/repository-audit-2026-12-04.md); ninguna sustituye la ejecución sobre el SHA actual.
 
 ---
 
@@ -121,6 +121,8 @@ MSR v2 es una biblioteca y una superficie HTTP para emitir y verificar recibos:
 
 No es una blockchain. Los checkpoints son locales; no hay anclaje EVM, testigos independientes, RFC 3161, ML-DSA/SLH-DSA ni consenso distribuido.
 
+El **ledger híbrido de evidencia TTS** es un piloto local separado de MSR v2 y de Isabella: dos ramas (evidencia y política), árbol Merkle SHA-256, compromiso híbrido y umbral de firmas Ed25519. No guarda texto en claro, no tiene consenso ni persistencia durable y no cambia el marcador de readiness. La referencia está en `tamv-msr/tts/` (Python) y el port ejecutable del sitio en `lib/tts-ledger/` (TypeScript), con paridad byte a byte comprobada por vectores de conformidad. La ruta interna `/api/v1/tts-ledger/*` es fail-closed, requiere `TAMV_INTERNAL_API_TOKEN` y solo valida, verifica y prueba inclusión; no firma ni persiste. Contrato, métricas y límites en [`docs/specs/tts-hybrid-ledger/README.md`](docs/specs/tts-hybrid-ledger/README.md).
+
 ### 4.9 IA local y acotada
 
 `lib/isabella/` implementa cinco módulos deterministas, sin LLM externo y sin red:
@@ -137,7 +139,7 @@ El corpus es reproducible (12 documentos versionados) y se valida con `npm run i
 
 ### 4.10 API pública y federación
 
-Un contrato OpenAPI documenta 27 rutas: salud, investigación, HCU, exportaciones, ecosistema, procedencia, evidencia, estándar, logros, observabilidad, TAMV Pass, foro, catálogo público de celdas y grafo público de conocimiento. El catálogo de ecosistema distingue `catalogued`, `contracted`, `adapter_implemented`, `contract_tested` y `verified`.
+Un contrato OpenAPI documenta 28 rutas: salud, investigación, HCU, exportaciones, ecosistema, procedencia, evidencia, estándar, logros, observabilidad, TAMV Pass, foro, catálogo público de celdas y grafo público de conocimiento. El catálogo de ecosistema distingue `catalogued`, `contracted`, `adapter_implemented`, `contract_tested` y `verified`.
 
 Un endpoint documentado no es un endpoint desplegado. La federación se activa sólo con URL HTTPS verificada y contratos explícitos.
 
@@ -176,35 +178,36 @@ Las cifras de horas de desarrollo que aparecen en publicaciones del autor son **
 
 ## 6. Qué está implementado y es reproducible
 
-Conteos del árbol de trabajo de la última auditoría (corte 2026-12-03; no revalidados en esta edición):
+Conteos del árbol de trabajo de la última auditoría (corte 2026-12-05; recalculados en este corte):
 
 | Artefacto | Cantidad |
 |---|---:|
-| Páginas (`app/**/page.tsx`) | 59 |
-| Route Handlers (`app/**/route.ts`) | 99 |
-| Archivos TypeScript de dominio (`lib/`) | 165 |
-| Componentes (`components/`) | 113 |
-| Migraciones SQL versionadas | 20 |
-| Archivos de prueba | 121 |
-| Documentos Markdown | 161 |
-| Rutas en OpenAPI | 26 |
+| Páginas (`app/**/page.tsx`) | 62 |
+| Route Handlers (`app/**/route.ts`) | 100 |
+| Archivos TypeScript de dominio (`lib/`) | 168 |
+| Componentes (`components/`) | 117 |
+| Migraciones SQL versionadas | 21 archivos (19 secuencias; dos colisiones históricas documentadas) |
+| Archivos de prueba | 132 |
+| Documentos Markdown versionados | 257 |
+| Rutas en OpenAPI | 28 |
 | Documentos del corpus Isabella | 12 |
 | Registros BibTeX de soberanía digital | 364 |
 
-### Última validación local registrada — corte 2026-12-03 (histórica; no valida el commit actual)
+### Última validación local registrada — corte 2026-12-05 (histórica; no valida el commit actual)
 
 | Comando | Resultado local |
 |---|---|
-| `npm test` | 760 pruebas, 760 aprobadas, 0 fallos |
-| `npm test` (re-medido 2026-12-05, sin `pnpm install` por falta de red al registro) | 691 ejecutadas, 672 aprobadas, 19 con fallo; 54 errores por módulos no instalados (`zod`, `jose`, `pg`). **No reproduce el corte de 2026-12-03.** |
+| `npm test` | 845 pruebas, 845 aprobadas, 0 fallos |
 | `npm run typecheck` | Sin errores |
 | `npm run build` | Build de producción correcto |
-| `npm run env:check` | 79 variables documentadas, 78 leídas, 0 sin documentar, 0 sin uso |
+| `npm run env:check` | 83 variables documentadas, 82 leídas, 0 sin documentar, 0 sin uso |
 | `npm run isabella:corpus:check` | Corpus actualizado, 12 documentos |
-| `npm run docs:encyclopedia:check` | 7 pruebas aprobadas |
+| `npm run docs:encyclopedia:check` | 12 pruebas aprobadas |
+| `npm run audit:gaps -- --strict` | 0 hallazgos altos; 2 avisos de colisiones históricas documentadas |
+| `npm run security:secrets` | Sin credenciales de alta confianza en archivos rastreados |
 | `npm run deploy:verify:check` | Evidencia de despliegue válida |
 
-Estos resultados son **locales e históricos**: corresponden al árbol de trabajo del 2026-12-03, no al commit actual. No equivalen a CI remoto verde. El corte actual contiene cambios posteriores y requiere volver a ejecutar todas las compuertas.
+Estos resultados son **locales e históricos**: corresponden al árbol de trabajo del 2026-12-05 usado para preparar este corte, no al commit publicado ni a CI remoto. No equivalen a CI remoto verde. Un commit posterior o un despliegue distinto requieren volver a ejecutar todas las compuertas.
 
 ### Comandos base
 
@@ -334,6 +337,8 @@ TAMV no afirma que la industria ya haya adoptado su modelo. Afirma que el reposi
 | `WEBINSTITUCIONAL-TAMVONLINE/` | Sitio estático institucional con activos y pipeline propio. |
 | `govcard_unified/` | Arnés Python de gobernanza, separado del runtime Next.js. |
 | `tamv-msr/` | Implementación auxiliar del nodo MSR piloto. |
+| `tamv-msr/tts/` | Ledger híbrido de evidencia TTS: referencia local en Python, sin consenso ni texto en claro. |
+| `lib/tts-ledger/` | Port TypeScript byte-compatible y API interna verify-only. |
 | `public/` | OpenAPI, bibliografía, evidencia de build y activos públicos. |
 | `data/` | Corpus Isabella, semillas HCU, memoria operativa y bibliografía. |
 
@@ -361,6 +366,7 @@ Las versiones exactas se leen de `package.json` y del lockfile; esta lista no im
 - [Verificación de despliegue](docs/production/deployment-verification.md).
 - [Puertas de liberación de seguridad](docs/security/release-gates.md).
 - [Contrato OpenAPI](public/openapi.yaml) y [guía de API](docs/api/public-api-quickstart.md).
+- [Ledger híbrido de evidencia TTS](docs/specs/tts-hybrid-ledger/README.md).
 - [MSR v2](docs/architecture/msr-v2.md) y [API transaccional](docs/architecture/msr-v2-transactional-api.md).
 - [Contrato TPVA Receipt v1](docs/specs/tpva-receipt-v1.md) y [vectores](docs/specs/tpva-test-vectors/README.md).
 - [Enciclopedia de Conocimiento Nativo](docs/encyclopedia/README.md).
@@ -374,8 +380,8 @@ Las versiones exactas se leen de `package.json` y del lockfile; esta lista no im
 | Dimensión | Estado |
 |---|---|
 | Aplicación y documentación | Implementadas |
-| Suite local | 760/760 en el corte 2026-12-03; no reproducida el 2026-12-05 sin dependencias instaladas |
-| Typecheck y build local | Correctos en el corte |
+| Suite local | 845/845 en el corte local del 2026-12-05 |
+| Typecheck y build local | Correctos |
 | Despliegue observado | `b062e18`, 11/11 comprobaciones HTTP |
 | Readiness | 503 (base de datos no configurada) |
 | CI remoto | Bloqueado por facturación |
@@ -439,7 +445,7 @@ Validate the machine-readable registry and coverage ledger, then preview the sou
 
 ```bash
 pnpm knowledge:validate
-pnpm knowledge:ingest --dry-run
+pnpm knowledge:ingest -- --dry-run
 ```
 
 The metadata collector uses the checked-in source allowlist, checks each site's `robots.txt`, limits response sizes and timeouts, keeps requests sequential, and writes item-level metadata with an observed-response SHA-256 fingerprint. Its default mode does **not** retain page bodies. Full-content retention requires an explicit flag and a source whose license state and capture mode have been approved.

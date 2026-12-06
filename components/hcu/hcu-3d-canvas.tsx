@@ -252,6 +252,8 @@ export function Hcu3DCanvas({
     let screenNodes: WorldNode[] = []
     let screenEdges: ScreenEdge[] = []
     let stars: Array<{ x: number; y: number; radius: number; alpha: number; speed: number }> = []
+    let ripples: Array<{ x: number; y: number; color: string; born: number }> = []
+    let lastSelectionKey = ""
     const camera = cameraRef.current
 
     const resize = () => {
@@ -319,6 +321,24 @@ export function Hcu3DCanvas({
       glow.addColorStop(1, "#02060d")
       ctx.fillStyle = glow
       ctx.fillRect(0, 0, width, height)
+
+      if (playingRef.current) {
+        ctx.save()
+        ctx.globalCompositeOperation = "lighter"
+        const hues = ["105,221,209", "124,160,255", "242,155,179"]
+        for (let index = 0; index < hues.length; index += 1) {
+          const phase = tick * 0.0011 + index * 2.1
+          const cx = width * (0.5 + Math.cos(phase) * 0.22)
+          const cy = height * (0.45 + Math.sin(phase * 0.8) * 0.16)
+          const reach = Math.max(width, height) * (0.22 + index * 0.04)
+          const haze = ctx.createRadialGradient(cx, cy, 0, cx, cy, reach)
+          haze.addColorStop(0, "rgba(" + hues[index] + ",0.055)")
+          haze.addColorStop(1, "rgba(" + hues[index] + ",0)")
+          ctx.fillStyle = haze
+          ctx.fillRect(0, 0, width, height)
+        }
+        ctx.restore()
+      }
 
       ctx.save()
       ctx.lineWidth = 0.65
@@ -472,17 +492,28 @@ export function Hcu3DCanvas({
           ctx.stroke()
           ctx.setLineDash([])
           if (playingRef.current && isVisible) {
-            const u = (tick * 0.0028 + index * 0.173) % 1
-            const px = (1 - u) * (1 - u) * start.x + 2 * (1 - u) * u * control.x + u * u * end.x
-            const py = (1 - u) * (1 - u) * start.y + 2 * (1 - u) * u * control.y + u * u * end.y
-            const glow = ctx.createRadialGradient(px, py, 0, px, py, 10)
-            glow.addColorStop(0, "rgba(241,252,255,.88)")
-            glow.addColorStop(0.27, rgba(color, 0.55))
-            glow.addColorStop(1, rgba(color, 0))
-            ctx.fillStyle = glow
-            ctx.beginPath()
-            ctx.arc(px, py, 10, 0, Math.PI * 2)
-            ctx.fill()
+            const energy = Math.min(1, alpha * 1.6)
+            const carriers = edge.sign < 0 ? 2 : 3
+            const pointAt = (t: number) => ({
+              x: (1 - t) * (1 - t) * start.x + 2 * (1 - t) * t * control.x + t * t * end.x,
+              y: (1 - t) * (1 - t) * start.y + 2 * (1 - t) * t * control.y + t * t * end.y,
+            })
+            ctx.globalCompositeOperation = "lighter"
+            for (let carrier = 0; carrier < carriers; carrier += 1) {
+              const head = (tick * 0.0028 + index * 0.173 + carrier / carriers) % 1
+              for (let trail = 0; trail < 6; trail += 1) {
+                const t = head - trail * 0.018
+                if (t < 0) break
+                const point = pointAt(t)
+                ctx.fillStyle = rgba(color, energy * 0.42 * (1 - trail / 6))
+                ctx.beginPath(); ctx.arc(point.x, point.y, 2.6 - trail * 0.25, 0, Math.PI * 2); ctx.fill()
+              }
+              const front = pointAt(head)
+              ctx.fillStyle = rgba(color, energy * 0.3)
+              ctx.beginPath(); ctx.arc(front.x, front.y, 6.5, 0, Math.PI * 2); ctx.fill()
+              ctx.fillStyle = "rgba(241,252,255," + (energy * 0.9).toFixed(3) + ")"
+              ctx.beginPath(); ctx.arc(front.x, front.y, 2.1, 0, Math.PI * 2); ctx.fill()
+            }
           }
           ctx.restore()
           const samples: Array<{ x: number; y: number }> = []
@@ -497,13 +528,24 @@ export function Hcu3DCanvas({
         })
       }
 
+      const selectionKey = currentSelection ? currentSelection.kind + ":" + currentSelection.id : ""
+      if (selectionKey !== lastSelectionKey) {
+        lastSelectionKey = selectionKey
+        const target = currentSelection && currentSelection.kind !== "edge"
+          ? screenNodes.find((node) => node.id === currentSelection.id)
+          : undefined
+        if (target && playingRef.current) ripples.push({ x: target.sx, y: target.sy, color: target.color, born: tick })
+      }
+
       currentLayout.domains.concat(currentLayout.atoms).sort((a, b) => b.sz - a.sz).forEach((node) => {
         const isSelected = currentSelection?.id === node.id && currentSelection.kind !== "edge"
         const isHovered = hoverIdRef.current === node.id
         const filterVisible = node.kind === "domain"
           ? (!selectedFilterDomain || node.id === selectedFilterDomain)
           : visibleAtoms.has(node.id)
-        const alpha = filterVisible || isSelected ? 1 : 0.14
+        const baseAlpha = filterVisible || isSelected ? 1 : 0.14
+        const fog = node.kind === "atom" ? Math.max(0.42, Math.min(1, 0.55 + 0.45 * node.perspective)) : 1
+        const alpha = baseAlpha * fog
         const radius = node.screenRadius
         const color = node.kind === "domain" ? node.color : (node.atom?.riskY ?? 0) >= HIGH_RISK ? "#ff9ab2" : node.atom?.isQuarantined ? "#efce7b" : node.color
         ctx.save()
@@ -585,6 +627,31 @@ export function Hcu3DCanvas({
         }
         ctx.restore()
       })
+
+      if (!playingRef.current) ripples = []
+      ripples = ripples.filter((ripple) => tick - ripple.born < 72)
+      ripples.forEach((ripple) => {
+        const age = (tick - ripple.born) / 72
+        ctx.save()
+        ctx.globalCompositeOperation = "lighter"
+        ctx.strokeStyle = rgba(ripple.color, 0.5 * (1 - age))
+        ctx.lineWidth = 0.4 + 1.6 * (1 - age)
+        ctx.beginPath(); ctx.arc(ripple.x, ripple.y, 14 + age * 150, 0, Math.PI * 2); ctx.stroke()
+        ctx.restore()
+      })
+
+      // Bloom: re-composite the frame blurred and additively so lit nodes and
+      // energy streams bleed light. Only while playing, and only where ctx.filter
+      // exists (Safari before 18 lacks it and simply skips the pass).
+      if (playingRef.current && "filter" in ctx) {
+        ctx.save()
+        ctx.setTransform(1, 0, 0, 1, 0, 0)
+        ctx.globalCompositeOperation = "lighter"
+        ctx.globalAlpha = 0.28
+        ctx.filter = "blur(6px)"
+        ctx.drawImage(canvas, 0, 0, canvas.width, canvas.height)
+        ctx.restore()
+      }
 
       const coreX = width / 2
       const coreY = height / 2

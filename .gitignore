@@ -20,9 +20,15 @@ yarn-error.log*
 # MSR pilot data (never commit ledger snapshots or private keys)
 /data/msr/
 
+# Knowledge ingestion working data (third-party captures; review rights before committing)
+/knowledge/snapshots/
+
 # env files: local and generated secrets are ignored; the safe template is tracked
 .env*
 !.env.example
+
+# local AI/editor tooling may contain workstation paths, prompts, and execution instructions
+**/.qoder/
 
 # vercel
 .vercel

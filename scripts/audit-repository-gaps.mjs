@@ -2,7 +2,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, extname, join, relative, resolve, sep } from "node:path";
 import { pathToFileURL } from "node:url";
-import { isDocumentedLegacyCollision } from "./db-migration-contract.mjs";
+import { LEGACY_SEQUENCE_COLLISIONS } from "./db-migration-contract.mjs";
 
 const ROOT = process.cwd();
 const EXCLUDED_DIRS = new Set(["node_modules", ".next", ".git", ".vercel", "coverage", "dist"]);
@@ -170,19 +170,20 @@ export function auditRepositoryGaps() {
       add("high", "invalid-migration-filename", `migration filename does not match NNNN_description.sql: ${name}`);
       continue;
     }
-    const identifier = Number(match[1]);
-    const previousName = sequenceOwners.get(identifier);
-    if (previousName) {
-      if (isDocumentedLegacyCollision(match[1], [previousName, name])) {
-        add("info", "documented-legacy-migration-collision", `migration sequence ${match[1]} is a documented immutable collision: ${previousName} and ${name}`);
-      } else {
-        add("high", "duplicate-migration-sequence", `migration sequence ${match[1]} is used by both ${previousName} and ${name}`);
-      }
-      continue;
+    const sequenceLabel = match[1];
+    const owners = sequenceOwners.get(sequenceLabel) ?? [];
+    owners.push(name);
+    sequenceOwners.set(sequenceLabel, owners);
+    if (owners.length < 2) continue;
+    const allowed = LEGACY_SEQUENCE_COLLISIONS.get(sequenceLabel);
+    const isDocumentedLegacyPair = allowed?.size === owners.length && owners.every((owner) => allowed.has(owner));
+    if (isDocumentedLegacyPair) {
+      add("medium", "documented-legacy-migration-sequence", `migration sequence ${sequenceLabel} is shared by the immutable historical migrations ${owners.join(" and ")}; the ledger contract accepts only this documented pair`);
+    } else {
+      add("high", "duplicate-migration-sequence", `migration sequence ${sequenceLabel} is used by both ${owners[0]} and ${name}`);
     }
-    sequenceOwners.set(identifier, name);
   }
-  const sequence = [...sequenceOwners.keys()].sort((a, b) => a - b);
+  const sequence = [...sequenceOwners.keys()].map(Number).sort((a, b) => a - b);
   for (let index = 0; index < sequence.length; index += 1) {
     if (sequence[index] !== index + 1) {
       add("high", "migration-sequence-gap", `migration sequence is missing ${String(index + 1).padStart(4, "0")} before ${String(sequence[index]).padStart(4, "0")}`);

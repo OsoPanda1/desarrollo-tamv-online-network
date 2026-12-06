@@ -1,12 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import {
-  DOCUMENTED_LEGACY_COLLISIONS,
-  createMigrationPlan,
-  isDocumentedLegacyCollision,
-  loadMigrationFiles,
-} from "../scripts/db-migration-contract.mjs";
+import { auditRepositoryGaps } from "../scripts/audit-repository-gaps.mjs";
+import { createMigrationPlan, loadMigrationFiles } from "../scripts/db-migration-contract.mjs";
 
 const identity = {
   database: "tamv_test",
@@ -186,8 +182,12 @@ test("checked-in migration directory permits only the documented immutable legac
   assert.ok(files.some(({ name }) => name === "0018_forum_moderation_audit_compatibility.sql"));
 });
 
-test("only the documented legacy collisions are exempt; a new collision is still rejected", () => {
-  assert.equal(isDocumentedLegacyCollision("0016", ["0016_orcid_oauth.sql", "0016_community_forum_moderation.sql"]), true);
-  assert.equal(isDocumentedLegacyCollision("0016", ["0016_orcid_oauth.sql", "0016_new_feature.sql"]), false);
-  assert.equal(isDocumentedLegacyCollision("0019", ["0019_a.sql", "0019_b.sql"]), false);
+test("repository gap audit warns about documented legacy collisions instead of failing strict mode", () => {
+  const { findings } = auditRepositoryGaps();
+  const migrationHigh = findings.filter(({ severity, code }) => severity === "high" && code.includes("migration"));
+  const legacy = findings.filter(({ code }) => code === "documented-legacy-migration-sequence");
+
+  assert.deepEqual(migrationHigh, []);
+  assert.equal(legacy.length, 2);
+  assert.ok(legacy.every(({ severity }) => severity === "medium"));
 });

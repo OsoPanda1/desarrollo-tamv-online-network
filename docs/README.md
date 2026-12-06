@@ -30,6 +30,7 @@ This index organizes repository sources. Documentation describes contracts, deci
 - [Production readiness scorecard](production/readiness-scorecard.md), [live gates](production/live-gates-runbook.md), and [deployment verification](production/deployment-verification.md).
 - [Security release gates](security/release-gates.md).
 - [TPVA Receipt v1](specs/tpva-receipt-v1.md) and [test vectors](specs/tpva-test-vectors/README.md).
+- [TTS hybrid evidence ledger](specs/tts-hybrid-ledger/README.md): Python reference and byte-compatible TypeScript port, conformance vectors, Merkle, Ed25519 threshold, internal verify-only API, measurements, and limits.
 - [MSR v2](architecture/msr-v2.md), [transaction API](architecture/msr-v2-transactional-api.md), and [HTTP verification](architecture/msr-v2-http-verification.md).
 - [Public OpenAPI contract](api/openapi-v1-ecosystem.yaml) and [API quickstart](api/public-api-quickstart.md).
 - [Database migrations](database/migrations.md).
