@@ -13,7 +13,8 @@ test("detects a live-shaped GitHub token added to history", () => {
 
 test("ignores documented AWS placeholders but still flags a real-looking key", () => {
   assert.equal(scanAddedLine("AKIAIOSFODNN7EXAMPLE", meta).length, 0)
-  assert.equal(scanAddedLine("AKIAABCDEFGHIJKLMNOP", meta).length, 1)
+  // Built at runtime so this file does not itself contain a credential-shaped literal.
+  assert.equal(scanAddedLine("AKIA" + "ABCDEFGHIJKLMNOP", meta).length, 1)
 })
 
 test("reviewed exceptions match only their exact rule, path and commit prefix", () => {

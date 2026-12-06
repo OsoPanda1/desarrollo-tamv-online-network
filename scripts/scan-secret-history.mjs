@@ -24,10 +24,13 @@ const PLACEHOLDER = {
 // prefix. Reviewed 2026-12-06: .sops.yaml shows a "..." placeholder inside a comment;
 // SOPS_AGE_GUIDE.md shows a 24-character fragment that decodes to 15 bytes, which is
 // not a usable key (Ed25519 PKCS8 is 48 bytes). Neither is live material. A new
-// finding, or any change to these entries, must be reviewed again.
+// finding, or any change to these entries, must be reviewed again. The aws entry is
+// the first version of tests/secret-history-scan.test.mjs; it was rewritten to build
+// the fixture at runtime, so the current file no longer contains it.
 export const REVIEWED_FINDINGS = [
   { id: "private-key", file: "services/isabella/.sops.yaml", commit: "3e34bf68490d", reason: "placeholder '...' in comment" },
   { id: "private-key", file: "services/isabella/SOPS_AGE_GUIDE.md", commit: "3e34bf68490d", reason: "24-char fragment, not a key" },
+  { id: "aws-access-key", file: "tests/secret-history-scan.test.mjs", commit: "3ccac03cf5a4", reason: "synthetic test fixture, not a credential" },
 ];
 
 export function isReviewed(hit) {

@@ -7,9 +7,10 @@
 ## Resultado
 
 - **Credenciales vivas en el historial: ninguna** dentro del alcance de las reglas.
-- Dos coincidencias, ambas revisadas y registradas como excepciones exactas (regla, ruta y prefijo de commit):
+- Tres coincidencias, todas revisadas y registradas como excepciones exactas (regla, ruta y prefijo de commit):
   - `services/isabella/.sops.yaml:47`: cabecera `BEGIN PRIVATE KEY` dentro de un comentario, seguida de `...`. Es un placeholder.
   - `services/isabella/SOPS_AGE_GUIDE.md:46`: cuerpo base64 de 24 caracteres que decodifica a 15 bytes. Una clave Ed25519 en PKCS#8 mide 48 bytes, así que es un fragmento y no material utilizable.
+  - `tests/secret-history-scan.test.mjs` (commit `3ccac03cf5a4`): fixture sintético de prueba. La versión actual lo construye en tiempo de ejecución.
 - Ningún valor se imprime. El reporte sólo muestra regla, commit, ruta y línea.
 
 ## Límites de esta evidencia
