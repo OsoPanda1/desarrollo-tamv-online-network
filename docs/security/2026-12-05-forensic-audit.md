@@ -8,7 +8,7 @@
 
 No se observó una carga maliciosa evidente en el diff revisado de cuatro archivos: `package.json`, `scripts/context-index.mjs`, `tests/context-index.test.mjs` y `docs/architecture/local-code-context-index.md`. La implementación no añade dependencias, no realiza solicitudes de red, no ejecuta archivos indexados y devuelve metadatos de símbolos en vez de cuerpos de código.
 
-**Estado de seguridad: NO CERTIFICADO.** No es posible concluir que todo TAMV está libre de secretos o código malicioso porque los workflows de CI, secret scanning y CodeQL observados terminaron como `failure` con trabajos sin pasos registrados. Esos resultados no demuestran ni una vulnerabilidad de la aplicación ni un escaneo limpio; demuestran ausencia de evidencia verificable de ejecución. La conexión disponible tampoco proporcionó resultados de alertas de seguridad para confirmar su estado.
+El PR incluye ahora seis archivos: cuatro del cambio funcional/documental original y dos documentos nuevos de auditoría y proyección. Las pruebas también fueron reforzadas para comprobar la exclusión de nombres de archivo sensibles y la no exposición de cuerpos fuente.\n\n**Estado de seguridad: NO CERTIFICADO.** No es posible concluir que todo TAMV está libre de secretos o código malicioso porque los workflows de CI, secret scanning y CodeQL observados terminaron como `failure` con trabajos sin pasos registrados. Esos resultados no demuestran ni una vulnerabilidad de la aplicación ni un escaneo limpio; demuestran ausencia de evidencia verificable de ejecución. La conexión disponible tampoco proporcionó resultados de alertas de seguridad para confirmar su estado.
 
 ## Alcance y evidencia
 
