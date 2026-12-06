@@ -177,7 +177,8 @@ export function validatePolicy(policy: FirewallPolicy): string[] {
       }
       if (!Array.isArray(condition?.jurisdiction) || condition.jurisdiction.length === 0) {
         issues.push(`conditions[${index}].jurisdiction must be a non-empty array`);
-      } else if (condition.jurisdiction.some((code) => typeof code !== "string" || code === "")) {
+      } else if (Array.from(condition.jurisdiction).some((code) => typeof code !== "string" || code === "")) {
+        // Array.from turns holes into undefined, so sparse arrays are rejected rather than skipped.
         issues.push(`conditions[${index}].jurisdiction entries must be non-empty strings`);
       }
     });

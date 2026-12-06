@@ -197,3 +197,11 @@ test("a decision record rejects a non-array plan instead of crashing", () => {
     (error) => error instanceof GovernanceValidationError && error.issues.includes("plan must be an array"),
   )
 })
+
+test("sparse jurisdiction arrays are invalid and cannot fall through to allow", () => {
+  const sparsePolicy = { policyId: "sparse", conditions: [{ dataType: "x", jurisdiction: new Array(1) }], actions: { requireConsent: true } }
+  assert.ok(validatePolicy(sparsePolicy).length > 0)
+  const result = evaluateFirewall({ dataType: "x", jurisdiction: "MX", confidence: 0.99 }, [sparsePolicy])
+  assert.equal(result.level, 2)
+  assert.notEqual(result.outcome, "allow")
+})
