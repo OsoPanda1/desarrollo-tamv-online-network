@@ -1,6 +1,7 @@
 import { getAppRole, getRequestSession } from "@/lib/auth-helpers"
 import { isValidForumId, getVisibleTopic, toPublicTopic } from "@/lib/forum/read"
 import { removeForumTopic } from "@/lib/forum/removal"
+import { listTopicAttachments } from "@/lib/forum/attachments"
 import { apiError, apiJson, isSameOriginRequest, readOptionalJsonBody, RequestBodyError } from "@/lib/http"
 
 export const dynamic = "force-dynamic"
@@ -36,8 +37,9 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
     if (!topic) return apiError("Conversación no encontrada.", 404)
 
     const session = await getRequestSession(request.headers)
+    const attachments = await listTopicAttachments(id)
     return apiJson({
-      topic: toPublicTopic(topic),
+      topic: { ...toPublicTopic(topic), attachments },
       viewer: {
         authenticated: Boolean(session?.user),
         isAuthor: Boolean(session?.user && session.user.id === topic.userId),

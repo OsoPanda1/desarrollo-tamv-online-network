@@ -2,6 +2,8 @@ import { randomUUID } from "node:crypto";
 import { pool } from "@/lib/db";
 import { getRequestSession } from "@/lib/auth-helpers";
 import { apiError, apiJson, isSameOriginRequest, readJsonBody, RequestBodyError } from "@/lib/http";
+import { FORUM_LIMITS } from "@/lib/forum/policy";
+import { insertPendingAttachments, listReplyAttachments, parsePendingAttachments } from "@/lib/forum/attachments";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -41,8 +43,10 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
       [id, limit + 1, offset, session?.user?.id ?? null],
     );
     const hasMore = result.rows.length > limit;
+    const page = result.rows.slice(0, limit);
+    const attachments = await listReplyAttachments(page.map((reply) => reply.id as string));
     return apiJson({
-      replies: result.rows.slice(0, limit),
+      replies: page.map((reply) => ({ ...reply, attachments: attachments[reply.id as string] ?? [] })),
       nextOffset: hasMore ? offset + limit : null,
     });
   } catch (error) {
@@ -60,7 +64,7 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
 
   let input: unknown;
   try {
-    input = await readJsonBody(request, 8_192);
+    input = await readJsonBody(request, FORUM_LIMITS.postBodyMaxBytes);
   } catch (error) {
     return apiError(error instanceof RequestBodyError ? error.message : "Solicitud no válida.", 400);
   }
@@ -68,7 +72,12 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
     return apiError("El texto de la respuesta es obligatorio.", 400);
   }
   const body = ((input as { body: string }).body).trim();
-  if (body.length < 2 || body.length > 4000) return apiError("La respuesta debe tener entre 2 y 4000 caracteres.", 400);
+  if (body.length < FORUM_LIMITS.replyMin || body.length > FORUM_LIMITS.replyMax) {
+    return apiError(`La respuesta debe tener entre ${FORUM_LIMITS.replyMin} y ${FORUM_LIMITS.replyMax} caracteres.`, 400);
+  }
+  const attachments = parsePendingAttachments((input as Record<string, unknown>).attachments);
+  if (!attachments.ok) return apiError(attachments.error, 400);
+  const replyId = randomUUID();
 
   const client = await pool.connect();
   try {
@@ -78,7 +87,7 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
       "SELECT count(*)::int AS total FROM public.forum_replies WHERE user_id=$1 AND created_at >= now() - interval '1 hour'",
       [session.user.id],
     );
-    if (Number(recent.rows[0]?.total ?? 0) >= 20) {
+    if (Number(recent.rows[0]?.total ?? 0) >= FORUM_LIMITS.repliesPerHour) {
       await client.query("ROLLBACK");
       return apiError("Alcanzaste el límite de veinte respuestas por hora.", 429);
     }
@@ -98,11 +107,13 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
       `INSERT INTO public.forum_replies (id, topic_id, user_id, body)
        VALUES ($1,$2,$3,$4)
        RETURNING id, body, created_at AS "createdAt"`,
-      [randomUUID(), id, session.user.id, body],
+      [replyId, id, session.user.id, body],
     );
+    await insertPendingAttachments(client, { topicId: id, replyId, userId: session.user.id }, attachments.files);
     await client.query("UPDATE public.forum_topics SET last_activity_at=now() WHERE id=$1", [id]);
     await client.query("COMMIT");
-    return apiJson({ reply: { ...inserted.rows[0], authorName: session.user.name } }, 201);
+    const stored = attachments.files.map((file) => ({ filename: file.filename, mimeType: file.mimeType, byteSize: file.bytes.length }));
+    return apiJson({ reply: { ...inserted.rows[0], authorName: session.user.name, attachments: stored } }, 201);
   } catch (error) {
     await client.query("ROLLBACK").catch(() => undefined);
     console.error("Community forum reply create failed", error instanceof Error ? error.message : "unknown error");

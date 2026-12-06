@@ -1,8 +1,9 @@
 import "server-only"
 
 import { pool } from "@/lib/db"
+import { FORUM_CATEGORY_IDS } from "@/lib/forum/policy"
 
-export const FORUM_CATEGORIES = ["general", "research", "projects", "community"] as const
+export const FORUM_CATEGORIES = FORUM_CATEGORY_IDS
 export type ForumCategory = (typeof FORUM_CATEGORIES)[number]
 export type ForumStatus = "open" | "locked"
 
