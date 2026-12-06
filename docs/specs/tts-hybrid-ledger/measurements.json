@@ -1,0 +1,54 @@
+{
+  "schema": "tamv-tts-stress-result/v1",
+  "measured_at": "2026-12-06T03:31:58.620750+00:00",
+  "parameters": {
+    "blocks": 60,
+    "items": 50,
+    "validators": 5,
+    "threshold": 3,
+    "tamper": 50,
+    "seed": 0
+  },
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26340-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 190 Stepping 0, GenuineIntel",
+    "cpu_count": 4
+  },
+  "results": {
+    "records": 3000,
+    "blocks_created": 60,
+    "elapsed_seconds": 0.316337,
+    "records_per_second": 9483.56,
+    "block_latency_ms": {
+      "mean": 1.7684,
+      "p95": 2.3136,
+      "max": 3.4474
+    },
+    "chain_verify_seconds": 0.067822,
+    "chain_valid": true,
+    "tamper_detected": 50,
+    "tamper_total": 50,
+    "tamper_all_detected": true,
+    "chain_valid_after_tamper_restore": true,
+    "threshold_rejections": [
+      true,
+      true,
+      true
+    ],
+    "threshold_rejected_below_t": true,
+    "outsider_rejected": true,
+    "duplicate_signer_counts_once": true,
+    "merkle_proof_valid": true,
+    "merkle_tamper_rejected": true,
+    "head": "b098a778c5fe73c32313651d0c89bfa55fa0b138a0e53a5d0e353fab35bbe57c",
+    "policy_digest": "80b00c1493706faabf52cf0ccbc3a3139a7293ea2ab963101fdb820661146177"
+  },
+  "notes": [
+    "Una sola ejecución en un solo equipo; no es un benchmark de red distribuida.",
+    "Los registros son sintéticos y solo contienen metadatos y hashes SHA-256.",
+    "No se midió consenso, replicación, latencia entre nodos ni disponibilidad.",
+    "El resultado no acredita producción, auditoría externa ni valor real."
+  ]
+}

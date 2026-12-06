@@ -121,6 +121,8 @@ MSR v2 es una biblioteca y una superficie HTTP para emitir y verificar recibos:
 
 No es una blockchain. Los checkpoints son locales; no hay anclaje EVM, testigos independientes, RFC 3161, ML-DSA/SLH-DSA ni consenso distribuido.
 
+El **ledger híbrido de evidencia TTS** (`tamv-msr/tts/`) es un piloto local separado de MSR v2 y de Isabella: dos ramas (evidencia y política), árbol Merkle SHA-256, compromiso híbrido y umbral de firmas Ed25519. No guarda texto en claro, no tiene consenso ni persistencia durable y no cambia el marcador de readiness. Contrato, métricas y límites en [`docs/specs/tts-hybrid-ledger/README.md`](docs/specs/tts-hybrid-ledger/README.md).
+
 ### 4.9 IA local y acotada
 
 `lib/isabella/` implementa cinco módulos deterministas, sin LLM externo y sin red:
@@ -335,6 +337,7 @@ TAMV no afirma que la industria ya haya adoptado su modelo. Afirma que el reposi
 | `WEBINSTITUCIONAL-TAMVONLINE/` | Sitio estático institucional con activos y pipeline propio. |
 | `govcard_unified/` | Arnés Python de gobernanza, separado del runtime Next.js. |
 | `tamv-msr/` | Implementación auxiliar del nodo MSR piloto. |
+| `tamv-msr/tts/` | Ledger híbrido de evidencia TTS: piloto local en Python, sin consenso ni texto en claro. |
 | `public/` | OpenAPI, bibliografía, evidencia de build y activos públicos. |
 | `data/` | Corpus Isabella, semillas HCU, memoria operativa y bibliografía. |
 
@@ -362,6 +365,7 @@ Las versiones exactas se leen de `package.json` y del lockfile; esta lista no im
 - [Verificación de despliegue](docs/production/deployment-verification.md).
 - [Puertas de liberación de seguridad](docs/security/release-gates.md).
 - [Contrato OpenAPI](public/openapi.yaml) y [guía de API](docs/api/public-api-quickstart.md).
+- [Ledger híbrido de evidencia TTS](docs/specs/tts-hybrid-ledger/README.md).
 - [MSR v2](docs/architecture/msr-v2.md) y [API transaccional](docs/architecture/msr-v2-transactional-api.md).
 - [Contrato TPVA Receipt v1](docs/specs/tpva-receipt-v1.md) y [vectores](docs/specs/tpva-test-vectors/README.md).
 - [Enciclopedia de Conocimiento Nativo](docs/encyclopedia/README.md).

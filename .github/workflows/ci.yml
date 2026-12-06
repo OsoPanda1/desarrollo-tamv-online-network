@@ -115,3 +115,26 @@ jobs:
         run: python -m pip install --disable-pip-version-check "pytest>=8,<9"
       - name: Run GovCard tests
         run: python -m pytest govcard_unified -q
+
+  tts-ledger:
+    name: TTS hybrid ledger Python tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Setup Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install --disable-pip-version-check -r tamv-msr/tts/requirements-dev.txt
+      - name: Run TTS ledger tests
+        run: python -m pytest tamv-msr/tts/tests -q
+      - name: Run reproducible stress check
+        run: |
+          cd tamv-msr/tts
+          python -m tts_ledger stress --blocks 2 --items 5 --validators 3 --threshold 2 --tamper 5 --json > /tmp/tts-stress.json
+          python -c "import json; d=json.load(open('/tmp/tts-stress.json')); assert d['results']['chain_valid']; assert d['results']['tamper_all_detected']; assert d['results']['threshold_rejected_below_t']"
