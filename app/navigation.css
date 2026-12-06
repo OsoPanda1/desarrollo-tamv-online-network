@@ -201,3 +201,6 @@
 @media (min-width: 761px) {
   .navigation-rail-toggle { width: 52px; height: 250px; min-height: 250px; justify-content: flex-start; padding-block: 16px; }
 }
+
+/* The left tab is rotated for reading direction; keep its icon upright. */
+.navigation-rail-toggle-left svg { transform: rotate(180deg); }
