@@ -5,17 +5,25 @@ import path from "node:path";
 const MIGRATION_PATTERN = /^\d{4}_[a-z0-9_-]+\.sql$/i;
 const SHA256_PATTERN = /^[a-f0-9]{64}$/;
 
-// Immutable historical migrations entered main with these two sequence collisions.
-// Keep their exact filenames for already-applied database ledgers; all new migrations
-// must use a unique sequence. Remove this compatibility exception only after a
-// separately planned ledger-baseline migration, never by renaming applied files.
-const LEGACY_SEQUENCE_COLLISIONS = new Map([
-  ["0016", new Set(["0016_community_forum_moderation.sql", "0016_orcid_oauth.sql"])],
-  ["0017", new Set(["0017_encyclopedia_private_content.sql", "0017_forum_moderation_audit.sql"])],
-]);
-
 function compareNames(left, right) {
   return left < right ? -1 : left > right ? 1 : 0;
+}
+
+// Immutable historical migrations entered main with these two sequence collisions.
+// The migrator records each file by name and SHA-256, so renaming them would make
+// applied migrations look pending. Keep the exact filenames for applied ledgers; all
+// new migrations must use a unique sequence. Removing an entry requires a separately
+// planned ledger-baseline migration, never a rename.
+export const DOCUMENTED_LEGACY_COLLISIONS = Object.freeze([
+  Object.freeze({ sequence: "0016", names: Object.freeze(["0016_community_forum_moderation.sql", "0016_orcid_oauth.sql"]) }),
+  Object.freeze({ sequence: "0017", names: Object.freeze(["0017_encyclopedia_private_content.sql", "0017_forum_moderation_audit.sql"]) }),
+]);
+
+export function isDocumentedLegacyCollision(sequence, names) {
+  const sorted = [...names].sort();
+  return DOCUMENTED_LEGACY_COLLISIONS.some(
+    (entry) => entry.sequence === sequence && entry.names.length === sorted.length && entry.names.every((name, index) => name === sorted[index]),
+  );
 }
 
 export async function loadMigrationFiles(directory) {
@@ -92,8 +100,7 @@ export function createMigrationPlan({
     const sequence = migration.name.slice(0, 4);
     const previousMigration = localBySequence.get(sequence);
     if (previousMigration) {
-      const allowed = LEGACY_SEQUENCE_COLLISIONS.get(sequence);
-      const isKnownLegacyPair = allowed?.size === 2 && allowed.has(previousMigration) && allowed.has(migration.name);
+      const isKnownLegacyPair = isDocumentedLegacyCollision(sequence, [previousMigration, migration.name]);
       if (!isKnownLegacyPair) {
         throw new Error(`Duplicate migration sequence number: ${sequence} (${previousMigration}, ${migration.name})`);
       }

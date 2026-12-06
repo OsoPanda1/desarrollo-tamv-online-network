@@ -196,6 +196,7 @@ Conteos del árbol de trabajo de la última auditoría (corte 2026-12-03; no rev
 | Comando | Resultado local |
 |---|---|
 | `npm test` | 760 pruebas, 760 aprobadas, 0 fallos |
+| `npm test` (re-medido 2026-12-05, sin `pnpm install` por falta de red al registro) | 691 ejecutadas, 672 aprobadas, 19 con fallo; 54 errores por módulos no instalados (`zod`, `jose`, `pg`). **No reproduce el corte de 2026-12-03.** |
 | `npm run typecheck` | Sin errores |
 | `npm run build` | Build de producción correcto |
 | `npm run env:check` | 79 variables documentadas, 78 leídas, 0 sin documentar, 0 sin uso |
@@ -373,7 +374,7 @@ Las versiones exactas se leen de `package.json` y del lockfile; esta lista no im
 | Dimensión | Estado |
 |---|---|
 | Aplicación y documentación | Implementadas |
-| Suite local | 760/760 en el corte 2026-12-03 |
+| Suite local | 760/760 en el corte 2026-12-03; no reproducida el 2026-12-05 sin dependencias instaladas |
 | Typecheck y build local | Correctos en el corte |
 | Despliegue observado | `b062e18`, 11/11 comprobaciones HTTP |
 | Readiness | 503 (base de datos no configurada) |

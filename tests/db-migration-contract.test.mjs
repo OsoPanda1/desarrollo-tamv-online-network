@@ -1,7 +1,12 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import { createMigrationPlan, loadMigrationFiles } from "../scripts/db-migration-contract.mjs";
+import {
+  DOCUMENTED_LEGACY_COLLISIONS,
+  createMigrationPlan,
+  isDocumentedLegacyCollision,
+  loadMigrationFiles,
+} from "../scripts/db-migration-contract.mjs";
 
 const identity = {
   database: "tamv_test",
@@ -174,9 +179,15 @@ test("checked-in migration directory permits only the documented immutable legac
   const collisions = [...bySequence.entries()]
     .filter(([, names]) => names.length > 1)
     .map(([sequence, names]) => [sequence, names.sort()]);
-  assert.deepEqual(collisions, [
-    ["0016", ["0016_community_forum_moderation.sql", "0016_orcid_oauth.sql"]],
-    ["0017", ["0017_encyclopedia_private_content.sql", "0017_forum_moderation_audit.sql"]],
-  ]);
+  assert.deepEqual(
+    collisions,
+    DOCUMENTED_LEGACY_COLLISIONS.map(({ sequence, names }) => [sequence, [...names].sort()]),
+  );
   assert.ok(files.some(({ name }) => name === "0018_forum_moderation_audit_compatibility.sql"));
+});
+
+test("only the documented legacy collisions are exempt; a new collision is still rejected", () => {
+  assert.equal(isDocumentedLegacyCollision("0016", ["0016_orcid_oauth.sql", "0016_community_forum_moderation.sql"]), true);
+  assert.equal(isDocumentedLegacyCollision("0016", ["0016_orcid_oauth.sql", "0016_new_feature.sql"]), false);
+  assert.equal(isDocumentedLegacyCollision("0019", ["0019_a.sql", "0019_b.sql"]), false);
 });
