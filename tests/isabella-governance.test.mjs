@@ -218,3 +218,20 @@ test("sparse jurisdiction arrays are invalid and cannot fall through to allow", 
   assert.equal(result.level, 2)
   assert.notEqual(result.outcome, "allow")
 })
+
+test("an oversized sparse conditions list is rejected without materializing it", () => {
+  const huge = []
+  huge.length = 50_000_000
+  const started = Date.now()
+  const issues = validatePolicy({ policyId: "huge", conditions: huge, actions: { requireConsent: true } })
+  assert.ok(issues.some((issue) => issue.includes("at most 256 entries")))
+  assert.ok(Date.now() - started < 1000)
+  const result = evaluateFirewall({ dataType: "x", jurisdiction: "MX", confidence: 0.99 }, [{ policyId: "huge", conditions: huge, actions: {} }])
+  assert.equal(result.level, 2)
+})
+
+test("a non-boolean detectorBlock is reported separately from missing dataType or jurisdiction", () => {
+  const result = evaluateFirewall({ dataType: "x", jurisdiction: "MX", confidence: 0.99, detectorBlock: "false" }, [])
+  assert.ok(result.reasons.includes("detectorBlock must be a boolean when present"))
+  assert.ok(!result.reasons.includes("request lacks a string dataType or jurisdiction"))
+})

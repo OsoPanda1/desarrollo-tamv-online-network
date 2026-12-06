@@ -163,6 +163,17 @@ export function createDecisionRecord(input: DecisionRecordInput): DecisionRecord
   };
 }
 
+/** Upper bound for policy lists, so a hostile length cannot exhaust memory during validation. */
+const MAX_LIST_LENGTH = 256;
+
+/** True when every slot (including holes, read as undefined) passes the test. Never copies the array. */
+function everySlot(list: readonly unknown[], test: (value: unknown) => boolean): boolean {
+  for (let index = 0; index < list.length; index++) {
+    if (!test(list[index])) return false;
+  }
+  return true;
+}
+
 /** Validates a policy written in the design's DSL shape. Returns the list of issues (empty when valid). */
 export function validatePolicy(policy: FirewallPolicy): string[] {
   const issues: string[] = [];
@@ -170,19 +181,25 @@ export function validatePolicy(policy: FirewallPolicy): string[] {
   if (!policy.policyId || typeof policy.policyId !== "string") issues.push("policyId is required");
   if (!Array.isArray(policy.conditions) || policy.conditions.length === 0) {
     issues.push("conditions must be a non-empty array");
+  } else if (policy.conditions.length > MAX_LIST_LENGTH) {
+    issues.push(`conditions must have at most ${MAX_LIST_LENGTH} entries`);
   } else {
-    // Array.from turns sparse holes into undefined, so a hole is reported instead of skipped.
-    Array.from(policy.conditions).forEach((condition, index) => {
-      if (typeof condition?.dataType !== "string" || condition.dataType === "") {
+    for (let index = 0; index < policy.conditions.length; index++) {
+      // Reading a hole yields undefined, so holes are reported instead of skipped.
+      const condition: unknown = policy.conditions[index];
+      const dataType = (condition as { dataType?: unknown } | undefined)?.dataType;
+      const jurisdiction = (condition as { jurisdiction?: unknown } | undefined)?.jurisdiction;
+      if (typeof dataType !== "string" || dataType === "") {
         issues.push(`conditions[${index}].dataType must be a non-empty string`);
       }
-      if (!Array.isArray(condition?.jurisdiction) || condition.jurisdiction.length === 0) {
+      if (!Array.isArray(jurisdiction) || jurisdiction.length === 0) {
         issues.push(`conditions[${index}].jurisdiction must be a non-empty array`);
-      } else if (Array.from(condition.jurisdiction).some((code) => typeof code !== "string" || code === "")) {
-        // Array.from turns holes into undefined, so sparse arrays are rejected rather than skipped.
+      } else if (jurisdiction.length > MAX_LIST_LENGTH) {
+        issues.push(`conditions[${index}].jurisdiction must have at most ${MAX_LIST_LENGTH} entries`);
+      } else if (!everySlot(jurisdiction, (code) => typeof code === "string" && code !== "")) {
         issues.push(`conditions[${index}].jurisdiction entries must be non-empty strings`);
       }
-    });
+    }
   }
   const actions: unknown = policy.actions;
   const actionsPrototype = actions && typeof actions === "object" ? Object.getPrototypeOf(actions) : undefined;
@@ -242,20 +259,23 @@ export function evaluateFirewall(request: FirewallRequest, policies: FirewallPol
   const invalid = policiesAreList
     ? policies.flatMap((policy) => validatePolicy(policy).map((issue) => `${policyIdOf(policy)}: ${issue}`))
     : ["policy set must be an array"];
-  const requestIsValid =
-    !!request &&
-    typeof request === "object" &&
+  const requestIsObject = !!request && typeof request === "object";
+  const fieldsAreValid =
+    requestIsObject &&
     typeof request.dataType === "string" &&
     request.dataType !== "" &&
     typeof request.jurisdiction === "string" &&
-    request.jurisdiction !== "" &&
-    (request.detectorBlock === undefined || typeof request.detectorBlock === "boolean");
+    request.jurisdiction !== "";
+  const detectorFieldIsValid =
+    requestIsObject && (request.detectorBlock === undefined || typeof request.detectorBlock === "boolean");
+  const requestIsValid = fieldsAreValid && detectorFieldIsValid;
 
   if (invalid.length > 0 || !requestIsValid) {
     const level: FirewallLevel = detectorBlocked ? 3 : 2;
     const reasons: string[] = [];
     if (invalid.length > 0) reasons.push("invalid policy set", ...invalid);
-    if (!requestIsValid) reasons.push("request lacks a string dataType or jurisdiction");
+    if (!fieldsAreValid) reasons.push("request lacks a string dataType or jurisdiction");
+    if (!detectorFieldIsValid) reasons.push("detectorBlock must be a boolean when present");
     if (detectorBlocked) reasons.push("detector requested block");
     return { level, outcome: LEVEL_OUTCOMES[level], matchedPolicies: [], reasons };
   }
@@ -275,7 +295,7 @@ export function evaluateFirewall(request: FirewallRequest, policies: FirewallPol
   }
 
   for (const policy of policies) {
-    const matches = Array.from(policy.conditions).some(
+    const matches = policy.conditions.some(
       (condition) => condition.dataType === request.dataType && condition.jurisdiction.includes(request.jurisdiction),
     );
     if (!matches) continue;
