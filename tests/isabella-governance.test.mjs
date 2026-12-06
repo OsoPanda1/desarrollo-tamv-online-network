@@ -185,8 +185,21 @@ test("an explicit detector block is preserved when the policy set is invalid", (
 test("a null or malformed request fails closed without throwing", () => {
   assert.equal(evaluateFirewall(null, []).level, 2)
   assert.equal(evaluateFirewall(undefined, []).level, 2)
-  assert.equal(evaluateFirewall(null, [], ).level, 2)
+  assert.equal(evaluateFirewall({ dataType: 7, jurisdiction: "MX", confidence: 0.99 }, []).level, 2)
   assert.equal(evaluateFirewall({ dataType: "x", jurisdiction: "MX", confidence: 0.99, detectorBlock: true }, []).level, 3)
+})
+
+test("a non-boolean detectorBlock never escalates to block and fails closed instead", () => {
+  const result = evaluateFirewall({ dataType: "x", jurisdiction: "MX", confidence: 0.99, detectorBlock: "false" }, [])
+  assert.equal(result.level, 2)
+  assert.notEqual(result.outcome, "block_and_escalate")
+})
+
+test("policy actions must be plain objects, not Date or other class instances", () => {
+  const datePolicy = { policyId: "p", conditions: [{ dataType: "x", jurisdiction: ["MX"] }], actions: new Date() }
+  assert.ok(validatePolicy(datePolicy).length > 0)
+  const result = evaluateFirewall({ dataType: "x", jurisdiction: "MX", confidence: 0.99 }, [datePolicy])
+  assert.equal(result.level, 2)
 })
 
 test("a decision record rejects a non-array plan instead of crashing", () => {

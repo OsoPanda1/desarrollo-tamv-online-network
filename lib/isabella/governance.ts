@@ -171,7 +171,8 @@ export function validatePolicy(policy: FirewallPolicy): string[] {
   if (!Array.isArray(policy.conditions) || policy.conditions.length === 0) {
     issues.push("conditions must be a non-empty array");
   } else {
-    policy.conditions.forEach((condition, index) => {
+    // Array.from turns sparse holes into undefined, so a hole is reported instead of skipped.
+    Array.from(policy.conditions).forEach((condition, index) => {
       if (typeof condition?.dataType !== "string" || condition.dataType === "") {
         issues.push(`conditions[${index}].dataType must be a non-empty string`);
       }
@@ -184,8 +185,14 @@ export function validatePolicy(policy: FirewallPolicy): string[] {
     });
   }
   const actions: unknown = policy.actions;
-  if (!actions || typeof actions !== "object" || Array.isArray(actions)) {
-    issues.push("actions must be an object");
+  const actionsPrototype = actions && typeof actions === "object" ? Object.getPrototypeOf(actions) : undefined;
+  if (
+    !actions ||
+    typeof actions !== "object" ||
+    Array.isArray(actions) ||
+    (actionsPrototype !== Object.prototype && actionsPrototype !== null)
+  ) {
+    issues.push("actions must be a plain object");
   } else {
     const typed = actions as PolicyActions;
     if (typed.requireConsent !== undefined && typeof typed.requireConsent !== "boolean") {
@@ -241,7 +248,8 @@ export function evaluateFirewall(request: FirewallRequest, policies: FirewallPol
     typeof request.dataType === "string" &&
     request.dataType !== "" &&
     typeof request.jurisdiction === "string" &&
-    request.jurisdiction !== "";
+    request.jurisdiction !== "" &&
+    (request.detectorBlock === undefined || typeof request.detectorBlock === "boolean");
 
   if (invalid.length > 0 || !requestIsValid) {
     const level: FirewallLevel = detectorBlocked ? 3 : 2;
@@ -260,14 +268,14 @@ export function evaluateFirewall(request: FirewallRequest, policies: FirewallPol
     reasons.push(reason);
   };
 
-  if (request.detectorBlock) raise(3, "detector requested block");
+  if (detectorBlocked) raise(3, "detector requested block");
 
   if (!isUnitInterval(request.confidence)) {
     raise(2, "confidence missing or invalid");
   }
 
   for (const policy of policies) {
-    const matches = policy.conditions.some(
+    const matches = Array.from(policy.conditions).some(
       (condition) => condition.dataType === request.dataType && condition.jurisdiction.includes(request.jurisdiction),
     );
     if (!matches) continue;
