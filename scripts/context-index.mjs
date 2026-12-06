@@ -11,9 +11,9 @@
 import { createHash } from "node:crypto";
 import { lstatSync, readFileSync, readdirSync } from "node:fs";
 import { extname, join, relative, resolve, sep } from "node:path";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
-const ROOT = resolve(new URL("..", import.meta.url).pathname);
+const ROOT = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const EXCLUDED_DIRS = new Set([
   ".git", ".next", ".vercel", "node_modules", "coverage", "dist", "build",
   "target", ".turbo", ".cache", "vendor", "out",
