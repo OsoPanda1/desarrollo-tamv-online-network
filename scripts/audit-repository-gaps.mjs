@@ -106,13 +106,26 @@ export function auditRepositoryGaps() {
     if (!routeMatches(path, pages)) add("high", "sitemap-missing-page", `sitemap lists ${path} but no page exists`);
   }
 
-  const assetPattern = /["'`](\/[^"'`\s]+\.(?:svg|png|jpg|jpeg|webp|gif|ico|json|bib|css|js|mjs|woff2?|mp4|pdf|csv))["'`]/gu;
+  // Public assets written by the build pipeline. They are generated per build (with
+// local timestamps and no commit SHA), so they are intentionally not tracked in git.
+// An entry only counts if its generator still exists and writes that exact path.
+const BUILD_GENERATED_PUBLIC_ASSETS = new Map([
+  ["/build-evidence.json", { script: "scripts/write-build-evidence.mjs", outputPath: "public/build-evidence.json" }],
+]);
+
+const assetPattern = /["'`](\/[^"'`\s]+\.(?:svg|png|jpg|jpeg|webp|gif|ico|json|bib|css|js|mjs|woff2?|mp4|pdf|csv))["'`]/gu;
   for (const file of sourceFiles) {
     const source = readFileSync(file, "utf8");
     for (const match of source.matchAll(assetPattern)) {
       const asset = normalizeRoute(match[1]);
       if (asset.startsWith("/api/") || asset.includes("${")) continue;
-      if (!existsSync(resolve(ROOT, "public", asset.slice(1)))) add("high", "missing-public-asset", `${rel(file)} references missing public asset ${asset}`);
+      if (existsSync(resolve(ROOT, "public", asset.slice(1)))) continue;
+      const generator = BUILD_GENERATED_PUBLIC_ASSETS.get(asset);
+      if (generator && existsSync(resolve(ROOT, generator.script)) && readFileSync(resolve(ROOT, generator.script), "utf8").includes(generator.outputPath)) {
+        add("info", "build-generated-public-asset", `${rel(file)} references ${asset}, written at build time by ${generator.script}; not tracked in git`);
+        continue;
+      }
+      add("high", "missing-public-asset", `${rel(file)} references missing public asset ${asset}`);
     }
   }
 
