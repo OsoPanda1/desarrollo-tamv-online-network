@@ -8,6 +8,8 @@ import { TamvVisualSystems } from "./tamv-visual-systems"
 import { localizedPath, type Locale } from "@/lib/i18n"
 import { TamvLatinAmericanPride } from "@/components/shared/tamv-latin-american-pride"
 import { ListenButton } from "@/components/shared/listen-button"
+import { TamvHomeBriefing, TamvHomePillars } from "./tamv-home-briefing"
+import { TamvTerritorialSandbox } from "./tamv-territorial-sandbox"
 
 export function TamvInstitutionalSite({ locale = "es" }: { locale?: Locale }) {
   const english = locale === "en"
@@ -27,6 +29,7 @@ export function TamvInstitutionalSite({ locale = "es" }: { locale?: Locale }) {
             decoding="async"
           />
         </section>
+        <TamvHomeBriefing locale={locale} />
         <section className="tamv-vertical-selector" aria-labelledby="tamv-vertical-title" lang={locale}>
           <div className="container">
             <p className="tamv-vertical-eyebrow">{english ? "ONE NETWORK · TWO WAYS TO PARTICIPATE" : "UNA RED · DOS FORMAS DE PARTICIPAR"}</p>
@@ -54,6 +57,7 @@ export function TamvInstitutionalSite({ locale = "es" }: { locale?: Locale }) {
                 <span className="tamv-vertical-cta">{english ? "Join Community Devs" : "Unirse a Community Devs"} <ArrowUpRight aria-hidden="true" /></span>
               </a>
             </div>
+            <TamvHomePillars locale={locale} />
             <p className="tamv-vertical-bridge">{english ? "Shared foundation: open knowledge, provenance, privacy and integrity. Each space keeps its own purpose and workflow." : "Base compartida: conocimiento abierto, procedencia, privacidad e integridad. Cada espacio conserva su propósito y flujo de trabajo."}</p>
           </div>
         </section>
@@ -89,6 +93,7 @@ export function TamvInstitutionalSite({ locale = "es" }: { locale?: Locale }) {
             </div>
           </div>
         </section>
+        <TamvTerritorialSandbox locale={locale} />
         <TamvVisualSystems locale={locale} />
         <details className="home-extras-disclosure" lang={locale}>
           <summary>{english ? "Explore the extended atlas and media library" : "Explorar el atlas ampliado y la biblioteca multimedia"} <span aria-hidden="true">+</span></summary>
