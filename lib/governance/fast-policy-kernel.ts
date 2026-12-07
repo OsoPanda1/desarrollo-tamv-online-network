@@ -86,13 +86,7 @@ function validRule(rule: FastGovernanceRule): boolean {
 }
 
 function snapshotDigest(snapshot: FastGovernanceSnapshot): string {
-  // Lease timestamps may be renewed only after the signed source policy has
-  // been re-verified. Digest the authority-bearing content, not the short lease.
-  return sha256Hex(canonicalJson({
-    schema: snapshot.schema,
-    revision: snapshot.revision,
-    rules: snapshot.rules,
-  }));
+  return sha256Hex(canonicalJson(snapshot));
 }
 
 function deepFreeze<T>(value: T): T {

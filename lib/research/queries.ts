@@ -7,6 +7,7 @@ import {
   hcuDomains,
   hcuHyperedges,
   hcuRuns,
+  orcidConnections,
   proposalAppeals,
   proposalEvidence,
   proposalEvents,
@@ -17,7 +18,7 @@ import {
   researcherProfiles,
   tqafAssessments,
 } from "@/lib/db/schema"
-import { and, count, desc, eq, inArray } from "drizzle-orm"
+import { and, count, desc, eq, inArray, sql } from "drizzle-orm"
 import { MAX_PUBLIC_HCU_ATOMS, MAX_PUBLIC_HCU_EDGES } from "@/lib/hcu/budget"
 
 export const PUBLIC_RESEARCH_RECORD_LIMIT = 250
@@ -166,12 +167,21 @@ export async function getPublicResearchers() {
       roleCode: researcherProfiles.roleCode,
       tri: researcherProfiles.tri,
       orcid: researcherProfiles.orcid,
+      authenticatedOrcid: orcidConnections.orcid,
+      orcidAuthenticated: sql<boolean>`${orcidConnections.id} IS NOT NULL AND ${orcidConnections.orcid} = ${researcherProfiles.orcid}`,
       isni: researcherProfiles.isni,
       affiliation: researcherProfiles.affiliation,
       researchLines: researcherProfiles.researchLines,
       verificationStatus: researcherProfiles.verificationStatus,
     })
     .from(researcherProfiles)
+    .leftJoin(
+      orcidConnections,
+      and(
+        eq(orcidConnections.userId, researcherProfiles.userId),
+        eq(orcidConnections.status, "active"),
+      ),
+    )
     .where(eq(researcherProfiles.isPublic, true))
     .orderBy(researcherProfiles.publicName)
 }
@@ -187,8 +197,18 @@ export async function getPublishedProposals() {
       license: researchProposals.license,
       sourceUrl: researchProposals.sourceUrl,
       publishedAt: researchProposals.publishedAt,
+      authorOrcid: researcherProfiles.orcid,
+      authorAuthenticatedOrcid: orcidConnections.orcid,
     })
     .from(researchProposals)
+    .leftJoin(researcherProfiles, eq(researcherProfiles.userId, researchProposals.userId))
+    .leftJoin(
+      orcidConnections,
+      and(
+        eq(orcidConnections.userId, researchProposals.userId),
+        eq(orcidConnections.status, "active"),
+      ),
+    )
     .where(
       and(
         eq(researchProposals.status, "published"),

@@ -636,6 +636,73 @@ export const orcidConnections = pgTable("orcid_connections", {
 ])
 
 /**
+ * Trazabilidad de escrituras de obras en ORCID. El `put_code` es la única
+ * referencia que permite actualizar o eliminar la misma obra sin duplicarla.
+ * Nunca contiene tokens.
+ */
+export const orcidWorkSyncs = pgTable("orcid_work_syncs", {
+  id: text("id").primaryKey(),
+  userId: text("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
+  connectionId: text("connection_id").notNull().references(() => orcidConnections.id, { onDelete: "cascade" }),
+  proposalId: text("proposal_id").notNull().references(() => researchProposals.id, { onDelete: "cascade" }),
+  orcid: text("orcid").notNull(),
+  putCode: text("put_code"),
+  status: text("status").notNull().default("pending"),
+  visibility: text("visibility"),
+  lastHttpStatus: integer("last_http_status"),
+  lastError: text("last_error"),
+  lastSyncedAt: timestamptz("last_synced_at"),
+  createdAt: timestamptz("created_at").notNull().defaultNow(),
+  updatedAt: timestamptz("updated_at").notNull().defaultNow(),
+}, (table) => [
+  uniqueIndex("orcid_work_syncs_proposal_connection_uq").on(table.proposalId, table.connectionId),
+  index("orcid_work_syncs_user_created_idx").on(table.userId, table.createdAt),
+  index("orcid_work_syncs_put_code_idx").on(table.putCode),
+])
+
+/**
+ * Invitaciones para que coautores autoricen su propio ORCID. El token se
+ * guarda solo como hash; el enlace en claro se entrega una vez al propietario.
+ */
+export const orcidCoauthorInvitations = pgTable("orcid_coauthor_invitations", {
+  id: text("id").primaryKey(),
+  proposalId: text("proposal_id").notNull().references(() => researchProposals.id, { onDelete: "cascade" }),
+  ownerUserId: text("owner_user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
+  email: text("email").notNull(),
+  displayName: text("display_name"),
+  tokenHash: text("token_hash").notNull(),
+  status: text("status").notNull().default("pending"),
+  orcid: text("orcid"),
+  expiresAt: timestamptz("expires_at").notNull(),
+  authenticatedAt: timestamptz("authenticated_at"),
+  createdAt: timestamptz("created_at").notNull().defaultNow(),
+  updatedAt: timestamptz("updated_at").notNull().defaultNow(),
+}, (table) => [
+  uniqueIndex("orcid_coauthor_invitations_token_uq").on(table.tokenHash),
+  index("orcid_coauthor_invitations_proposal_idx").on(table.proposalId, table.createdAt),
+  index("orcid_coauthor_invitations_status_idx").on(table.status),
+])
+
+/**
+ * Bitácora acotada de operaciones contra la API ORCID para auditoría y
+ * exportación administrativa. No guarda tokens, códigos ni cuerpos completos.
+ */
+export const orcidApiEvents = pgTable("orcid_api_events", {
+  id: text("id").primaryKey(),
+  userId: text("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
+  orcid: text("orcid"),
+  operation: text("operation").notNull(),
+  status: text("status").notNull(),
+  httpStatus: integer("http_status"),
+  putCode: text("put_code"),
+  proposalId: text("proposal_id"),
+  createdAt: timestamptz("created_at").notNull().defaultNow(),
+}, (table) => [
+  index("orcid_api_events_user_created_idx").on(table.userId, table.createdAt),
+  index("orcid_api_events_operation_created_idx").on(table.operation, table.createdAt),
+])
+
+/**
  * Private encyclopedia content is stored in PostgreSQL, never in the public
  * docs/encyclopedia Git tree. API routes must enforce session + entitlement
  * before selecting the Markdown body.

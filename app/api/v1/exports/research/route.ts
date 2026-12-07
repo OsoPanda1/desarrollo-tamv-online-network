@@ -1,9 +1,41 @@
 import { getPublicProjects, getPublicResearchTopics, getPublishedProposals, PublicCollectionLimitError, PUBLIC_RESEARCH_RECORD_LIMIT } from "@/lib/research/queries"
+import { listAuthenticatedCoauthorsForProposals } from "@/lib/orcid/coauthors"
 import { csvCell } from "@/lib/research/csv"
 import { getSiteOrigin } from "@/lib/seo"
 import { NextResponse } from "next/server"
 
 export const dynamic = "force-dynamic"
+
+type OrcidAuthor = {
+  "@type": "Person"
+  identifier: {
+    "@type": "PropertyValue"
+    propertyID: "ORCID"
+    value: string
+    "tamv:authenticated": boolean
+  }
+}
+
+/**
+ * Un ORCID solo se marca `authenticated` cuando la conexión OAuth activa
+ * coincide con el iD exportado. Un iD declarado en el perfil nunca se eleva a
+ * autenticado por el hecho de existir.
+ */
+function orcidAuthor(orcid: string | null, authenticatedOrcid: string | null): OrcidAuthor | null {
+  const effective = authenticatedOrcid ?? orcid
+  if (!effective) return null
+  return {
+    "@type": "Person",
+    identifier: {
+      "@type": "PropertyValue",
+      propertyID: "ORCID",
+      value: `https://orcid.org/${effective}`,
+      // An OAuth-backed iD is authenticated on its own merits. A declared iD is
+      // never promoted, even if the same profile also holds an OAuth link.
+      "tamv:authenticated": Boolean(authenticatedOrcid),
+    },
+  }
+}
 
 export async function GET(request: Request) {
   try {
@@ -13,6 +45,7 @@ export async function GET(request: Request) {
       getPublishedProposals(),
     ])
     const origin = getSiteOrigin()
+    const coauthors = await listAuthenticatedCoauthorsForProposals(proposals.map((proposal) => proposal.id))
     const records = [
       ...projects.map((project) => ({
         "@type": "ResearchProject",
@@ -37,15 +70,22 @@ export async function GET(request: Request) {
         contributionModes: topic.modes,
         dateModified: topic.updatedAt.toISOString(),
       })),
-      ...proposals.map((proposal) => ({
-        "@type": "ScholarlyArticle",
-        "@id": `${origin}/investigacion/publicaciones#${proposal.id}`,
-        name: proposal.title,
-        abstract: proposal.abstract,
-        datePublished: proposal.publishedAt?.toISOString() ?? null,
-        license: proposal.license,
-        url: proposal.sourceUrl,
-      })),
+      ...proposals.map((proposal) => {
+        const authors = [
+          orcidAuthor(proposal.authorOrcid, proposal.authorAuthenticatedOrcid),
+          ...(coauthors.get(proposal.id) ?? []).map((coauthor) => orcidAuthor(coauthor.orcid, coauthor.orcid)),
+        ].filter((author): author is OrcidAuthor => author !== null)
+        return {
+          "@type": "ScholarlyArticle",
+          "@id": `${origin}/investigacion/publicaciones#${proposal.id}`,
+          name: proposal.title,
+          abstract: proposal.abstract,
+          datePublished: proposal.publishedAt?.toISOString() ?? null,
+          license: proposal.license,
+          url: proposal.sourceUrl,
+          ...(authors.length > 0 ? { author: authors } : {}),
+        }
+      }),
     ]
 
     if (new URL(request.url).searchParams.get("format") === "csv") {

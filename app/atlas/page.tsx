@@ -9,6 +9,7 @@ import { PlateFigure } from "@/components/visuals/plate-figure"
 import { VisualGraph } from "@/components/visuals/graphs"
 import { MindMap } from "@/components/visuals/mind-map"
 import { TelemetryDeck } from "@/components/visuals/telemetry"
+import { WebVitalsDeck } from "@/components/visuals/web-vitals-deck"
 import { graphs, mindMaps, plates, videos } from "@/lib/visuals/catalog"
 import { resolveLocale } from "@/lib/i18n"
 
@@ -53,6 +54,9 @@ export default async function AtlasPage({ searchParams }: { searchParams: Search
       <section className="section atlas-section" id="observabilidad">
         <div className="container">
           <TelemetryDeck locale={locale} />
+          <div style={{ marginTop: "1.5rem" }}>
+            <WebVitalsDeck locale={locale} />
+          </div>
         </div>
       </section>
 

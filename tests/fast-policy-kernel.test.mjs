@@ -127,7 +127,7 @@ test("una revisión idéntica es idempotente y una revisión con contenido disti
   assert.equal(kernel.installSnapshot(snapshot([rule()], 6), NOW).reason, "REVISION_ROLLBACK");
 });
 
-test("renueva la lease de la misma política sin permitir cambiar reglas bajo la misma revisión", () => {
+test("conserva la barrera de revisión incluso después de expirar el snapshot", () => {
   const kernel = new FastGovernanceKernel();
   kernel.installSnapshot(snapshot([rule()], 9), NOW);
   kernel.decide(request, new Date(NOW.getTime() + 240_000));
@@ -136,7 +136,5 @@ test("renueva la lease de la misma política sin permitir cambiar reglas bajo la
     issuedAt: new Date(NOW.getTime() + 240_000).toISOString(),
     expiresAt: new Date(NOW.getTime() + 480_000).toISOString(),
   };
-  assert.equal(kernel.installSnapshot(refreshedSameRevision, new Date(NOW.getTime() + 240_000)).installed, true);
-  assert.equal(kernel.decide(request, new Date(NOW.getTime() + 240_001)).reason, "ALLOW_RULE_MATCHED");
-  assert.equal(kernel.installSnapshot(snapshot([rule({ id: "equivocation" })], 9), new Date(NOW.getTime() + 240_001)).reason, "REVISION_CONFLICT");
+  assert.equal(kernel.installSnapshot(refreshedSameRevision, new Date(NOW.getTime() + 240_000)).reason, "REVISION_CONFLICT");
 });

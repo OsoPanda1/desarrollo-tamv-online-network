@@ -652,6 +652,26 @@ paths:
               schema:
                 type: object
                 additionalProperties: true
+  /api/telemetry/vitals/summary:
+    get:
+      operationId: getPublicWebVitalsSummary
+      tags: [Observability]
+      summary: Aggregate Core Web Vitals p75
+      description: >-
+        Anonymous 28-day 75th percentile per Core Web Vital, computed only from
+        visits that accepted measurement. Aggregates are public; no user-level
+        row, IP address, user agent, or full URL is exposed. Returns
+        `not_configured` without a database and `not_ready` when the migration
+        is missing. A low sample count travels with the percentile so a single
+        visit is never presented as reliable.
+      responses:
+        "200":
+          description: Aggregate p75 per metric.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
   /api/v1/governance/provenance:
     get:
       operationId: getRuntimeProvenanceStatus

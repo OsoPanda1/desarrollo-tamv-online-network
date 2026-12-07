@@ -9,11 +9,20 @@
  * Los valores reales deben vivir en el entorno de ejecución o en `.env.local`
  * (ignorado por git). No se copian a `.env.example`, a la memoria operativa ni
  * a la documentación versionada.
+ *
+ * `ORCID_ENV` selecciona sandbox o producción. El valor por omisión es
+ * `production` para no cambiar el comportamiento de instalaciones existentes.
+ * La integración de escritura (obras y afiliaciones) solo se habilita cuando
+ * los alcances incluyen los permisos correspondientes y la aplicación ORCID los
+ * haya concedido; pedirlos sin aprobación hace fallar la autorización.
  */
+
+export type OrcidEnvironment = "sandbox" | "production";
 
 export type OrcidConfigReason = "not_configured" | "invalid_config";
 
 export interface OrcidOAuthConfig {
+  readonly environment: OrcidEnvironment;
   readonly clientId: string;
   readonly clientSecret: string;
   readonly redirectUri: string;
@@ -31,17 +40,28 @@ export type OrcidConfigResult =
 
 export interface OrcidConfigStatus {
   readonly configured: boolean;
+  readonly environment: OrcidEnvironment | null;
+  readonly writeEnabled: boolean;
   readonly reason: OrcidConfigReason | null;
 }
 
 type Env = Readonly<Record<string, string | undefined>>;
 
-const AUTHORIZE_URL = "https://orcid.org/oauth/authorize";
-const TOKEN_URL = "https://orcid.org/oauth/token";
-const REVOKE_URL = "https://orcid.org/oauth/revoke";
-const PUBLIC_API_BASE_URL = "https://pub.orcid.org/v3.0";
-const MEMBER_API_BASE_URL = "https://api.orcid.org/v3.0";
+const PRODUCTION_OAUTH_BASE = "https://orcid.org";
+const SANDBOX_OAUTH_BASE = "https://sandbox.orcid.org";
+const PRODUCTION_API_BASE = "https://api.orcid.org/v3.0";
+const SANDBOX_API_BASE = "https://api.sandbox.orcid.org/v3.0";
+const PRODUCTION_PUBLIC_API_BASE = "https://pub.orcid.org/v3.0";
+const SANDBOX_PUBLIC_API_BASE = "https://pub.sandbox.orcid.org/v3.0";
 const DEFAULT_SCOPES = ["/authenticate"] as const;
+/** Scopes ORCID que TAMV sabe usar. Cualquier otro se rechaza. */
+export const ALLOWED_SCOPES = new Set([
+  "/authenticate",
+  "/read-limited",
+  "/activities/update",
+  "/person/update",
+]);
+export const WRITE_SCOPE = "/activities/update";
 const OAUTH_ENDPOINT_PATHS = new Set(["/oauth/authorize", "/oauth/token", "/oauth/revoke"]);
 const CLIENT_ID_PATTERN = /^APP-[A-Z0-9]{16}$/u;
 const SECRET_MIN_LENGTH = 20;
@@ -67,6 +87,28 @@ function normalizeRedirectUri(raw: string, allowLoopback: boolean): string | nul
   if (!allowLoopback || url.protocol !== "http:") return null;
   if (url.hostname !== "localhost" && url.hostname !== "127.0.0.1" && url.hostname !== "[::1]") return null;
   return url.toString();
+}
+
+function readEnvironment(value: string | undefined): OrcidEnvironment | null {
+  const normalized = (value ?? "").trim().toLowerCase();
+  if (!normalized) return "production";
+  return normalized === "sandbox" || normalized === "production" ? normalized : null;
+}
+
+/**
+ * Lee y normaliza `ORCID_SCOPES` (separado por espacios). Debe incluir
+ * `/authenticate` porque todo el flujo empieza por identificar al titular.
+ */
+export function parseOrcidScopes(raw: string | undefined): readonly string[] | null {
+  const value = (raw ?? "").trim();
+  if (!value) return DEFAULT_SCOPES;
+  const scopes = [...new Set(value.split(/\s+/u))];
+  if (scopes.length === 0 || scopes.length > 8) return null;
+  for (const scope of scopes) {
+    if (!/^\/[a-z-]+(?:\/[a-z-]+)?$/u.test(scope) || !ALLOWED_SCOPES.has(scope)) return null;
+  }
+  if (!scopes.includes("/authenticate")) return null;
+  return scopes;
 }
 
 export function loadOrcidConfig(
@@ -112,6 +154,24 @@ export function loadOrcidConfig(
     };
   }
 
+  const environment = readEnvironment(env.ORCID_ENV);
+  if (!environment) {
+    return {
+      ok: false,
+      reason: "invalid_config",
+      detail: "ORCID_ENV debe ser 'sandbox' o 'production'.",
+    };
+  }
+
+  const scopes = parseOrcidScopes(env.ORCID_SCOPES);
+  if (!scopes) {
+    return {
+      ok: false,
+      reason: "invalid_config",
+      detail: "ORCID_SCOPES debe incluir /authenticate y solo alcances admitidos por esta integración.",
+    };
+  }
+
   const allowLoopback = options.allowLoopbackRedirect === true;
   const redirectUri = normalizeRedirectUri(redirectUriRaw, allowLoopback);
   if (!redirectUri) {
@@ -124,18 +184,21 @@ export function loadOrcidConfig(
     };
   }
 
+  const sandbox = environment === "sandbox";
+  const oauthBase = sandbox ? SANDBOX_OAUTH_BASE : PRODUCTION_OAUTH_BASE;
   return {
     ok: true,
     config: {
+      environment,
       clientId,
       clientSecret,
       redirectUri,
-      authorizeUrl: AUTHORIZE_URL,
-      tokenUrl: TOKEN_URL,
-      revokeUrl: REVOKE_URL,
-      publicApiBaseUrl: PUBLIC_API_BASE_URL,
-      memberApiBaseUrl: MEMBER_API_BASE_URL,
-      scopes: DEFAULT_SCOPES,
+      authorizeUrl: `${oauthBase}/oauth/authorize`,
+      tokenUrl: `${oauthBase}/oauth/token`,
+      revokeUrl: `${oauthBase}/oauth/revoke`,
+      publicApiBaseUrl: sandbox ? SANDBOX_PUBLIC_API_BASE : PRODUCTION_PUBLIC_API_BASE,
+      memberApiBaseUrl: sandbox ? SANDBOX_API_BASE : PRODUCTION_API_BASE,
+      scopes,
     },
   };
 }
@@ -148,6 +211,11 @@ export function isOrcidConfigured(env: Env): boolean {
 export function orcidConfigStatus(env: Env): OrcidConfigStatus {
   const result = loadOrcidConfig(env);
   return result.ok
-    ? { configured: true, reason: null }
-    : { configured: false, reason: result.reason };
+    ? {
+        configured: true,
+        environment: result.config.environment,
+        writeEnabled: result.config.scopes.includes(WRITE_SCOPE),
+        reason: null,
+      }
+    : { configured: false, environment: null, writeEnabled: false, reason: result.reason };
 }

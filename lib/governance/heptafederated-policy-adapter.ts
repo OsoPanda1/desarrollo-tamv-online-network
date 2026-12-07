@@ -24,7 +24,7 @@ export type Federation =
   | "territory"
   | "education-culture";
 
-export type CapabilitySurface = "api" | "network" | "filesystem" | "mcp";
+export type CapabilitySurface = "network" | "filesystem" | "mcp";
 
 export interface SovereignPolicyRule {
   readonly id: string;
@@ -59,7 +59,7 @@ export interface CapabilityRequest extends Omit<FastGovernanceRequest, "action" 
 const FEDERATIONS = new Set<Federation>([
   "cognition", "identity", "vault", "governance", "persistence", "territory", "education-culture",
 ]);
-const SURFACES = new Set<CapabilitySurface>(["api", "network", "filesystem", "mcp"]);
+const SURFACES = new Set<CapabilitySurface>(["network", "filesystem", "mcp"]);
 
 function nonEmpty(value: unknown): value is string {
   return typeof value === "string" && value.trim().length > 0 && value.length <= 256;
