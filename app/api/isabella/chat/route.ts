@@ -3,6 +3,7 @@ import { z } from "zod";
 import { auth } from "@/lib/auth";
 import { handleIsabellaRequest } from "@/lib/isabella/api";
 import { apiError, isSameOriginRequest, readJsonBody, RequestBodyError } from "@/lib/http";
+import { enforcePublicRateLimit } from "@/lib/rate-limit/server";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -23,6 +24,13 @@ const chatSchema = z.object({
 
 export async function POST(request: Request) {
   if (!isSameOriginRequest(request)) return apiError("Origen no autorizado.", 403);
+
+  const limited = await enforcePublicRateLimit(request, {
+    scope: "isabella-chat",
+    limit: 20,
+    windowMs: 60_000,
+  });
+  if (limited) return limited;
 
   let session: Awaited<ReturnType<typeof auth.api.getSession>>;
   try {
@@ -60,7 +68,7 @@ export async function POST(request: Request) {
       purpose: parsed.data.purpose ?? "general_assistance",
       model: parsed.data.model,
       context: parsed.data.context,
-      data_classes: ["public"],
+      data_classes: ["internal"],
       consent_granted: true,
       // Client input cannot self-assert a privileged human approval.
       human_approved: false,
