@@ -319,19 +319,19 @@ class EngineAPI:
             code = "TIMEUP_SIGNER_NOT_CONFIGURED" if self.configured and self.timeup is None else "LATIDO_G_API_NOT_CONFIGURED"
             return None, (503, {"success": False, "error": code})
         server_epoch = headers.get("X-TAMV-Server-Epoch")
-        if not isinstance(server_epoch, str) or not secrets.compare_digest(server_epoch, self.boot_epoch):
-            self._alert("VERIFY_FAIL")
-            return None, (401, {"success": False, "error": "SERVER_EPOCH_MISMATCH"})
         key_id = headers.get("X-TAMV-Key-ID")
         timestamp_text = headers.get("X-TAMV-Timestamp")
         nonce = headers.get("X-TAMV-Nonce")
         body_hash = headers.get("X-TAMV-Body-SHA256")
         signature_text = headers.get("X-TAMV-Signature")
-        if (not isinstance(key_id, str) or not isinstance(timestamp_text, str)
-                or not isinstance(nonce, str) or not isinstance(body_hash, str)
-                or not isinstance(signature_text, str)):
+        if (not isinstance(server_epoch, str) or not isinstance(key_id, str)
+                or not isinstance(timestamp_text, str) or not isinstance(nonce, str)
+                or not isinstance(body_hash, str) or not isinstance(signature_text, str)):
             self._alert("VERIFY_FAIL")
             return None, (401, {"success": False, "error": "AUTH_HEADERS_MISSING"})
+        if not secrets.compare_digest(server_epoch, self.boot_epoch):
+            self._alert("VERIFY_FAIL")
+            return None, (401, {"success": False, "error": "SERVER_EPOCH_MISMATCH"})
         key = self.keys_by_id.get(key_id)
         if key is None or key["status"] != "active":
             self._alert("VERIFY_FAIL")
