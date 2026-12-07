@@ -10,6 +10,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { authorizeEvolutionApi } from "../governance/evolution-api-auth.ts";
+import { authorizeIsabellaCapability, type IsabellaGovernanceResult } from "../governance/isabella-policy-gate.ts";
 import {
   MEMORY_KINDS,
   MEMORY_STATUSES,
@@ -51,6 +52,8 @@ export interface IsabellaApiOptions {
   now?: () => Date;
   /** Runtime inyectable para pruebas; en producción se carga desde el entorno. */
   model?: ModelRuntime;
+  /** Test seam only; production uses the signed LATAMV policy gate. */
+  governanceAuthorize?: (method: string, path: readonly string[], env: Env, now: Date) => IsabellaGovernanceResult | null;
 }
 
 let cachedCorpus: Corpus | null = null;
@@ -229,6 +232,12 @@ export async function handleIsabellaRequest(
   const traceId = crypto.randomUUID();
   const method = request.method.toUpperCase();
   const route = path.join("/");
+  const governance = options.governanceAuthorize
+    ? options.governanceAuthorize(method, path, env, now())
+    : authorizeIsabellaCapability(method, path, env, now());
+  if (governance && !governance.ok) {
+    return error(governance.status, governance.code, governance.reason);
+  }
 
   try {
     if (method === "POST" && route === "model/chat") {
