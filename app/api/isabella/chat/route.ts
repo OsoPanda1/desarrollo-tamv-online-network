@@ -76,7 +76,7 @@ export async function POST(request: Request) {
     }),
   });
 
-  return handleIsabellaRequest(internalRequest, ["model", "chat"], {
+  const upstream = await handleIsabellaRequest(internalRequest, ["model", "chat"], {
     env: process.env,
     governanceContext: {
       principalId: `user:${session.user.id}`,
@@ -84,4 +84,66 @@ export async function POST(request: Request) {
       mfaVerified: false,
     },
   });
+  const upstreamPayload: unknown = await upstream.json().catch(() => null);
+  const noStoreHeaders = {
+    "Cache-Control": "no-store, max-age=0",
+    "X-Content-Type-Options": "nosniff",
+  };
+  if (!upstream.ok || !upstreamPayload || typeof upstreamPayload !== "object") {
+    const rawCode = upstreamPayload && typeof upstreamPayload === "object"
+      ? (upstreamPayload as { error?: unknown }).error
+      : undefined;
+    const allowedCodes = new Set([
+      "ISABELLA_API_NOT_CONFIGURED", "UNAUTHORIZED", "MODEL_NOT_CONFIGURED",
+      "MODEL_INVALID_CONFIG", "INVALID_MODEL_REQUEST", "GOVERNANCE_BLOCKED",
+      "CONSENT_REQUIRED", "HUMAN_APPROVAL_REQUIRED", "SECRET_MATERIAL",
+      "MODEL_TIMEOUT", "MODEL_AUTH_FAILED", "MODEL_RATE_LIMITED",
+      "MODEL_UPSTREAM_ERROR", "MODEL_INVALID_RESPONSE", "AI_BUDGET_EXCEEDED",
+      "AI_BUDGET_NOT_CONFIGURED", "AI_BILLING_UNAVAILABLE",
+      "AI_CREDIT_POOL_NOT_CONFIGURED", "AI_CREDIT_POOL_EXHAUSTED",
+      "AI_USAGE_RECONCILIATION_REQUIRED", "LATAMV_GOVERNANCE_NOT_CONFIGURED_OR_INVALID",
+      "LATAMV_GOVERNANCE_POLICY_SIGNATURE_INVALID", "LATAMV_GOVERNANCE_POLICY_REVISION_STALE",
+      "LATAMV_GOVERNANCE_DENIED",
+    ]);
+    const code = typeof rawCode === "string" && allowedCodes.has(rawCode)
+      ? rawCode
+      : "ISABELLA_REQUEST_FAILED";
+    return Response.json({ success: false, error: code }, {
+      status: upstream.ok ? 502 : upstream.status,
+      headers: noStoreHeaders,
+    });
+  }
+
+  const record = upstreamPayload as {
+    success?: unknown;
+    traceId?: unknown;
+    data?: {
+      content?: unknown;
+      governance?: { decision?: unknown; requiresHumanReview?: unknown };
+      audit?: { request_digest?: unknown; response_digest?: unknown; redactions?: unknown; timestamp?: unknown };
+    };
+  };
+  if (record.success !== true || typeof record.data?.content !== "string") {
+    return Response.json({ success: false, error: "ISABELLA_INVALID_UPSTREAM_RESPONSE" }, {
+      status: 502,
+      headers: noStoreHeaders,
+    });
+  }
+  return Response.json({
+    success: true,
+    ...(typeof record.traceId === "string" ? { traceId: record.traceId } : {}),
+    data: {
+      content: record.data.content,
+      governance: {
+        decision: typeof record.data.governance?.decision === "string" ? record.data.governance.decision : "unknown",
+        requiresHumanReview: record.data.governance?.requiresHumanReview === true,
+      },
+      audit: {
+        request_digest: typeof record.data.audit?.request_digest === "string" ? record.data.audit.request_digest : null,
+        response_digest: typeof record.data.audit?.response_digest === "string" ? record.data.audit.response_digest : null,
+        redactions: Array.isArray(record.data.audit?.redactions) ? record.data.audit.redactions : [],
+        timestamp: typeof record.data.audit?.timestamp === "string" ? record.data.audit.timestamp : null,
+      },
+    },
+  }, { status: 200, headers: noStoreHeaders });
 }
