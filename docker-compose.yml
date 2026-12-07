@@ -34,6 +34,15 @@ services:
     restart: unless-stopped
     environment:
       LATIDO_G_TOKEN: ${LATIDO_G_TOKEN:?define LATIDO_G_TOKEN en .env (>= 32 caracteres)}
+      LATIDO_G_LEDGER_PATH: /var/lib/latido-g/ledger.jsonl
+      LATIDO_G_API_KEYS_JSON: ${LATIDO_G_API_KEYS_JSON:-}
+      LATIDO_G_FEDERATIONS_JSON: ${LATIDO_G_FEDERATIONS_JSON:-}
+      # Point this to a mounted Docker/Kubernetes secret file; blank disables v1.1 safely.
+      LATIDO_G_TIMEUP_PRIVATE_KEY_FILE: ${LATIDO_G_TIMEUP_PRIVATE_KEY_FILE:-}
+      LATIDO_G_TIMEUP_SINK_PATH: /var/lib/latido-g/timeup-events.jsonl
+      LATIDO_G_TIMEUP_OUTBOX_PATH: /var/lib/latido-g/timeup-outbox.jsonl
+    volumes:
+      - latido_g_data:/var/lib/latido-g
     # Sin "ports": solo accesible desde la red interna "sidecar" (internal: true, sin salida a Internet).
     expose:
       - "8080"
@@ -75,3 +84,4 @@ networks:
 
 volumes:
   postgres_data:
+  latido_g_data:
