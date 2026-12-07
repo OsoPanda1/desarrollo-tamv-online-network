@@ -144,7 +144,7 @@ test("ISA-API latido routes require the internal token and fail closed without L
   const status = await handleIsabellaRequest(
     new Request("http://t/api/v1/isabella/latido/status", { headers: { Authorization: `Bearer ${TAMV_TOKEN}` } }),
     ["latido", "status"],
-    { env },
+    { env, governanceAuthorize: () => ({ ok: true, allowed: true, revision: 1, matchedRuleIds: ["test-allow"] }) },
   );
   assert.equal(status.status, 503);
   assert.equal((await status.json()).error, "LATIDO_G_NOT_CONFIGURED");
@@ -156,7 +156,7 @@ test("ISA-API latido routes require the internal token and fail closed without L
       body: JSON.stringify({ steps: 100000 }),
     }),
     ["latido", "toy-run"],
-    { env },
+    { env, governanceAuthorize: () => ({ ok: true, allowed: true, revision: 1, matchedRuleIds: ["test-allow"] }) },
   );
   assert.equal(badSteps.status, 422);
   assert.equal((await badSteps.json()).error, "INVALID_STEPS");
