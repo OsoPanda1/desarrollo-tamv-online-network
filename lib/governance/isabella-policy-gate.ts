@@ -108,6 +108,7 @@ export function createIsabellaGovernanceGate() {
   let fingerprint: string | null = null;
   let lastRevision = 0;
   let minimumRevision = 0;
+  let configuredMinimumRevision = 0;
   let cachedFailure: IsabellaGovernanceResult | null = null;
 
   function invalidate(code: string, requestedFence: number): IsabellaGovernanceResult {
@@ -124,11 +125,12 @@ export function createIsabellaGovernanceGate() {
     now = new Date(),
   ): IsabellaGovernanceResult {
     const requestedMinimum = readMinimumRevision(env);
-    if (requestedMinimum === null || requestedMinimum < minimumRevision) {
+    if (requestedMinimum === null || requestedMinimum < configuredMinimumRevision) {
       return invalidate("LATAMV_GOVERNANCE_REVOCATION_CONFIG_INVALID", minimumRevision);
     }
-    if (requestedMinimum > minimumRevision) {
-      minimumRevision = requestedMinimum;
+    if (requestedMinimum > configuredMinimumRevision) {
+      configuredMinimumRevision = requestedMinimum;
+      minimumRevision = Math.max(minimumRevision, requestedMinimum);
       adapter.revokeBefore(minimumRevision);
     }
 
