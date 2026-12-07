@@ -77,8 +77,10 @@ test("runtime image ships the docs that the app reads from disk and starts Next 
   assert.match(webIgnore, /^!docs\/encyclopedia$/m);
   assert.match(webIgnore, /^!docs\/evidence$/m);
   assert.match(webIgnore, /^!docs\/governance$/m);
-  assert.match(webIgnore, /^docs\/governance\/\*$/m);
-  assert.match(webIgnore, /^!docs\/governance\/evolution-registry\.json$/m);
+  const governanceDir = webIgnore.split("\n").indexOf("!docs/governance");
+  const governanceExclude = webIgnore.split("\n").indexOf("docs/governance/*");
+  const governanceFile = webIgnore.split("\n").indexOf("!docs/governance/evolution-registry.json");
+  assert.ok(governanceDir >= 0 && governanceDir < governanceExclude && governanceExclude < governanceFile, "governance ignore rules must order parent exception, exclusion, file exception");
   assert.doesNotMatch(webDockerfile, /^CMD \["pnpm"/m, "runtime must not invoke pnpm via corepack");
   assert.match(webDockerfile, /^CMD \["node_modules\/\.bin\/next", "start"/m);
 });
