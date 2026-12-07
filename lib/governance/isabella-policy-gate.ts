@@ -6,6 +6,7 @@
  * in-memory LATAMV adapter. No client/model field can select its own identity.
  */
 import { sha256Hex } from "../msr/v2/canonical.ts";
+import { MAX_SNAPSHOT_AGE_MS } from "./fast-policy-kernel.ts";
 import {
   verifySignatureSet,
   type MsrKeyManifest,
@@ -21,6 +22,7 @@ import {
 export const LATAMV_POLICY_PURPOSE = "LATAMV_POLICY_INSTALL";
 export const LATAMV_SIGNED_POLICY_SCHEMA = "LATAMV-SIGNED-HEPTAFEDERATED-POLICY-V1";
 const LATAMV_FEDERATIONS = new Set(["cognition", "identity", "vault", "governance", "persistence", "territory", "education-culture"]);
+const MAX_SIGNED_POLICY_LIFETIME_MS = 24 * 60 * 60 * 1_000;
 
 type Env = Readonly<Record<string, string | undefined>>;
 export interface IsabellaGovernanceContext {
@@ -87,6 +89,28 @@ function isKeyManifest(value: unknown): value is MsrKeyManifest {
   return true;
 }
 
+function isSignedPolicyCurrent(policy: HeptafederatedPolicy, now: Date): boolean {
+  const issuedAt = Date.parse(policy.issuedAt);
+  const expiresAt = Date.parse(policy.expiresAt);
+  return Number.isFinite(issuedAt)
+    && Number.isFinite(expiresAt)
+    && issuedAt <= now.getTime() + 30_000
+    && now.getTime() - issuedAt <= MAX_SIGNED_POLICY_LIFETIME_MS
+    && expiresAt > now.getTime()
+    && expiresAt > issuedAt
+    && expiresAt - issuedAt <= MAX_SIGNED_POLICY_LIFETIME_MS;
+}
+
+function createRuntimeLease(policy: HeptafederatedPolicy, now: Date): HeptafederatedPolicy {
+  const signedExpiry = Date.parse(policy.expiresAt);
+  const leaseExpiry = Math.min(signedExpiry, now.getTime() + MAX_SNAPSHOT_AGE_MS - 1_000);
+  return {
+    ...policy,
+    issuedAt: now.toISOString(),
+    expiresAt: new Date(leaseExpiry).toISOString(),
+  };
+}
+
 function capabilityForRoute(method: string, path: readonly string[], env: Env, context?: IsabellaGovernanceContext): CapabilityRequest | null {
   const route = path.join("/");
   const base = {
@@ -118,11 +142,13 @@ export function createIsabellaGovernanceGate() {
   let minimumRevision = 0;
   let configuredMinimumRevision = 0;
   let cachedFailure: IsabellaGovernanceResult | null = null;
+  let verifiedPolicy: HeptafederatedPolicy | null = null;
 
   function invalidate(code: string, requestedFence: number): IsabellaGovernanceResult {
     const fence = Math.max(minimumRevision, requestedFence, lastRevision + 1);
     adapter.revokeBefore(fence);
     minimumRevision = fence;
+    verifiedPolicy = null;
     cachedFailure = { ok: false, status: 503, code };
     return cachedFailure;
   }
@@ -188,7 +214,11 @@ export function createIsabellaGovernanceGate() {
       if (parsedEnvelope.policy.revision < minimumRevision) {
         return invalidate("LATAMV_GOVERNANCE_POLICY_REVISION_STALE", minimumRevision);
       }
-      const installed = adapter.installPolicy(parsedEnvelope.policy, now);
+      if (!isSignedPolicyCurrent(parsedEnvelope.policy, now)) {
+        return invalidate("LATAMV_GOVERNANCE_POLICY_EXPIRED_OR_STALE", minimumRevision);
+      }
+      verifiedPolicy = parsedEnvelope.policy;
+      const installed = adapter.installPolicy(createRuntimeLease(verifiedPolicy, now), now);
       if (!installed.installed) {
         return invalidate(`LATAMV_GOVERNANCE_POLICY_${installed.reason}`, minimumRevision);
       }
@@ -197,7 +227,22 @@ export function createIsabellaGovernanceGate() {
       return cachedFailure;
     }
 
-    const decision = adapter.decide(capability, now);
+    if (!verifiedPolicy || verifiedPolicy.revision < minimumRevision) {
+      return invalidate("LATAMV_GOVERNANCE_POLICY_REVISION_STALE", minimumRevision);
+    }
+    if (!isSignedPolicyCurrent(verifiedPolicy, now)) {
+      return invalidate("LATAMV_GOVERNANCE_POLICY_EXPIRED_OR_STALE", minimumRevision);
+    }
+
+    let decision = adapter.decide(capability, now);
+    if (!decision.allowed && (decision.reason === "SNAPSHOT_EXPIRED" || decision.reason === "SNAPSHOT_UNAVAILABLE")) {
+      const refreshed = adapter.installPolicy(createRuntimeLease(verifiedPolicy, now), now);
+      if (!refreshed.installed) {
+        return invalidate(`LATAMV_GOVERNANCE_POLICY_${refreshed.reason}`, minimumRevision);
+      }
+      lastRevision = refreshed.revision ?? lastRevision;
+      decision = adapter.decide(capability, now);
+    }
     if (!decision.allowed) {
       return {
         ok: false,
