@@ -29,7 +29,7 @@ test("forum topic detail is public, bounded and paginated", () => {
   const page = read("app/foro/[id]/page.tsx");
   const view = read("components/forum/forum-topic-view.tsx");
   assert.match(route, /isValidForumId\(id\)/);
-  assert.match(route, /getVisibleTopic\(id\)/);
+  assert.match(route, /getVisibleTopic\(id, session\?\.user\?\.id \?\? null\)/);
   assert.match(page, /UUID_PATTERN/);
   assert.match(view, /nextOffset/);
   assert.match(view, /\/sign-in\?next=/);

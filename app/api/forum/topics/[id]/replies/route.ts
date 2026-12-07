@@ -34,7 +34,13 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
     const session = await getRequestSession(request.headers);
     const result = await pool.query(
       `SELECT r.id, r.body, r.created_at AS "createdAt", u.name AS "authorName",
-              COALESCE(r.user_id = $4::text, false) AS "isOwn"
+              COALESCE(r.user_id = $4::text, false) AS "isOwn",
+              (SELECT rp.id FROM public.researcher_profiles rp
+                WHERE rp.user_id = r.user_id AND rp.is_public = true
+                ORDER BY rp.updated_at DESC LIMIT 1) AS "authorProfileId",
+              (SELECT count(*)::int FROM public.forum_reactions fr WHERE fr.reply_id = r.id) AS "likeCount",
+              EXISTS (SELECT 1 FROM public.forum_reactions fr
+                WHERE fr.reply_id = r.id AND fr.user_id = $4::text) AS "likedByViewer"
          FROM public.forum_replies r
          JOIN public."user" u ON u.id = r.user_id
         WHERE r.topic_id = $1 AND r.moderation_status = 'visible'

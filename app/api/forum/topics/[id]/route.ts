@@ -33,10 +33,10 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
   if (!isValidForumId(id)) return apiError("Conversación no encontrada.", 404)
 
   try {
-    const topic = await getVisibleTopic(id)
+    const session = await getRequestSession(request.headers)
+    const topic = await getVisibleTopic(id, session?.user?.id ?? null)
     if (!topic) return apiError("Conversación no encontrada.", 404)
 
-    const session = await getRequestSession(request.headers)
     const attachments = await listTopicAttachments(id)
     return apiJson({
       topic: { ...toPublicTopic(topic), attachments },

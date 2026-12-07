@@ -63,6 +63,7 @@ export const FORUM_LIMITS = {
   topicsPerHour: 5,
   repliesPerHour: 20,
   reportsPerHour: 10,
+  reactionsPerHour: 60,
   reportDetailsMax: 500,
   moderationNoteMin: 10,
   moderationNoteMax: 1000,

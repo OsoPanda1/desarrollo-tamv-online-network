@@ -16,10 +16,24 @@ type Topic = {
   createdAt: string;
   lastActivityAt: string;
   authorName: string;
+  authorProfileId?: string | null;
   replyCount: number;
+  likeCount?: number;
+  likedByViewer?: boolean;
   attachments?: PublicAttachment[];
 };
-type Reply = { id: string; body: string; createdAt: string; authorName: string; isOwn?: boolean; attachments?: PublicAttachment[] };
+type Reply = {
+  id: string;
+  body: string;
+  createdAt: string;
+  authorName: string;
+  authorProfileId?: string | null;
+  isOwn?: boolean;
+  likeCount?: number;
+  likedByViewer?: boolean;
+  attachments?: PublicAttachment[];
+};
+type ReactionResponse = { liked?: boolean; likeCount?: number; error?: string };
 type TopicResponse = { topic?: Topic; viewer?: { authenticated: boolean; isAuthor: boolean }; error?: string };
 type RepliesResponse = { replies?: Reply[]; nextOffset?: number | null; error?: string };
 
@@ -29,6 +43,18 @@ const labels = {
   projects: "Proyectos",
   community: "Comunidad",
 } as const;
+
+/** Author name, linked to the public member profile only when the author made it public. */
+function AuthorName({ name, profileId }: { name: string; profileId?: string | null }) {
+  if (!profileId) return <span>{name}</span>;
+  return <Link className="underline underline-offset-4" href={`/miembros/${profileId}`}>{name}</Link>;
+}
+
+function LikeButton({ liked, count, disabled, onToggle }: { liked: boolean; count: number; disabled: boolean; onToggle: () => void }) {
+  return <button className="rounded-full border border-border px-3 py-1 text-xs aria-pressed:bg-primary aria-pressed:text-primary-foreground" type="button" aria-pressed={liked} disabled={disabled} onClick={onToggle}>
+    {liked ? "Te gusta" : "Me gusta"} · {count}
+  </button>;
+}
 
 function readableDate(value: string) {
   const date = new Date(value);
@@ -90,6 +116,31 @@ export function ForumTopicView({ topicId }: { topicId: string }) {
     void load();
     return () => { active = false; };
   }, [loadReplies, topicId]);
+
+  async function toggleLike(replyId: string | null) {
+    if (!authenticated) {
+      setError("Inicia sesión para reaccionar en el foro.");
+      return;
+    }
+    setError("");
+    try {
+      const response = await fetch(`/api/forum/topics/${topicId}/reactions`, {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(replyId ? { replyId } : {}),
+      });
+      const payload = await response.json() as ReactionResponse;
+      if (!response.ok || typeof payload.liked !== "boolean" || typeof payload.likeCount !== "number") {
+        throw new Error(payload.error ?? "No fue posible registrar tu reacción.");
+      }
+      const next = { likedByViewer: payload.liked, likeCount: payload.likeCount };
+      if (replyId) setReplies((current) => current.map((item) => item.id === replyId ? { ...item, ...next } : item));
+      else setTopic((current) => current ? { ...current, ...next } : current);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "No fue posible registrar tu reacción.");
+    }
+  }
 
   async function removeTopic() {
     if (!topic) return;
@@ -185,9 +236,10 @@ export function ForumTopicView({ topicId }: { topicId: string }) {
       </div>
       <h1 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">{topic.title}</h1>
       <p className="mt-3 whitespace-pre-wrap text-sm leading-7 text-muted-foreground">{topic.body}</p>
-      <p className="mt-4 text-xs text-muted-foreground">Por {topic.authorName} · {readableDate(topic.createdAt)} · {topic.replyCount} respuestas</p>
+      <p className="mt-4 text-xs text-muted-foreground">Por <AuthorName name={topic.authorName} profileId={topic.authorProfileId} /> · {readableDate(topic.createdAt)} · {topic.replyCount} respuestas</p>
       <AttachmentList attachments={topic.attachments} />
       <div className="mt-4 flex flex-wrap gap-2">
+        <LikeButton liked={Boolean(topic.likedByViewer)} count={topic.likeCount ?? 0} disabled={busy} onToggle={() => void toggleLike(null)} />
         {isAuthor && <button className="rounded-full border border-border px-4 py-2 text-sm" type="button" disabled={busy} onClick={() => void removeTopic()}>Eliminar mi conversación</button>}
         {authenticated && !isAuthor && <ReportButton targetType="topic" targetId={topic.id} />}
       </div>
@@ -201,9 +253,10 @@ export function ForumTopicView({ topicId }: { topicId: string }) {
       {replies.length === 0 ? <p className="mt-4 rounded-xl border border-dashed border-border p-6 text-sm text-muted-foreground">Todavía no hay respuestas.</p> : <ol className="mt-4 grid gap-3">
         {replies.map((reply) => <li className="rounded-xl border border-border bg-card p-4" key={reply.id}>
           <p className="whitespace-pre-wrap text-sm leading-6">{reply.body}</p>
-          <p className="mt-2 text-xs text-muted-foreground">{reply.authorName} · {readableDate(reply.createdAt)}</p>
+          <p className="mt-2 text-xs text-muted-foreground"><AuthorName name={reply.authorName} profileId={reply.authorProfileId} /> · {readableDate(reply.createdAt)}</p>
           <AttachmentList attachments={reply.attachments} />
           <div className="mt-2 flex flex-wrap gap-2">
+            <LikeButton liked={Boolean(reply.likedByViewer)} count={reply.likeCount ?? 0} disabled={busy} onToggle={() => void toggleLike(reply.id)} />
             {reply.isOwn && <button className="rounded-full border border-border px-3 py-1 text-xs" type="button" disabled={busy} onClick={() => void removeReply(reply)}>Eliminar mi respuesta</button>}
             {authenticated && !reply.isOwn && <ReportButton targetType="reply" targetId={reply.id} />}
           </div>
