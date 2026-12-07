@@ -54,10 +54,11 @@ function signedEnv(rules, revision = 1, mutateEnvelope = (value) => value) {
     TAMV_TENANT_ID: "tamv",
     LATAMV_GOVERNANCE_POLICY_JSON: JSON.stringify(envelope),
     LATAMV_GOVERNANCE_KEY_MANIFEST_JSON: JSON.stringify({
-      keys: signers.map((signer) => ({
+      keys: signers.map((signer, index) => ({
         key_id: signer.key_id,
         algorithm: "Ed25519",
         public_key: signer.publicKeyPem,
+        federation: index === 0 ? "governance" : "identity",
         status: "active",
       })),
     }),
