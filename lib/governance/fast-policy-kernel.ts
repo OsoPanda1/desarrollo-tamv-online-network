@@ -144,10 +144,13 @@ export class FastGovernanceKernel {
   private wildcardRules: FastGovernanceRule[] = [];
   private minimumRevision = 0;
 
-  constructor(private readonly maxSnapshotAgeMs = MAX_SNAPSHOT_AGE_MS) {
+  private readonly maxSnapshotAgeMs: number;
+
+  constructor(maxSnapshotAgeMs = MAX_SNAPSHOT_AGE_MS) {
     if (!Number.isSafeInteger(maxSnapshotAgeMs) || maxSnapshotAgeMs < 1 || maxSnapshotAgeMs > MAX_SNAPSHOT_AGE_MS) {
       throw new RangeError("maxSnapshotAgeMs out of range");
     }
+    this.maxSnapshotAgeMs = maxSnapshotAgeMs;
   }
 
   installSnapshot(snapshot: FastGovernanceSnapshot, now = new Date()): SnapshotInstallResult {
@@ -160,7 +163,7 @@ export class FastGovernanceKernel {
     }
     const digest = snapshotDigest(snapshot);
     if (this.lastInstalledRevision === snapshot.revision && this.snapshotDigest !== digest) {
-      return { installed: false, reason: "REVISION_CONFLICT", revision: this.snapshot.revision };
+      return { installed: false, reason: "REVISION_CONFLICT", revision: snapshot.revision };
     }
 
     // Clone and freeze to prevent mutation through caller-owned objects.
