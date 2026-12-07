@@ -69,8 +69,7 @@ function isRule(rule: SovereignPolicyRule): boolean {
   return !!rule && nonEmpty(rule.id)
     && FEDERATIONS.has(rule.federation) && SURFACES.has(rule.surface)
     && (rule.effect === "ALLOW" || rule.effect === "DENY")
-    && Array.isArray(rule.actions) && rule.actions.length > 0 && rule.actions.every(nonEmpty)
-    && (!rule.actions.includes("*") || rule.actions.length === 1)
+    && Array.isArray(rule.actions) && rule.actions.length > 0 && rule.actions.every((action) => nonEmpty(action) && action !== "*")
     && Array.isArray(rule.principals) && rule.principals.length > 0 && rule.principals.every(nonEmpty)
     && Array.isArray(rule.tenants) && rule.tenants.length > 0 && rule.tenants.every(nonEmpty)
     && Array.isArray(rule.resources) && rule.resources.length > 0 && rule.resources.every(nonEmpty)
@@ -96,7 +95,7 @@ export class HeptafederatedPolicyAdapter {
     const compiledRules: FastGovernanceRule[] = policy.rules.map((rule) => ({
       id: rule.id,
       effect: rule.effect,
-      actions: rule.actions.map((action) => action === "*" ? "*" : `${rule.federation}:${rule.surface}:${action}`),
+      actions: rule.actions.map((action) => `${rule.federation}:${rule.surface}:${action}`),
       principals: [...rule.principals],
       tenants: [...rule.tenants],
       resources: [...rule.resources],
@@ -131,6 +130,6 @@ export class HeptafederatedPolicyAdapter {
   }
 
   revokeBefore(minimumRevision: number): void {
-    this.kernel.revokeBefore(minimumRevision);
+    this.kernel.advanceRevocationFence(minimumRevision);
   }
 }
