@@ -129,10 +129,11 @@ class EngineAPI:
     def __init__(self, *, ledger_path: Path, keys: list[dict] | None = None,
                  federation_config: dict | None = None, timeup: TimeUpConnector | None = None):
         self.ledger_path = ledger_path
-        self.anchor_path = Path(str(ledger_path) + ".anchor.json")
+        self.anchor_path = Path(os.environ.get("LATIDO_G_LEDGER_ANCHOR_PATH", str(ledger_path) + ".anchor.json"))
         self.lock = threading.RLock()
         self.nonce_lock = threading.Lock()
         self.seen_nonces: dict[tuple[str, str], int] = {}
+        self.next_nonce_prune = 0
         self.timeup = timeup
         self.failed = False
         self.keys_by_id: dict[str, dict] = {}
@@ -303,8 +304,11 @@ class EngineAPI:
         if self.timeup is None:
             return
         try:
-            self.timeup.emit(request_id, reason, {"component": "engine-api-v1.1"}, severity="CRITICAL")
-            self.timeup.flush()
+            _signed, state = self.timeup.emit(
+                request_id, reason, {"component": "engine-api-v1.1"}, severity="CRITICAL"
+            )
+            if state == "QUEUED":
+                self.timeup.flush()
         except Exception:
             pass
 
@@ -351,15 +355,24 @@ class EngineAPI:
             return None, (401, {"success": False, "error": "SIGNATURE_INVALID"})
 
         nonce_key = (key_id, nonce)
+        replay_detected = False
+        capacity_exceeded = False
         with self.nonce_lock:
-            cutoff = now - MAX_CLOCK_SKEW_SECONDS * 2
-            self.seen_nonces = {item: ts for item, ts in self.seen_nonces.items() if ts >= cutoff}
+            if now >= self.next_nonce_prune:
+                cutoff = now - MAX_CLOCK_SKEW_SECONDS * 2
+                self.seen_nonces = {item: ts for item, ts in self.seen_nonces.items() if ts >= cutoff}
+                self.next_nonce_prune = now + 15
             if nonce_key in self.seen_nonces:
-                self._alert("VERIFY_FAIL")
-                return None, (401, {"success": False, "error": "REPLAY_DETECTED"})
-            if len(self.seen_nonces) >= 100_000:
-                return None, (503, {"success": False, "error": "NONCE_CAPACITY_EXCEEDED"})
-            self.seen_nonces[nonce_key] = now
+                replay_detected = True
+            elif len(self.seen_nonces) >= 100_000:
+                capacity_exceeded = True
+            else:
+                self.seen_nonces[nonce_key] = now
+        if replay_detected:
+            self._alert("VERIFY_FAIL")
+            return None, (401, {"success": False, "error": "REPLAY_DETECTED"})
+        if capacity_exceeded:
+            return None, (503, {"success": False, "error": "NONCE_CAPACITY_EXCEEDED"})
         return key, None
 
     def _response(self, status: int, payload: object, *, content_type: str = "application/json; charset=utf-8",
@@ -482,6 +495,7 @@ class EngineAPI:
             return self._response(status, payload)
         required_roles = {"reader", "node", "operator"} if method == "GET" else {"operator"}
         if key["role"] not in required_roles:
+            self._alert("GATE_DENIED", f"role-denied-{key['key_id']}")
             return self._response(403, {"success": False, "error": "ROLE_FORBIDDEN"})
 
         extra = {"Deprecation": "true"} if deprecated else None
@@ -535,7 +549,10 @@ class EngineAPI:
                 parsed = json.loads(body.decode("utf-8"))
             except (ValueError, UnicodeDecodeError):
                 return self._response(400, {"success": False, "error": "INVALID_JSON"}, extra_headers=extra)
-            return self._commit_block(parsed)
+            result = self._commit_block(parsed)
+            if extra:
+                result[1].update(extra)
+            return result
         return self._response(404, {"success": False, "error": "NOT_FOUND"}, extra_headers=extra)
 
 
