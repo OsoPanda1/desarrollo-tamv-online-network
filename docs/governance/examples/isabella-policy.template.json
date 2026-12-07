@@ -1,0 +1,51 @@
+{
+  "schema": "LATAMV-HEPTAFEDERATED-POLICY-V1",
+  "revision": 1,
+  "rules": [
+    {
+      "id": "isabella-chat-authenticated-consent",
+      "federation": "cognition",
+      "surface": "network",
+      "effect": "ALLOW",
+      "actions": ["invoke"],
+      "principals": ["*"],
+      "tenants": ["tamv"],
+      "resources": ["provider:deepseek"],
+      "maxRiskScore": 60,
+      "requireMfa": false
+    },
+    {
+      "id": "latido-status-service",
+      "federation": "governance",
+      "surface": "network",
+      "effect": "ALLOW",
+      "actions": ["health"],
+      "principals": ["service:tamv-isabella-api"],
+      "tenants": ["tamv"],
+      "resources": ["service:latido-g"],
+      "maxRiskScore": 20
+    },
+    {
+      "id": "latido-toy-run-service",
+      "federation": "cognition",
+      "surface": "network",
+      "effect": "ALLOW",
+      "actions": ["simulate"],
+      "principals": ["service:tamv-isabella-api"],
+      "tenants": ["tamv"],
+      "resources": ["service:latido-g:toy-run"],
+      "maxRiskScore": 30
+    },
+    {
+      "id": "mnemos-record-service",
+      "federation": "persistence",
+      "surface": "filesystem",
+      "effect": "ALLOW",
+      "actions": ["write"],
+      "principals": ["service:tamv-isabella-api"],
+      "tenants": ["tamv"],
+      "resources": ["isabella:mnemos:record"],
+      "maxRiskScore": 40
+    }
+  ]
+}
