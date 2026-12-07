@@ -42,7 +42,7 @@ tags:
   - name: Achievements
     description: Public catalogue with earned state computed only for the signed-in owner.
   - name: Community
-    description: Public, read-only community forum listings. Posting and replying require a session and are outside this contract.
+    description: Public, read-only community forum listings and attachment downloads. Posting, replying and reporting require a session and are outside this contract.
   - name: TAMV Pass
     description: Public issuer metadata and offline consumer verification of locally signed tokens.
 paths:
@@ -930,6 +930,40 @@ paths:
           description: Topic not found or identifier malformed.
         "503":
           description: The forum database is temporarily unavailable.
+  /api/forum/attachments/{id}:
+    get:
+      operationId: downloadCommunityForumAttachment
+      tags: [Community]
+      summary: Download a public attachment of a community forum topic or reply
+      description: >-
+        Returns the stored bytes as a forced download (Content-Disposition attachment)
+        with nosniff and a sandbox CSP. Served only while the topic, and the reply if
+        any, are visible; otherwise 404. Responses may be cached for up to five minutes.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: The attachment bytes.
+          content:
+            image/png:
+              schema: {type: string, format: binary}
+            image/jpeg:
+              schema: {type: string, format: binary}
+            image/webp:
+              schema: {type: string, format: binary}
+            application/pdf:
+              schema: {type: string, format: binary}
+            text/plain:
+              schema: {type: string}
+            text/markdown:
+              schema: {type: string}
+        "404":
+          description: Attachment not found, malformed identifier, or its content is not visible.
   /api/public/knowledge-cells:
     get:
       operationId: getPublicKnowledgeCells

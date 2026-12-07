@@ -26,8 +26,38 @@ The migration is **prepared but not confirmed applied**. Before applying:
 
 Do not run production migration commands from application startup or CI. No database mutation is claimed by this repository change alone.
 
+## Policy, rules and categories
+
+`lib/forum/policy.ts` is the single source for categories, published rules, report reasons, limits and attachment rules. The API validation, the board, the moderation console and `/foro/reglas` all read it. `tests/forum-policy.test.mjs` checks that the category ids and attachment types match the database constraints.
+
+The rules page (`/foro/reglas`) publishes the norms, starter topics per category, how to report, the moderation states and the attachment policy.
+
+## Reports
+
+Migration `0020_forum_reports.sql` adds `public.forum_reports`.
+
+- Any authenticated user can report a visible topic or reply, except their own content. Reports are capped at 10 per user per hour, and only one open report per user and target is allowed.
+- A report never changes content. Moderators (`admin`, `editor`, `reviewer`) see the queue at `GET /api/forum/reports`. The reporter's identity is not returned.
+- `PATCH /api/forum/reports/:id` with `action: "dismiss"` closes one report. With `action: "hide"`, the content is hidden, every open report on it is closed, and a `hidden` event is written to `forum_moderation_events`, all in one transaction. Hiding requires a justification of at least 10 characters.
+
+## Attachments
+
+Migration `0021_forum_attachments.sql` adds `public.forum_attachments`, with the file bytes in `bytea`.
+
+- Files are sent inside the JSON body of a topic or reply creation, as base64. Limits: 2 files per post, 1.5 MiB per file, 3 MiB per post. The JSON body cap is 4.4 MB, below the 4.5 MB platform limit for Vercel Functions.
+- Allowed types: PNG, JPEG, WEBP, PDF, plain text and Markdown. The server detects the real type from the bytes and rejects a mismatch, a NUL byte in text, or invalid UTF-8.
+- Files are stored in the same transaction as their post. If the post fails, nothing is stored.
+- `GET /api/forum/attachments/:id` serves the bytes only while the topic, and the reply if there is one, are visible. It forces a download (`Content-Disposition: attachment`), sends `nosniff`, and sets a sandbox CSP. Responses are cached for 5 minutes, so a file hidden by a moderator may remain cached for up to that time.
+- Public listings return metadata only, never the bytes.
+
+## Migration state
+
+Migrations `0020` and `0021` are prepared in the repository and **not applied** to any database. Apply them with the same procedure as migration 0016 above.
+
 ## Known limitations
 
-- The moderation UI currently manages topics. The API supports reply moderation, but a dedicated reply-level control surface remains future work.
+- The moderation console lists topic moderation and reply moderation, and the report queue. A reply can be hidden from its report or from the reply review.
+- Attachments are not virus-scanned. Content checks reject mismatched files, but they do not inspect the content of PDFs or images for malicious payloads.
+- Attachments are public like the rest of the forum. Users are told not to upload personal or sensitive data.
 - Audit records capture actor, entity, transition, reason and timestamp. They do not copy message bodies or credentials.
 - Hiding a topic also prevents public access to its replies through the replies endpoint. A hidden reply is excluded from public reply listings and counts.

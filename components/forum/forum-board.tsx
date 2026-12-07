@@ -3,12 +3,16 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { authClient } from "@/lib/auth-client";
+import { AttachmentList, AttachmentPicker, type PendingFile, type PublicAttachment } from "@/components/forum/forum-attachments";
+import { ReportButton } from "@/components/forum/forum-report-button";
+import { FORUM_CATEGORY_POLICY } from "@/lib/forum/policy";
 
 type Topic = {
   id: string; title: string; body: string; category: "general" | "research" | "projects" | "community";
-  status: "open" | "locked"; createdAt: string; lastActivityAt: string; authorName: string; replyCount: number;
+  status: "open" | "locked"; createdAt: string; lastActivityAt: string; authorName: string; replyCount: number; isOwn?: boolean;
+  attachments?: PublicAttachment[];
 };
-type Reply = { id: string; body: string; createdAt: string; authorName: string };
+type Reply = { id: string; body: string; createdAt: string; authorName: string; isOwn?: boolean; attachments?: PublicAttachment[] };
 type Category = Topic["category"];
 type ListResponse = { topics?: Topic[]; nextOffset?: number | null; error?: string };
 type RepliesResponse = { replies?: Reply[]; nextOffset?: number | null; error?: string };
@@ -17,6 +21,7 @@ const labels = {
   general: "General", research: "Investigación", projects: "Proyectos", community: "Comunidad",
 } as const;
 const categories = Object.keys(labels) as Category[];
+const categoryDescriptions = Object.fromEntries(FORUM_CATEGORY_POLICY.map((item) => [item.id, item.description])) as Record<Category, string>;
 const PAGE_SIZE = 20;
 
 function readableDate(value: string) {
@@ -35,6 +40,8 @@ export function ForumBoard({ canModerate = false }: { canModerate?: boolean }) {
   const [categoryFilter, setCategoryFilter] = useState<Category | "all">("all");
   const [searchInput, setSearchInput] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
+  const [topicFiles, setTopicFiles] = useState<PendingFile[]>([]);
+  const [replyFiles, setReplyFiles] = useState<Record<string, PendingFile[]>>({});
   const [replyDrafts, setReplyDrafts] = useState<Record<string, string>>({});
   const [repliesByTopic, setRepliesByTopic] = useState<Record<string, Reply[]>>({});
   const [replyOffsets, setReplyOffsets] = useState<Record<string, number | null>>({});
@@ -96,13 +103,14 @@ export function ForumBoard({ canModerate = false }: { canModerate?: boolean }) {
     event.preventDefault();
     setBusy(true); setError(""); setNotice("");
     try {
+      const attachments = topicFiles.map(({ filename, mimeType, dataBase64 }) => ({ filename, mimeType, dataBase64 }));
       const response = await fetch("/api/forum/topics", {
         method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ title, body, category }),
+        body: JSON.stringify(attachments.length > 0 ? { title, body, category, attachments } : { title, body, category }),
       });
       const payload = await response.json() as { topic?: Topic; error?: string };
       if (!response.ok) throw new Error(payload.error ?? "Inicia sesión para participar en el foro.");
-      setTitle(""); setBody(""); setCategory("general");
+      setTitle(""); setBody(""); setCategory("general"); setTopicFiles([]);
       setNotice("Conversación publicada.");
       await loadTopics();
     } catch (cause) {
@@ -118,18 +126,60 @@ export function ForumBoard({ canModerate = false }: { canModerate?: boolean }) {
     if (!replyBody) return;
     setBusy(true); setError(""); setNotice("");
     try {
+      const files = replyFiles[topic.id] ?? [];
+      const attachments = files.map(({ filename, mimeType, dataBase64 }) => ({ filename, mimeType, dataBase64 }));
       const response = await fetch(`/api/forum/topics/${topic.id}/replies`, {
         method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ body: replyBody }),
+        body: JSON.stringify(attachments.length > 0 ? { body: replyBody, attachments } : { body: replyBody }),
       });
       const payload = await response.json() as { reply?: Reply; error?: string };
       if (!response.ok) throw new Error(payload.error ?? "Inicia sesión para responder.");
       setReplyDrafts((current) => ({ ...current, [topic.id]: "" }));
-      if (payload.reply) setRepliesByTopic((current) => ({ ...current, [topic.id]: [...(current[topic.id] ?? []), payload.reply!] }));
+      setReplyFiles((current) => ({ ...current, [topic.id]: [] }));
+      // Replies with files are reloaded so the stored attachments get their download ids.
+      if (attachments.length > 0) await loadReplies(topic.id);
+      else if (payload.reply) setRepliesByTopic((current) => ({ ...current, [topic.id]: [...(current[topic.id] ?? []), payload.reply!] }));
       setTopics((current) => current.map((item) => item.id === topic.id ? { ...item, replyCount: item.replyCount + 1, lastActivityAt: new Date().toISOString() } : item));
       setNotice("Respuesta publicada.");
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "No se pudo publicar la respuesta.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function removeTopic(topic: Topic) {
+    if (!window.confirm("¿Eliminar tu conversación? Dejará de mostrarse en el foro. La acción queda registrada.")) return;
+    setBusy(true); setError(""); setNotice("");
+    try {
+      const response = await fetch(`/api/forum/topics/${topic.id}`, {
+        method: "DELETE", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: "{}",
+      });
+      const payload = await response.json() as { error?: string };
+      if (!response.ok) throw new Error(payload.error ?? "No fue posible eliminar la conversación.");
+      setTopics((current) => current.filter((item) => item.id !== topic.id));
+      setNotice("Conversación eliminada.");
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "No fue posible eliminar la conversación.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function removeReply(topic: Topic, reply: Reply) {
+    if (!window.confirm("¿Eliminar tu respuesta? Dejará de mostrarse. La acción queda registrada.")) return;
+    setBusy(true); setError(""); setNotice("");
+    try {
+      const response = await fetch(`/api/forum/topics/${topic.id}/replies/${reply.id}`, {
+        method: "DELETE", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: "{}",
+      });
+      const payload = await response.json() as { error?: string };
+      if (!response.ok) throw new Error(payload.error ?? "No fue posible eliminar la respuesta.");
+      setRepliesByTopic((current) => ({ ...current, [topic.id]: (current[topic.id] ?? []).filter((item) => item.id !== reply.id) }));
+      setTopics((current) => current.map((item) => item.id === topic.id ? { ...item, replyCount: Math.max(0, item.replyCount - 1) } : item));
+      setNotice("Respuesta eliminada.");
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "No fue posible eliminar la respuesta.");
     } finally {
       setBusy(false);
     }
@@ -145,6 +195,7 @@ export function ForumBoard({ canModerate = false }: { canModerate?: boolean }) {
           <Link className="rounded-full bg-[#17324a] px-5 py-3 text-sm font-semibold text-white" href="/sign-up?next=%2Fforo">Crear cuenta</Link>
           <Link className="rounded-full border border-[#c8c5bc] px-5 py-3 text-sm font-semibold text-[#17324a]" href="/sign-in?next=%2Fforo">Iniciar sesión</Link>
         </>}
+        <Link className="rounded-full border border-[#c8c5bc] px-5 py-3 text-sm font-semibold text-[#17324a]" href="/foro/reglas">Reglas y temas para empezar</Link>
         <Link className="rounded-full border border-[#c8c5bc] px-5 py-3 text-sm font-semibold text-[#17324a]" href="/comunidad">Directorio comunitario</Link>
         {canModerate && <Link className="rounded-full border border-[#c8c5bc] px-5 py-3 text-sm font-semibold text-[#17324a]" href="/portal/moderacion/foro">Consola de moderación</Link>}
       </div>
@@ -171,11 +222,13 @@ export function ForumBoard({ canModerate = false }: { canModerate?: boolean }) {
             <select className="rounded-lg border border-border bg-background px-3 py-2" value={category} onChange={(event) => setCategory(event.target.value as Category)}>
               {categories.map((value) => <option key={value} value={value}>{labels[value]}</option>)}
             </select>
+            <span className="text-xs font-normal text-muted-foreground">{categoryDescriptions[category]}</span>
           </label>
           <label className="grid gap-2 text-sm font-medium">Mensaje
             <textarea className="min-h-32 rounded-lg border border-border bg-background px-3 py-2" value={body} onChange={(event) => setBody(event.target.value)} minLength={10} maxLength={6000} required />
           </label>
-          <p className="text-xs text-muted-foreground">{body.length}/6000 · Máximo cinco conversaciones nuevas por cuenta cada hora.</p>
+          <AttachmentPicker value={topicFiles} onChange={setTopicFiles} disabled={busy} />
+          <p className="text-xs text-muted-foreground">{body.length}/6000 · Máximo cinco conversaciones nuevas por cuenta cada hora. Antes de publicar, revisa las <Link className="underline underline-offset-4" href="/foro/reglas">reglas del foro</Link>.</p>
           <button className="w-fit rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground disabled:opacity-60" type="submit" disabled={busy}>{busy ? "Guardando…" : "Publicar conversación"}</button>
         </form>
       </>}
@@ -203,16 +256,18 @@ export function ForumBoard({ canModerate = false }: { canModerate?: boolean }) {
           <div className="flex flex-wrap items-center justify-between gap-3"><span className="rounded-full border border-border px-3 py-1 text-xs">{labels[topic.category]}</span><span className="text-xs text-muted-foreground">{topic.status === "open" ? "Abierta" : "Cerrada"}</span></div>
           <h3 className="mt-4 text-xl font-semibold"><Link className="underline-offset-4 hover:underline" href={`/foro/${topic.id}`}>{topic.title}</Link></h3>
           <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-muted-foreground">{topic.body}</p>
+          <AttachmentList attachments={topic.attachments} />
           <p className="mt-4 text-xs text-muted-foreground">Por {topic.authorName} · {readableDate(topic.createdAt)} · {topic.replyCount} respuestas</p>
           <div className="mt-4 flex flex-wrap gap-2">
             <button className="rounded-full border border-border px-4 py-2 text-sm" type="button" disabled={loadingReplies !== null} onClick={() => expanded === topic.id ? setExpanded(null) : void loadReplies(topic.id)}>{expanded === topic.id ? "Ocultar respuestas" : "Ver / responder"}</button>
-            <Link className="rounded-full border border-border px-4 py-2 text-sm" href={`/foro/${topic.id}`}>Conversación completa</Link>
+            <Link className="rounded-full border border-border px-4 py-2 text-sm" href={`/foro/${topic.id}`}>Conversación completa</Link>{topic.isOwn && <button className="rounded-full border border-border px-4 py-2 text-sm" type="button" disabled={busy} onClick={() => void removeTopic(topic)}>Eliminar mi conversación</button>}
+            {authenticated && !topic.isOwn && <ReportButton targetType="topic" targetId={topic.id} />}
           </div>
           {expanded === topic.id && <div className="mt-5 border-t border-border pt-5">
-            {(repliesByTopic[topic.id] ?? []).map((reply) => <div className="border-b border-border py-3 last:border-0" key={reply.id}><p className="whitespace-pre-wrap text-sm">{reply.body}</p><p className="mt-2 text-xs text-muted-foreground">{reply.authorName} · {readableDate(reply.createdAt)}</p></div>)}
+            {(repliesByTopic[topic.id] ?? []).map((reply) => <div className="border-b border-border py-3 last:border-0" key={reply.id}><p className="whitespace-pre-wrap text-sm">{reply.body}</p><p className="mt-2 text-xs text-muted-foreground">{reply.authorName} · {readableDate(reply.createdAt)}</p><AttachmentList attachments={reply.attachments} /><div className="mt-2 flex flex-wrap gap-2">{reply.isOwn && <button className="rounded-full border border-border px-3 py-1 text-xs" type="button" disabled={busy} onClick={() => void removeReply(topic, reply)}>Eliminar mi respuesta</button>}{authenticated && !reply.isOwn && <ReportButton targetType="reply" targetId={reply.id} />}</div></div>)}
             {loadingReplies === topic.id && <p className="py-3 text-sm text-muted-foreground">Cargando respuestas…</p>}
             {replyOffsets[topic.id] !== null && replyOffsets[topic.id] !== undefined && <button className="mt-3 rounded-full border border-border px-4 py-2 text-sm" type="button" disabled={loadingReplies !== null} onClick={() => void loadReplies(topic.id, replyOffsets[topic.id] ?? 0, true)}>Cargar más respuestas</button>}
-            {topic.status === "open" ? authenticated ? <form className="mt-4 grid gap-3" onSubmit={(event) => void submitReply(event, topic)}><label className="grid gap-2 text-sm font-medium">Tu respuesta<textarea className="min-h-24 rounded-lg border border-border bg-background px-3 py-2" value={replyDrafts[topic.id] ?? ""} onChange={(event) => setReplyDrafts((current) => ({ ...current, [topic.id]: event.target.value }))} minLength={2} maxLength={4000} required /></label><p className="text-xs text-muted-foreground">Máximo veinte respuestas por cuenta cada hora.</p><button className="w-fit rounded-full bg-primary px-4 py-2 text-sm text-primary-foreground disabled:opacity-60" type="submit" disabled={busy}>Responder</button></form> : <p className="mt-4 text-sm text-muted-foreground"><Link className="underline underline-offset-4" href={`/sign-in?next=${encodeURIComponent(`/foro/${topic.id}`)}`}>Inicia sesión</Link> para responder.</p> : <p className="mt-4 text-sm text-muted-foreground">Esta conversación está cerrada.</p>}
+            {topic.status === "open" ? authenticated ? <form className="mt-4 grid gap-3" onSubmit={(event) => void submitReply(event, topic)}><label className="grid gap-2 text-sm font-medium">Tu respuesta<textarea className="min-h-24 rounded-lg border border-border bg-background px-3 py-2" value={replyDrafts[topic.id] ?? ""} onChange={(event) => setReplyDrafts((current) => ({ ...current, [topic.id]: event.target.value }))} minLength={2} maxLength={4000} required /></label><AttachmentPicker value={replyFiles[topic.id] ?? []} onChange={(files) => setReplyFiles((current) => ({ ...current, [topic.id]: files }))} disabled={busy} /><p className="text-xs text-muted-foreground">Máximo veinte respuestas por cuenta cada hora.</p><button className="w-fit rounded-full bg-primary px-4 py-2 text-sm text-primary-foreground disabled:opacity-60" type="submit" disabled={busy}>Responder</button></form> : <p className="mt-4 text-sm text-muted-foreground"><Link className="underline underline-offset-4" href={`/sign-in?next=${encodeURIComponent(`/foro/${topic.id}`)}`}>Inicia sesión</Link> para responder.</p> : <p className="mt-4 text-sm text-muted-foreground">Esta conversación está cerrada.</p>}
           </div>}
         </article>)}
       </div>}

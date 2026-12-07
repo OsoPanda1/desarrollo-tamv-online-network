@@ -19,6 +19,9 @@ This index organizes repository sources. Documentation describes contracts, deci
 - [Community decision record template](community/decision-record-template.json): machine-readable proposal template, not approval.
 - [Collaboration framework](collaboration/README.md): existing implementation and its actual activation blockers.
 - [Licensing status](governance/licensing-status.md) and [asset/licensing map](../LICENSES/README.md): scope, exclusions, and review requirements.
+- [Production integration knowledge v1](architecture/tamv-production-integration-v1.md): layers, module inventory with verified status, endpoint mapping, algorithm specs marked as spec, security and SLO targets.
+- [Production runbooks and checklist v1](operations/production-runbooks-v1.md): incident, audit, canary/rollback, and a script index that separates existing scripts from missing ones.
+- [MSR Blockchain whitepaper v1 (draft)](institutional/msr-whitepaper-v1.md): vision draft, not approved, with open placeholders and guarantees pending evidence.
 
 ## Main entries
 

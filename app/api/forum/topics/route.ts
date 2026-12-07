@@ -2,10 +2,12 @@ import { randomUUID } from "node:crypto";
 import { pool } from "@/lib/db";
 import { getRequestSession } from "@/lib/auth-helpers";
 import { apiError, apiJson, isSameOriginRequest, readJsonBody, RequestBodyError } from "@/lib/http";
+import { FORUM_CATEGORY_IDS, FORUM_LIMITS, isForumCategory } from "@/lib/forum/policy";
+import { insertPendingAttachments, parsePendingAttachments } from "@/lib/forum/attachments";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
-const categories = ["general", "research", "projects", "community"] as const;
+const categories = FORUM_CATEGORY_IDS;
 
 function parseOffset(value: string | null): number {
   const offset = Number(value ?? 0);
@@ -21,10 +23,13 @@ export async function GET(request: Request) {
       ? categoryParam
       : null;
     const query = (url.searchParams.get("q") ?? "").trim().replace(/\s+/g, " ").slice(0, 120);
-    const values: unknown[] = [];
+    const session = await getRequestSession(request.headers);
+    // $1 is the viewer id (or null). Only the boolean "isOwn" leaves the server, never user ids.
+    const values: unknown[] = [session?.user?.id ?? null];
     let sql = `SELECT t.id, t.title, t.body, t.category, t.status,
               t.created_at AS "createdAt", t.last_activity_at AS "lastActivityAt",
-              u.name AS "authorName", COUNT(r.id)::int AS "replyCount"
+              u.name AS "authorName", COUNT(r.id)::int AS "replyCount",
+              COALESCE(t.user_id = $1::text, false) AS "isOwn"
          FROM public.forum_topics t
          JOIN public."user" u ON u.id = t.user_id
          LEFT JOIN public.forum_replies r
@@ -62,7 +67,7 @@ export async function POST(request: Request) {
 
   let input: unknown;
   try {
-    input = await readJsonBody(request, 12_288);
+    input = await readJsonBody(request, FORUM_LIMITS.postBodyMaxBytes);
   } catch (error) {
     return apiError(error instanceof RequestBodyError ? error.message : "Solicitud no válida.", 400);
   }
@@ -71,9 +76,18 @@ export async function POST(request: Request) {
   const title = typeof data.title === "string" ? data.title.trim() : "";
   const body = typeof data.body === "string" ? data.body.trim() : "";
   const category = data.category;
-  if (title.length < 5 || title.length > 180 || body.length < 10 || body.length > 6000 || typeof category !== "string" || !categories.includes(category as (typeof categories)[number])) {
-    return apiError("Completa un título (5–180), un mensaje (10–6000) y una categoría válida.", 400);
+  if (
+    title.length < FORUM_LIMITS.topicTitleMin || title.length > FORUM_LIMITS.topicTitleMax ||
+    body.length < FORUM_LIMITS.topicBodyMin || body.length > FORUM_LIMITS.topicBodyMax ||
+    !isForumCategory(category)
+  ) {
+    return apiError(
+      `Completa un título (${FORUM_LIMITS.topicTitleMin}–${FORUM_LIMITS.topicTitleMax}), un mensaje (${FORUM_LIMITS.topicBodyMin}–${FORUM_LIMITS.topicBodyMax}) y una categoría válida.`,
+      400,
+    );
   }
+  const attachments = parsePendingAttachments(data.attachments);
+  if (!attachments.ok) return apiError(attachments.error, 400);
 
   const client = await pool.connect();
   try {
@@ -83,7 +97,7 @@ export async function POST(request: Request) {
       "SELECT count(*)::int AS total FROM public.forum_topics WHERE user_id=$1 AND created_at >= now() - interval '1 hour'",
       [session.user.id],
     );
-    if (Number(recent.rows[0]?.total ?? 0) >= 5) {
+    if (Number(recent.rows[0]?.total ?? 0) >= FORUM_LIMITS.topicsPerHour) {
       await client.query("ROLLBACK");
       return apiError("Alcanzaste el límite de cinco conversaciones nuevas por hora.", 429);
     }
@@ -94,8 +108,10 @@ export async function POST(request: Request) {
        RETURNING id, title, body, category, status, created_at AS "createdAt", last_activity_at AS "lastActivityAt"`,
       [id, session.user.id, title, body, category],
     );
+    await insertPendingAttachments(client, { topicId: id, replyId: null, userId: session.user.id }, attachments.files);
     await client.query("COMMIT");
-    return apiJson({ topic: { ...inserted.rows[0], authorName: session.user.name, replyCount: 0 } }, 201);
+    const stored = attachments.files.map((file) => ({ filename: file.filename, mimeType: file.mimeType, byteSize: file.bytes.length }));
+    return apiJson({ topic: { ...inserted.rows[0], authorName: session.user.name, replyCount: 0, attachments: stored } }, 201);
   } catch (error) {
     await client.query("ROLLBACK").catch(() => undefined);
     console.error("Community forum topic create failed", error instanceof Error ? error.message : "unknown error");
