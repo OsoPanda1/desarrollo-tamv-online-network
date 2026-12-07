@@ -22,13 +22,14 @@ def _public_hex(key):
     ).hex()
 
 
-def _signed_headers(key_id, private_key, method, path, body=b"", nonce=None):
+def _signed_headers(key_id, private_key, method, path, body=b"", server_epoch="", nonce=None):
     timestamp = str(int(time.time()))
     nonce = nonce or base64.urlsafe_b64encode(os.urandom(18)).decode().rstrip("=")
     body_hash = hashlib.sha256(body).hexdigest()
-    message = request_signing_bytes(method, path, timestamp, nonce, body_hash, key_id)
+    message = request_signing_bytes(method, path, timestamp, nonce, body_hash, key_id, server_epoch)
     signature = base64.urlsafe_b64encode(private_key.sign(message)).decode().rstrip("=")
     return {
+        "X-TAMV-Server-Epoch": server_epoch,
         "X-TAMV-Key-ID": key_id,
         "X-TAMV-Timestamp": timestamp,
         "X-TAMV-Nonce": nonce,
@@ -123,7 +124,7 @@ def _proposal(validators, index=0, prev_hash=GENESIS, payload=None):
 
 def test_signed_version_endpoint_and_single_use_nonce(configured_server):
     base = configured_server["base"]
-    headers = _signed_headers("reader-1", configured_server["reader"], "GET", "/v1.1/version")
+    headers = _signed_headers("reader-1", configured_server["reader"], "GET", "/v1.1/version", server_epoch=configured_server["server"].engine_api.boot_epoch)
     status, raw, response_headers = _call(base, "/v1.1/version", headers=headers)
     assert status == 200
     assert json.loads(raw)["data"]["api_version"] == "1.1.0"
@@ -151,7 +152,7 @@ def test_federated_quorum_commits_jsonl_block_and_exposes_attestations(configure
     validators = [configured_server["node_identity"], configured_server["node_governance"]]
     proposal = _proposal(validators)
     body = json.dumps(proposal, sort_keys=True, separators=(",", ":")).encode()
-    headers = _signed_headers("operator-1", configured_server["operator"], "POST", "/v1.1/blocks", body)
+    headers = _signed_headers("operator-1", configured_server["operator"], "POST", "/v1.1/blocks", body, server_epoch=configured_server["server"].engine_api.boot_epoch)
     headers["Content-Type"] = "application/json"
     status, raw, _ = _call(configured_server["base"], "/v1.1/blocks", "POST", body, headers)
     assert status == 201
@@ -160,14 +161,14 @@ def test_federated_quorum_commits_jsonl_block_and_exposes_attestations(configure
     assert committed["hash"] == proposal["hybrid_hash"]
     assert set(committed["federations_attested"]) == {"identidad", "gobernanza"}
 
-    reader_headers = _signed_headers("reader-1", configured_server["reader"], "GET", "/v1.1/events")
+    reader_headers = _signed_headers("reader-1", configured_server["reader"], "GET", "/v1.1/events", server_epoch=configured_server["server"].engine_api.boot_epoch)
     events_status, events_raw, events_headers = _call(configured_server["base"], "/v1.1/events", headers=reader_headers)
     assert events_status == 200
     assert events_headers["Content-Type"].startswith("application/jsonl")
     assert json.loads(events_raw.decode().splitlines()[0])["type"] == "block.committed"
 
     attestation_path = "/v1.1/blocks/0/attestations"
-    attestation_headers = _signed_headers("reader-1", configured_server["reader"], "GET", attestation_path)
+    attestation_headers = _signed_headers("reader-1", configured_server["reader"], "GET", attestation_path, server_epoch=configured_server["server"].engine_api.boot_epoch)
     attest_status, attest_raw, _ = _call(configured_server["base"], attestation_path, headers=attestation_headers)
     assert attest_status == 200
     assert len(json.loads(attest_raw)["data"]["attestations"]) == 2
@@ -181,7 +182,7 @@ def test_federated_quorum_commits_jsonl_block_and_exposes_attestations(configure
 def test_insufficient_federated_quorum_rejects_block_and_emits_timeup(configured_server):
     proposal = _proposal([configured_server["node_identity"]])
     body = json.dumps(proposal, sort_keys=True, separators=(",", ":")).encode()
-    headers = _signed_headers("operator-1", configured_server["operator"], "POST", "/v1.1/blocks", body)
+    headers = _signed_headers("operator-1", configured_server["operator"], "POST", "/v1.1/blocks", body, server_epoch=configured_server["server"].engine_api.boot_epoch)
     headers["Content-Type"] = "application/json"
     status, raw, _ = _call(configured_server["base"], "/v1.1/blocks", "POST", body, headers)
     assert status == 409
@@ -194,7 +195,7 @@ def test_insufficient_federated_quorum_rejects_block_and_emits_timeup(configured
 def test_ledger_tampering_prevents_restart(configured_server):
     proposal = _proposal([configured_server["node_identity"], configured_server["node_governance"]])
     body = json.dumps(proposal, sort_keys=True, separators=(",", ":")).encode()
-    headers = _signed_headers("operator-1", configured_server["operator"], "POST", "/v1.1/blocks", body)
+    headers = _signed_headers("operator-1", configured_server["operator"], "POST", "/v1.1/blocks", body, server_epoch=configured_server["server"].engine_api.boot_epoch)
     headers["Content-Type"] = "application/json"
     status, _, _ = _call(configured_server["base"], "/v1.1/blocks", "POST", body, headers)
     assert status == 201
@@ -211,8 +212,25 @@ def test_unsupported_version_returns_400_and_unprefixed_alias_is_deprecated(conf
     assert status == 400
     assert json.loads(raw)["error"] == "API_VERSION_UNSUPPORTED"
 
-    headers = _signed_headers("reader-1", configured_server["reader"], "GET", "/version")
+    headers = _signed_headers("reader-1", configured_server["reader"], "GET", "/version", server_epoch=configured_server["server"].engine_api.boot_epoch)
     alias_status, alias_raw, alias_headers = _call(configured_server["base"], "/version", headers=headers)
     assert alias_status == 200
     assert alias_headers["Deprecation"] == "true"
     assert json.loads(alias_raw)["data"]["api_version"] == "1.1.0"
+
+def test_old_boot_epoch_cannot_replay_a_pre_restart_request(configured_server):
+    old_epoch = "old-server-epoch-that-is-no-longer-current"
+    headers = _signed_headers("reader-1", configured_server["reader"], "GET", "/v1.1/version",
+                              server_epoch=old_epoch)
+    status, raw, _ = _call(configured_server["base"], "/v1.1/version", headers=headers)
+    assert status == 401
+    assert json.loads(raw)["error"] == "SERVER_EPOCH_MISMATCH"
+
+
+def test_public_challenge_exposes_only_ephemeral_epoch(configured_server):
+    status, raw, headers = _call(configured_server["base"], "/v1.1/challenge")
+    assert status == 200
+    assert headers["Cache-Control"] == "no-store, max-age=0"
+    data = json.loads(raw)["data"]
+    assert data["server_epoch"] == configured_server["server"].engine_api.boot_epoch
+    assert data["signature_scheme"] == "Ed25519"
