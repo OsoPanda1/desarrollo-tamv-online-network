@@ -20,6 +20,7 @@ import {
 
 export const LATAMV_POLICY_PURPOSE = "LATAMV_POLICY_INSTALL";
 export const LATAMV_SIGNED_POLICY_SCHEMA = "LATAMV-SIGNED-HEPTAFEDERATED-POLICY-V1";
+const LATAMV_FEDERATIONS = new Set(["cognition", "identity", "vault", "governance", "persistence", "territory", "education-culture"]);
 
 type Env = Readonly<Record<string, string | undefined>>;
 export interface IsabellaGovernanceContext {
@@ -77,6 +78,8 @@ function isKeyManifest(value: unknown): value is MsrKeyManifest {
       || !key.key_id.trim()
       || typeof key.algorithm !== "string"
       || typeof key.public_key !== "string"
+      || typeof key.federation !== "string"
+      || !LATAMV_FEDERATIONS.has(key.federation)
       || key.status !== "active" && key.status !== "revoked" && key.status !== "expired" && key.status !== "pending") return false;
     if (ids.has(key.key_id)) return false;
     ids.add(key.key_id);
@@ -169,6 +172,18 @@ export function createIsabellaGovernanceGate() {
       // This avoids accepting a mixed set containing invalid or revoked signers.
       if (!verification.ok || verification.satisfied < 2 || !verification.checks.every((check) => check.ok)) {
         return invalidate("LATAMV_GOVERNANCE_POLICY_SIGNATURE_INVALID", minimumRevision);
+      }
+      const federationByKeyId = new Map(
+        parsedManifest.keys.map((key) => [key.key_id, (key as typeof key & { federation: string }).federation]),
+      );
+      const signingFederations = new Set(
+        verification.checks
+          .filter((check) => check.ok)
+          .map((check) => federationByKeyId.get(check.key_id))
+          .filter((federation): federation is string => typeof federation === "string"),
+      );
+      if (signingFederations.size < 2) {
+        return invalidate("LATAMV_GOVERNANCE_FEDERATION_QUORUM_NOT_MET", minimumRevision);
       }
       if (parsedEnvelope.policy.revision < minimumRevision) {
         return invalidate("LATAMV_GOVERNANCE_POLICY_REVISION_STALE", minimumRevision);
