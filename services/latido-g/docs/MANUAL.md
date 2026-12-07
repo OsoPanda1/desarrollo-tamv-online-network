@@ -154,3 +154,52 @@ Sobre la velocidad: no se mide ni se afirma un 'hyper core turbo'. Las palancas 
 
 
 # Anexo. Código fuente
+
+
+# 9. Engine API nativa v1.1 (candidata; requiere configuración explícita)
+
+La superficie /v1.1 agrega autenticación Ed25519 por petición, roles, quórum federado, eventos JSONL y atestaciones. No sustituye /v1/toy/run: ese endpoint anterior sigue usando LATIDO_G_TOKEN para mantener compatibilidad con ISA-API. El endpoint /healthz es únicamente una sonda de liveness; no demuestra que la API v1.1 esté lista.
+
+## 9.1 Endpoints
+
+| Método | Ruta | Rol | Resultado |
+|---|---|---|---|
+| GET | /v1.1/challenge | Público, solo bootstrap | Epoch aleatorio de esta instancia; sin datos sensibles |
+| GET | /v1.1/version | reader, node, operator | Versión y capacidades |
+| GET | /v1.1/health | reader, node, operator | Estado de ledger, cabeza y disponibilidad |
+| GET | /v1.1/events | reader, node, operator | Flujo application/jsonl de bloques confirmados |
+| GET | /v1.1/blocks/{i}/attestations | reader, node, operator | Firmas Ed25519 del bloque |
+| POST | /v1.1/blocks | operator | Propuesta con firmas de validadores; se confirma solo con quórum |
+
+Las rutas equivalentes sin prefijo (/version, /health, /events, /blocks) son alias de compatibilidad y devuelven Deprecation: true. Una versión no soportada responde HTTP 400. El endpoint de promoción de activos y el despliegue automático permanecen deshabilitados.
+
+## 9.2 Firma de petición y anti-replay
+
+Primero, el cliente solicita GET /v1.1/challenge y obtiene server_epoch. Cada petición protegida incluye:
+
+- X-TAMV-Server-Epoch: epoch actual de la instancia.
+- X-TAMV-Key-ID: identificador de la clave pública registrada.
+- X-TAMV-Timestamp: segundos Unix, con ventana máxima de ±60 segundos.
+- X-TAMV-Nonce: valor aleatorio URL-safe de al menos 16 caracteres.
+- X-TAMV-Body-SHA256: SHA-256 hexadecimal del cuerpo exacto; para GET, SHA-256 del cuerpo vacío.
+- X-TAMV-Signature: firma Ed25519 codificada en base64url sin padding.
+
+La firma cubre, en este orden, el dominio TAMV:LATIDO-G:ENGINE-REQUEST:v1.1 seguido de un salto de línea, epoch, key ID, método HTTP en mayúsculas, ruta exacta, timestamp, nonce y digest del cuerpo, separados por saltos de línea. La consulta inicial de challenge evita que una petición firmada de un proceso anterior sea válida después de reiniciar el servicio; el nonce evita la repetición durante la vida de esa instancia. Los nonces permanecen en memoria, por lo que el epoch es un control necesario, no un sustituto de una base de datos de replay durable.
+
+## 9.3 Claves y quórum
+
+LATIDO_G_API_KEYS_JSON contiene claves públicas Ed25519 en hex raw de 32 bytes. Cada entrada tiene key_id, public_key, role (reader, node, operator) y status; las entradas node deben incluir federation. La configuración actual define tres federaciones: identidad, gobernanza y economia, con un validador mínimo en al menos dos federaciones. Las cuatro federaciones pendientes no se activan por inferencia.
+
+Las claves privadas de operadores y validadores permanecen en sus equipos o HSM/KMS; no se aceptan claves privadas en LATIDO_G_API_KEYS_JSON. La clave Ed25519 de TIME UP se carga desde LATIDO_G_TIMEUP_PRIVATE_KEY_FILE (secreto montado) o, solo para entornos controlados, desde una variable de entorno. Si faltan las claves API, la configuración de quórum o el firmante TIME UP, v1.1 devuelve 503 y no acepta bloques.
+
+## 9.4 Ledger y recuperación
+
+LATIDO_G_LEDGER_PATH señala el ledger JSONL append-only; LATIDO_G_LEDGER_ANCHOR_PATH permite separar el ancla del archivo principal. Al iniciar, cada bloque se vuelve a canonicalizar, se recomputan sus hashes, se verifica la continuidad y se valida el quórum. El ancla debe coincidir con el número de bloques y el hash de cabeza. Un ledger alterado, una ancla ausente con datos existentes o una discrepancia impiden iniciar la API.
+
+El ancla local detecta corrupción o truncamiento mientras la ancla permanezca intacta. No protege frente a un atacante capaz de alterar simultáneamente ledger y ancla; copiar el hash de cabeza a almacenamiento externo protegido y ensayar restauraciones sigue siendo obligatorio.
+
+## 9.5 Operación con TAMV
+
+TAMV mantiene LATIDO-G en la red Docker interna sidecar; no se publica el puerto 8080 en el host. ISA-API usa el endpoint legacy de simulación para su prueba de referencia y conserva un token de servicio separado. La nueva Engine API v1.1 es una superficie administrativa independiente: no debe invocarse desde el navegador ni exponerse sin proxy TLS/mTLS, claves públicas autorizadas, clave TIME UP y un procedimiento de rotación.
+
+La consola web /isabella/console requiere una sesión Better Auth, comprobación same-origin y consentimiento explícito. El chat se bloquea cuando falta la política LATAMV firmada, la firma no verifica o la política deniega la capacidad. La clave interna de ISA-API nunca se entrega al navegador. Esta integración no implica que el proveedor externo esté configurado ni que la consola esté lista para producción.
