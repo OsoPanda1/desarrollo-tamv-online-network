@@ -139,6 +139,7 @@ function ruleMatches(rule: FastGovernanceRule, request: FastGovernanceRequest): 
 export class FastGovernanceKernel {
   private snapshot: FastGovernanceSnapshot | null = null;
   private snapshotDigest: string | null = null;
+  private lastInstalledRevision = 0;
   private rulesByAction = new Map<string, FastGovernanceRule[]>();
   private wildcardRules: FastGovernanceRule[] = [];
   private minimumRevision = 0;
@@ -154,11 +155,11 @@ export class FastGovernanceKernel {
     if (!validSnapshot(snapshot, nowMs, this.maxSnapshotAgeMs)) {
       return { installed: false, reason: "INVALID_SNAPSHOT", revision: this.snapshot?.revision ?? null };
     }
-    if (snapshot.revision < this.minimumRevision || (this.snapshot && snapshot.revision < this.snapshot.revision)) {
+    if (snapshot.revision < this.minimumRevision || snapshot.revision < this.lastInstalledRevision) {
       return { installed: false, reason: "REVISION_ROLLBACK", revision: this.snapshot?.revision ?? null };
     }
     const digest = snapshotDigest(snapshot);
-    if (this.snapshot?.revision === snapshot.revision && this.snapshotDigest !== digest) {
+    if (this.lastInstalledRevision === snapshot.revision && this.snapshotDigest !== digest) {
       return { installed: false, reason: "REVISION_CONFLICT", revision: this.snapshot.revision };
     }
 
@@ -179,6 +180,7 @@ export class FastGovernanceKernel {
     }
     this.snapshot = ownedSnapshot;
     this.snapshotDigest = digest;
+    this.lastInstalledRevision = snapshot.revision;
     this.rulesByAction = byAction;
     this.wildcardRules = wildcard;
     return { installed: true, reason: "INSTALLED", revision: snapshot.revision };
@@ -194,7 +196,7 @@ export class FastGovernanceKernel {
 
   private clearSnapshot(): void {
     this.snapshot = null;
-    this.snapshotDigest = null;
+    // Retain last revision/digest as a rollback and same-revision equivocation fence.
     this.rulesByAction.clear();
     this.wildcardRules = [];
   }
