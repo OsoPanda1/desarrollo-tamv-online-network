@@ -161,6 +161,8 @@ export default async function IsabellaPage({ searchParams }: { searchParams: Sea
         <p>{english ? "Isabella is a prototype, not certified for production. No figure on this page is a production claim, a certification, or an independent external audit: every number is transcribed from the Genesis v4.3.3 reports and the TINA case study, with the discrepancies between those documents noted where they occur." : "Isabella es un prototipo, no certificado para producción. Ninguna cifra de esta página es una afirmación de producción, una certificación ni una auditoría externa independiente: cada número se transcribe de los informes Genesis v4.3.3 y del caso de estudio TINA, con las discrepancias entre esos documentos anotadas donde ocurren."}</p>
       </div>
 
+      <p><Link className="text-link" href={`/isabella/console?lang=${locale}`}>{english ? "Open authenticated Isabella console" : "Abrir consola autenticada de Isabella"} <ArrowUpRight aria-hidden="true" /></Link></p>
+
       <nav aria-label={english ? "Document index" : "Índice del documento"}>
         <ul className="doc-index">
           {sections.map((s) => <li key={s.id}><a href={`#${s.id}`}>{s.num} · {t(english, s.title)}</a></li>)}
