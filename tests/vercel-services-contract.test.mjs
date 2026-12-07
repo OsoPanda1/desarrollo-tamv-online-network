@@ -34,7 +34,7 @@ test("only the Next.js app receives public traffic; catch-all rewrite is last an
   }
 });
 
-test("the app binds to LATIDO-G using the variable already consumed by its client", async () => {
+test("only the confirmed app-to-LATIDO-G interconnection is bound", async () => {
   assert.deepEqual(config.services.app.bindings, [
     {
       type: "service",
@@ -43,10 +43,29 @@ test("the app binds to LATIDO-G using the variable already consumed by its clien
       env: "LATIDO_G_URL",
     },
   ]);
+  for (const name of ["isabella", "latam-aegis-x", "latido-g"]) {
+    assert.equal(
+      Object.hasOwn(config.services[name], "bindings"),
+      false,
+      `${name} must not receive an unverified service binding`,
+    );
+  }
+
   const client = await read("lib/isabella/latido.ts");
   assert.match(client, /env\.LATIDO_G_URL\?\.trim\(\)/);
   assert.match(client, /new URL\(path, loaded\.config\.baseUrl\)/);
   assert.match(client, /Authorization: `Bearer \$\{loaded\.config\.token\}`/);
+});
+
+test("AEGIS-X stays unbound until a real authenticated HTTP adapter exists", async () => {
+  const isabellaAegis = await read("services/isabella/src/lib/lib/latam-aegis-x.ts");
+  assert.doesNotMatch(isabellaAegis, /\bfetch\s*\(/);
+  assert.doesNotMatch(isabellaAegis, /\baxios\b/i);
+
+  const aegisApi = await read("services/isabella/latam-aegis-x/src/latam_aegis/api.py");
+  assert.match(aegisApi, /@app\.post\("\/analyze"/);
+  assert.match(aegisApi, /identity_service\.validate_token\(credentials\.credentials\)/);
+  assert.equal(Object.hasOwn(config.services.isabella, "bindings"), false);
 });
 
 test("build configuration belongs to the service that owns the build", () => {
