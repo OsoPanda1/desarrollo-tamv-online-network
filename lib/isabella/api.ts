@@ -10,7 +10,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { authorizeEvolutionApi } from "../governance/evolution-api-auth.ts";
-import { authorizeIsabellaCapability, type IsabellaGovernanceResult } from "../governance/isabella-policy-gate.ts";
+import { authorizeIsabellaCapability, type IsabellaGovernanceContext, type IsabellaGovernanceResult } from "../governance/isabella-policy-gate.ts";
 import {
   MEMORY_KINDS,
   MEMORY_STATUSES,
@@ -54,6 +54,8 @@ export interface IsabellaApiOptions {
   model?: ModelRuntime;
   /** Test seam only; production uses the signed LATAMV policy gate. */
   governanceAuthorize?: (method: string, path: readonly string[], env: Env, now: Date) => IsabellaGovernanceResult | null;
+  /** Trusted identity derived server-side (e.g. a verified Better Auth session). */
+  governanceContext?: IsabellaGovernanceContext;
 }
 
 let cachedCorpus: Corpus | null = null;
@@ -234,7 +236,7 @@ export async function handleIsabellaRequest(
   const route = path.join("/");
   const governance = options.governanceAuthorize
     ? options.governanceAuthorize(method, path, env, now())
-    : authorizeIsabellaCapability(method, path, env, now());
+    : authorizeIsabellaCapability(method, path, env, now(), options.governanceContext);
   if (governance && !governance.ok) {
     return error(governance.status, governance.code, governance.reason);
   }
