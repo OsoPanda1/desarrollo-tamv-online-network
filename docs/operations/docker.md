@@ -13,8 +13,8 @@ Archivos:
    - `LATIDO_G_TOKEN`: obligatoria, al menos 32 caracteres.
    - Las variables de la aplicación que correspondan (ver `.env.example`).
 2. Levantar el stack: `docker compose up -d --build`.
-3. Migrar (plan primero): `docker compose run --rm web node scripts/db-migrate.mjs` y luego con `--apply`.
-4. Verificar: `curl -s http://127.0.0.1:3000/` y, con el token interno, `GET /api/v1/isabella/latido/status`.
+3. Migrar en dos pasos: primero el plan `docker compose run --rm web node scripts/db-migrate.mjs` (imprime `Plan digest`); después aplicar ese plan revisado con `docker compose run --rm web node scripts/db-migrate.mjs --apply --plan-digest <digest>`.
+4. Verificar: `curl -fsS http://127.0.0.1:3000/` y `curl -fsS -H "Authorization: Bearer $TAMV_INTERNAL_API_TOKEN" http://127.0.0.1:3000/api/v1/isabella/latido/status`. Usa `TAMV_INTERNAL_API_TOKEN`, no `LATIDO_G_TOKEN`.
 
 Compose falla cerrado si falta un secreto obligatorio; `docker compose config -q` lo valida sin levantar nada.
 

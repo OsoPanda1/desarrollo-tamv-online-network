@@ -24,7 +24,7 @@ signers=[keys["identidad"][0],keys["gobernanza"][0]]
 pr=Promoter(chain,signers,ev,tu)
 rep={}
 ok,blk=pr.promote("op1","R1",ad,prod,log); rep["promocion_aprobada"]=ok
-ok2,_=pr.promote("op1","R2-sin-aprobacion",ad,C8Adapter(th0,0.01),log); rep["promocion_sin_aprobacion_denegada"]=(not ok2)
+ok2,_=pr.promote("op1","R2-sin-aprobacion",ad,prod,log); rep["promocion_sin_aprobacion_denegada"]=(not ok2)
 rep["timeup_pendientes"]=tu.pending(); tu.flush(); rep["timeup_entregados"]=tu.pending()==0
 sent=[json.loads(l) for l in open(sink.path)]; rep["timeup_firma_valida"]=all(verify_signed(s,{pub_hex(tkey)}) for s in sent)
 rep["timeup_destinatario"]=sent[0]["event"]["recipient"]

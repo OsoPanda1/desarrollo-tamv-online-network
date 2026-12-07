@@ -36,7 +36,7 @@ Todas las rutas usan el mismo token interno que el resto de ISA-API (`TAMV_INTER
 
 ## Seguridad del cliente
 
-- Solo `http:` o `https:`. Se acepta `http:` únicamente hacia hosts internos de un solo segmento (nombres de servicio de Compose), `localhost` o `127.0.0.1`.
+- Solo `http:` o `https:`. Se acepta `http:` únicamente hacia hosts internos de un solo segmento (nombres de servicio de Compose), `localhost` o `127.0.0.1`. Las literales IPv6 exigen https.
 - `redirect: "error"`: el token no se reenvía a otro destino.
 - Timeout de 5 s; respuesta acotada a 64 KiB.
 - Los errores del upstream se normalizan (`LATIDO_G_UNAVAILABLE`, `LATIDO_G_TIMEOUT`, `LATIDO_G_BAD_RESPONSE`, ...). El cuerpo del upstream no llega al cliente.
@@ -51,6 +51,6 @@ Todas las rutas usan el mismo token interno que el resto de ISA-API (`TAMV_INTER
 ## Pendiente de verificación
 
 1. Construir `services/latido-g` y la raíz con Docker (`docker build`) y levantar `docker compose up`. El daemon no estaba disponible en el entorno de desarrollo.
-2. Aplicar migraciones en staging (`docker compose run --rm web node scripts/db-migrate.mjs --apply`) y probar `/api/v1/isabella/latido/*` contra el stack levantado.
+2. Aplicar migraciones en staging en dos pasos: plan (`docker compose run --rm web node scripts/db-migrate.mjs`) y luego `--apply --plan-digest <digest>` y probar `/api/v1/isabella/latido/*` contra el stack levantado.
 3. Ejecutar `pnpm typecheck` y `pnpm build` con dependencias instaladas. Aquí no hay `node_modules` ni red para instalarlas.
 4. Revisar con el titular las decisiones de la sección "Qué no se integró".

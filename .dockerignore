@@ -16,6 +16,7 @@ data/msr
 docs/*
 !docs/encyclopedia
 !docs/evidence
+!docs/governance
 tests
 test
 .qoder

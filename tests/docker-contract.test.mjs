@@ -46,7 +46,7 @@ test("compose keeps LATIDO-G internal and requires secrets from the environment"
   assert.match(latidoBlock, /LATIDO_G_TOKEN: \$\{LATIDO_G_TOKEN:\?/);
   assert.match(compose, /POSTGRES_PASSWORD: \$\{POSTGRES_PASSWORD:\?/);
   assert.match(compose, /LATIDO_G_URL: http:\/\/latido-g:8080/);
-  assert.doesNotMatch(compose, /LATIDO_G_TOKEN: [a-zA-Z0-9]{8,}\s*$/m, "no literal token in compose");
+  assert.doesNotMatch(compose, /^\s*LATIDO_G_TOKEN:\s*(?!\$\{)[^\s#]+/m, "no literal token in compose");
   assert.match(compose, /env_file:[\s\S]*required: false/);
 });
 
@@ -63,6 +63,7 @@ test("runtime image ships the docs that the app reads from disk and starts Next 
   assert.match(webIgnore, /^docs\/\*$/m);
   assert.match(webIgnore, /^!docs\/encyclopedia$/m);
   assert.match(webIgnore, /^!docs\/evidence$/m);
+  assert.match(webIgnore, /^!docs\/governance$/m);
   assert.doesNotMatch(webDockerfile, /^CMD \["pnpm"/m, "runtime must not invoke pnpm via corepack");
   assert.match(webDockerfile, /^CMD \["node_modules\/\.bin\/next", "start"/m);
 });

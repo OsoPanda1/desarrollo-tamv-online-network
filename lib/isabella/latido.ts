@@ -4,9 +4,11 @@
  * Reglas:
  * - Fail-closed: sin LATIDO_G_URL o LATIDO_G_TOKEN (>= 32 caracteres) no hay llamadas.
  * - Solo http(s). Se exige https salvo en hosts internos de un solo segmento
- *   (nombres de servicio de Docker Compose), localhost o 127.0.0.1.
- * - Timeout corto, respuesta acotada en bytes y errores normalizados: nunca se
- *   reenvía el cuerpo ni la cabecera de autorización del upstream al cliente.
+ *   (nombres de servicio de Docker Compose), localhost o 127.0.0.1. Las literales
+ *   IPv6 nunca cuentan como internas.
+ * - Timeout corto. La respuesta se lee en streaming y se corta al superar el límite,
+ *   antes de bufferizarla completa.
+ * - Errores normalizados: nunca se reenvía el cuerpo ni la cabecera de autorización.
  */
 
 export type LatidoEnv = Readonly<Record<string, string | undefined>>;
@@ -36,6 +38,7 @@ export const LATIDO_TOY_MAX_STEPS = 500;
 const MIN_TOKEN_LENGTH = 32;
 const MAX_RESPONSE_BYTES = 65_536;
 const DEFAULT_TIMEOUT_MS = 5_000;
+const SHA256_HEX = /^[0-9a-f]{64}$/;
 
 export interface LatidoConfig {
   baseUrl: URL;
@@ -58,11 +61,40 @@ export function loadLatidoConfig(env: LatidoEnv): { ok: true; config: LatidoConf
     return { ok: false, code: "LATIDO_G_NOT_CONFIGURED" };
   }
   const host = baseUrl.hostname;
-  const internal = host === "localhost" || host === "127.0.0.1" || !host.includes(".");
+  const isIpLiteral = host.startsWith("[") || host.includes(":");
+  const internal =
+    host === "localhost" || host === "127.0.0.1" || (!isIpLiteral && !host.includes("."));
   if (baseUrl.protocol === "http:" && !internal) {
     return { ok: false, code: "LATIDO_G_NOT_CONFIGURED" };
   }
   return { ok: true, config: { baseUrl, token } };
+}
+
+/** Lee el cuerpo en streaming; devuelve null si supera el límite antes de completarlo. */
+async function readBounded(response: Response, maxBytes: number): Promise<string | null> {
+  const declared = Number(response.headers.get("content-length"));
+  if (Number.isFinite(declared) && declared > maxBytes) return null;
+  if (!response.body) return "";
+  const reader = response.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > maxBytes) {
+      await reader.cancel().catch(() => undefined);
+      return null;
+    }
+    chunks.push(value);
+  }
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return new TextDecoder().decode(bytes);
 }
 
 async function callUpstream<T>(
@@ -96,8 +128,8 @@ async function callUpstream<T>(
     return { ok: false, status: 504, code: timedOut ? "LATIDO_G_TIMEOUT" : "LATIDO_G_UNAVAILABLE" };
   }
 
-  const text = await response.text().catch(() => "");
-  if (new TextEncoder().encode(text).byteLength > MAX_RESPONSE_BYTES) {
+  const text = await readBounded(response, MAX_RESPONSE_BYTES).catch(() => "");
+  if (text === null) {
     return { ok: false, status: 502, code: "LATIDO_G_RESPONSE_TOO_LARGE" };
   }
   let parsed: unknown;
@@ -120,14 +152,29 @@ export function latidoHealth(options: LatidoClientOptions = {}): Promise<LatidoR
   return callUpstream<Record<string, unknown>>(options, "GET", "/healthz");
 }
 
+function isValidToyRun(value: unknown): value is LatidoToyRun {
+  if (!value || typeof value !== "object") return false;
+  const v = value as Record<string, unknown>;
+  return (
+    typeof v.task === "string" &&
+    typeof v.steps === "number" && Number.isInteger(v.steps) &&
+    typeof v.seed === "number" && Number.isInteger(v.seed) &&
+    typeof v.loss_initial === "number" && Number.isFinite(v.loss_initial) &&
+    typeof v.loss_final === "number" && Number.isFinite(v.loss_final) &&
+    typeof v.state_sha256 === "string" && SHA256_HEX.test(v.state_sha256) &&
+    typeof v.replay_exact === "boolean" &&
+    v.auto_deploy === false
+  );
+}
+
 export async function latidoToyRun(
   input: { steps: number; seed: number },
   options: LatidoClientOptions = {},
 ): Promise<LatidoResult<LatidoToyRun>> {
-  const result = await callUpstream<{ success: boolean; data: LatidoToyRun }>(options, "POST", "/v1/toy/run", input);
+  const result = await callUpstream<{ success: boolean; data: unknown }>(options, "POST", "/v1/toy/run", input);
   if (!result.ok) return result;
   const data = result.data?.data;
-  if (!data || data.auto_deploy !== false || typeof data.replay_exact !== "boolean") {
+  if (!isValidToyRun(data)) {
     return { ok: false, status: 502, code: "LATIDO_G_BAD_RESPONSE" };
   }
   return { ok: true, data };

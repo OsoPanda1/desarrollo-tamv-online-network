@@ -10,7 +10,7 @@ Revisión contra el repositorio: rama `feat/comunidad-foro-permisos`, 2026-12-06
 |---|---|
 | **Presente** | Código y ruta o test identificados en este repo. No implica despliegue ni validación en producción. |
 | **Parcial** | Existe una parte del alcance; el resto no se localizó. |
-| **Subproyecto** | Implementado dentro de `services/isabella/`, fuera del camino principal de la aplicación. |
+| **Subproyecto** | Copia de referencia en `services/isabella/`: no es el runtime. El runtime es `lib/isabella/` (ver `isabella-unified-model.md`). |
 | **Planificado** | Sin implementación localizada en el repo. Es especificación. |
 | **No verificado** | Mencionado en documentación, pero no se confirmó en esta revisión. |
 
@@ -29,14 +29,14 @@ Principios de referencia: soberanía digital, prioridad al creador (reparto 75/2
 | L0 | Shell mínimo, inicio visual, onboarding, evidencia visible | **Presente**: `app/` (páginas públicas, portal, comunidad). |
 | L1 | Servicios críticos: identidad, evidencia, pagos, notificaciones | **Parcial**: autenticación con Better Auth (`lib/auth.ts`), facturación (`app/api/billing/*`, `app/api/webhooks/stripe`), evidencia MSR v2 (`lib/msr/v2`). Notificaciones en tiempo real: **no verificado**. |
 | L2 | XR intensivo: DreamSpaces, Live Rooms, KAOS Audio 3D | **No verificado** en esta revisión. |
-| L3 | Orquestación: Isabella, DM-X4, Sentinel | **Parcial**: Isabella en `lib/isabella/` y `services/isabella/`. DM-X4 y Sentinel: **planificados** (ver §3). |
+| L3 | Orquestación: Isabella, DM-X4, Sentinel | **Parcial**: Isabella runtime en `lib/isabella/`; `services/isabella/` es copia de referencia. DM-X4 y Sentinel: **planificados** (ver §3). |
 | L4 | Meta-gobernanza: Trinidad federada, reformas, arbitraje | **Parcial**: documentación en `docs/governance/` y `docs/community/governance-charter.md`. Sin mecanismo técnico de arbitraje. |
 
 ## 3. Catálogo de módulos
 
 | ID | Módulo | Capa | Estado | Evidencia en el repo | Nota |
 |---|---|---|---|---|---|
-| AI01 | Isabella Core | L3 | Parcial | `lib/isabella/*`, `app/api/v1/isabella/*`, `services/isabella/` | Proxy y rutas ML presentes. Intents con EOCT completo: no verificado. |
+| AI01 | Isabella Core | L3 | Parcial | `lib/isabella/*`, `app/api/v1/isabella/*`, `services/isabella/` (referencia) | Proxy y rutas ML presentes. Intents con EOCT completo: no verificado. |
 | AI02 | Korima Nexus (RAG, Explain API) | L3 | Planificado | Solo referencias de texto | Sin endpoint RAG ni base vectorial verificados. |
 | DM01 | DM-X4 Bus (eventos tipados, outbox, DLQ) | L3 | Planificado en el núcleo; subproyecto con patrón | `services/isabella/src/economy/revenue-fabric/outbox-inbox.ts`, `.../storage.ts` | No hay bus de eventos en la aplicación principal. |
 | ID01 | ID-NVIDA (DID, consentimiento, confianza de dispositivo) | L1 | Parcial | `lib/auth.ts`, `app/api/account/consent/route.ts`, `services/isabella/src/security/zero-trust/` | Emisión de DID y ledger de consentimiento granular: no verificados. |

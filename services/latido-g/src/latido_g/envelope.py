@@ -21,6 +21,7 @@ def seal(plaintext: bytes, recipient_x25519_pub: bytes, signer: Ed25519PrivateKe
     return env
 
 def open_(env: dict, recipient: X25519PrivateKey, trusted_signers: set):
+    if env.get("v")!=1: raise ValueError("version de sobre no soportada")
     if env["signer"] not in trusted_signers: raise PermissionError("firmante no autorizado")
     aad,nonce,epk,ct=(bytes.fromhex(env[k]) for k in ("aad","nonce","epk","ct"))
     Ed25519PublicKey.from_public_bytes(bytes.fromhex(env["signer"])).verify(bytes.fromhex(env["sig"]),INFO+aad+nonce+epk+ct)

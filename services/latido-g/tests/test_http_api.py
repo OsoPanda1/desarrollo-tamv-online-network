@@ -44,6 +44,21 @@ def test_health_is_public_and_declares_no_auto_deploy(server):
     assert headers["Cache-Control"] == "no-store, max-age=0"
 
 
+def test_toy_run_returns_503_over_http_when_server_token_is_unset(monkeypatch):
+    monkeypatch.delenv("LATIDO_G_TOKEN", raising=False)
+    srv = http_api.make_server("127.0.0.1", 0)
+    thread = threading.Thread(target=srv.serve_forever, daemon=True)
+    thread.start()
+    try:
+        base = f"http://127.0.0.1:{srv.server_address[1]}"
+        status, body, _ = _call(base, "/v1/toy/run", {"steps": 5}, token=TOKEN)
+        assert status == 503
+        assert body["error"] == "LATIDO_G_NOT_CONFIGURED"
+    finally:
+        srv.shutdown()
+        srv.server_close()
+
+
 def test_toy_run_fails_closed_without_configured_token(monkeypatch):
     monkeypatch.delenv("LATIDO_G_TOKEN", raising=False)
     assert http_api._authorized("Bearer " + TOKEN, None) == "not_configured"

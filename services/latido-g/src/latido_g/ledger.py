@@ -32,10 +32,14 @@ def merkle_proof(items, index):
         lvl=[node(lvl[i],lvl[i+1]) for i in range(0,len(lvl),2)]; idx//=2
     return proof
 def verify_merkle_proof(item, proof, root):
-    cur=leaf(item)
-    for sh, left in proof:
-        sib=bytes.fromhex(sh); cur=node(sib,cur) if left else node(cur,sib)
-    return cur==root
+    """Devuelve False ante cualquier prueba malformada: nunca lanza excepciones."""
+    try:
+        cur=leaf(item)
+        for sh, left in proof:
+            sib=bytes.fromhex(sh); cur=node(sib,cur) if left else node(cur,sib)
+        return cur==root
+    except (TypeError, ValueError, AttributeError):
+        return False
 def pub_hex(priv): return priv.public_key().public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw).hex()
 
 @dataclass
@@ -55,7 +59,12 @@ def threshold_quorum(t):
     return lambda valid: len(valid) >= t
 
 def federated_quorum(federations, per_fed, min_fed):
-    """federations: {nombre: set(pubkeys_hex)}; exige >=per_fed firmas validas en >=min_fed federaciones distintas."""
+    """federations: {nombre: set(pubkeys_hex)}; exige >=per_fed firmas validas en >=min_fed federaciones distintas.
+    Una misma llave no puede pertenecer a dos federaciones: cada firma cuenta una sola vez."""
+    seen=set()
+    for members in federations.values():
+        if seen & set(members): raise ValueError("membresias de federacion solapadas")
+        seen|=set(members)
     def q(valid):
         ok=sum(1 for members in federations.values() if len(valid & members) >= per_fed)
         return ok >= min_fed

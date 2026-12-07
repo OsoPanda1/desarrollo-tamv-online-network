@@ -1,5 +1,6 @@
 """governance.py - gate independiente ALLOW = IDENTITY*AUTHORITY*POLICY*EVIDENCE*SAFETY, promocion fail-closed y anclaje en el ledger.
 Las reglas son declaradas por el titular (source=owner-confirmed). Los factores los calcula el Evaluator, NUNCA el aprendiz."""
+import hashlib
 import json
 import numpy as np
 from .ledger import Chain, merkle_proof, verify_merkle_proof
@@ -39,8 +40,10 @@ class Promoter:
         if not allow(f):
             reason="REPLAY_MISMATCH" if not m.get("replay_match",True) else "SATURATION" if m.get("saturation",0)>self.ev.sat_limit else "DRIFT" if f["safety"]==0 else "GATE_DENIED"
             self.timeup.emit(request_id,reason,{"factors":f,**{k:v for k,v in m.items() if isinstance(v,(int,float,bool))}}); return False,None
-        payload=[canon({"type":"promotion","requestId":request_id,"cand_hash":cand.state_hash(),"prod_hash":prod.state_hash(),"metrics":m})]
-        payload+=[canon({"type":"zo_step",**r}) for r in log]
+        log_digest=hashlib.sha256(canon(list(log)).encode()).hexdigest()
+        payload=[canon({"type":"promotion","requestId":request_id,"cand_hash":cand.state_hash(),"prod_hash":prod.state_hash(),"log_sha256":log_digest,"metrics":m})]
+        # Solo campos conocidos: el registro del aprendiz no puede sobrescribir "type".
+        payload+=[canon({"type":"zo_step",**{k:r[k] for k in ("step","seed","g","lr","leak_p","eps")}}) for r in log]
         try: b=self.chain.add(payload,[canon(POLICY),canon({"factors":f})],self.signers)
         except PermissionError:
             self.timeup.emit(request_id,"QUORUM_FAIL",{}); return False,None

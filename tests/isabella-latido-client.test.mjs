@@ -7,6 +7,7 @@ import { latidoHealth, latidoToyRun, loadLatidoConfig } from "../lib/isabella/la
 const TOKEN = "k".repeat(40);
 const ENV = { LATIDO_G_URL: "http://latido-g:8080", LATIDO_G_TOKEN: TOKEN };
 const TAMV_TOKEN = "a".repeat(40);
+const HASH = "ab".repeat(32); // 64 caracteres hexadecimales
 
 function fakeFetch(handler) {
   const calls = [];
@@ -21,6 +22,17 @@ function fakeFetch(handler) {
 const json = (status, body) =>
   new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
 
+const validToyRun = {
+  task: "toy-mlp-reference",
+  steps: 10,
+  seed: 7,
+  loss_initial: 3.8,
+  loss_final: 1.1,
+  state_sha256: HASH,
+  replay_exact: true,
+  auto_deploy: false,
+};
+
 test("client fails closed without URL or token of at least 32 characters", () => {
   assert.deepEqual(loadLatidoConfig({}), { ok: false, code: "LATIDO_G_NOT_CONFIGURED" });
   assert.deepEqual(loadLatidoConfig({ LATIDO_G_URL: "http://latido-g:8080", LATIDO_G_TOKEN: "short" }), {
@@ -29,11 +41,11 @@ test("client fails closed without URL or token of at least 32 characters", () =>
   });
 });
 
-test("client refuses cleartext http to public hosts and non-http schemes", () => {
-  const publicHttp = loadLatidoConfig({ LATIDO_G_URL: "http://example.com", LATIDO_G_TOKEN: TOKEN });
-  assert.equal(publicHttp.ok, false);
-  const ftp = loadLatidoConfig({ LATIDO_G_URL: "ftp://latido-g:8080", LATIDO_G_TOKEN: TOKEN });
-  assert.equal(ftp.ok, false);
+test("client refuses cleartext http to public hosts, IPv6 literals and non-http schemes", () => {
+  assert.equal(loadLatidoConfig({ LATIDO_G_URL: "http://example.com", LATIDO_G_TOKEN: TOKEN }).ok, false);
+  assert.equal(loadLatidoConfig({ LATIDO_G_URL: "ftp://latido-g:8080", LATIDO_G_TOKEN: TOKEN }).ok, false);
+  assert.equal(loadLatidoConfig({ LATIDO_G_URL: "http://[2001:db8::1]:8080", LATIDO_G_TOKEN: TOKEN }).ok, false);
+  assert.equal(loadLatidoConfig({ LATIDO_G_URL: "http://[::1]:8080", LATIDO_G_TOKEN: TOKEN }).ok, false);
   assert.equal(loadLatidoConfig({ LATIDO_G_URL: "https://latido.example.com", LATIDO_G_TOKEN: TOKEN }).ok, true);
   assert.equal(loadLatidoConfig({ LATIDO_G_URL: "http://127.0.0.1:8080", LATIDO_G_TOKEN: TOKEN }).ok, true);
 });
@@ -52,23 +64,33 @@ test("health call sends bearer token, disables redirects and never calls without
   assert.equal(unconfigured.calls.length, 0);
 });
 
-test("toy run returns upstream data only when auto_deploy is false and shape is valid", async () => {
-  const good = fakeFetch(() =>
-    json(200, {
-      success: true,
-      data: { task: "toy-mlp-reference", steps: 10, seed: 7, loss_initial: 3, loss_final: 1, state_sha256: "ab", replay_exact: true, auto_deploy: false },
-    }),
-  );
+test("toy run accepts the full advertised shape", async () => {
+  const good = fakeFetch(() => json(200, { success: true, data: validToyRun }));
   const ok = await latidoToyRun({ steps: 10, seed: 7 }, { env: ENV, fetchImpl: good });
   assert.equal(ok.ok, true);
+  assert.equal(ok.data.state_sha256, HASH);
   assert.equal(ok.data.replay_exact, true);
   assert.deepEqual(JSON.parse(good.calls[0].init.body), { steps: 10, seed: 7 });
+});
 
-  const unsafe = fakeFetch(() =>
-    json(200, { success: true, data: { auto_deploy: true, replay_exact: true } }),
-  );
-  const rejected = await latidoToyRun({ steps: 10, seed: 7 }, { env: ENV, fetchImpl: unsafe });
-  assert.deepEqual(rejected, { ok: false, status: 502, code: "LATIDO_G_BAD_RESPONSE" });
+test("toy run rejects missing, mistyped or unsafe fields", async () => {
+  const cases = [
+    { ...validToyRun, auto_deploy: true },
+    { ...validToyRun, replay_exact: "yes" },
+    { ...validToyRun, state_sha256: "ab" },
+    { ...validToyRun, state_sha256: "Z".repeat(64) },
+    { ...validToyRun, loss_final: "1.1" },
+    { ...validToyRun, loss_initial: null },
+    { ...validToyRun, steps: 1.5 },
+    { task: validToyRun.task, auto_deploy: false, replay_exact: true },
+  ];
+  for (const data of cases) {
+    const result = await latidoToyRun({ steps: 10, seed: 7 }, {
+      env: ENV,
+      fetchImpl: fakeFetch(() => json(200, { success: true, data })),
+    });
+    assert.deepEqual(result, { ok: false, status: 502, code: "LATIDO_G_BAD_RESPONSE" }, JSON.stringify(data));
+  }
 });
 
 test("upstream errors are normalized and bodies are not forwarded", async () => {
@@ -85,9 +107,24 @@ test("upstream errors are normalized and bodies are not forwarded", async () => 
     status: 504,
     code: "LATIDO_G_UNAVAILABLE",
   });
+});
 
-  const huge = fakeFetch(() => new Response("x".repeat(70_000), { status: 200 }));
-  assert.equal((await latidoHealth({ env: ENV, fetchImpl: huge })).code, "LATIDO_G_RESPONSE_TOO_LARGE");
+test("oversized responses are rejected while streaming, with or without content-length", async () => {
+  const declared = fakeFetch(() => new Response("x".repeat(70_000), { status: 200, headers: { "content-length": "70000" } }));
+  assert.equal((await latidoHealth({ env: ENV, fetchImpl: declared })).code, "LATIDO_G_RESPONSE_TOO_LARGE");
+
+  let pulled = 0;
+  const chunk = new TextEncoder().encode("x".repeat(16_384));
+  const endless = new ReadableStream({
+    pull(controller) {
+      pulled += 1;
+      controller.enqueue(chunk);
+    },
+  });
+  const streaming = fakeFetch(() => new Response(endless, { status: 200 }));
+  const result = await latidoHealth({ env: ENV, fetchImpl: streaming });
+  assert.equal(result.code, "LATIDO_G_RESPONSE_TOO_LARGE");
+  assert.ok(pulled <= 6, `read ${pulled} chunks before cutting off; expected a bounded read`);
 });
 
 test("ISA-API latido routes require the internal token and fail closed without LATIDO-G", async () => {

@@ -3,7 +3,8 @@
 # POSTGRES_PASSWORD se inserta sin codificar en DATABASE_URL: usa solo hexadecimal (openssl rand -hex 24),
 # sin / # ? @ : % ni espacios, o la URL de conexión quedará mal formada.
 #   docker compose up -d --build
-#   docker compose run --rm web node scripts/db-migrate.mjs --apply   # migraciones (plan: sin --apply)
+#   docker compose run --rm web node scripts/db-migrate.mjs            # 1) plan: imprime Plan digest
+#   docker compose run --rm web node scripts/db-migrate.mjs --apply --plan-digest <digest>   # 2) aplica el plan revisado
 name: tamv
 
 services:

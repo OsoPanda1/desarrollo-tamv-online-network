@@ -38,6 +38,9 @@ def zo_step(ad, loss_fn, step, seed, eps=1e-2, lr=0.05, leak_p=0.002):
     return {"step":step,"seed":seed,"g":float(g),"lr":lr,"leak_p":leak_p,"eps":eps}
 
 def replay(theta0, scale, block, log):
+    """Reconstruye el estado final desde el registro. Prueba igualdad de ESTADO, no de registro:
+    campos sin efecto sobre el estado (p. ej. eps) no se validan aquí. El registro completo queda
+    comprometido por hash en el bloque firmado (log_sha256) y por la cadena del ledger."""
     ad=C8Adapter(theta0,scale,block)
     for r in log: apply_update(ad,r["step"],r["seed"],np.float32(r["g"]),r["lr"],r["leak_p"])
     return ad
