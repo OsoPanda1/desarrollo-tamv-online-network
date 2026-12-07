@@ -597,8 +597,8 @@ export async function handleIsabellaRequest(
     if (method === "POST" && route === "latido/toy-run") {
       const body = await readBody(request);
       if (!body.ok) return body.response;
-      const steps = isRecord(body.value) ? (body.value.steps ?? 200) : undefined;
-      const seed = isRecord(body.value) ? (body.value.seed ?? 7) : undefined;
+      const steps = isRecord(body.value) ? (body.value.steps === undefined ? 200 : body.value.steps) : undefined;
+      const seed = isRecord(body.value) ? (body.value.seed === undefined ? 7 : body.value.seed) : undefined;
       if (typeof steps !== "number" || !Number.isInteger(steps) || steps < 1 || steps > LATIDO_TOY_MAX_STEPS) {
         return error(422, "INVALID_STEPS", `1..${LATIDO_TOY_MAX_STEPS}`);
       }

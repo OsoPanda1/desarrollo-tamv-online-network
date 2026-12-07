@@ -1,6 +1,7 @@
 """governance.py - gate independiente ALLOW = IDENTITY*AUTHORITY*POLICY*EVIDENCE*SAFETY, promocion fail-closed y anclaje en el ledger.
 Las reglas son declaradas por el titular (source=owner-confirmed). Los factores los calcula el Evaluator, NUNCA el aprendiz."""
 import hashlib
+import math
 import json
 import numpy as np
 from .ledger import Chain, merkle_proof, verify_merkle_proof
@@ -22,9 +23,10 @@ class Evaluator:
         m["replay_match"]=bool(rp.state_hash()==cand.state_hash())
         m["val_prod"]=float(self.val_loss(prod.effective())); m["val_cand"]=float(self.val_loss(cand.effective()))
         m["saturation"]=cand.saturation()
-        f["evidence"]=int(m["replay_match"] and m["val_cand"]<=m["val_prod"]+self.tol and m["saturation"]<=self.sat_limit)
+        finite=all(math.isfinite(float(m[k])) for k in ("val_prod","val_cand","saturation"))
+        f["evidence"]=int(finite and m["replay_match"] and m["val_cand"]<=m["val_prod"]+self.tol and m["saturation"]<=self.sat_limit)
         m["drift"]=float(self.canary(prod.effective(),cand.effective()))
-        f["safety"]=int(m["drift"]<=self.drift_limit)
+        f["safety"]=int(math.isfinite(m["drift"]) and m["drift"]<=self.drift_limit)
         return f,m
 
 def allow(f): return int(f["identity"]*f["authority"]*f["policy"]*f["evidence"]*f["safety"])==1

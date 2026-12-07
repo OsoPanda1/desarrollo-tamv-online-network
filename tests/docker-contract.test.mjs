@@ -46,15 +46,25 @@ test("compose keeps LATIDO-G internal and requires secrets from the environment"
   assert.match(latidoBlock, /LATIDO_G_TOKEN: \$\{LATIDO_G_TOKEN:\?/);
   assert.match(compose, /POSTGRES_PASSWORD: \$\{POSTGRES_PASSWORD:\?/);
   assert.match(compose, /LATIDO_G_URL: http:\/\/latido-g:8080/);
-  assert.doesNotMatch(compose, /^\s*LATIDO_G_TOKEN:\s*(?!\$\{)[^\s#]+/m, "no literal token in compose");
+  assert.match(latidoBlock, /networks: \[sidecar\]/, "LATIDO-G only on the internal sidecar network");
+  assert.match(compose, /sidecar:\s*\n\s*internal: true/, "sidecar network must be internal");
+  const tokenAssignments = compose.match(/^\s*LATIDO_G_TOKEN:.*$/gm) ?? [];
+  assert.ok(tokenAssignments.length >= 2, "expected token in both services");
+  for (const line of tokenAssignments) {
+    assert.match(line, /^\s*LATIDO_G_TOKEN:\s*\$\{LATIDO_G_TOKEN:\?[^}]+\}\s*$/, `token must be required interpolation: ${line}`);
+  }
   assert.match(compose, /env_file:[\s\S]*required: false/);
 });
 
 test("compose hardens containers and publishes only loopback ports", () => {
   const published = [...compose.matchAll(/^\s+- "([^"]+)"$/gm)].map((m) => m[1]).filter((v) => v.includes(":"));
   for (const port of published) assert.match(port, /^127\.0\.0\.1:/, `port must bind loopback: ${port}`);
-  assert.equal((compose.match(/cap_drop: \[ALL\]/g) ?? []).length, 2);
-  assert.equal((compose.match(/no-new-privileges:true/g) ?? []).length, 2);
+  const latidoBlock = compose.slice(compose.indexOf("  latido-g:"), compose.indexOf("  web:"));
+  const webBlock = compose.slice(compose.indexOf("  web:"), compose.indexOf("\nnetworks:"));
+  for (const [name, block] of [["latido-g", latidoBlock], ["web", webBlock]]) {
+    assert.match(block, /cap_drop: \[ALL\]/, `${name} must drop all capabilities`);
+    assert.match(block, /no-new-privileges:true/, `${name} must set no-new-privileges`);
+  }
 });
 
 test("runtime image ships the docs that the app reads from disk and starts Next without pnpm", () => {

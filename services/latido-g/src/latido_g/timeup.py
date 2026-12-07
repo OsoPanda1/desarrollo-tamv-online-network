@@ -75,7 +75,8 @@ class TimeUpConnector:
                     for s in self.sinks: s.send(it["se"])
                     it["sent"]=True; delivered+=1; break
                 except Exception:
-                    it["attempts"]+=1; self.sleep(self.base_delay*(2**a))
+                    it["attempts"]+=1
+                    if a < self.max_retries-1: self.sleep(self.base_delay*(2**a))
             self._write(items)
         return delivered
     def pending(self): return sum(1 for i in self._read() if not i["sent"])

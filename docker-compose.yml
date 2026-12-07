@@ -34,9 +34,10 @@ services:
     restart: unless-stopped
     environment:
       LATIDO_G_TOKEN: ${LATIDO_G_TOKEN:?define LATIDO_G_TOKEN en .env (>= 32 caracteres)}
-    # Sin "ports": solo accesible desde la red interna de compose.
+    # Sin "ports": solo accesible desde la red interna "sidecar" (internal: true, sin salida a Internet).
     expose:
       - "8080"
+    networks: [sidecar]
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
     read_only: true
@@ -62,10 +63,15 @@ services:
       DATABASE_URL: postgres://tamv:${POSTGRES_PASSWORD}@postgres:5432/tamv
       LATIDO_G_URL: http://latido-g:8080
       LATIDO_G_TOKEN: ${LATIDO_G_TOKEN:?define LATIDO_G_TOKEN en .env (>= 32 caracteres)}
+    networks: [default, sidecar]
     ports:
       - "127.0.0.1:3000:3000"
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
+
+networks:
+  sidecar:
+    internal: true
 
 volumes:
   postgres_data:

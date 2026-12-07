@@ -70,6 +70,11 @@ test("toy run accepts the full advertised shape", async () => {
   assert.equal(ok.ok, true);
   assert.equal(ok.data.state_sha256, HASH);
   assert.equal(ok.data.replay_exact, true);
+  assert.equal(good.calls[0].url, "http://latido-g:8080/v1/toy/run");
+  assert.equal(good.calls[0].init.method, "POST");
+  assert.equal(good.calls[0].init.headers.Authorization, `Bearer ${TOKEN}`);
+  assert.equal(good.calls[0].init.headers["Content-Type"], "application/json");
+  assert.equal(good.calls[0].init.redirect, "error");
   assert.deepEqual(JSON.parse(good.calls[0].init.body), { steps: 10, seed: 7 });
 });
 

@@ -2,6 +2,7 @@ import os, json, numpy as np, pytest
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from cryptography.hazmat.primitives.asymmetric.x25519 import X25519PrivateKey
 from cryptography.hazmat.primitives import serialization
+from cryptography.exceptions import InvalidSignature
 from latido_g.ledger import *
 from latido_g.zo_c8 import *
 from latido_g.envelope import seal, open_
@@ -27,7 +28,7 @@ def test_envelope_roundtrip_and_tamper():
     sg=Ed25519PrivateKey.generate(); env=seal(b"secreto",rp,sg,b"ctx"); tr={env["signer"]}
     assert open_(env,rx,tr)==b"secreto"
     bad=dict(env,ct=env["ct"][:-2]+("00" if env["ct"][-2:]!="00" else "01"))
-    with pytest.raises(Exception): open_(bad,rx,tr)
+    with pytest.raises(InvalidSignature): open_(bad,rx,tr)
     with pytest.raises(PermissionError): open_(env,rx,set())
 def _conn(tmp,sinks,**k):
     key=Ed25519PrivateKey.generate(); return key,TimeUpConnector(key,sinks,str(tmp/"o.jsonl"),sleep=lambda s:None,**k)

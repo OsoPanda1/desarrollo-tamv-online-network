@@ -68,7 +68,7 @@ Capa 1: contenido con ChaCha20-Poly1305. Capa 2: clave simétrica derivada con X
 - 3. Si el producto es 0: DENY, producción intacta y evento TIME UP con razón (GATE_DENIED, SATURATION, DRIFT, REPLAY_MISMATCH).
 - 4. Si es 1: bloque en el ledger (rama A: promoción + pasos; rama B: política + factores) firmado por un quórum federado.
 - 5. Solo con quórum se restaura el candidato como producción. Sin quórum: QUORUM_FAIL.
-- 6. Reversión: pendiente. El ledger conserva hashes y registros firmados, pero no un snapshot restaurable del modelo anterior; no hay operación de restauración.
+- 6. Reversión: recuperar externamente el candidato cuyo hash anterior esté registrado y volver a promocionarlo; el ledger no almacena el estado del modelo.
 
 
 ## 4.2 TIME UP
@@ -119,7 +119,7 @@ El bloque se acepta si hay al menos per_federation_threshold firmas válidas en 
 
 Lectura: con pesos base en fp16 más un contador int8 por parámetro, 16,11B parámetros requieren unos 48,6 GB y no caben en 40 GB; solo caben si la base también está cuantizada a 8 bits (unos 32,5 GB) o si el adaptador cubre una fracción de los parámetros. Esto explica por qué la cifra de 0,015 GB por capa del mensaje original no puede reproducirse con un contador int8 adicional por parámetro. Son cálculos teóricos; no se ejecutó ningún modelo de miles de millones de parámetros.
 
-Sobre la velocidad: no se mide ni se afirma un 'hyper core turbo'. Las palancas implementadas son: registro mínimo (semilla + escalar) en lugar de tensores, actualización vectorizada por bloques, outbox persistente con reintentos para alertas (escritura síncrona en la llamada) y verificación por Merkle O(log n). El orden cero necesita más pasadas que el backprop; la comparación de tiempo hasta una pérdida objetivo frente a MeZO y a AdamW de 8 bits sigue pendiente.
+Sobre la velocidad: no se mide ni se afirma un 'hyper core turbo'. Las palancas implementadas son: registro mínimo (semilla + escalar) en lugar de tensores, actualización vectorizada por bloques, outbox persistente con reintentos para alertas; la entrega exige un worker que invoque flush() y verificación por Merkle O(log n). El orden cero necesita más pasadas que el backprop; la comparación de tiempo hasta una pérdida objetivo frente a MeZO y a AdamW de 8 bits sigue pendiente.
 
 
 # 7. Hallazgos de seguridad y límites
@@ -148,7 +148,7 @@ Sobre la velocidad: no se mide ni se afirma un 'hyper core turbo'. Las palancas 
 | tests/test_all.py | 14 pruebas |
 
 - Cambiar una regla de señal exige actualizar apply_update y el replay a la vez: el replay es parte del contrato de evidencia.
-- Añadir una federación: agregarla a config/federations.json con sus claves públicas y revisar los umbrales.
+- Añadir una federación: actualizar config/federations.json y el código de inicialización que carga sus miembros y umbrales en Chain; este prototipo no carga claves públicas desde ese archivo.
 - Cualquier nuevo sink de TIME UP debe implementar send(signed_event) y nunca incluir contenido de usuario.
 - Para modelos reales: sustituir el loss_fn por la pérdida del modelo, aplicar el adaptador por bloques de capas y generar z por trozos con semilla por bloque para no materializar todo el vector.
 
