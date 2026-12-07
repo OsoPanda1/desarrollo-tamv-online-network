@@ -179,14 +179,19 @@ export class FastGovernanceKernel {
       return { allowed: false, reason: "REVOCATION_FENCE", revision: snapshot.revision, matchedRuleIds: [] };
     }
 
-    const matched = snapshot.rules.filter((rule) => ruleMatches(rule, request));
-    const denies = matched.filter((rule) => rule.effect === "DENY");
-    if (denies.length > 0) {
-      return { allowed: false, reason: "DENY_RULE_MATCHED", revision: snapshot.revision, matchedRuleIds: denies.map((rule) => rule.id) };
+    const candidates = [...this.wildcardRules, ...(this.rulesByAction.get(request.action) ?? [])];
+    const denies: string[] = [];
+    const allows: string[] = [];
+    for (const rule of candidates) {
+      if (!ruleMatches(rule, request)) continue;
+      if (rule.effect === "DENY") denies.push(rule.id);
+      else allows.push(rule.id);
     }
-    const allows = matched.filter((rule) => rule.effect === "ALLOW");
+    if (denies.length > 0) {
+      return { allowed: false, reason: "DENY_RULE_MATCHED", revision: snapshot.revision, matchedRuleIds: denies };
+    }
     if (allows.length > 0) {
-      return { allowed: true, reason: "ALLOW_RULE_MATCHED", revision: snapshot.revision, matchedRuleIds: allows.map((rule) => rule.id) };
+      return { allowed: true, reason: "ALLOW_RULE_MATCHED", revision: snapshot.revision, matchedRuleIds: allows };
     }
     return { allowed: false, reason: "DEFAULT_DENY", revision: snapshot.revision, matchedRuleIds: [] };
   }
