@@ -119,7 +119,7 @@ El bloque se acepta si hay al menos per_federation_threshold firmas válidas en 
 
 Lectura: con pesos base en fp16 más un contador int8 por parámetro, 16,11B parámetros requieren unos 48,6 GB y no caben en 40 GB; solo caben si la base también está cuantizada a 8 bits (unos 32,5 GB) o si el adaptador cubre una fracción de los parámetros. Esto explica por qué la cifra de 0,015 GB por capa del mensaje original no puede reproducirse con un contador int8 adicional por parámetro. Son cálculos teóricos; no se ejecutó ningún modelo de miles de millones de parámetros.
 
-Sobre la velocidad: no se mide ni se afirma un 'hyper core turbo'. Las palancas implementadas son: registro mínimo (semilla + escalar) en lugar de tensores, actualización vectorizada por bloques, outbox persistente con reintentos para alertas; la entrega exige un worker que invoque flush() y verificación por Merkle O(log n). El orden cero necesita más pasadas que el backprop; la comparación de tiempo hasta una pérdida objetivo frente a MeZO y a AdamW de 8 bits sigue pendiente.
+Sobre la velocidad: no se mide ni se afirma un 'hyper core turbo'. Las palancas implementadas son: registro mínimo (semilla + escalar) en lugar de tensores, actualización vectorizada por bloques, outbox persistente con reintentos para alertas (la entrega exige un worker que invoque flush()) y verificación por Merkle O(log n). El orden cero necesita más pasadas que el backprop; la comparación de tiempo hasta una pérdida objetivo frente a MeZO y a AdamW de 8 bits sigue pendiente.
 
 
 # 7. Hallazgos de seguridad y límites
