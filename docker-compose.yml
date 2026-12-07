@@ -1,5 +1,7 @@
 # Stack local/staging: Postgres + LATIDO-G (sidecar interno) + TAMV web.
 # Secretos desde .env (no versionado). Requiere: POSTGRES_PASSWORD y LATIDO_G_TOKEN (>= 32 caracteres).
+# POSTGRES_PASSWORD se inserta sin codificar en DATABASE_URL: usa solo hexadecimal (openssl rand -hex 24),
+# sin / # ? @ : % ni espacios, o la URL de conexión quedará mal formada.
 #   docker compose up -d --build
 #   docker compose run --rm web node scripts/db-migrate.mjs --apply   # migraciones (plan: sin --apply)
 name: tamv

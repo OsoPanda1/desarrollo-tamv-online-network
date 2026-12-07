@@ -13,7 +13,9 @@ services
 tamv-msr
 knowledge/snapshots
 data/msr
-docs
+docs/*
+!docs/encyclopedia
+!docs/evidence
 tests
 test
 .qoder

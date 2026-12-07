@@ -32,6 +32,9 @@ COPY --from=prod-deps /app/node_modules ./node_modules
 COPY --from=build /app/.next ./.next
 COPY --from=build /app/public ./public
 COPY --from=build /app/data ./data
+# Lecturas en runtime: capítulos de la enciclopedia y snapshot público de evidencia.
+COPY --from=build /app/docs/encyclopedia ./docs/encyclopedia
+COPY --from=build /app/docs/evidence ./docs/evidence
 COPY --from=build /app/migrations ./migrations
 COPY --from=build /app/scripts ./scripts
 COPY --from=build /app/package.json /app/next.config.mjs ./
@@ -39,4 +42,5 @@ USER tamv
 EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
   CMD node -e "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.status<500?0:1)).catch(()=>process.exit(1))"
-CMD ["pnpm", "exec", "next", "start", "-H", "0.0.0.0", "-p", "3000"]
+# Binario directo: no usar pnpm/corepack en runtime (el usuario tamv no puede descargarlo).
+CMD ["node_modules/.bin/next", "start", "-H", "0.0.0.0", "-p", "3000"]

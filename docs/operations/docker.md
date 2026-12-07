@@ -4,12 +4,12 @@ Archivos:
 - `Dockerfile` (raíz): imagen de la aplicación Next.js. Etapas `deps`, `build`, `prod-deps`, `runtime`. Usuario `tamv` (uid 10001).
 - `services/latido-g/Dockerfile`: sidecar Python. Etapas `base`, `test` (ejecuta la suite) y `runtime`. Usuario `latido` (uid 10001).
 - `docker-compose.yml`: Postgres 16, `latido-g` (solo red interna) y `web` (publicado en `127.0.0.1:3000`).
-- `.dockerignore` en la raíz y en `services/latido-g/`: excluyen `.env*`, `.git`, `tests`, `services/` y cachés.
+- `.dockerignore` en la raíz y en `services/latido-g/`: excluyen `.env*`, `.git`, `tests`, `services/` y cachés. De `docs/` solo se incluyen `docs/encyclopedia` y `docs/evidence`, que la app lee desde disco en runtime.
 
 ## Arranque local
 
 1. Crear `.env` (no versionado) con, como mínimo:
-   - `POSTGRES_PASSWORD`: obligatoria para compose.
+   - `POSTGRES_PASSWORD`: obligatoria para compose. Usa hexadecimal (`openssl rand -hex 24`): se inserta sin codificar en `DATABASE_URL`, así que no admite `/ # ? @ : %` ni espacios.
    - `LATIDO_G_TOKEN`: obligatoria, al menos 32 caracteres.
    - Las variables de la aplicación que correspondan (ver `.env.example`).
 2. Levantar el stack: `docker compose up -d --build`.

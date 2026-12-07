@@ -56,3 +56,18 @@ test("compose hardens containers and publishes only loopback ports", () => {
   assert.equal((compose.match(/cap_drop: \[ALL\]/g) ?? []).length, 2);
   assert.equal((compose.match(/no-new-privileges:true/g) ?? []).length, 2);
 });
+
+test("runtime image ships the docs that the app reads from disk and starts Next without pnpm", () => {
+  assert.match(webDockerfile, /COPY --from=build \/app\/docs\/encyclopedia \.\/docs\/encyclopedia/);
+  assert.match(webDockerfile, /COPY --from=build \/app\/docs\/evidence \.\/docs\/evidence/);
+  assert.match(webIgnore, /^docs\/\*$/m);
+  assert.match(webIgnore, /^!docs\/encyclopedia$/m);
+  assert.match(webIgnore, /^!docs\/evidence$/m);
+  assert.doesNotMatch(webDockerfile, /^CMD \["pnpm"/m, "runtime must not invoke pnpm via corepack");
+  assert.match(webDockerfile, /^CMD \["node_modules\/\.bin\/next", "start"/m);
+});
+
+test("compose documents that the Postgres password must be URL-safe", () => {
+  assert.match(compose, /openssl rand -hex/);
+  assert.match(compose, /sin \/ # \? @ : % ni espacios/);
+});
