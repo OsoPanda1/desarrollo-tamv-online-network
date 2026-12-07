@@ -36,3 +36,12 @@ def test_envelope_rejects_unsupported_version():
     env["v"] = 2
     with pytest.raises(ValueError):
         open_(env, recipient, trusted)
+
+def test_merkle_rejects_non_boolean_orientation_and_bad_sibling():
+    from latido_g.ledger import merkle_proof, merkle_root, verify_merkle_proof
+    items = [b"a", b"b", b"c", b"d"]
+    root = merkle_root(items)
+    proof = merkle_proof(items, 1)
+    assert verify_merkle_proof(items[1], proof, root) is True
+    assert verify_merkle_proof(items[1], [(sh, "false") for sh, _ in proof], root) is False
+    assert verify_merkle_proof(items[1], [("ab", left) for _, left in proof], root) is False

@@ -48,6 +48,9 @@ test("compose keeps LATIDO-G internal and requires secrets from the environment"
   assert.match(compose, /LATIDO_G_URL: http:\/\/latido-g:8080/);
   assert.match(latidoBlock, /networks: \[sidecar\]/, "LATIDO-G only on the internal sidecar network");
   assert.match(compose, /sidecar:\s*\n\s*internal: true/, "sidecar network must be internal");
+  const webBlock = compose.slice(compose.indexOf("  web:"), compose.indexOf("\nnetworks:"));
+  assert.match(webBlock, /networks:\s*\[[^\]]*\bsidecar\b[^\]]*\]/, "web must join the sidecar network");
+  assert.match(webBlock, /LATIDO_G_TOKEN: \$\{LATIDO_G_TOKEN:\?/, "web must require LATIDO_G_TOKEN");
   const tokenAssignments = compose.match(/^\s*LATIDO_G_TOKEN:.*$/gm) ?? [];
   assert.ok(tokenAssignments.length >= 2, "expected token in both services");
   for (const line of tokenAssignments) {
@@ -74,6 +77,8 @@ test("runtime image ships the docs that the app reads from disk and starts Next 
   assert.match(webIgnore, /^!docs\/encyclopedia$/m);
   assert.match(webIgnore, /^!docs\/evidence$/m);
   assert.match(webIgnore, /^!docs\/governance$/m);
+  assert.match(webIgnore, /^docs\/governance\/\*$/m);
+  assert.match(webIgnore, /^!docs\/governance\/evolution-registry\.json$/m);
   assert.doesNotMatch(webDockerfile, /^CMD \["pnpm"/m, "runtime must not invoke pnpm via corepack");
   assert.match(webDockerfile, /^CMD \["node_modules\/\.bin\/next", "start"/m);
 });

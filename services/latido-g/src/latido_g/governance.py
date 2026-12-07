@@ -45,7 +45,7 @@ class Promoter:
         log_digest=hashlib.sha256(canon(list(log)).encode()).hexdigest()
         payload=[canon({"type":"promotion","requestId":request_id,"cand_hash":cand.state_hash(),"prod_hash":prod.state_hash(),"log_sha256":log_digest,"metrics":m})]
         # Solo campos conocidos: el registro del aprendiz no puede sobrescribir "type".
-        payload+=[canon({"type":"zo_step",**{k:r[k] for k in ("step","seed","g","lr","leak_p","eps")}}) for r in log]
+        payload+=[canon({"type":"zo_step",**{k:r[k] for k in ("step","seed","g","lr","leak_p","eps") if k in r}}) for r in log]
         try: b=self.chain.add(payload,[canon(POLICY),canon({"factors":f})],self.signers)
         except PermissionError:
             self.timeup.emit(request_id,"QUORUM_FAIL",{}); return False,None

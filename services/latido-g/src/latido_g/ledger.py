@@ -36,6 +36,7 @@ def verify_merkle_proof(item, proof, root):
     try:
         cur=leaf(item)
         for sh, left in proof:
+            if not isinstance(left,bool) or not isinstance(sh,str) or len(sh)!=64: return False
             sib=bytes.fromhex(sh); cur=node(sib,cur) if left else node(cur,sib)
         return cur==root
     except (TypeError, ValueError, AttributeError):

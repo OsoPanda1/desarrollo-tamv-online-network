@@ -153,7 +153,7 @@ Presente: `app/api/health/route.ts`, `app/api/health/ready/route.ts` y `app/api/
 
 ## 8. CI/CD y repositorio
 
-Estructura objetivo (monorepo con `apps/`, `services/`, `domains/`, `packages/`, `infra/`): **no es la estructura actual**. El repo usa `app/`, `components/`, `lib/`, `migrations/` y `scripts/`; `services/isabella/` es solo copia de referencia (ver `isabella-unified-model.md`).
+Estructura objetivo (monorepo con `apps/`, `services/`, `domains/`, `packages/`, `infra/`): **no es la estructura actual**. El repo usa `app/`, `components/`, `lib/`, `services/latido-g/`, `migrations/` y `scripts/`; `services/isabella/` es solo copia de referencia (ver `isabella-unified-model.md`).
 
 Workflows presentes en `.github/workflows/`: `ci.yml`, `codeql.yml`, `license-compliance.yml`, `secret-scan.yml`, `research-review-contract.yml` y `meticulous-agent-swarm.yml`.
 

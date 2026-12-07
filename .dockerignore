@@ -17,6 +17,8 @@ docs/*
 !docs/encyclopedia
 !docs/evidence
 !docs/governance
+docs/governance/*
+!docs/governance/evolution-registry.json
 tests
 test
 .qoder
