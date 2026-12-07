@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import type { CSSProperties } from "react"
 import styles from "./page.module.css"
 
 export const metadata: Metadata = {
@@ -114,7 +115,7 @@ export default function SovereignInfrastructureAtlasPage() {
             <div className={styles.orbitRing} />
             <div className={styles.orbitCore}><span>TAMV</span><small>GOBERNANZA<br />Y EVIDENCIA</small></div>
             {federations.map((f, i) => (
-              <a key={f.id} className={styles.orbitNode} style={{ "--i": i } as React.CSSProperties} href={`#${f.id.toLowerCase()}`}>
+              <a key={f.id} className={styles.orbitNode} style={{ "--i": i } as CSSProperties} href={`#${f.id.toLowerCase()}`}>
                 <small>{f.id}</small><span>{f.name}</span>
               </a>
             ))}
