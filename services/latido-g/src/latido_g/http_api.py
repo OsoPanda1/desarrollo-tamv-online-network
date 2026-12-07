@@ -18,6 +18,9 @@ import hmac
 import json
 import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import urlsplit
+
+from latido_g.engine_api import EngineAPI, MAX_REQUEST_BYTES as ENGINE_MAX_REQUEST_BYTES
 
 import numpy as np
 
@@ -79,28 +82,65 @@ class Handler(BaseHTTPRequestHandler):
 
     def _send(self, status: int, body: dict) -> None:
         payload = json.dumps(body, sort_keys=True).encode("utf-8")
+        self._send_raw(status, {"Content-Type": "application/json; charset=utf-8", **NO_STORE}, payload)
+
+    def _send_raw(self, status: int, headers: dict, payload: bytes) -> None:
         self.send_response(status)
-        self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(payload)))
-        for key, value in NO_STORE.items():
+        for key, value in headers.items():
             self.send_header(key, value)
         self.end_headers()
         self.wfile.write(payload)
 
+    def _dispatch_engine(self, method: str) -> bool:
+        path = urlsplit(self.path).path
+        is_versioned = path.startswith("/v1.1/") or (path.startswith("/v") and path != "/v1/toy/run")
+        is_unprefixed = path in {"/version", "/health", "/events", "/blocks"} or (
+            path.startswith("/blocks/") and path.endswith("/attestations")
+        )
+        if not is_versioned and not is_unprefixed:
+            return False
+
+        body = b""
+        if method == "POST":
+            try:
+                length = int(self.headers.get("Content-Length") or 0)
+            except ValueError:
+                self._send(400, {"success": False, "error": "INVALID_LENGTH"})
+                return True
+            if length < 0 or length > ENGINE_MAX_REQUEST_BYTES:
+                self._send(413, {"success": False, "error": "REQUEST_TOO_LARGE"})
+                return True
+            body = self.rfile.read(length)
+
+        result = self.server.engine_api.handle(method, self.path, self.headers, body)
+        if result is None:
+            return False
+        status, headers, payload = result
+        self._send_raw(status, headers, payload)
+        return True
+
     def do_GET(self) -> None:
         if self.path == "/healthz":
+            engine = self.server.engine_api
             self._send(200, {
                 "status": "ok",
                 "module": "latido-g",
                 "version": VERSION,
+                "engine_api_version": "1.1.0",
+                "engine_api_ready": engine.ready,
                 "auto_deploy": False,
                 "promotion_over_http": "disabled",
             })
+            return
+        if self._dispatch_engine("GET"):
             return
         self._send(404, {"success": False, "error": "NOT_FOUND"})
 
     def do_POST(self) -> None:
         if self.path != "/v1/toy/run":
+            if self._dispatch_engine("POST"):
+                return
             self._send(404, {"success": False, "error": "NOT_FOUND"})
             return
 
@@ -149,6 +189,7 @@ def make_server(host: str | None = None, port: int | None = None) -> ThreadingHT
     bind_port = port if port is not None else int(os.environ.get("LATIDO_G_PORT", "8080"))
     server = ThreadingHTTPServer((bind_host, bind_port), Handler)
     server.daemon_threads = True
+    server.engine_api = EngineAPI.from_env()
     return server
 
 
