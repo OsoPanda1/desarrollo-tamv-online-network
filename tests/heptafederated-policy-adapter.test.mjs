@@ -82,3 +82,45 @@ test("la revocación de revisión impide reutilizar políticas antiguas", () => 
   assert.equal(adapter.decide(request, NOW).reason, "SNAPSHOT_UNAVAILABLE");
   assert.equal(adapter.installPolicy(policy([rule()], 1), NOW).reason, "REVISION_ROLLBACK");
 });
+
+test("network y filesystem requieren permisos explícitos independientes de MCP", () => {
+  const adapter = new HeptafederatedPolicyAdapter();
+  const networkRule = rule({
+    id: "allow-network-egress",
+    federation: "territory",
+    surface: "network",
+    actions: ["connect"],
+    resources: ["egress:api.tamv.online:443"],
+    requireMfa: false,
+  });
+  const filesystemRule = rule({
+    id: "allow-readonly-vault",
+    federation: "vault",
+    surface: "filesystem",
+    actions: ["read"],
+    resources: ["mount:vault:readonly"],
+    requireMfa: false,
+  });
+  assert.equal(adapter.installPolicy(policy([networkRule, filesystemRule]), NOW).installed, true);
+  assert.equal(adapter.decide({
+    ...request,
+    federation: "territory",
+    surface: "network",
+    action: "connect",
+    resourceId: "egress:api.tamv.online:443",
+  }, NOW).reason, "ALLOW_RULE_MATCHED");
+  assert.equal(adapter.decide({
+    ...request,
+    federation: "vault",
+    surface: "filesystem",
+    action: "read",
+    resourceId: "mount:vault:readonly",
+  }, NOW).reason, "ALLOW_RULE_MATCHED");
+  assert.equal(adapter.decide({
+    ...request,
+    federation: "vault",
+    surface: "filesystem",
+    action: "write",
+    resourceId: "mount:vault:readonly",
+  }, NOW).reason, "DEFAULT_DENY");
+});
