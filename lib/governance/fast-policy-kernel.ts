@@ -7,6 +7,8 @@
  * example through the MSR v2 verifier). No network, filesystem or audit I/O
  * occurs during decide().
  */
+import { canonicalJson, sha256Hex } from "../msr/v2/canonical.ts";
+
 export const FAST_GOVERNANCE_SCHEMA = "LATAMV-FAST-GOVERNANCE-V1" as const;
 export const MAX_POLICY_RULES = 2_048;
 export const MAX_SNAPSHOT_AGE_MS = 5 * 60 * 1_000;
@@ -85,7 +87,7 @@ function validRule(rule: FastGovernanceRule): boolean {
     && (rule.requireMfa === undefined || typeof rule.requireMfa === "boolean");
 }
 
-function validSnapshot(snapshot: FastGovernanceSnapshot, nowMs: number): boolean {
+function snapshotDigest(snapshot: FastGovernanceSnapshot): string {\n  return sha256Hex(canonicalJson(snapshot));\n}\n\nfunction deepFreeze<T>(value: T): T {\n  if (value && typeof value === "object" && !Object.isFrozen(value)) {\n    Object.freeze(value);\n    for (const child of Object.values(value as Record<string, unknown>)) deepFreeze(child);\n  }\n  return value;\n}\n\nfunction validSnapshot(snapshot: FastGovernanceSnapshot, nowMs: number): boolean {
   if (!snapshot || snapshot.schema !== FAST_GOVERNANCE_SCHEMA) return false;
   if (!Number.isSafeInteger(snapshot.revision) || snapshot.revision < 1) return false;
   if (!Array.isArray(snapshot.rules) || snapshot.rules.length > MAX_POLICY_RULES) return false;
@@ -156,7 +158,7 @@ export class FastGovernanceKernel {
   advanceRevocationFence(minimumRevision: number): boolean {
     if (!Number.isSafeInteger(minimumRevision) || minimumRevision < this.minimumRevision) return false;
     this.minimumRevision = minimumRevision;
-    if (this.snapshot && this.snapshot.revision < minimumRevision) this.snapshot = null;
+    if (this.snapshot && this.snapshot.revision < minimumRevision) {\n      this.snapshot = null;\n      this.snapshotDigest = null;\n    }
     return true;
   }
 
