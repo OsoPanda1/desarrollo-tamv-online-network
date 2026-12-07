@@ -1,0 +1,58 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import test from "node:test";
+
+const read = (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
+
+const webDockerfile = await read("Dockerfile");
+const webIgnore = await read(".dockerignore");
+const compose = await read("docker-compose.yml");
+const latidoDockerfile = await read("services/latido-g/Dockerfile");
+const latidoIgnore = await read("services/latido-g/.dockerignore");
+
+test("web image runs as a non-root user, pins Node 22 and never bakes secrets", () => {
+  assert.match(webDockerfile, /^FROM node:22-/m);
+  assert.match(webDockerfile, /^USER tamv$/m);
+  assert.match(webDockerfile, /--frozen-lockfile/);
+  assert.doesNotMatch(webDockerfile, /^(ARG|ENV)\s+.*(TOKEN|SECRET|PASSWORD|DATABASE_URL|API_KEY)/im);
+  assert.match(webDockerfile, /^HEALTHCHECK /m);
+  const runtimeStage = webDockerfile.slice(webDockerfile.indexOf("FROM base AS runtime"));
+  assert.doesNotMatch(runtimeStage, /COPY\s+\.\s+\.\s*$/m, "runtime stage must not copy the whole context");
+});
+
+test("web build context excludes env files, git, tests and the vendored Isabella copy", () => {
+  for (const pattern of [".env", ".env.*", ".git", "services", "node_modules", "tests"]) {
+    assert.ok(webIgnore.split("\n").includes(pattern), `dockerignore missing ${pattern}`);
+  }
+  assert.ok(webIgnore.split("\n").includes("!.env.example"));
+});
+
+test("LATIDO-G image is multi-stage, non-root, read-only friendly and self-checking", () => {
+  assert.match(latidoDockerfile, /^FROM python:3\.12-slim AS base$/m);
+  assert.match(latidoDockerfile, /^FROM base AS test$/m);
+  assert.match(latidoDockerfile, /^FROM base AS runtime$/m);
+  assert.match(latidoDockerfile, /^USER latido$/m);
+  assert.match(latidoDockerfile, /^HEALTHCHECK /m);
+  assert.match(latidoDockerfile, /--system --uid 10001/);
+  assert.match(latidoDockerfile, /CMD \["python", "-m", "latido_g\.http_api"\]/);
+  assert.doesNotMatch(latidoDockerfile, /ENV\s+.*LATIDO_G_TOKEN/);
+  assert.ok(latidoIgnore.split("\n").includes(".env"));
+});
+
+test("compose keeps LATIDO-G internal and requires secrets from the environment", () => {
+  const latidoBlock = compose.slice(compose.indexOf("  latido-g:"), compose.indexOf("  web:"));
+  assert.doesNotMatch(latidoBlock, /ports:/, "LATIDO-G must not publish host ports");
+  assert.match(latidoBlock, /expose:\s*\n\s*- "8080"/);
+  assert.match(latidoBlock, /LATIDO_G_TOKEN: \$\{LATIDO_G_TOKEN:\?/);
+  assert.match(compose, /POSTGRES_PASSWORD: \$\{POSTGRES_PASSWORD:\?/);
+  assert.match(compose, /LATIDO_G_URL: http:\/\/latido-g:8080/);
+  assert.doesNotMatch(compose, /LATIDO_G_TOKEN: [a-zA-Z0-9]{8,}\s*$/m, "no literal token in compose");
+  assert.match(compose, /env_file:[\s\S]*required: false/);
+});
+
+test("compose hardens containers and publishes only loopback ports", () => {
+  const published = [...compose.matchAll(/^\s+- "([^"]+)"$/gm)].map((m) => m[1]).filter((v) => v.includes(":"));
+  for (const port of published) assert.match(port, /^127\.0\.0\.1:/, `port must bind loopback: ${port}`);
+  assert.equal((compose.match(/cap_drop: \[ALL\]/g) ?? []).length, 2);
+  assert.equal((compose.match(/no-new-privileges:true/g) ?? []).length, 2);
+});

@@ -1,0 +1,11 @@
+{
+ "defined": [
+  "identidad",
+  "gobernanza",
+  "economia"
+ ],
+ "pending_definition_count": 4,
+ "note": "El material del proyecto define 3 federaciones (identidad, gobernanza, economia). Heptafederado (7) no esta definido en este chat: las 4 restantes deben ser nombradas por el titular antes de activarse.",
+ "per_federation_threshold": 1,
+ "min_federations": 2
+}

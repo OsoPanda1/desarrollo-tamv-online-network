@@ -1,0 +1,68 @@
+# Stack local/staging: Postgres + LATIDO-G (sidecar interno) + TAMV web.
+# Secretos desde .env (no versionado). Requiere: POSTGRES_PASSWORD y LATIDO_G_TOKEN (>= 32 caracteres).
+#   docker compose up -d --build
+#   docker compose run --rm web node scripts/db-migrate.mjs --apply   # migraciones (plan: sin --apply)
+name: tamv
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: tamv
+      POSTGRES_USER: tamv
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?define POSTGRES_PASSWORD en .env}
+      POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256"
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tamv -d tamv"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  latido-g:
+    build:
+      context: ./services/latido-g
+      target: runtime
+    image: tamv/latido-g:local
+    restart: unless-stopped
+    environment:
+      LATIDO_G_TOKEN: ${LATIDO_G_TOKEN:?define LATIDO_G_TOKEN en .env (>= 32 caracteres)}
+    # Sin "ports": solo accesible desde la red interna de compose.
+    expose:
+      - "8080"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    tmpfs:
+      - /tmp
+
+  web:
+    build:
+      context: .
+      target: runtime
+    image: tamv/web:local
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      latido-g:
+        condition: service_started
+    env_file:
+      - path: ./.env
+        required: false
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgres://tamv:${POSTGRES_PASSWORD}@postgres:5432/tamv
+      LATIDO_G_URL: http://latido-g:8080
+      LATIDO_G_TOKEN: ${LATIDO_G_TOKEN:?define LATIDO_G_TOKEN en .env (>= 32 caracteres)}
+    ports:
+      - "127.0.0.1:3000:3000"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+volumes:
+  postgres_data:
