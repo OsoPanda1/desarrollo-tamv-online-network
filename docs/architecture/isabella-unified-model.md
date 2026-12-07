@@ -54,3 +54,23 @@ Todas las rutas usan el mismo token interno que el resto de ISA-API (`TAMV_INTER
 2. Aplicar migraciones en staging en dos pasos: plan (`docker compose run --rm web node scripts/db-migrate.mjs`) y luego `--apply --plan-digest <digest>` y probar `/api/v1/isabella/latido/*` contra el stack levantado.
 3. Ejecutar `pnpm typecheck` y `pnpm build` con dependencias instaladas. Aquí no hay `node_modules` ni red para instalarlas.
 4. Revisar con el titular las decisiones de la sección "Qué no se integró".
+
+
+## Integración LATAMV (capa de autorización previa a efectos)
+
+`lib/governance/isabella-policy-gate.ts` aplica el motor LATAMV a las rutas que producen efectos externos o persistentes:
+- `POST model/chat`: salida de red al proveedor externo (federación cognition, superficie network).
+- `GET latido/status` y `POST latido/toy-run`: comunicación con el sidecar (network).
+- `POST mnemos/record`: escritura de memoria (persistence/filesystem).
+
+La política se entrega por `LATAMV_GOVERNANCE_POLICY_JSON` y el manifiesto de claves públicas confiables por `LATAMV_GOVERNANCE_KEY_MANIFEST_JSON`. El envelope debe contener el esquema `LATAMV-SIGNED-HEPTAFEDERATED-POLICY-V1`, una política `LATAMV-HEPTAFEDERATED-POLICY-V1` y al menos dos firmas Ed25519 válidas de claves distintas, activas en el manifiesto. El propósito de firma es `LATAMV_POLICY_INSTALL` y la serialización firmada usa `lib/msr/v2/crypto.ts` / `signableBytes`.
+
+`LATAMV_GOVERNANCE_MIN_REVISION` es un piso de revisión monotónico; solo puede aumentar. Una política ausente, inválida, expirada, firmada incorrectamente o por debajo del piso bloquea la operación. La identidad del principal es fija en el servidor (`service:tamv-isabella-api`) porque el token interno actual identifica al servicio, no a una persona individual. Las reglas que requieren MFA no pueden ser satisfechas por esta identidad de servicio.
+
+### Límites que siguen vigentes
+
+- El gate protege las rutas enumeradas, no reemplaza la autorización de sesión por usuario ni la aplicación del sistema operativo.
+- Las rutas locales de solo cálculo siguen usando sus controles actuales; la ampliación de la política a todas las capacidades internas requiere un mapa de recursos y pruebas de regresión por ruta.
+- El manifiesto de claves públicas debe desplegarse desde un canal de configuración confiable. El proceso de firma privada ocurre fuera del servidor; las claves privadas no se almacenan en TAMV.
+- La barrera de revocación vive en memoria del proceso además de la variable de entorno. Para revocación distribuida durable debe conectarse a un plano de control persistente antes de producción.
+- Esta integración no se considera activa en producción hasta verificar CI, firma de políticas, revocación, build y pruebas end-to-end en staging.
