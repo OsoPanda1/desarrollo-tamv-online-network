@@ -1,0 +1,207 @@
+/**
+ * Signed-policy gate for Isabella's effectful integrations.
+ *
+ * Policy installation is outside the hot path and requires an Ed25519 quorum
+ * against a server-managed MSR key manifest. Decisions use the bounded,
+ * in-memory LATAMV adapter. No client/model field can select its own identity.
+ */
+import { sha256Hex } from "../msr/v2/canonical.ts";
+import {
+  verifySignatureSet,
+  type MsrKeyManifest,
+  type MsrSignature,
+} from "../msr/v2/crypto.ts";
+import {
+  HEPTAFEDERATED_POLICY_SCHEMA,
+  HeptafederatedPolicyAdapter,
+  type CapabilityRequest,
+  type HeptafederatedPolicy,
+} from "./heptafederated-policy-adapter.ts";
+
+export const LATAMV_POLICY_PURPOSE = "LATAMV_POLICY_INSTALL";
+export const LATAMV_SIGNED_POLICY_SCHEMA = "LATAMV-SIGNED-HEPTAFEDERATED-POLICY-V1";
+
+type Env = Readonly<Record<string, string | undefined>>;
+type SignedPolicyEnvelope = {
+  schema: typeof LATAMV_SIGNED_POLICY_SCHEMA;
+  policy: HeptafederatedPolicy;
+  signatures: MsrSignature[];
+};
+
+export type IsabellaGovernanceResult =
+  | { ok: true; allowed: true; revision: number; matchedRuleIds: string[] }
+  | { ok: false; status: 403 | 503; code: string; reason?: string };
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+
+function parseJson(value: string | undefined): unknown | null {
+  if (!value || value.length > 512_000) return null;
+  try { return JSON.parse(value) as unknown; } catch { return null; }
+}
+
+function readMinimumRevision(env: Env): number | null {
+  const raw = env.LATAMV_GOVERNANCE_MIN_REVISION;
+  if (raw === undefined || raw.trim() === "") return 0;
+  if (!/^(0|[1-9][0-9]*)$/.test(raw)) return null;
+  const value = Number(raw);
+  return Number.isSafeInteger(value) ? value : null;
+}
+
+function isPolicyEnvelope(value: unknown): value is SignedPolicyEnvelope {
+  if (!isRecord(value) || value.schema !== LATAMV_SIGNED_POLICY_SCHEMA) return false;
+  if (!isRecord(value.policy) || value.policy.schema !== HEPTAFEDERATED_POLICY_SCHEMA) return false;
+  return Array.isArray(value.signatures)
+    && value.signatures.length >= 2
+    && value.signatures.length <= 16
+    && value.signatures.every((signature) =>
+      isRecord(signature)
+      && signature.scheme === "Ed25519"
+      && typeof signature.key_id === "string"
+      && typeof signature.context === "string"
+      && typeof signature.signature === "string");
+}
+
+function isKeyManifest(value: unknown): value is MsrKeyManifest {
+  if (!isRecord(value) || !Array.isArray(value.keys) || value.keys.length < 2 || value.keys.length > 64) return false;
+  const ids = new Set<string>();
+  for (const key of value.keys) {
+    if (!isRecord(key)
+      || typeof key.key_id !== "string"
+      || !key.key_id.trim()
+      || typeof key.algorithm !== "string"
+      || typeof key.public_key !== "string"
+      || key.status !== "active" && key.status !== "revoked" && key.status !== "expired" && key.status !== "pending") return false;
+    if (ids.has(key.key_id)) return false;
+    ids.add(key.key_id);
+  }
+  return true;
+}
+
+function capabilityForRoute(method: string, path: readonly string[], env: Env): CapabilityRequest | null {
+  const route = path.join("/");
+  const base = {
+    principalId: "service:tamv-isabella-api",
+    tenantId: env.TAMV_TENANT_ID?.trim() || "tamv",
+    riskScore: 25,
+    mfaVerified: false,
+  } as const;
+
+  if (method === "POST" && route === "model/chat") {
+    return { ...base, federation: "cognition", surface: "network", action: "invoke", resourceId: "provider:deepseek", riskScore: 55 };
+  }
+  if (method === "GET" && route === "latido/status") {
+    return { ...base, federation: "governance", surface: "network", action: "health", resourceId: "service:latido-g", riskScore: 10 };
+  }
+  if (method === "POST" && route === "latido/toy-run") {
+    return { ...base, federation: "cognition", surface: "network", action: "simulate", resourceId: "service:latido-g:toy-run", riskScore: 25 };
+  }
+  if (method === "POST" && route === "mnemos/record") {
+    return { ...base, federation: "persistence", surface: "filesystem", action: "write", resourceId: "isabella:mnemos:record", riskScore: 35 };
+  }
+  return null;
+}
+
+export function createIsabellaGovernanceGate() {
+  const adapter = new HeptafederatedPolicyAdapter();
+  let fingerprint: string | null = null;
+  let lastRevision = 0;
+  let minimumRevision = 0;
+  let cachedFailure: IsabellaGovernanceResult | null = null;
+
+  function invalidate(code: string, requestedFence: number): IsabellaGovernanceResult {
+    const fence = Math.max(minimumRevision, requestedFence, lastRevision + 1);
+    adapter.revokeBefore(fence);
+    minimumRevision = fence;
+    cachedFailure = { ok: false, status: 503, code };
+    return cachedFailure;
+  }
+
+  return function authorize(
+    capability: CapabilityRequest,
+    env: Env,
+    now = new Date(),
+  ): IsabellaGovernanceResult {
+    const requestedMinimum = readMinimumRevision(env);
+    if (requestedMinimum === null || requestedMinimum < minimumRevision) {
+      return invalidate("LATAMV_GOVERNANCE_REVOCATION_CONFIG_INVALID", minimumRevision);
+    }
+    if (requestedMinimum > minimumRevision) {
+      minimumRevision = requestedMinimum;
+      adapter.revokeBefore(minimumRevision);
+    }
+
+    const rawPolicy = env.LATAMV_GOVERNANCE_POLICY_JSON;
+    const rawManifest = env.LATAMV_GOVERNANCE_KEY_MANIFEST_JSON;
+    const nextFingerprint = sha256Hex(`${rawPolicy ?? ""}\0${rawManifest ?? ""}`);
+    if (fingerprint !== nextFingerprint) {
+      fingerprint = nextFingerprint;
+      cachedFailure = null;
+      const parsedEnvelope = parseJson(rawPolicy);
+      const parsedManifest = parseJson(rawManifest);
+      if (!isPolicyEnvelope(parsedEnvelope) || !isKeyManifest(parsedManifest)) {
+        return invalidate("LATAMV_GOVERNANCE_NOT_CONFIGURED_OR_INVALID", minimumRevision);
+      }
+
+      const signatures = parsedEnvelope.signatures;
+      const signerIds = signatures.map((signature) => signature.key_id);
+      if (new Set(signerIds).size !== signerIds.length) {
+        return invalidate("LATAMV_GOVERNANCE_DUPLICATE_SIGNER", minimumRevision);
+      }
+      const verification = verifySignatureSet(signatures, {
+        purpose: LATAMV_POLICY_PURPOSE,
+        schema: HEPTAFEDERATED_POLICY_SCHEMA,
+        value: parsedEnvelope.policy,
+        keys: parsedManifest,
+        now,
+        acceptance: "REQUIRE_QUORUM",
+        quorum: 2,
+      });
+      // A quorum is necessary, and every declared signature must be valid.
+      // This avoids accepting a mixed set containing invalid or revoked signers.
+      if (!verification.ok || verification.satisfied < 2 || !verification.checks.every((check) => check.ok)) {
+        return invalidate("LATAMV_GOVERNANCE_POLICY_SIGNATURE_INVALID", minimumRevision);
+      }
+      if (parsedEnvelope.policy.revision < minimumRevision) {
+        return invalidate("LATAMV_GOVERNANCE_POLICY_REVISION_STALE", minimumRevision);
+      }
+      const installed = adapter.installPolicy(parsedEnvelope.policy, now);
+      if (!installed.installed) {
+        return invalidate(`LATAMV_GOVERNANCE_POLICY_${installed.reason}`, minimumRevision);
+      }
+      lastRevision = installed.revision ?? lastRevision;
+    } else if (cachedFailure) {
+      return cachedFailure;
+    }
+
+    const decision = adapter.decide(capability, now);
+    if (!decision.allowed) {
+      return {
+        ok: false,
+        status: 403,
+        code: "LATAMV_GOVERNANCE_DENIED",
+        reason: decision.reason,
+      };
+    }
+    return {
+      ok: true,
+      allowed: true,
+      revision: decision.revision ?? 0,
+      matchedRuleIds: [...decision.matchedRuleIds],
+    };
+  };
+}
+
+const defaultGate = createIsabellaGovernanceGate();
+
+export function authorizeIsabellaCapability(
+  method: string,
+  path: readonly string[],
+  env: Env,
+  now = new Date(),
+): IsabellaGovernanceResult | null {
+  const capability = capabilityForRoute(method.toUpperCase(), path, env);
+  if (!capability) return null;
+  return defaultGate(capability, env, now);
+}
