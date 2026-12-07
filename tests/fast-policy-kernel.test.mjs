@@ -126,3 +126,15 @@ test("una revisión idéntica es idempotente y una revisión con contenido disti
   assert.equal(kernel.installSnapshot(snapshot([rule({ id: "changed" })], 7), NOW).reason, "REVISION_CONFLICT");
   assert.equal(kernel.installSnapshot(snapshot([rule()], 6), NOW).reason, "REVISION_ROLLBACK");
 });
+
+test("conserva la barrera de revisión incluso después de expirar el snapshot", () => {
+  const kernel = new FastGovernanceKernel();
+  kernel.installSnapshot(snapshot([rule()], 9), NOW);
+  kernel.decide(request, new Date(NOW.getTime() + 240_000));
+  const refreshedSameRevision = {
+    ...snapshot([rule()], 9),
+    issuedAt: new Date(NOW.getTime() + 240_000).toISOString(),
+    expiresAt: new Date(NOW.getTime() + 480_000).toISOString(),
+  };
+  assert.equal(kernel.installSnapshot(refreshedSameRevision, new Date(NOW.getTime() + 240_000)).reason, "REVISION_CONFLICT");
+});
