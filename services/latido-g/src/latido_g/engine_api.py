@@ -14,6 +14,7 @@ import hashlib
 import json
 import os
 import re
+import secrets
 import threading
 import time
 from pathlib import Path
@@ -40,15 +41,15 @@ HEX_64 = re.compile(r"^[0-9a-f]{64}$")
 HEX_128 = re.compile(r"^[0-9a-f]{128}$")
 KEY_ID_PATTERN = re.compile(r"^[A-Za-z0-9._:-]{1,128}$")
 API_ROLES = {"reader", "node", "operator"}
-UNPREFIXED_PATHS = {"/version", "/health", "/events", "/blocks"}
+UNPREFIXED_PATHS = {"/challenge", "/version", "/health", "/events", "/blocks"}
 
 
 def canonical_json(value: object) -> str:
     return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
 
 
-def request_signing_bytes(method: str, path: str, timestamp: str, nonce: str, body_hash: str, key_id: str) -> bytes:
-    fields = [key_id, method.upper(), path, timestamp, nonce, body_hash]
+def request_signing_bytes(method: str, path: str, timestamp: str, nonce: str, body_hash: str, key_id: str, server_epoch: str) -> bytes:
+    fields = [server_epoch, key_id, method.upper(), path, timestamp, nonce, body_hash]
     return REQUEST_DOMAIN + ("\n".join(fields)).encode("utf-8")
 
 
@@ -129,6 +130,7 @@ class EngineAPI:
     def __init__(self, *, ledger_path: Path, keys: list[dict] | None = None,
                  federation_config: dict | None = None, timeup: TimeUpConnector | None = None):
         self.ledger_path = ledger_path
+        self.boot_epoch = secrets.token_urlsafe(24)
         self.anchor_path = Path(os.environ.get("LATIDO_G_LEDGER_ANCHOR_PATH", str(ledger_path) + ".anchor.json"))
         self.lock = threading.RLock()
         self.nonce_lock = threading.Lock()
@@ -316,6 +318,10 @@ class EngineAPI:
         if not self.ready:
             code = "TIMEUP_SIGNER_NOT_CONFIGURED" if self.configured and self.timeup is None else "LATIDO_G_API_NOT_CONFIGURED"
             return None, (503, {"success": False, "error": code})
+        server_epoch = headers.get("X-TAMV-Server-Epoch")
+        if not isinstance(server_epoch, str) or not secrets.compare_digest(server_epoch, self.boot_epoch):
+            self._alert("VERIFY_FAIL")
+            return None, (401, {"success": False, "error": "SERVER_EPOCH_MISMATCH"})
         key_id = headers.get("X-TAMV-Key-ID")
         timestamp_text = headers.get("X-TAMV-Timestamp")
         nonce = headers.get("X-TAMV-Nonce")
@@ -348,7 +354,7 @@ class EngineAPI:
             return None, (401, {"success": False, "error": "BODY_HASH_MISMATCH"})
         try:
             signature = base64.urlsafe_b64decode(signature_text + "=" * (-len(signature_text) % 4))
-            message = request_signing_bytes(method, raw_path, timestamp_text, nonce, body_hash, key_id)
+            message = request_signing_bytes(method, raw_path, timestamp_text, nonce, body_hash, key_id, server_epoch)
             Ed25519PublicKey.from_public_bytes(bytes.fromhex(key["public_key"])).verify(signature, message)
         except Exception:
             self._alert("VERIFY_FAIL")
@@ -475,13 +481,21 @@ class EngineAPI:
         if "?" in raw_path or "#" in raw_path:
             return self._response(400, {"success": False, "error": "QUERY_NOT_SUPPORTED"})
         if method == "GET":
-            known = api_path in {"/version", "/health", "/events"} or re.fullmatch(r"/blocks/[0-9]+/attestations", api_path)
+            known = api_path in {"/challenge", "/version", "/health", "/events"} or re.fullmatch(r"/blocks/[0-9]+/attestations", api_path)
         elif method == "POST":
             known = api_path == "/blocks"
         else:
             known = False
         if not known:
             return self._response(404, {"success": False, "error": "NOT_FOUND"})
+        if method == "GET" and api_path == "/challenge":
+            return self._response(200, {"success": True, "data": {
+                "server_epoch": self.boot_epoch,
+                "issued_at": int(time.time()),
+                "timestamp_window_seconds": MAX_CLOCK_SKEW_SECONDS,
+                "nonce_min_length": 16,
+                "signature_scheme": "Ed25519",
+            }}, extra_headers={"Deprecation": "true"} if deprecated else None)
         if not self.configured or self.chain is None:
             return self._response(503, {"success": False, "error": "LATIDO_G_API_NOT_CONFIGURED"})
         if self.timeup is None:
@@ -502,7 +516,7 @@ class EngineAPI:
         if method == "GET" and api_path == "/version":
             return self._response(200, {"success": True, "data": {
                 "api_version": API_VERSION_FULL, "supported_api_versions": ["1.1"],
-                "legacy_unprefixed": True, "signature_scheme": "Ed25519",
+                "legacy_unprefixed": True, "signature_scheme": "Ed25519", "server_epoch": self.boot_epoch,
             }}, extra_headers=extra)
         if method == "GET" and api_path == "/health":
             return self._response(200, {"success": True, "data": {
