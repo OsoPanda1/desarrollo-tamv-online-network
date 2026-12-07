@@ -44,8 +44,10 @@ function validatePolicyWindow(policy, now = new Date()) {
   const expiresAt = Date.parse(policy.expiresAt);
   if (!Number.isFinite(issuedAt) || !Number.isFinite(expiresAt)
     || issuedAt > now.getTime() + 30_000
+    || now.getTime() - issuedAt > 24 * 60 * 60 * 1_000
     || expiresAt <= now.getTime()
-    || expiresAt - now.getTime() > 300_000
+    || expiresAt - now.getTime() > 24 * 60 * 60 * 1_000
+    || expiresAt - issuedAt > 24 * 60 * 60 * 1_000
     || expiresAt <= issuedAt) {
     throw new Error("POLICY_WINDOW_INVALID_OR_EXPIRED");
   }
@@ -83,10 +85,10 @@ function activeKey(manifest, keyId, now = new Date()) {
   return key;
 }
 
-export function preparePolicy(template, ttlSeconds = 240, now = new Date()) {
+export function preparePolicy(template, ttlSeconds = 43_200, now = new Date()) {
   validatePolicyShape(template);
-  if (!Number.isInteger(ttlSeconds) || ttlSeconds < 30 || ttlSeconds > 300) {
-    throw new Error("TTL_MUST_BE_30_TO_300_SECONDS");
+  if (!Number.isInteger(ttlSeconds) || ttlSeconds < 30 || ttlSeconds > 86_400) {
+    throw new Error("TTL_MUST_BE_30_TO_86400_SECONDS");
   }
   return {
     schema: HEPTAFEDERATED_POLICY_SCHEMA,
@@ -184,7 +186,7 @@ async function main(argv) {
   const args = parseArgs(argv);
   if (args.command === "prepare") {
     const template = await readJson(args.policy);
-    const policy = preparePolicy(template, args.ttl_seconds === undefined ? 240 : Number(args.ttl_seconds));
+    const policy = preparePolicy(template, args.ttl_seconds === undefined ? 43_200 : Number(args.ttl_seconds));
     await writeJsonExclusive(args.out, policy);
     process.stdout.write(JSON.stringify({ prepared: true, revision: policy.revision, expiresAt: policy.expiresAt }) + "\n");
     return;
