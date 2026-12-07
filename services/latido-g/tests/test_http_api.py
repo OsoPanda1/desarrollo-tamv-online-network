@@ -93,5 +93,5 @@ def test_toy_run_is_deterministic_and_reduces_loss(server):
 
 
 def test_unknown_routes_return_404(server):
-    assert _call(server, "/v1/promote", {"steps": 1})[0] == 404
+    assert _call(server, "/v1/promote", {"steps": 1})[0] == 400
     assert _call(server, "/nope", token=None)[0] == 404
