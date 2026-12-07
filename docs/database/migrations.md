@@ -118,3 +118,15 @@ Do not enable these constraints until the data has been checked and the account 
 `migrations/0017_encyclopedia_private_content.sql` creates the private editorial corpus in PostgreSQL, separate from public Git Markdown files. It defines draft/published/withdrawn states, individual/enterprise tiers, versioning, source URL and license metadata, and a rights-confirmation attestation. The database constraint rejects a published record unless the publication timestamp and rights confirmation timestamp are present.
 
 The file is part of the repository's migration plan; **this documentation does not mean it has been applied to staging or production**. Run `pnpm db:migrate` to generate a read-only plan against the intended `DATABASE_URL`, review the database identity and plan digest, take/verify a recoverable backup, then apply only with the exact digest from that fresh plan. Run the plan again afterward and retain the output.
+
+## Verificación local de 0022 y 0023 (2026-12-07, base desechable)
+
+Docker Desktop está instalado en el equipo de trabajo, pero WSL2 no puede iniciar porque la virtualización está deshabilitada en la BIOS/UEFI; por eso no se usaron contenedores. La prueba se hizo con PostgreSQL 18.7 efímero (binarios de `embedded-postgres`) escuchando solo en `127.0.0.1:55432`.
+
+- Base `tamv`: esquema reconstruido desde `lib/db/schema.ts` en `f2b7732` (sin las tablas de 0022/0023) y tracker sembrado para 0001–0021. **Esto no es el historial de producción**: es una línea base desechable para probar las migraciones pendientes.
+- `db:migrate` mostró `23 already applied; 2 pending` y un digest. `db:migrate:apply --plan-digest …` aplicó `0022_web_vitals.sql` y `0023_orcid_repository.sql` dentro de transacción.
+- Después: plan con `0 pending` y preflight estricto sin hallazgos.
+- Comportamiento comprobado: rechazo de `orcid_work_syncs` en `synced` sin `put_code`, ORCID inválido, token de invitación sin hash SHA-256, invitación `authenticated` sin ORCID, operación desconocida en `orcid_api_events`, métrica Web Vitals desconocida y `path` con query string. La vista `web_vitals_p75_28d` agregó una muestra insertada.
+- Exportación/importación lógica: 8 tablas exportadas a JSON (incluye `tamv_schema_migrations`) e importadas en una segunda base `tamv_import` que replicó el plan. Conteos y SHA-256 de filas coinciden, ignorando `applied_at` porque la segunda base reaplicó el plan. No es un respaldo físico `pg_dump`.
+
+**Producción no fue modificada.** La CLI de Vercel no entrega las variables sensibles (`DATABASE_URL`) a `vercel env run`, así que el plan real sigue pendiente. Antes de aplicar en producción hacen falta un respaldo restaurable verificado, un plan fresco con digest y una ventana de mantenimiento.
