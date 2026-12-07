@@ -74,3 +74,6 @@ La política se entrega por `LATAMV_GOVERNANCE_POLICY_JSON` y el manifiesto de c
 - El manifiesto de claves públicas debe desplegarse desde un canal de configuración confiable. El proceso de firma privada ocurre fuera del servidor; las claves privadas no se almacenan en TAMV.
 - La barrera de revocación vive en memoria del proceso además de la variable de entorno. Para revocación distribuida durable debe conectarse a un plano de control persistente antes de producción.
 - Esta integración no se considera activa en producción hasta verificar CI, firma de políticas, revocación, build y pruebas end-to-end en staging.
+
+
+La puerta de política también exige que las dos firmas Ed25519 válidas procedan de claves activas de federaciones LATAMV distintas; dos claves de una sola federación no satisfacen el quórum de instalación.
