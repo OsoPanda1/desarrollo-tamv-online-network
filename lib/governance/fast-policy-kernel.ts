@@ -1,11 +1,9 @@
 /**
  * LATAMV Fast Governance Kernel — deterministic in-memory authorization.
  *
- * This module is an acceleration layer, not a signature verifier or policy
- * authoring API. Only install snapshots after the caller has verified their
- * canonical digest, signature set, status, scope and revocation state (for
- * example through the MSR v2 verifier). No network, filesystem or audit I/O
- * occurs during decide().
+ * Acceleration layer only. The caller MUST verify the source policy signature,
+ * key status, scope and revocation state before compiling/installing a snapshot.
+ * No network, filesystem or audit I/O occurs during decide().
  */
 import { canonicalJson, sha256Hex } from "../msr/v2/canonical.ts";
 
@@ -29,7 +27,6 @@ export interface FastGovernanceRule {
 
 export interface FastGovernanceSnapshot {
   readonly schema: typeof FAST_GOVERNANCE_SCHEMA;
-  /** Monotonically increasing, centrally assigned revision. */
   readonly revision: number;
   readonly issuedAt: string;
   readonly expiresAt: string;
@@ -87,7 +84,19 @@ function validRule(rule: FastGovernanceRule): boolean {
     && (rule.requireMfa === undefined || typeof rule.requireMfa === "boolean");
 }
 
-function snapshotDigest(snapshot: FastGovernanceSnapshot): string {\n  return sha256Hex(canonicalJson(snapshot));\n}\n\nfunction deepFreeze<T>(value: T): T {\n  if (value && typeof value === "object" && !Object.isFrozen(value)) {\n    Object.freeze(value);\n    for (const child of Object.values(value as Record<string, unknown>)) deepFreeze(child);\n  }\n  return value;\n}\n\nfunction validSnapshot(snapshot: FastGovernanceSnapshot, nowMs: number): boolean {
+function snapshotDigest(snapshot: FastGovernanceSnapshot): string {
+  return sha256Hex(canonicalJson(snapshot));
+}
+
+function deepFreeze<T>(value: T): T {
+  if (value && typeof value === "object" && !Object.isFrozen(value)) {
+    Object.freeze(value);
+    for (const child of Object.values(value as unknown as Record<string, unknown>)) deepFreeze(child);
+  }
+  return value;
+}
+
+function validSnapshot(snapshot: FastGovernanceSnapshot, nowMs: number, maxAgeMs: number): boolean {
   if (!snapshot || snapshot.schema !== FAST_GOVERNANCE_SCHEMA) return false;
   if (!Number.isSafeInteger(snapshot.revision) || snapshot.revision < 1) return false;
   if (!Array.isArray(snapshot.rules) || snapshot.rules.length > MAX_POLICY_RULES) return false;
@@ -96,8 +105,8 @@ function snapshotDigest(snapshot: FastGovernanceSnapshot): string {\n  return sh
   const issuedAt = Date.parse(snapshot.issuedAt);
   const expiresAt = Date.parse(snapshot.expiresAt);
   if (!Number.isFinite(issuedAt) || !Number.isFinite(expiresAt) || expiresAt <= issuedAt) return false;
-  if (issuedAt > nowMs || nowMs - issuedAt > MAX_SNAPSHOT_AGE_MS) return false;
-  if (nowMs >= expiresAt || expiresAt - nowMs > MAX_SNAPSHOT_AGE_MS) return false;
+  if (issuedAt > nowMs || nowMs - issuedAt > maxAgeMs) return false;
+  if (nowMs >= expiresAt || expiresAt - nowMs > maxAgeMs) return false;
   return true;
 }
 
@@ -123,12 +132,14 @@ function ruleMatches(rule: FastGovernanceRule, request: FastGovernanceRequest): 
 }
 
 /**
- * O(n) over a bounded, prevalidated immutable snapshot; no I/O and no
- * user-controlled regexes. Deny rules are always evaluated before allows.
- * The host should atomically swap instances after verifying a new snapshot.
+ * Indexed in-memory decision engine. Evaluation is O(k) for rules indexed to
+ * the requested action plus wildcard rules, with a hard maximum of 2,048 rules.
  */
 export class FastGovernanceKernel {
   private snapshot: FastGovernanceSnapshot | null = null;
+  private snapshotDigest: string | null = null;
+  private rulesByAction = new Map<string, FastGovernanceRule[]>();
+  private wildcardRules: FastGovernanceRule[] = [];
   private minimumRevision = 0;
 
   constructor(private readonly maxSnapshotAgeMs = MAX_SNAPSHOT_AGE_MS) {
@@ -139,27 +150,52 @@ export class FastGovernanceKernel {
 
   installSnapshot(snapshot: FastGovernanceSnapshot, now = new Date()): SnapshotInstallResult {
     const nowMs = now.getTime();
-    if (!validSnapshot(snapshot, nowMs) || nowMs - Date.parse(snapshot.issuedAt) > this.maxSnapshotAgeMs) {
+    if (!validSnapshot(snapshot, nowMs, this.maxSnapshotAgeMs)) {
       return { installed: false, reason: "INVALID_SNAPSHOT", revision: this.snapshot?.revision ?? null };
     }
     if (snapshot.revision < this.minimumRevision || (this.snapshot && snapshot.revision < this.snapshot.revision)) {
       return { installed: false, reason: "REVISION_ROLLBACK", revision: this.snapshot?.revision ?? null };
     }
-    if (this.snapshot?.revision === snapshot.revision && this.snapshot !== snapshot) {
-      // Same revision must be content-identical. Identity equality is used here
-      // to avoid pretending this kernel authenticates canonical content.
+    const digest = snapshotDigest(snapshot);
+    if (this.snapshot?.revision === snapshot.revision && this.snapshotDigest !== digest) {
       return { installed: false, reason: "REVISION_CONFLICT", revision: this.snapshot.revision };
     }
-    this.snapshot = snapshot;
+
+    // Clone and freeze to prevent mutation through caller-owned objects.
+    const ownedSnapshot = deepFreeze(structuredClone(snapshot));
+    const byAction = new Map<string, FastGovernanceRule[]>();
+    const wildcard: FastGovernanceRule[] = [];
+    for (const rule of ownedSnapshot.rules) {
+      if (rule.actions.includes("*")) {
+        wildcard.push(rule);
+        continue;
+      }
+      for (const action of rule.actions) {
+        const bucket = byAction.get(action) ?? [];
+        bucket.push(rule);
+        byAction.set(action, bucket);
+      }
+    }
+    this.snapshot = ownedSnapshot;
+    this.snapshotDigest = digest;
+    this.rulesByAction = byAction;
+    this.wildcardRules = wildcard;
     return { installed: true, reason: "INSTALLED", revision: snapshot.revision };
   }
 
-  /** Advance a monotonic revocation fence before/alongside installing a new snapshot. */
+  /** Advance the trusted monotonic revocation fence before/alongside a refresh. */
   advanceRevocationFence(minimumRevision: number): boolean {
     if (!Number.isSafeInteger(minimumRevision) || minimumRevision < this.minimumRevision) return false;
     this.minimumRevision = minimumRevision;
-    if (this.snapshot && this.snapshot.revision < minimumRevision) {\n      this.snapshot = null;\n      this.snapshotDigest = null;\n    }
+    if (this.snapshot && this.snapshot.revision < minimumRevision) this.clearSnapshot();
     return true;
+  }
+
+  private clearSnapshot(): void {
+    this.snapshot = null;
+    this.snapshotDigest = null;
+    this.rulesByAction.clear();
+    this.wildcardRules = [];
   }
 
   decide(request: FastGovernanceRequest, now = new Date()): FastGovernanceDecision {
@@ -172,17 +208,22 @@ export class FastGovernanceKernel {
     }
     if (now.getTime() >= Date.parse(snapshot.expiresAt)
       || now.getTime() - Date.parse(snapshot.issuedAt) > this.maxSnapshotAgeMs) {
-      this.snapshot = null;
+      this.clearSnapshot();
       return { allowed: false, reason: "SNAPSHOT_EXPIRED", revision: null, matchedRuleIds: [] };
     }
     if (snapshot.revision < this.minimumRevision) {
       return { allowed: false, reason: "REVOCATION_FENCE", revision: snapshot.revision, matchedRuleIds: [] };
     }
 
-    const candidates = [...this.wildcardRules, ...(this.rulesByAction.get(request.action) ?? [])];
     const denies: string[] = [];
     const allows: string[] = [];
-    for (const rule of candidates) {
+    const actionRules = this.rulesByAction.get(request.action) ?? [];
+    for (const rule of this.wildcardRules) {
+      if (!ruleMatches(rule, request)) continue;
+      if (rule.effect === "DENY") denies.push(rule.id);
+      else allows.push(rule.id);
+    }
+    for (const rule of actionRules) {
       if (!ruleMatches(rule, request)) continue;
       if (rule.effect === "DENY") denies.push(rule.id);
       else allows.push(rule.id);
