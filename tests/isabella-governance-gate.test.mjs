@@ -23,12 +23,12 @@ const CAPABILITY = {
   mfaVerified: false,
 };
 
-function signedEnv(rules, revision = 1, mutateEnvelope = (value) => value) {
+function signedEnv(rules, revision = 1, mutateEnvelope = (value) => value, ttlMs = 240_000) {
   const policy = {
     schema: HEPTAFEDERATED_POLICY_SCHEMA,
     revision,
     issuedAt: new Date(NOW.getTime() - 1_000).toISOString(),
-    expiresAt: new Date(NOW.getTime() + 240_000).toISOString(),
+    expiresAt: new Date(NOW.getTime() + ttlMs).toISOString(),
     rules,
   };
   const signers = ["governance-a", "governance-b"].map((key_id) => {
@@ -132,4 +132,14 @@ test("missing policy configuration fails closed before calling LATIDO-G", async 
   );
   assert.equal(response.status, 503);
   assert.equal((await response.json()).error, "LATAMV_GOVERNANCE_NOT_CONFIGURED_OR_INVALID");
+});
+
+test("verified signed policy refreshes its short runtime lease without re-signing", () => {
+  const gate = createIsabellaGovernanceGate();
+  const env = signedEnv([allowToy], 1, (value) => value, 60 * 60 * 1_000);
+  const first = gate(CAPABILITY, env, NOW);
+  assert.equal(first.ok, true);
+  const afterLease = gate(CAPABILITY, env, new Date(NOW.getTime() + 301_000));
+  assert.equal(afterLease.ok, true);
+  if (afterLease.ok) assert.equal(afterLease.revision, 1);
 });
