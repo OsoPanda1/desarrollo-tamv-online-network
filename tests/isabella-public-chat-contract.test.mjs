@@ -37,6 +37,6 @@ test("console requires user consent and never self-asserts privileged approval",
   assert.match(consoleComponent, /consent_granted: true/);
   assert.match(consoleComponent, /checked=\{consent\}/);
   assert.match(consoleComponent, /disabled=\{pending \|\| !message\.trim\(\) \|\| !consent\}/);
-  assert.match(consoleComponent, /human_approved/);
+  assert.doesNotMatch(consoleComponent, /human_approved/);
   assert.match(page, /requireUser\("\/isabella\/console"\)/);
 });
