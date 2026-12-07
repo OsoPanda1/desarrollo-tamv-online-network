@@ -77,6 +77,7 @@ function validRule(rule: FastGovernanceRule): boolean {
     && nonEmpty(rule.id)
     && (rule.effect === "ALLOW" || rule.effect === "DENY")
     && Array.isArray(rule.actions) && rule.actions.length > 0 && rule.actions.every(nonEmpty)
+    && (!rule.actions.includes("*") || rule.actions.length === 1)
     && Array.isArray(rule.principals) && rule.principals.length > 0 && rule.principals.every(nonEmpty)
     && Array.isArray(rule.tenants) && rule.tenants.length > 0 && rule.tenants.every(nonEmpty)
     && Array.isArray(rule.resources) && rule.resources.length > 0 && rule.resources.every(nonEmpty)
