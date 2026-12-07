@@ -10,6 +10,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { authorizeEvolutionApi } from "../governance/evolution-api-auth.ts";
+import { authorizeIsabellaCapability, type IsabellaGovernanceContext, type IsabellaGovernanceResult } from "../governance/isabella-policy-gate.ts";
 import {
   MEMORY_KINDS,
   MEMORY_STATUSES,
@@ -22,6 +23,7 @@ import { buildMemoryEntry, MemoryStore, verifyMemoryEntry } from "./mnemos.ts";
 import { findArtifact, searchCorpus } from "./orion.ts";
 import { synthesize } from "./sophia.ts";
 import { simulate, validateArgusInput } from "./argus.ts";
+import { LATIDO_TOY_MAX_STEPS, latidoHealth, latidoToyRun } from "./latido.ts";
 import { evaluateAction, routeIntent } from "./lumen.ts";
 import { aesthetic, antifragile, meshPlan, planWorkflow, resonance, timeUp } from "./kernel.ts";
 import { chatWithDeepSeek, loadDeepSeekConfig } from "./model/index.ts";
@@ -50,6 +52,10 @@ export interface IsabellaApiOptions {
   now?: () => Date;
   /** Runtime inyectable para pruebas; en producción se carga desde el entorno. */
   model?: ModelRuntime;
+  /** Test seam only; production uses the signed LATAMV policy gate. */
+  governanceAuthorize?: (method: string, path: readonly string[], env: Env, now: Date) => IsabellaGovernanceResult | null;
+  /** Trusted identity derived server-side (e.g. a verified Better Auth session). */
+  governanceContext?: IsabellaGovernanceContext;
 }
 
 let cachedCorpus: Corpus | null = null;
@@ -177,6 +183,7 @@ export function isabellaManifest() {
       { id: "skill.mnemos", name: "MNEMOS", purpose: "Memoria canónica con evidencia y hash." },
       { id: "skill.lumen", name: "LUMEN", purpose: "Gobernanza constitucional fail-closed." },
       { id: "skill.deepseek", name: "DeepSeek", purpose: "Modelo externo opcional, gobernado y sin herramientas." },
+      { id: "skill.latido", name: "LATIDO-G", purpose: "Sidecar de simulación zero-order y gobernanza criptográfica; desactivado sin configuración." },
     ],
     endpoints: [
       "GET manifest",
@@ -198,6 +205,8 @@ export function isabellaManifest() {
       "POST kernel/antifragile",
       "POST kernel/aesthetic",
       "POST kernel/mesh",
+      "GET latido/status",
+      "POST latido/toy-run",
     ],
     limits: [
       "El modo por defecto es determinista y local: no usa red ni modelos generativos.",
@@ -225,6 +234,12 @@ export async function handleIsabellaRequest(
   const traceId = crypto.randomUUID();
   const method = request.method.toUpperCase();
   const route = path.join("/");
+  const governance = options.governanceAuthorize
+    ? options.governanceAuthorize(method, path, env, now())
+    : authorizeIsabellaCapability(method, path, env, now(), options.governanceContext);
+  if (governance && !governance.ok) {
+    return error(governance.status, governance.code, governance.reason);
+  }
 
   try {
     if (method === "POST" && route === "model/chat") {
@@ -582,6 +597,28 @@ export async function handleIsabellaRequest(
         default:
           return error(404, "KERNEL_ROUTE_NOT_FOUND");
       }
+    }
+
+    if (method === "GET" && route === "latido/status") {
+      const result = await latidoHealth({ env });
+      if (!result.ok) return error(result.status, result.code);
+      return json(200, { success: true, traceId, data: result.data });
+    }
+
+    if (method === "POST" && route === "latido/toy-run") {
+      const body = await readBody(request);
+      if (!body.ok) return body.response;
+      const steps = isRecord(body.value) ? (body.value.steps === undefined ? 200 : body.value.steps) : undefined;
+      const seed = isRecord(body.value) ? (body.value.seed === undefined ? 7 : body.value.seed) : undefined;
+      if (typeof steps !== "number" || !Number.isInteger(steps) || steps < 1 || steps > LATIDO_TOY_MAX_STEPS) {
+        return error(422, "INVALID_STEPS", `1..${LATIDO_TOY_MAX_STEPS}`);
+      }
+      if (typeof seed !== "number" || !Number.isInteger(seed) || seed < 0 || seed > 2_147_483_647) {
+        return error(422, "INVALID_SEED");
+      }
+      const result = await latidoToyRun({ steps, seed }, { env });
+      if (!result.ok) return error(result.status, result.code);
+      return json(200, { success: true, traceId, data: result.data });
     }
 
     return error(404, "ISABELLA_ROUTE_NOT_FOUND");

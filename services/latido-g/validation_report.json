@@ -1,0 +1,22 @@
+{
+ "promocion_aprobada": true,
+ "promocion_sin_aprobacion_denegada": true,
+ "timeup_pendientes": 1,
+ "timeup_entregados": true,
+ "timeup_firma_valida": true,
+ "timeup_destinatario": "tamvonlinenetwork@outlook.es",
+ "replay_exacto": true,
+ "cadena_verificada": true,
+ "prueba_merkle_paso": true,
+ "sobre_3_capas_abre": true,
+ "loss_inicial": 3.828791618347168,
+ "loss_final": 0.06857535243034363,
+ "bytes_estado_adaptador": 165,
+ "federaciones_definidas": [
+  "identidad",
+  "gobernanza",
+  "economia"
+ ],
+ "federaciones_pendientes_de_definicion": 4,
+ "TODO_OK": true
+}

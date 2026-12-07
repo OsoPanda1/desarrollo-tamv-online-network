@@ -17,10 +17,19 @@ export type ForumTopic = {
   createdAt: string
   lastActivityAt: string
   authorName: string
+  /** Public research profile id of the author, only when the author made it public. */
+  authorProfileId: string | null
   replyCount: number
+  likeCount: number
+  likedByViewer: boolean
 }
 
 export type PublicForumTopic = Omit<ForumTopic, "userId">
+
+/** SQL fragment: the author's public research profile id, or NULL. Never the user id. */
+export const PUBLIC_PROFILE_ID_SQL = `(SELECT rp.id FROM public.researcher_profiles rp
+     WHERE rp.user_id = t.user_id AND rp.is_public = true
+     ORDER BY rp.updated_at DESC LIMIT 1)`
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
 
@@ -36,12 +45,17 @@ export function isValidForumId(value: string): boolean {
 }
 
 /** Read one public, visible forum conversation. Hidden and removed topics are never returned. */
-export async function getVisibleTopic(id: string): Promise<ForumTopic | null> {
+export async function getVisibleTopic(id: string, viewerId: string | null = null): Promise<ForumTopic | null> {
   if (!isValidForumId(id)) return null
   const result = await pool.query(
     `SELECT t.id, t.user_id AS "userId", t.title, t.body, t.category, t.status,
             t.created_at AS "createdAt", t.last_activity_at AS "lastActivityAt",
-            u.name AS "authorName", COUNT(r.id)::int AS "replyCount"
+            u.name AS "authorName", ${PUBLIC_PROFILE_ID_SQL} AS "authorProfileId",
+            COUNT(DISTINCT r.id)::int AS "replyCount",
+            (SELECT count(*)::int FROM public.forum_reactions fr
+              WHERE fr.topic_id = t.id AND fr.reply_id IS NULL) AS "likeCount",
+            EXISTS (SELECT 1 FROM public.forum_reactions fr
+              WHERE fr.topic_id = t.id AND fr.reply_id IS NULL AND fr.user_id = $2::text) AS "likedByViewer"
        FROM public.forum_topics t
        JOIN public."user" u ON u.id = t.user_id
        LEFT JOIN public.forum_replies r
@@ -49,7 +63,7 @@ export async function getVisibleTopic(id: string): Promise<ForumTopic | null> {
       WHERE t.id = $1 AND t.moderation_status = 'visible'
       GROUP BY t.id, u.name
       LIMIT 1`,
-    [id],
+    [id, viewerId],
   )
   const row = result.rows[0]
   if (!row) return null
@@ -70,13 +84,16 @@ export function toPublicTopic(topic: ForumTopic): PublicForumTopic {
     createdAt: topic.createdAt,
     lastActivityAt: topic.lastActivityAt,
     authorName: topic.authorName,
+    authorProfileId: topic.authorProfileId,
     replyCount: topic.replyCount,
+    likeCount: topic.likeCount,
+    likedByViewer: topic.likedByViewer,
   }
 }
 
 export type RecentForumTopic = Pick<
   PublicForumTopic,
-  "id" | "title" | "category" | "createdAt" | "lastActivityAt" | "authorName" | "replyCount"
+  "id" | "title" | "category" | "createdAt" | "lastActivityAt" | "authorName" | "authorProfileId" | "replyCount"
 >
 
 /** Latest visible conversations for the community landing. Bodies are not selected. */
@@ -85,7 +102,8 @@ export async function listRecentVisibleTopics(limit = 5): Promise<RecentForumTop
   const result = await pool.query(
     `SELECT t.id, t.title, t.category,
             t.created_at AS "createdAt", t.last_activity_at AS "lastActivityAt",
-            u.name AS "authorName", COUNT(r.id)::int AS "replyCount"
+            u.name AS "authorName", ${PUBLIC_PROFILE_ID_SQL} AS "authorProfileId",
+            COUNT(r.id)::int AS "replyCount"
        FROM public.forum_topics t
        JOIN public."user" u ON u.id = t.user_id
        LEFT JOIN public.forum_replies r
@@ -103,6 +121,7 @@ export async function listRecentVisibleTopics(limit = 5): Promise<RecentForumTop
     createdAt: isoString(row.createdAt),
     lastActivityAt: isoString(row.lastActivityAt),
     authorName: row.authorName,
+    authorProfileId: row.authorProfileId ?? null,
     replyCount: row.replyCount,
   }))
 }

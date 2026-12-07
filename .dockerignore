@@ -1,0 +1,26 @@
+# Contexto mínimo: nada de secretos, cachés ni datos de trabajo.
+.git
+.github
+.next
+node_modules
+.env
+.env.*
+!.env.example
+**/*.log
+coverage
+out
+services
+tamv-msr
+knowledge/snapshots
+data/msr
+docs/*
+!docs/encyclopedia
+!docs/evidence
+!docs/governance
+docs/governance/*
+!docs/governance/evolution-registry.json
+tests
+test
+.qoder
+.claude
+**/.DS_Store

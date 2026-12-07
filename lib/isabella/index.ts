@@ -6,6 +6,8 @@ export { simulate, validateArgusInput } from "./argus.ts";
 export { buildMemoryEntry, verifyMemoryEntry, MemoryStore, canonicalJson, sha256Hex } from "./mnemos.ts";
 export { evaluateAction, routeIntent, validateAction, DEFAULT_POLICY } from "./lumen.ts";
 export { resonance, timeUp, antifragile, aesthetic, meshPlan, planWorkflow } from "./kernel.ts";
+export { latidoHealth, latidoToyRun, loadLatidoConfig, LATIDO_TOY_MAX_STEPS } from "./latido.ts";
+export type { LatidoResult, LatidoToyRun, LatidoClientOptions } from "./latido.ts";
 export {
   handleIsabellaRequest,
   isabellaManifest,
