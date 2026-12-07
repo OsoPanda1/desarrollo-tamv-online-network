@@ -71,7 +71,7 @@ export function TamvInstitutionalSite({ locale = "es" }: { locale?: Locale }) {
                 <span className="tamv-vertical-cta">{english ? "Join Community Devs" : "Unirse a Community Devs"} <ArrowUpRight aria-hidden="true" /></span>
               </a>
             </div>
-            <p><a className="tamv-vertical-cta" href={english ? "/atlas-infraestructura-digital?lang=en" : "/atlas-infraestructura-digital"}>{english ? "Open the Sovereign Infrastructure Atlas" : "Abrir el Atlas de Infraestructura Digital Soberana"} <ArrowUpRight aria-hidden="true" /></a></p>
+            <p><a className="tamv-vertical-cta" href="/atlas-infraestructura-digital">{english ? "Open the Sovereign Infrastructure Atlas (Spanish)" : "Abrir el Atlas de Infraestructura Digital Soberana"} <ArrowUpRight aria-hidden="true" /></a></p>
             <TamvHomePillars locale={locale} />
             <p className="tamv-vertical-bridge">{english ? "Shared foundation: open knowledge, provenance, privacy and integrity. Each space keeps its own purpose and workflow." : "Base compartida: conocimiento abierto, procedencia, privacidad e integridad. Cada espacio conserva su propósito y flujo de trabajo."}</p>
           </div>
