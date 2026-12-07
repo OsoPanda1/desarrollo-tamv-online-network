@@ -61,7 +61,7 @@ export function IsabellaConsole() {
       const governanceNote = typeof record.data.governance?.decision === "string"
         ? `\n\nGobernanza: ${record.data.governance.decision}.${record.data.governance.requiresHumanReview === true ? " Requiere revisión humana." : ""}`
         : "";
-      setMessages((current) => [...current, { role: "assistant", content: record.data!.content as string + governanceNote }]);
+      setMessages((current) => [...current, { role: "assistant", content: (record.data!.content as string) + governanceNote }]);
     } catch {
       setError("No se pudo contactar la API de Isabella. Revisa la conexión e inténtalo de nuevo.");
     } finally {
