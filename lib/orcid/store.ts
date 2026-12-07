@@ -26,9 +26,12 @@ export interface OrcidConnectionSummary {
 }
 
 export interface OrcidConnectionSecrets {
+  readonly connectionId: string
   readonly orcid: string
+  readonly scope: string
   readonly accessTokenCiphertext: string | null
   readonly refreshTokenCiphertext: string | null
+  readonly accessTokenExpiresAt: Date | null
 }
 
 function requireUserId(userId: string): void {
@@ -195,9 +198,12 @@ export async function getActiveOrcidConnectionSecrets(userId: string): Promise<O
   requireUserId(userId)
   const [row] = await db
     .select({
+      connectionId: orcidConnections.id,
       orcid: orcidConnections.orcid,
+      scope: orcidConnections.scope,
       accessTokenCiphertext: orcidConnections.accessTokenCiphertext,
       refreshTokenCiphertext: orcidConnections.refreshTokenCiphertext,
+      accessTokenExpiresAt: orcidConnections.accessTokenExpiresAt,
     })
     .from(orcidConnections)
     .where(and(
@@ -206,6 +212,39 @@ export async function getActiveOrcidConnectionSecrets(userId: string): Promise<O
     ))
     .limit(1)
   return row ?? null
+}
+
+export async function updateOrcidConnectionTokens(
+  userId: string,
+  tokens: OrcidTokenSet,
+  key: Buffer,
+): Promise<boolean> {
+  requireUserId(userId)
+  const context = { userId, orcid: tokens.orcid }
+  const accessTokenCiphertext = encryptOrcidToken(tokens.accessToken, key, context)
+  const refreshTokenCiphertext = tokens.refreshToken
+    ? encryptOrcidToken(tokens.refreshToken, key, context)
+    : null
+  const now = new Date()
+  const [row] = await db
+    .update(orcidConnections)
+    .set({
+      scope: tokens.scope,
+      accessTokenCiphertext,
+      // ORCID may keep the previous refresh token. Preserve the stored one when
+      // the response does not rotate it instead of deleting a usable secret.
+      ...(refreshTokenCiphertext ? { refreshTokenCiphertext } : {}),
+      accessTokenExpiresAt: tokens.expiresAt,
+      lastVerifiedAt: now,
+      updatedAt: now,
+    })
+    .where(and(
+      eq(orcidConnections.userId, userId),
+      eq(orcidConnections.status, "active"),
+      eq(orcidConnections.orcid, tokens.orcid),
+    ))
+    .returning({ id: orcidConnections.id })
+  return Boolean(row)
 }
 
 export async function revokeOrcidConnection(

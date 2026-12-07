@@ -18,16 +18,30 @@ export function TamvInstitutionalSite({ locale = "es" }: { locale?: Locale }) {
       <TamvNavigationChrome locale={locale} />
       <main id="contenido" lang={locale}>
         <section id="inicio" className="tamv-hero-banner" aria-label={english ? "TAMV Online Network institutional banner" : "Banner institucional de TAMV Online Network"}>
-          <img
-            src="/tamv-hero-banner.jpg"
-            alt={english
-              ? "Original TAMV technology artwork: research, AI governance, security, open knowledge and digital sovereignty represented as a luminous network."
-              : "Arte tecnológico original de TAMV: investigación, gobernanza de IA, seguridad, conocimiento abierto y soberanía digital representados como una red luminosa."}
-            width={1584}
-            height={672}
-            fetchPriority="high"
-            decoding="async"
-          />
+          <picture>
+            <source
+              type="image/avif"
+              srcSet="/tamv-hero-banner-792.avif 792w, /tamv-hero-banner.avif 1584w"
+              sizes="100vw"
+            />
+            <source
+              type="image/webp"
+              srcSet="/tamv-hero-banner-792.webp 792w, /tamv-hero-banner.webp 1584w"
+              sizes="100vw"
+            />
+            <img
+              src="/tamv-hero-banner.jpg"
+              srcSet="/tamv-hero-banner-792.jpg 792w, /tamv-hero-banner.jpg 1584w"
+              sizes="100vw"
+              alt={english
+                ? "Original TAMV technology artwork: research, AI governance, security, open knowledge and digital sovereignty represented as a luminous network."
+                : "Arte tecnológico original de TAMV: investigación, gobernanza de IA, seguridad, conocimiento abierto y soberanía digital representados como una red luminosa."}
+              width={1584}
+              height={672}
+              fetchPriority="high"
+              decoding="async"
+            />
+          </picture>
         </section>
         <TamvHomeBriefing locale={locale} />
         <section className="tamv-vertical-selector" aria-labelledby="tamv-vertical-title" lang={locale}>

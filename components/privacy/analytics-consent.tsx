@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { WebVitalsReporter } from "@/components/observability/web-vitals-reporter";
 
 type Consent = "unknown" | "accepted" | "rejected";
 type Locale = "es" | "en";
@@ -12,7 +13,7 @@ const copy = {
   es: {
     eyebrow: "Privacidad y medición",
     title: "Tú decides si se mide el uso del sitio",
-    description: "Vercel Analytics y Speed Insights solo se activan después de tu autorización. Rechazar no limita las funciones principales de TAMV. Puedes cambiar tu decisión desde este control.",
+    description: "Vercel Analytics, Speed Insights y la medición nativa de Web Vitals solo se activan después de tu autorización. Rechazar no limita las funciones principales de TAMV. Puedes cambiar tu decisión desde este control.",
     reject: "Rechazar medición",
     accept: "Aceptar medición",
     openPreferences: "Abrir preferencias de privacidad y medición",
@@ -20,7 +21,7 @@ const copy = {
   en: {
     eyebrow: "Privacy and measurement",
     title: "You decide whether site usage is measured",
-    description: "Vercel Analytics and Speed Insights activate only after you consent. Rejecting does not limit TAMV's core features. You can change your choice from this control.",
+    description: "Vercel Analytics, Speed Insights and TAMV's native Web Vitals measurement activate only after you consent. Rejecting does not limit TAMV's core features. You can change your choice from this control.",
     reject: "Reject measurement",
     accept: "Accept measurement",
     openPreferences: "Open privacy and measurement preferences",
@@ -149,6 +150,7 @@ export function AnalyticsConsent() {
         <>
           <Analytics />
           <SpeedInsights />
+          <WebVitalsReporter />
         </>
       )}
 

@@ -102,6 +102,11 @@ body:has(.tamv-hero-banner) .site-header {
   animation: tamv-hero-reveal 900ms cubic-bezier(.2, .75, .25, 1) both;
 }
 
+.tamv-hero-banner picture {
+  display: block;
+  width: 100%;
+}
+
 .tamv-hero-banner img {
   display: block;
   width: 100%;

@@ -100,11 +100,71 @@ test("ORCID: una configuración válida fija URLs y alcance", () => {
 
 test("ORCID: el estado público no expone el secreto ni el client id", () => {
   const status = orcidConfigStatus(validEnv);
-  assert.deepEqual(status, { configured: true, reason: null });
+  assert.deepEqual(status, {
+    configured: true,
+    environment: "production",
+    writeEnabled: false,
+    reason: null,
+  });
   const serialized = JSON.stringify(status);
   assert.equal(serialized.includes(CLIENT_SECRET), false);
   assert.equal(serialized.includes(CLIENT_ID), false);
 
   const disabled = orcidConfigStatus({});
-  assert.deepEqual(disabled, { configured: false, reason: "not_configured" });
+  assert.deepEqual(disabled, {
+    configured: false,
+    environment: null,
+    writeEnabled: false,
+    reason: "not_configured",
+  });
+});
+
+test("ORCID: ORCID_ENV=sandbox cambia los endpoints de OAuth, API pública y Member API", () => {
+  const result = loadOrcidConfig({ ...validEnv, ORCID_ENV: "sandbox" });
+  assert.equal(result.ok, true);
+  assert.equal(result.config.environment, "sandbox");
+  assert.equal(result.config.authorizeUrl, "https://sandbox.orcid.org/oauth/authorize");
+  assert.equal(result.config.tokenUrl, "https://sandbox.orcid.org/oauth/token");
+  assert.equal(result.config.revokeUrl, "https://sandbox.orcid.org/oauth/revoke");
+  assert.equal(result.config.publicApiBaseUrl, "https://pub.sandbox.orcid.org/v3.0");
+  assert.equal(result.config.memberApiBaseUrl, "https://api.sandbox.orcid.org/v3.0");
+});
+
+test("ORCID: un entorno desconocido se rechaza", () => {
+  for (const value of ["staging", "SANDBOX-2", "prod"]) {
+    const result = loadOrcidConfig({ ...validEnv, ORCID_ENV: value });
+    assert.equal(result.ok, false);
+    assert.equal(result.reason, "invalid_config");
+    assert.match(result.detail, /ORCID_ENV/);
+  }
+});
+
+test("ORCID: ORCID_SCOPES exige /authenticate y solo acepta alcances conocidos", () => {
+  const withWrite = loadOrcidConfig({
+    ...validEnv,
+    ORCID_SCOPES: "/authenticate /read-limited /activities/update",
+  });
+  assert.equal(withWrite.ok, true);
+  assert.deepEqual(withWrite.config.scopes, ["/authenticate", "/read-limited", "/activities/update"]);
+  assert.equal(orcidConfigStatus({ ...validEnv, ORCID_SCOPES: "/authenticate /activities/update" }).writeEnabled, true);
+
+  for (const scopes of ["/activities/update", "/authenticate /root", "", "   "]) {
+    const result = loadOrcidConfig({ ...validEnv, ORCID_SCOPES: scopes });
+    if (scopes.trim() === "") {
+      assert.equal(result.ok, true);
+      assert.deepEqual(result.config.scopes, ["/authenticate"]);
+      continue;
+    }
+    assert.equal(result.ok, false);
+    assert.equal(result.reason, "invalid_config");
+  }
+});
+
+test("ORCID: los alcances duplicados se deduplican sin cambiar su orden", () => {
+  const result = loadOrcidConfig({
+    ...validEnv,
+    ORCID_SCOPES: "/authenticate /authenticate /read-limited",
+  });
+  assert.equal(result.ok, true);
+  assert.deepEqual(result.config.scopes, ["/authenticate", "/read-limited"]);
 });

@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { OrcidIdBadge } from "@/components/orcid/orcid-id-badge"
 
 export type OrcidConnectionValue = {
   orcid: string
@@ -156,7 +157,7 @@ export function OrcidConnectionPanel({
         <p className="form-note" role="status">Tu perfil no declara un ORCID. El vínculo OAuth no lo escribe en el perfil; puedes añadirlo en el formulario si corresponde.</p>
       )}
       <dl className="collaboration-key-values">
-        <div><dt>ORCID autenticado</dt><dd>{connection.orcid}</dd></div>
+        <div><dt>ORCID autenticado</dt><dd><OrcidIdBadge orcid={connection.orcid} authenticated /></dd></div>
         <div><dt>Vinculado</dt><dd>{formatUtc(connection.linkedAtUtc)}</dd></div>
         <div><dt>Última confirmación OAuth</dt><dd>{formatUtc(connection.lastVerifiedAtUtc)}</dd></div>
         <div><dt>Alcance</dt><dd>{connection.scope}</dd></div>

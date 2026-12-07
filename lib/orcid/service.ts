@@ -4,6 +4,7 @@ import { loadOrcidConfig } from "./config.ts"
 import {
   buildOrcidAuthorizationUrl,
   exchangeOrcidCode,
+  refreshOrcidAccessToken,
   revokeOrcidToken,
   type OrcidTokenSet,
 } from "./oauth.ts"
@@ -14,6 +15,7 @@ import {
   getOrcidConnection,
   linkOrcidConnection,
   revokeOrcidConnection,
+  updateOrcidConnectionTokens,
   type OrcidConnectionSummary,
 } from "./store.ts"
 import { decryptOrcidToken, loadOrcidTokenEncryptionKey } from "./token-crypto.ts"
@@ -25,6 +27,8 @@ export type OrcidServiceErrorCode =
   | "orcid_state_invalid"
   | "orcid_link_failed"
   | "orcid_not_linked"
+  | "orcid_token_expired"
+  | "orcid_write_not_authorized"
 
 export class OrcidServiceError extends Error {
   readonly code: OrcidServiceErrorCode
@@ -70,6 +74,63 @@ function loadRuntime() {
 
 export async function getOrcidConnectionView(userId: string): Promise<OrcidConnectionSummary | null> {
   return getOrcidConnection(userId)
+}
+
+/**
+ * Devuelve un access token utilizable, renovándolo con el refresh token cuando
+ * está por caducar. El token nunca sale de esta capa hacia el cliente.
+ */
+export async function getOrcidAccessToken(userId: string): Promise<{
+  readonly accessToken: string
+  readonly orcid: string
+  readonly scope: string
+  readonly connectionId: string
+}> {
+  const { config, key } = loadRuntime()
+  const secrets = await getActiveOrcidConnectionSecrets(userId)
+  if (!secrets) throw new OrcidServiceError("orcid_not_linked", "No hay una cuenta ORCID vinculada.")
+  if (!secrets.accessTokenCiphertext) {
+    throw new OrcidServiceError("orcid_token_expired", "El acceso a ORCID debe autorizarse de nuevo.")
+  }
+
+  const context = { userId, orcid: secrets.orcid }
+  const currentToken = decryptOrcidToken(secrets.accessTokenCiphertext, key, context)
+  if (!currentToken) {
+    throw new OrcidServiceError("orcid_token_expired", "El token de ORCID no se pudo descifrar; vuelve a vincular la cuenta.")
+  }
+  const expiresAt = secrets.accessTokenExpiresAt?.getTime() ?? 0
+  if (expiresAt > Date.now() + 60_000) {
+    return {
+      accessToken: currentToken,
+      orcid: secrets.orcid,
+      scope: secrets.scope,
+      connectionId: secrets.connectionId,
+    }
+  }
+
+  if (!secrets.refreshTokenCiphertext) {
+    throw new OrcidServiceError("orcid_token_expired", "El acceso a ORCID caducó y no hay refresh token.")
+  }
+  const refreshToken = decryptOrcidToken(secrets.refreshTokenCiphertext, key, context)
+  if (!refreshToken) {
+    throw new OrcidServiceError("orcid_token_expired", "El refresh token de ORCID no se pudo descifrar; vuelve a vincular la cuenta.")
+  }
+  let refreshed: OrcidTokenSet
+  try {
+    refreshed = await refreshOrcidAccessToken(config, refreshToken, { expectedOrcid: secrets.orcid })
+  } catch {
+    throw new OrcidServiceError("orcid_token_expired", "ORCID no renovó el acceso; vuelve a vincular la cuenta.")
+  }
+  const updated = await updateOrcidConnectionTokens(userId, refreshed, key)
+  if (!updated) {
+    throw new OrcidServiceError("orcid_not_linked", "No se pudo actualizar el vínculo activo de ORCID.")
+  }
+  return {
+    accessToken: refreshed.accessToken,
+    orcid: refreshed.orcid,
+    scope: refreshed.scope,
+    connectionId: secrets.connectionId,
+  }
 }
 
 export async function beginOrcidLink(userId: string): Promise<OrcidLinkStart> {

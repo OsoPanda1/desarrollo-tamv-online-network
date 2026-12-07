@@ -124,6 +124,7 @@ test("the public contract uses an explicit allowlist for every GET route", () =>
     "/api/v1/hcu/seed",
     "/api/v1/huggingface",
     "/api/v1/observability",
+    "/api/telemetry/vitals/summary",
     "/api/v1/research/projects",
     "/api/v1/research/topics",
     "/api/v1/researchers",
@@ -172,6 +173,8 @@ test("the public contract uses an explicit allowlist for every GET route", () =>
     "/api/v1/hcu/runs/[id]/export",
     "/api/v1/orcid/connection",
     "/api/v1/orcid/oauth/callback",
+    "/api/v1/orcid/coauthor-invitations",
+    "/api/v1/orcid/works/[proposalId]",
     "/api/v1/research/proposals",
     "/api/v1/researcher-profile",
   ]);

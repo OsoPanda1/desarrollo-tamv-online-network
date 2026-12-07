@@ -225,6 +225,83 @@ export async function exchangeOrcidCode(
 }
 
 /**
+ * Renueva un access token con el refresh token. ORCID puede omitir `orcid` en
+ * la respuesta de refresco; en ese caso se usa el iD ya vinculado y se exige
+ * que cualquier iD devuelto coincida con él para no cruzar identidades.
+ */
+export function parseOrcidRefreshResponse(
+  payload: unknown,
+  expectedOrcid: string,
+  now = Date.now(),
+): OrcidTokenSet {
+  const expected = normalizeOrcid(expectedOrcid)
+  if (!isValidOrcid(expected)) throw new TypeError("orcid_oauth_refresh_failed")
+  if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+    throw new TypeError("orcid_oauth_refresh_failed")
+  }
+  const record = payload as Record<string, unknown>
+  if (record.orcid !== undefined && record.orcid !== null && record.orcid !== "") {
+    if (normalizeOrcid(typeof record.orcid === "string" ? record.orcid : "") !== expected) {
+      throw new TypeError("orcid_oauth_refresh_failed")
+    }
+  }
+  try {
+    return parseOrcidTokenResponse({ ...record, orcid: expected }, now)
+  } catch {
+    throw new TypeError("orcid_oauth_refresh_failed")
+  }
+}
+
+export async function refreshOrcidAccessToken(
+  config: OrcidOAuthConfig,
+  refreshToken: string,
+  options: OrcidFetchOptions & { readonly expectedOrcid?: string } = {},
+): Promise<OrcidTokenSet> {
+  if (!TOKEN_PATTERN.test(refreshToken)) throw new TypeError("orcid_oauth_refresh_failed")
+  const fetchImpl = options.fetchImpl ?? fetch
+  const now = options.now ?? Date.now()
+
+  const body = new URLSearchParams({
+    client_id: config.clientId,
+    client_secret: config.clientSecret,
+    grant_type: "refresh_token",
+    refresh_token: refreshToken,
+  })
+
+  let response: Response
+  try {
+    response = await fetchImpl(config.tokenUrl, {
+      method: "POST",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/x-www-form-urlencoded",
+      },
+      body: body.toString(),
+      signal: AbortSignal.timeout(10_000),
+      cache: "no-store",
+    })
+  } catch {
+    throw new TypeError("orcid_oauth_refresh_failed")
+  }
+  if (!response.ok) throw new TypeError("orcid_oauth_refresh_failed")
+
+  let payload: unknown
+  try {
+    payload = await response.json()
+  } catch {
+    throw new TypeError("orcid_oauth_refresh_failed")
+  }
+  if (!options.expectedOrcid) {
+    try {
+      return parseOrcidTokenResponse(payload, now)
+    } catch {
+      throw new TypeError("orcid_oauth_refresh_failed")
+    }
+  }
+  return parseOrcidRefreshResponse(payload, options.expectedOrcid, now)
+}
+
+/**
  * Revoca un token en ORCID. Un fallo remoto se devuelve como `false` para que
  * el llamador pueda revocar igualmente en local y borrar el ciphertext.
  */

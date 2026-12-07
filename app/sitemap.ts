@@ -50,6 +50,7 @@ const publicPaths = [
   "/auditoria-creator",
   "/desarrolladores",
   "/desarrolladores/independiente",
+  "/docs/orcid-integration",
   "/estandar",
   "/ecosistema",
   "/membresias",
