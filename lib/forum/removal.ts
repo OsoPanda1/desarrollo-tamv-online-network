@@ -1,6 +1,7 @@
 import "server-only"
 
 import { randomUUID } from "node:crypto"
+import type { PoolClient } from "pg"
 import { pool } from "@/lib/db"
 import { canRemoveForumContent, isForumModeratorRole, resolveRemovalReason } from "@/lib/forum/permissions"
 
@@ -130,8 +131,6 @@ export async function removeForumReply(
     client.release()
   }
 }
-
-type PoolClient = Awaited<ReturnType<typeof pool.connect>>
 
 async function insertRemovalEvent(
   client: PoolClient,
