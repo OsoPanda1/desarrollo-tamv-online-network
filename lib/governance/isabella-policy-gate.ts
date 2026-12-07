@@ -22,6 +22,11 @@ export const LATAMV_POLICY_PURPOSE = "LATAMV_POLICY_INSTALL";
 export const LATAMV_SIGNED_POLICY_SCHEMA = "LATAMV-SIGNED-HEPTAFEDERATED-POLICY-V1";
 
 type Env = Readonly<Record<string, string | undefined>>;
+export interface IsabellaGovernanceContext {
+  principalId: string;
+  tenantId: string;
+  mfaVerified: boolean;
+}
 type SignedPolicyEnvelope = {
   schema: typeof LATAMV_SIGNED_POLICY_SCHEMA;
   policy: HeptafederatedPolicy;
@@ -79,13 +84,13 @@ function isKeyManifest(value: unknown): value is MsrKeyManifest {
   return true;
 }
 
-function capabilityForRoute(method: string, path: readonly string[], env: Env): CapabilityRequest | null {
+function capabilityForRoute(method: string, path: readonly string[], env: Env, context?: IsabellaGovernanceContext): CapabilityRequest | null {
   const route = path.join("/");
   const base = {
-    principalId: "service:tamv-isabella-api",
-    tenantId: env.TAMV_TENANT_ID?.trim() || "tamv",
+    principalId: context?.principalId || "service:tamv-isabella-api",
+    tenantId: context?.tenantId || env.TAMV_TENANT_ID?.trim() || "tamv",
     riskScore: 25,
-    mfaVerified: false,
+    mfaVerified: context?.mfaVerified === true,
   } as const;
 
   if (method === "POST" && route === "model/chat") {
@@ -202,8 +207,9 @@ export function authorizeIsabellaCapability(
   path: readonly string[],
   env: Env,
   now = new Date(),
+  context?: IsabellaGovernanceContext,
 ): IsabellaGovernanceResult | null {
-  const capability = capabilityForRoute(method.toUpperCase(), path, env);
+  const capability = capabilityForRoute(method.toUpperCase(), path, env, context);
   if (!capability) return null;
   return defaultGate(capability, env, now);
 }
