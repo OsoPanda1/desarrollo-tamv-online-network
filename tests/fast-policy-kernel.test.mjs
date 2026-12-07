@@ -4,13 +4,11 @@ import test from "node:test";
 import {
   FAST_GOVERNANCE_SCHEMA,
   FastGovernanceKernel,
-  type FastGovernanceSnapshot,
-  type FastGovernanceRequest,
 } from "../lib/governance/fast-policy-kernel.ts";
 
 const NOW = new Date("2026-12-07T12:00:00.000Z");
 
-function snapshot(rules: FastGovernanceSnapshot["rules"] = [], revision = 1): FastGovernanceSnapshot {
+function snapshot(rules = [], revision = 1) {
   return {
     schema: FAST_GOVERNANCE_SCHEMA,
     revision,
@@ -20,7 +18,7 @@ function snapshot(rules: FastGovernanceSnapshot["rules"] = [], revision = 1): Fa
   };
 }
 
-const request: FastGovernanceRequest = {
+const request = {
   action: "bookpi.append",
   principalId: "service:isabella",
   tenantId: "tamv",
@@ -29,10 +27,10 @@ const request: FastGovernanceRequest = {
   mfaVerified: true,
 };
 
-function rule(overrides: Partial<FastGovernanceSnapshot["rules"][number]> = {}) {
+function rule(overrides = {}) {
   return {
     id: "allow-ledger",
-    effect: "ALLOW" as const,
+    effect: "ALLOW",
     actions: ["bookpi.append"],
     principals: ["service:isabella"],
     tenants: ["tamv"],
@@ -117,7 +115,7 @@ test("no permite alterar el snapshot instalado a través del objeto original", (
   const kernel = new FastGovernanceKernel();
   const policy = snapshot([rule()]);
   kernel.installSnapshot(policy, NOW);
-  (policy.rules[0] as { effect: "ALLOW" | "DENY" }).effect = "DENY";
+  policy.rules[0].effect = "DENY";
   assert.equal(kernel.decide(request, NOW).reason, "ALLOW_RULE_MATCHED");
 });
 
