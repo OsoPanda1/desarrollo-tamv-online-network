@@ -1,14 +1,15 @@
 """Pruebas obligatorias del PDP (modo verificador inyectado, sin red)."""
 
 import json
+import time
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from isabella_runtime import AuthzError, Runtime  # noqa: E402
+from isabella_runtime import Runtime  # noqa: E402
 
-CATALOG = json.loads((Path(__file__).resolve().parent / "catalog.json").read_text())
+CATALOG = json.loads((Path(__file__).resolve().parent.parent / "catalog.json").read_text())
 
 
 class FakeVerifier:
@@ -38,7 +39,7 @@ def test_basic_allow():
         "scopes": ["memory:read"], "iss": "i", "aud": "a",
         "jti": "j1", "iat": 1000, "exp": 1900,
     })
-    d = rt.authorize(req("memory:read", None)).decision
+    d = rt.authorize(req("memory:read", None))["decision"]
     assert d["allowed"], d
 
 
@@ -54,7 +55,7 @@ def test_client_assurance_ignored_on_high_scope():
         "governance:approve", None,
         assurance="aal3", stepUpVerified=True, dualControlVerified=True,
         environment="controlled",
-    )).decision
+    ))["decision"]
     assert not d["allowed"], "client-supplied assurance must NOT bypass ABAC"
     assert d["code"] == "ASSURANCE_INSUFFICIENT", d
 
@@ -66,7 +67,7 @@ def test_high_scope_allowed_with_claims():
         "dual_control": True, "environment": "controlled",
         "iss": "i", "aud": "a", "jti": "j3", "iat": 1000, "exp": 1900,
     })
-    d = rt.authorize(req("governance:approve", None)).decision
+    d = rt.authorize(req("governance:approve", None))["decision"]
     assert d["allowed"], d
 
 
@@ -76,7 +77,7 @@ def test_cross_tenant_denied():
         "scopes": ["memory:read"], "iss": "i", "aud": "a",
         "jti": "j4", "iat": 1000, "exp": 1900,
     })
-    d = rt.authorize(req("memory:read", "tenant-999")).decision
+    d = rt.authorize(req("memory:read", "tenant-999"))["decision"]
     assert not d["allowed"] and d["code"] == "TENANT_BOUNDARY_VIOLATION", d
 
 
@@ -84,15 +85,14 @@ def test_replay_detected():
     claims = {
         "sub": "u1", "tenantId": "tenant-001", "roles": ["member"],
         "scopes": ["memory:read"], "iss": "i", "aud": "a",
-        "jti": "j5", "iat": 1000, "exp": 1900,
+        "jti": "j5", "iat": int(time.time()), "exp": int(time.time()) + 600,
     }
     rt = make_runtime(claims)
-    assert rt.authorize(req("memory:read", None)).decision["allowed"]
-    try:
-        rt.authorize(req("memory:read", None))
-        assert False, "replay should be detected"
-    except AuthzError as e:
-        assert e.code == "TOKEN_REPLAY"
+    assert rt.authorize(req("memory:read", None))["decision"]["allowed"]
+    # Replay is denied fail-closed in the response (no exception escapes authorize).
+    second = rt.authorize(req("memory:read", None))["decision"]
+    assert not second["allowed"], "replay must be denied"
+    assert second["code"] == "TOKEN_REPLAY", second
 
 
 if __name__ == "__main__":

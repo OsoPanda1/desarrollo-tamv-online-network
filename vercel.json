@@ -1,5 +1,41 @@
 {
-  "crons": [
-    { "path": "/api/cron/evolution-engine", "schedule": "0 6 * * *" }
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "app": {
+      "root": ".",
+      "framework": "nextjs",
+      "bindings": [
+        {
+          "type": "service",
+          "service": "latido-g",
+          "format": "url",
+          "env": "LATIDO_G_URL"
+        }
+      ]
+    },
+    "isabella": {
+      "root": "services/isabella",
+      "framework": "express",
+      "installCommand": "corepack pnpm install --frozen-lockfile",
+      "buildCommand": "corepack pnpm run build:dist"
+    },
+    "latam-aegis-x": {
+      "root": "services/isabella/latam-aegis-x",
+      "framework": "fastapi",
+      "entrypoint": "main:app"
+    },
+    "latido-g": {
+      "root": "services/latido-g",
+      "runtime": "container",
+      "entrypoint": "Dockerfile"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "app"
+      }
+    }
   ]
 }
