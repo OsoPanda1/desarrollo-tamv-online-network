@@ -95,7 +95,7 @@ export class HeptafederatedPolicyAdapter {
     const compiledRules: FastGovernanceRule[] = policy.rules.map((rule) => ({
       id: rule.id,
       effect: rule.effect,
-      actions: rule.actions.map((action) => `${rule.federation}:${rule.surface}:${action}`),
+      actions: rule.actions.map((action: string) => `${rule.federation}:${rule.surface}:${action}`),
       principals: [...rule.principals],
       tenants: [...rule.tenants],
       resources: [...rule.resources],
@@ -111,6 +111,11 @@ export class HeptafederatedPolicyAdapter {
       rules: compiledRules,
     };
     return this.kernel.installSnapshot(snapshot, now);
+  }
+
+  /** Extend the runtime lease of the already-verified policy in memory. */
+  renewPolicyLease(now = new Date()): SnapshotInstallResult {
+    return this.kernel.renewSnapshot(now);
   }
 
   decide(request: CapabilityRequest, now = new Date()): FastGovernanceDecision {
