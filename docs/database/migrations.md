@@ -130,3 +130,26 @@ Docker Desktop está instalado en el equipo de trabajo, pero WSL2 no puede inici
 - Exportación/importación lógica: 8 tablas exportadas a JSON (incluye `tamv_schema_migrations`) e importadas en una segunda base `tamv_import` que replicó el plan. Conteos y SHA-256 de filas coinciden, ignorando `applied_at` porque la segunda base reaplicó el plan. No es un respaldo físico `pg_dump`.
 
 **Producción no fue modificada.** La CLI de Vercel no entrega las variables sensibles (`DATABASE_URL`) a `vercel env run`, así que el plan real sigue pendiente. Antes de aplicar en producción hacen falta un respaldo restaurable verificado, un plan fresco con digest y una ventana de mantenimiento.
+
+## Bootstrap de una base vacía — receta verificada el 2026-12-08
+
+El repositorio **no contiene un volcado de la línea base**. `0001` y `0002` sólo crean índices; asumen que las tablas del esquema Drizzle ya existen. Por eso una base realmente vacía no puede arrancar ejecutando sólo `db:migrate:apply`.
+
+Receta probada con PostgreSQL 18.7 desechable:
+
+1. Generar el esquema base desde `lib/db/schema.ts` con `drizzle-kit push`. **`drizzle-kit` no es una dependencia fijada en `package.json`**; hay que instalarla en un entorno de operador o añadirla con revisión.
+2. Crear `public.tamv_schema_migrations` vacía con el DDL que usa el migrador (`name`, `sha256`, `applied_at`).
+3. Ejecutar `pnpm db:migrate:plan`, revisar identidad, pendientes y digest.
+4. Ejecutar `pnpm db:migrate:apply --plan-digest DIGEST_DEL_PLAN`.
+5. Ejecutar `pnpm db:preflight -- --strict` y `pnpm db:preflight --strict --expect-0008`.
+
+Resultado de la corrida del 2026-12-08 sobre `tamv_fresh` (base local desechable, no producción):
+
+- 27/27 migraciones aplicadas y verificadas por el migrador.
+- 74 tablas en `public`.
+- Segunda planificación: 0 pendientes, digest `87d58b052e9af266ab7854e204423eeedd3c9fd11d4898e5190aa78b0f0af267`.
+- `db-preflight --strict` y `--expect-0008`: sin hallazgos.
+
+**Por qué no basta con sembrar el tracker.** En una prueba previa se marcaron `0001`–`0021` como aplicadas sobre una base que no contenía `forum_topics`; `0024_forum_reactions.sql` falló con `relation "public.forum_topics" does not exist` y su transacción se revirtió. Marcar una migración como aplicada sin que el esquema real la contenga produce un historial falso. La reconciliación de línea base debe demostrar que el esquema base contiene el efecto de cada migración registrada.
+
+**Límite de la receta.** Funciona hoy porque el esquema Drizzle es un superconjunto idempotente de varias migraciones. Cualquier migración futura con DDL no idempotente puede romper el replay. Un bootstrap versionado y revisado sigue siendo trabajo pendiente; no se declara resuelto por esta prueba.

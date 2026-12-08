@@ -139,7 +139,7 @@ El corpus es reproducible (12 documentos versionados) y se valida con `npm run i
 
 ### 4.10 API pública y federación
 
-Un contrato OpenAPI documenta 28 rutas: salud, investigación, HCU, exportaciones, ecosistema, procedencia, evidencia, estándar, logros, observabilidad, TAMV Pass, foro, catálogo público de celdas y grafo público de conocimiento. El catálogo de ecosistema distingue `catalogued`, `contracted`, `adapter_implemented`, `contract_tested` y `verified`.
+Un contrato OpenAPI documenta 31 rutas: salud, investigación, HCU, exportaciones, ecosistema, procedencia, evidencia, estándar, logros, observabilidad, TAMV Pass, foro, catálogo público de celdas y grafo público de conocimiento. El contrato todavía no cubre las reacciones del foro ni el motor de evolución. El catálogo de ecosistema distingue `catalogued`, `contracted`, `adapter_implemented`, `contract_tested` y `verified`.
 
 Un endpoint documentado no es un endpoint desplegado. La federación se activa sólo con URL HTTPS verificada y contratos explícitos.
 
@@ -147,7 +147,7 @@ Un endpoint documentado no es un endpoint desplegado. La federación se activa s
 
 Identidad interna, CLA versionado, concesiones por rutas y vigencia, revisiones, escaneo heurístico, webhook de GitHub y evidencia de migración y promoción. Foro comunitario y social relay.
 
-Las APIs de migración y promoción **sólo registran evidencia**; no ejecutan SQL ni despliegues. La migración `0008_collaboration_governance.sql` existe, pero no está aplicada; el webhook no está instalado y no hay aceptaciones CLA autenticadas de personas reales.
+Las APIs de migración y promoción **sólo registran evidencia**; no ejecutan SQL ni despliegues. La migración `0008_collaboration_governance.sql` existe y se aplicó sin errores en una base nueva desechable el 2026-12-08; **no hay evidencia de que esté aplicada en producción**. El webhook de GitHub está implementado con verificación de firma, pero no consta instalado en el repositorio, y no hay aceptaciones CLA autenticadas de personas reales.
 
 ### 4.12 HCU y visualización territorial
 
@@ -178,36 +178,44 @@ Las cifras de horas de desarrollo que aparecen en publicaciones del autor son **
 
 ## 6. Qué está implementado y es reproducible
 
-Conteos del árbol de trabajo de la última auditoría (corte 2026-12-05; recalculados en este corte):
+Conteos recalculados sobre el árbol de trabajo del 2026-12-08 (no sobre un commit publicado):
 
 | Artefacto | Cantidad |
 |---|---:|
-| Páginas (`app/**/page.tsx`) | 62 |
-| Route Handlers (`app/**/route.ts`) | 100 |
-| Archivos TypeScript de dominio (`lib/`) | 168 |
-| Componentes (`components/`) | 117 |
-| Migraciones SQL versionadas | 21 archivos (19 secuencias; dos colisiones históricas documentadas) |
-| Archivos de prueba | 132 |
-| Documentos Markdown versionados | 257 |
-| Rutas en OpenAPI | 28 |
+| Páginas (`app/**/page.tsx`) | 70 |
+| Route Handlers (`app/**/route.ts`) | 117 |
+| Archivos TypeScript de dominio (`lib/`) | 200 |
+| Componentes (`components/**/*.tsx`) | 124 |
+| Migraciones SQL versionadas | 27 archivos (25 secuencias; dos colisiones históricas documentadas) |
+| Archivos de prueba | 162 |
+| Documentos Markdown versionados | 177 |
+| Rutas en OpenAPI | 31 |
 | Documentos del corpus Isabella | 12 |
+| Scripts npm | 45 |
 | Registros BibTeX de soberanía digital | 364 |
 
-### Última validación local registrada — corte 2026-12-05 (histórica; no valida el commit actual)
+### Verificación funcional local — 2026-12-08
 
-| Comando | Resultado local |
+| Comprobación | Resultado |
 |---|---|
-| `npm test` | 845 pruebas, 845 aprobadas, 0 fallos |
+| `npm test` | 1074 pruebas, 1074 aprobadas, 0 fallos |
 | `npm run typecheck` | Sin errores |
-| `npm run build` | Build de producción correcto |
-| `npm run env:check` | 83 variables documentadas, 82 leídas, 0 sin documentar, 0 sin uso |
-| `npm run isabella:corpus:check` | Corpus actualizado, 12 documentos |
+| `npm run build` | Build de producción correcto; evidencia SHA-512 escrita |
+| `npm run env:check` | 99 variables documentadas, 95 leídas, 0 sin documentar, 0 sin uso |
+| `npm run isabella:corpus:check` | Corpus de 12 documentos actualizado |
 | `npm run docs:encyclopedia:check` | 12 pruebas aprobadas |
-| `npm run audit:gaps -- --strict` | 0 hallazgos altos; 2 avisos de colisiones históricas documentadas |
 | `npm run security:secrets` | Sin credenciales de alta confianza en archivos rastreados |
-| `npm run deploy:verify:check` | Evidencia de despliegue válida |
+| `npm run presentation:check` | Informe ejecutivo sincronizado |
+| `npm run knowledge:validate` | Registro de fuentes y ledger de cobertura válidos |
+| `npm run msr:v2:vectors:check` | Vectores MSR v2 conformes |
+| `npm run audit:gaps -- --strict` | 0 hallazgos altos; 2 avisos de colisiones históricas documentadas |
 
-Estos resultados son **locales e históricos**: corresponden al árbol de trabajo del 2026-12-05 usado para preparar este corte, no al commit publicado ni a CI remoto. No equivalen a CI remoto verde. Un commit posterior o un despliegue distinto requieren volver a ejecutar todas las compuertas.
+Además, dos verificaciones con PostgreSQL 18.7 desechable en `127.0.0.1:55432` (nunca contra producción):
+
+- **Autenticación de extremo a extremo:** 15/15 comprobaciones. Alta con correo/contraseña, cookie de sesión, lectura de sesión, consentimiento de política persistido, rechazo de consentimiento anónimo (401) y de origen cruzado (403), cierre de sesión, nuevo inicio de sesión, rechazo de contraseña incorrecta (401) y de alta duplicada (422). Las filas de `user`, `session` y `account_policy_consents` se confirmaron directamente en la base.
+- **Migraciones desde una base nueva:** 27/27 migraciones aplicadas con el migrador oficial, plan con digest y verificación posterior; 74 tablas; segunda planificación con 0 pendientes; `db-preflight --strict` y `--expect-0008` sin hallazgos. La receta y su límite están en [`docs/database/migrations.md`](docs/database/migrations.md).
+
+Estos resultados son **locales**. No equivalen a CI remoto verde ni a producción verificada. La CI sigue bloqueada por facturación y la base de producción no es accesible desde este entorno.
 
 ### Comandos base
 
@@ -256,7 +264,21 @@ Comprobado:
 
 Lo desplegado y observado es una **superficie HTTP pública**. No se observó base de datos conectada, readiness 200, escritura, autenticación real, pagos, ORCID, foro o social relay contra PostgreSQL.
 
-La evidencia se refiere a `b062e18`; no cubre los cambios documentales posteriores ni debe extrapolarse a ellos.
+La evidencia se refiere a `b062e18`; no cubre los cambios documentales posteriores ni debe extrapolarse a ellos. El árbol de trabajo actual (HEAD local `d2f0c91` más los cambios de esta revisión) **no está desplegado**.
+
+### 7.1 Infraestructura e integraciones: qué existe y qué falta
+
+| Área | Implementado en el repositorio | Estado operativo | Qué falta |
+|---|---|---|---|
+| Buckets / almacenamiento de objetos | No hay cliente S3, GCS ni Blob. Los adjuntos del foro se guardan como `bytea` en PostgreSQL (migración `0021`) y se sirven por `/api/forum/attachments/{id}`. | No requiere bucket para el alcance actual. | Sólo si se migra a almacenamiento externo: proveedor, credenciales, retención, URLs firmadas y pruebas de acceso. |
+| Kubernetes | No hay manifiestos. El objetivo de despliegue es Vercel (`vercel.json` con servicios `app`, `isabella`, `latam-aegis-x` y `latido-g`). Existen `docker-compose.yml`, `Dockerfile` y Dockerfiles auxiliares. | No aplica al despliegue actual. | Si se exige Kubernetes: clúster, manifiestos, ingress, secrets, probes, HPA y pipeline. Hoy no hay clúster ni credenciales. |
+| Feature flags | `evo_flags` para el motor de evolución; el resto se controla por entorno (`TAMV_RATE_LIMIT_ENABLED`, `EVOLUTION_*`). | Flags en base de datos y variables de entorno; sin proveedor externo. | Catálogo único, auditoría de cambios y despliegue gradual si se adopta un proveedor. |
+| Webhooks | Stripe (`/api/webhooks/stripe`), GitHub (`/api/v1/collaboration/webhooks/github`) y motor de evolución (`/api/evolution-engine/webhook`), con verificación de firma y ledger idempotente. | Implementados y cubiertos por pruebas locales. No hay endpoints registrados ni secretos de producción observados. | Registrar endpoints, secretos, reintentos, alertas y evidencia de entregas reales. |
+| Base de datos | Drizzle ORM sobre PostgreSQL; 27 migraciones con plan/apply por digest, bloqueo consultivo y preflight. | 27/27 aplicadas en una base nueva desechable; producción no verificada. | Bootstrap de línea base versionado (hoy depende de generar el esquema Drizzle con `drizzle-kit`, que no es dependencia del repo), `DATABASE_URL` de producción y backup restaurable. |
+| APIs | 117 Route Handlers; OpenAPI documenta 31 rutas GET. | Contrato versionado; no todas las rutas están documentadas ni desplegadas. | Documentar reacciones de foro, evolución y rutas internas; publicar una base URL verificada. |
+| Scripts | 45 scripts npm: pruebas, compuertas, migraciones, evidencia, presentación, conocimiento y verificación de despliegue. | Ejecutables en local; la CI no corre por el bloqueo de facturación. | Ejecución en CI y publicación de resultados por commit. |
+
+Ninguna de estas filas se convierte en "listo" por existir el archivo: la columna de estado separa lo implementado de lo operativo.
 
 ---
 
@@ -264,8 +286,9 @@ La evidencia se refiere a `b062e18`; no cubre los cambios documentales posterior
 
 | Elemento | Estado | Qué falta |
 |---|---|---|
-| CI verde sobre el SHA candidato | **No verificado** | Los runs recientes fallan o quedan en cola sin pasos ni logs accesibles; no se ha confirmado la causa raíz. |
-| Migraciones aplicadas | **No verificadas** | Falta acceso al ledger PostgreSQL, preflight, plan y digest revisado. No aplicar por inferencia. |
+| CI verde sobre el SHA candidato | **Bloqueado** | GitHub Actions no inicia trabajos: «The job was not started because your account is locked due to a billing issue». No se puede afirmar CI verde. |
+| Migraciones aplicadas en producción | **No verificadas** | Falta acceso a la base de producción, plan fresco con digest revisado y backup restaurable. No aplicar por inferencia. |
+| Bootstrap de una base nueva | **Verificado sólo en local** | La receta probada depende de generar el esquema Drizzle con `drizzle-kit`, que no está fijado como dependencia del repositorio. Falta un bootstrap versionado y revisado. |
 | Readiness 200 | **No verificado en el commit actual** | La última evidencia corresponde a `b062e18`. |
 | Restauración de backup | **Desconocido** | Simulacro con fechas, tamaños y conteos. |
 | Alertas en producción | **Desconocido** | Alerta de prueba recibida por una persona de guardia. |
@@ -273,8 +296,8 @@ La evidencia se refiere a `b062e18`; no cubre los cambios documentales posterior
 | Aprobaciones legales de cobro | **Desconocido** | Revisión jurídica, fiscal y de reembolsos firmada. |
 | Rollback e incidentes | **Declarado** | Simulacro medido y contactos publicados. |
 | ORCID operativo | **Bloqueado** | Retorno real, callback registrado y persistencia. |
-| Colaboración gobernada operativa | **Bloqueado** | Migración 0008 aplicada, webhook instalado y CLA aceptados. |
-| MSR v2 en producción | **No verificado** | Migraciones 0013 y 0015 aplicadas y pruebas contra PostgreSQL. |
+| Colaboración gobernada operativa | **Bloqueado en producción** | 0008 aplicada en producción, webhook instalado y CLA aceptados. La migración se verificó en una base local desechable. |
+| MSR v2 en producción | **No verificado** | Migraciones 0013 y 0015 aplicadas en producción y pruebas contra esa base. Ambas se aplicaron en la base local desechable. |
 | Anclaje externo del manual de integridad | **Pendiente** | Proveedores RFC 3161 y OpenTimestamps, depósito de raíces en Zenodo y decisiones del comité. |
 | HSM y comité de custodia | **Pendiente** | Proveedor de HSM, integrantes del comité y procedimiento de quórum. |
 | Verificación externa | **Ausente** | Dictamen o certificación de un tercero. |
@@ -380,12 +403,14 @@ Las versiones exactas se leen de `package.json` y del lockfile; esta lista no im
 | Dimensión | Estado |
 |---|---|
 | Aplicación y documentación | Implementadas |
-| Suite local | 845/845 en el corte local del 2026-12-05 |
+| Suite local | 1074/1074 (2026-12-08) |
 | Typecheck y build local | Correctos |
+| Autenticación de extremo a extremo | 15/15 en PostgreSQL desechable (2026-12-08) |
+| Migraciones en base nueva | 27/27 y preflight estricto sin hallazgos (2026-12-08) |
 | Despliegue observado | `b062e18`, 11/11 comprobaciones HTTP |
-| Readiness | 503 (base de datos no configurada) |
-| CI remoto | Bloqueado por facturación |
-| Migraciones aplicadas | No verificadas |
+| Readiness | 503 en la última observación; base de datos no configurada |
+| CI remoto | Bloqueado por facturación de GitHub |
+| Migraciones aplicadas en producción | No verificadas |
 | Cobros | Desactivados |
 | ORCID | Sin retorno real |
 | Auditoría externa | Ausente |
@@ -414,8 +439,8 @@ Si una credencial pudo exponerse, rótala en el proveedor, revoca la anterior, a
 
 - **Licencia del código:** Apache-2.0 en `LICENSE`, aplicable al software original.
 - **Documentación narrativa original:** CC BY 4.0 en `LICENSE-DOCS`.
-- **Licenciamiento híbrido en revisión:** ODbL 1.0 sólo para bases de datos públicas con manifiesto individual y revisión de procedencia; la licencia privada TAMV permanece en borrador y no se anuncia como vigente.
-- **Activos de terceros, marca y datos personales:** conservan sus propios términos y requieren revisión específica.
+- **Licenciamiento híbrido por activo:** Apache-2.0 para el software, CC BY 4.0 para la documentación narrativa original, ODbL 1.0 sólo para bases de datos públicas aprobadas con manifiesto individual, y licencia privada TAMV únicamente para los activos enumerados. No existe una licencia universal que cubra todo el repositorio.
+- **Activos de terceros, marca, afiliación e identidad, y datos personales:** conservan sus propios términos y requieren instrumentos separados y revisión específica.
 
 La separación de licencias no constituye una auditoría jurídica de cada archivo ni autoriza material de terceros. Consulta [LICENSES.md](LICENSES.md), el [estado de licenciamiento](docs/governance/licensing-status.md) y el [plan jurídico](docs/legal/LICENSING-IMPLEMENTATION-PLAN.md). Las notas de trabajo no equivalen a una opinión legal.
 
