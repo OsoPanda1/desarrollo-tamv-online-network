@@ -150,6 +150,7 @@ export class FastGovernanceKernel {
     if (!Number.isSafeInteger(maxSnapshotAgeMs) || maxSnapshotAgeMs < 1 || maxSnapshotAgeMs > MAX_SNAPSHOT_AGE_MS) {
       throw new RangeError("maxSnapshotAgeMs out of range");
     }
+    this.maxSnapshotAgeMs = maxSnapshotAgeMs;
   }
 
   installSnapshot(snapshot: FastGovernanceSnapshot, now = new Date()): SnapshotInstallResult {
