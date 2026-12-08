@@ -134,7 +134,7 @@ test("missing policy configuration fails closed before calling LATIDO-G", async 
   assert.equal((await response.json()).error, "LATAMV_GOVERNANCE_NOT_CONFIGURED_OR_INVALID");
 });
 
-test("verified signed policy is valid within its runtime lease and fails closed once the lease expires", () => {
+test("verified signed policy renews its runtime lease while the signature is valid and fails closed after signature expiry", () => {
   const gate = createIsabellaGovernanceGate();
   const env = signedEnv([allowToy], 1, (value) => value, 60 * 60 * 1_000);
   const first = gate(CAPABILITY, env, NOW);
@@ -142,8 +142,11 @@ test("verified signed policy is valid within its runtime lease and fails closed 
   // The runtime lease is capped at MAX_SNAPSHOT_AGE_MS (5 min); inside it the policy still allows.
   const withinLease = gate(CAPABILITY, env, new Date(NOW.getTime() + 60_000));
   assert.equal(withinLease.ok, true);
-  // Past the lease the gate must deny (503) and never silently refresh the same revision.
+  // Past the runtime lease, a still-valid signature renews the lease instead of re-installing a revision.
   const afterLease = gate(CAPABILITY, env, new Date(NOW.getTime() + 301_000));
-  assert.equal(afterLease.ok, false);
-  if (!afterLease.ok) assert.equal(afterLease.status, 503);
+  assert.equal(afterLease.ok, true);
+  // Once the signed policy itself expires, the gate fails closed.
+  const afterSignatureExpiry = gate(CAPABILITY, env, new Date(NOW.getTime() + 3_601_000));
+  assert.equal(afterSignatureExpiry.ok, false);
+  if (!afterSignatureExpiry.ok) assert.equal(afterSignatureExpiry.status, 503);
 });
