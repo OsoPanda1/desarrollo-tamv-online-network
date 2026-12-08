@@ -134,12 +134,16 @@ test("missing policy configuration fails closed before calling LATIDO-G", async 
   assert.equal((await response.json()).error, "LATAMV_GOVERNANCE_NOT_CONFIGURED_OR_INVALID");
 });
 
-test("verified signed policy refreshes its short runtime lease without re-signing", () => {
+test("verified signed policy is valid within its runtime lease and fails closed once the lease expires", () => {
   const gate = createIsabellaGovernanceGate();
   const env = signedEnv([allowToy], 1, (value) => value, 60 * 60 * 1_000);
   const first = gate(CAPABILITY, env, NOW);
   assert.equal(first.ok, true);
+  // The runtime lease is capped at MAX_SNAPSHOT_AGE_MS (5 min); inside it the policy still allows.
+  const withinLease = gate(CAPABILITY, env, new Date(NOW.getTime() + 60_000));
+  assert.equal(withinLease.ok, true);
+  // Past the lease the gate must deny (503) and never silently refresh the same revision.
   const afterLease = gate(CAPABILITY, env, new Date(NOW.getTime() + 301_000));
-  assert.equal(afterLease.ok, true);
-  if (afterLease.ok) assert.equal(afterLease.revision, 1);
+  assert.equal(afterLease.ok, false);
+  if (!afterLease.ok) assert.equal(afterLease.status, 503);
 });
