@@ -1,0 +1,29 @@
+import { randomUUID } from "node:crypto";
+import { pgQuery } from "@/lib/evolution-engine/pg";
+import { runCycle } from "@/lib/evolution-engine/cycle";
+import { createGitHubReader } from "@/lib/evolution-engine/github";
+import { createPgEngineStore } from "@/lib/evolution-engine/store";
+import { verifyBearer } from "@/lib/evolution-engine/auth";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+export const maxDuration = 300;
+
+/** Invocado por Vercel Cron. Vercel envía Authorization: Bearer <CRON_SECRET>. */
+export async function GET(request: Request) {
+  if (!verifyBearer(request.headers.get("authorization"), process.env.CRON_SECRET)) {
+    return Response.json({ error: "unauthorized" }, { status: 401, headers: { "cache-control": "no-store" } });
+  }
+  const token = process.env.GITHUB_TOKEN_READ;
+  if (!token) return Response.json({ error: "GITHUB_TOKEN_READ no configurado" }, { status: 503 });
+  const result = await runCycle({
+    store: createPgEngineStore(pgQuery),
+    github: createGitHubReader({ token, owner: process.env.GITHUB_OWNER ?? "OsoPanda1" }),
+    masterRepo: process.env.EVOLUTION_MASTER_REPO ?? "desarrollo-tamv-online-network",
+    actor: "cron",
+    cycleId: randomUUID(),
+    discover: true,
+    scanLimit: 20,
+  });
+  return Response.json(result, { headers: { "cache-control": "no-store" } });
+}
