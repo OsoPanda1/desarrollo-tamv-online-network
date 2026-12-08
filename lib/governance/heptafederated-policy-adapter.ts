@@ -113,6 +113,11 @@ export class HeptafederatedPolicyAdapter {
     return this.kernel.installSnapshot(snapshot, now);
   }
 
+  /** Extend the runtime lease of the already-verified policy in memory. */
+  renewPolicyLease(now = new Date()): SnapshotInstallResult {
+    return this.kernel.renewSnapshot(now);
+  }
+
   decide(request: CapabilityRequest, now = new Date()): FastGovernanceDecision {
     if (!request || !FEDERATIONS.has(request.federation) || !SURFACES.has(request.surface)
       || !nonEmpty(request.action) || !nonEmpty(request.resourceId)) {

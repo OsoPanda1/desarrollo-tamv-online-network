@@ -235,7 +235,14 @@ export function createIsabellaGovernanceGate() {
     }
 
     let decision = adapter.decide(capability, now);
-    if (!decision.allowed && (decision.reason === "SNAPSHOT_EXPIRED" || decision.reason === "SNAPSHOT_UNAVAILABLE")) {
+    if (!decision.allowed && decision.reason === "SNAPSHOT_EXPIRED") {
+      const renewed = adapter.renewPolicyLease(now);
+      if (!renewed.installed) {
+        return invalidate(`LATAMV_GOVERNANCE_POLICY_${renewed.reason}`, minimumRevision);
+      }
+      lastRevision = renewed.revision ?? lastRevision;
+      decision = adapter.decide(capability, now);
+    } else if (!decision.allowed && decision.reason === "SNAPSHOT_UNAVAILABLE") {
       const refreshed = adapter.installPolicy(createRuntimeLease(verifiedPolicy, now), now);
       if (!refreshed.installed) {
         return invalidate(`LATAMV_GOVERNANCE_POLICY_${refreshed.reason}`, minimumRevision);

@@ -138,3 +138,20 @@ test("conserva la barrera de revisión incluso después de expirar el snapshot",
   };
   assert.equal(kernel.installSnapshot(refreshedSameRevision, new Date(NOW.getTime() + 240_000)).reason, "REVISION_CONFLICT");
 });
+
+test("renueva el lease del snapshot instalado sin aceptar contenido nuevo en la misma revisión", () => {
+  const kernel = new FastGovernanceKernel();
+  assert.equal(kernel.installSnapshot(snapshot([rule()], 9), NOW).installed, true);
+  const later = new Date(NOW.getTime() + 240_000);
+  assert.equal(kernel.decide(request, later).reason, "SNAPSHOT_EXPIRED");
+  const renewed = kernel.renewSnapshot(later);
+  assert.equal(renewed.installed, true);
+  assert.equal(kernel.decide(request, later).reason, "ALLOW_RULE_MATCHED");
+  // Renewal does not weaken the same-revision equivocation fence for external installs.
+  const changedSameRevision = {
+    ...snapshot([rule({ id: "changed" })], 9),
+    issuedAt: later.toISOString(),
+    expiresAt: new Date(later.getTime() + 240_000).toISOString(),
+  };
+  assert.equal(kernel.installSnapshot(changedSameRevision, later).reason, "REVISION_CONFLICT");
+});

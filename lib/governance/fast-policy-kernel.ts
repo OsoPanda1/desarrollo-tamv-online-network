@@ -143,10 +143,10 @@ export class FastGovernanceKernel {
   private rulesByAction = new Map<string, FastGovernanceRule[]>();
   private wildcardRules: FastGovernanceRule[] = [];
   private minimumRevision = 0;
-
   private readonly maxSnapshotAgeMs: number;
 
   constructor(maxSnapshotAgeMs = MAX_SNAPSHOT_AGE_MS) {
+    this.maxSnapshotAgeMs = maxSnapshotAgeMs;
     if (!Number.isSafeInteger(maxSnapshotAgeMs) || maxSnapshotAgeMs < 1 || maxSnapshotAgeMs > MAX_SNAPSHOT_AGE_MS) {
       throw new RangeError("maxSnapshotAgeMs out of range");
     }
@@ -163,7 +163,7 @@ export class FastGovernanceKernel {
     }
     const digest = snapshotDigest(snapshot);
     if (this.lastInstalledRevision === snapshot.revision && this.snapshotDigest !== digest) {
-      return { installed: false, reason: "REVISION_CONFLICT", revision: snapshot.revision };
+      return { installed: false, reason: "REVISION_CONFLICT", revision: this.snapshot?.revision ?? snapshot.revision };
     }
 
     // Clone and freeze to prevent mutation through caller-owned objects.
@@ -187,6 +187,32 @@ export class FastGovernanceKernel {
     this.rulesByAction = byAction;
     this.wildcardRules = wildcard;
     return { installed: true, reason: "INSTALLED", revision: snapshot.revision };
+  }
+
+  /**
+   * Renew the runtime lease of the snapshot that is already installed, without
+   * replacing its revision or its rule set. This never accepts caller-supplied
+   * policy content: the signed policy is still verified by the caller, and
+   * installSnapshot keeps rejecting a same-revision snapshot with a different
+   * digest. Renewal is limited to the policy that is already in memory.
+   */
+  renewSnapshot(now = new Date()): SnapshotInstallResult {
+    const current = this.snapshot;
+    if (!current || current.revision < this.minimumRevision) {
+      return { installed: false, reason: "INVALID_SNAPSHOT", revision: this.snapshot?.revision ?? null };
+    }
+    const renewed: FastGovernanceSnapshot = {
+      ...current,
+      issuedAt: now.toISOString(),
+      expiresAt: new Date(now.getTime() + this.maxSnapshotAgeMs).toISOString(),
+    };
+    if (!validSnapshot(renewed, now.getTime(), this.maxSnapshotAgeMs)) {
+      return { installed: false, reason: "INVALID_SNAPSHOT", revision: current.revision };
+    }
+    const ownedSnapshot = deepFreeze(structuredClone(renewed));
+    this.snapshot = ownedSnapshot;
+    this.snapshotDigest = snapshotDigest(ownedSnapshot);
+    return { installed: true, reason: "INSTALLED", revision: ownedSnapshot.revision };
   }
 
   /** Advance the trusted monotonic revocation fence before/alongside a refresh. */
@@ -214,7 +240,6 @@ export class FastGovernanceKernel {
     }
     if (now.getTime() >= Date.parse(snapshot.expiresAt)
       || now.getTime() - Date.parse(snapshot.issuedAt) > this.maxSnapshotAgeMs) {
-      this.clearSnapshot();
       return { allowed: false, reason: "SNAPSHOT_EXPIRED", revision: null, matchedRuleIds: [] };
     }
     if (snapshot.revision < this.minimumRevision) {
