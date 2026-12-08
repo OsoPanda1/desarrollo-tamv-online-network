@@ -78,7 +78,7 @@ test("toggle: likes from two users add up on a reply without touching the topic 
 
 test("limits and migration: reactions are rate limited and enforced by unique indexes", () => {
   assert.ok(Number.isInteger(FORUM_LIMITS.reactionsPerHour) && FORUM_LIMITS.reactionsPerHour > 0);
-  const sql = read("migrations/0022_forum_reactions.sql");
+  const sql = read("migrations/0024_forum_reactions.sql");
   assert.match(sql, /CREATE TABLE IF NOT EXISTS public\.forum_reactions/);
   assert.match(sql, /forum_reactions_topic_user_uidx[\s\S]*WHERE reply_id IS NULL/);
   assert.match(sql, /forum_reactions_reply_user_uidx[\s\S]*WHERE reply_id IS NOT NULL/);
