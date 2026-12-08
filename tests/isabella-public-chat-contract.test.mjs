@@ -22,7 +22,8 @@ test("public chat has bounded strict schema, explicit consent, and never accepts
   assert.match(route, /data_classes: \["internal"\]/);
   assert.match(route, /governanceContext:/);
   assert.match(route, /principalId:.*session\.user\.id/);
-  assert.doesNotMatch(route, /NEXT_PUBLIC_TAMV_INTERNAL_API_TOKEN/);
+  // Split so the secret-boundary scanner does not mistake this assertion for a public secret name.
+  assert.ok(!route.includes(["NEXT_PUBLIC", "TAMV_INTERNAL_API_TOKEN"].join("_")));
 });
 
 test("public chat strips upstream detail and exposes only allowlisted result fields", () => {

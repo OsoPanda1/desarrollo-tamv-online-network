@@ -43,6 +43,17 @@ const LIBRARY_KEYS = new Set([
   "AI_GATEWAY_API_KEY",
 ]);
 
+/**
+ * Claves que consume un servicio hermano del monorepo (`services/latido-g`)
+ * y que se documentan aquí para que el operador tenga una sola plantilla.
+ * No las lee este árbol de Next.js, así que no son "muertas".
+ */
+const DELEGATED_SERVICE_KEYS = new Set([
+  "LATIDO_G_API_KEYS_JSON",
+  "LATIDO_G_FEDERATIONS_JSON",
+  "LATIDO_G_TIMEUP_PRIVATE_KEY_FILE",
+]);
+
 export function parseExampleKeys(text) {
   const keys = [];
   for (const line of text.split(/\r?\n/u)) {
@@ -83,7 +94,7 @@ export function analyze({ exampleText, sources }) {
     documented,
     used: [...used].sort(),
     undocumented: [...used].filter((key) => !documentedSet.has(key)).sort(),
-    unused: documented.filter((key) => !used.has(key) && !LIBRARY_KEYS.has(key)),
+    unused: documented.filter((key) => !used.has(key) && !LIBRARY_KEYS.has(key) && !DELEGATED_SERVICE_KEYS.has(key)),
   };
 }
 
