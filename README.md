@@ -21,7 +21,7 @@ El foro comunitario cuenta en el código con lectura pública, búsqueda y filtr
 - Las rutas del servidor validan el origen de las escrituras, la sesión, el cuerpo de la solicitud, los límites por hora y el estado visible del contenido.
 - Las funciones de moderación requieren roles autorizados y justificación; las decisiones se registran en el esquema de auditoría.
 - Los adjuntos admitidos son PNG, JPEG, WebP, PDF, texto plano y Markdown, sujetos a los límites declarados por la política.
-- El foro no debe anunciar notificaciones, propuestas internas persistentes, exportación completa de actividad ni eliminación integral de datos comunitarios como funciones terminadas sin rutas, persistencia y pruebas correspondientes.
+- Se incorporó una bandeja privada de notificaciones para nuevas respuestas a conversaciones propias: migración `0026_forum_notifications.sql`, API autenticada `GET/PATCH /api/forum/notifications` e interfaz en el encabezado del foro. La escritura de la notificación se realiza en la misma transacción que la respuesta. Las notificaciones por resolución de reportes y otras acciones de moderación siguen pendientes; tampoco se debe afirmar que existen propuestas internas persistentes, exportación completa de actividad o eliminación integral de datos comunitarios sin rutas y pruebas correspondientes.
 
 ### Accesibilidad de audio
 
