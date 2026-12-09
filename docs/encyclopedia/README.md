@@ -12,6 +12,7 @@ Esta enciclopedia organiza definiciones, diseños, contratos, implementaciones o
 No otorga aprobación institucional, validez jurídica, acreditación académica, revisión por pares, titularidad intelectual ni garantía de seguridad.
 
 ## Navegación principal
+| [17. Investigación global, evidencia y arquitectura](17-investigacion-global-evidencia-arquitectura.md) | Extensión académica: epistemología, fuentes, grafo de conocimiento, procedencia, seguridad, gobernanza y hoja de ruta. |
 
 | Capítulo | Contenido |
 |---|---|
