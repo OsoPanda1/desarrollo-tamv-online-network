@@ -17,14 +17,21 @@ export async function POST(request: Request) {
   const token = process.env.GITHUB_TOKEN_READ;
   if (!token) return Response.json({ error: "GITHUB_TOKEN_READ no configurado" }, { status: 503 });
   const body = (await request.json().catch(() => ({}))) as { discover?: unknown };
-  const result = await runCycle({
-    store: createPgEngineStore(pgQuery),
-    github: createGitHubReader({ token, owner: process.env.GITHUB_OWNER ?? "OsoPanda1" }),
-    masterRepo: process.env.EVOLUTION_MASTER_REPO ?? "desarrollo-tamv-online-network",
-    actor: "admin",
-    cycleId: randomUUID(),
-    discover: body.discover === true,
-    scanLimit: 20,
-  });
-  return Response.json(result, { headers: { "cache-control": "no-store" } });
+  try {
+    const result = await runCycle({
+      store: createPgEngineStore(pgQuery),
+      github: createGitHubReader({ token, owner: process.env.GITHUB_OWNER ?? "OsoPanda1" }),
+      masterRepo: process.env.EVOLUTION_MASTER_REPO ?? "desarrollo-tamv-online-network",
+      actor: "admin",
+      cycleId: randomUUID(),
+      discover: body.discover === true,
+      scanLimit: 20,
+    });
+    return Response.json(result, { headers: { "cache-control": "no-store" } });
+  } catch {
+    return Response.json(
+      { error: "El motor de evolución no pudo completar el ciclo." },
+      { status: 503, headers: { "cache-control": "no-store" } },
+    );
+  }
 }

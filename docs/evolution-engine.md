@@ -25,7 +25,10 @@ Supabase ni Edge Functions.
 - Un candidato solo gana si pasa las puertas duras (sin `.env` versionado, seguridad >= 30),
   supera 60 puntos y supera al incumbente por el margen del slot.
 - Todas las comparaciones de secretos son en tiempo constante. Los secretos cortos (< 32) fallan cerrado.
-- `GET /api/evolution-engine/health` solo informa si cada secreto está `ok` o `missing`; no imprime valores.
+- `GET /api/evolution-engine/health` solo informa si cada secreto está `ok` o `missing` y si la
+  base responde `ok` o `error`; nunca imprime valores ni el texto del driver. El webhook responde
+  503 sin secreto configurado, 401 con firma inválida, 400 con JSON inválido y 413 si la carga
+  excede 1 MiB.
 
 ## Variables de entorno (Vercel → Settings → Environment Variables)
 

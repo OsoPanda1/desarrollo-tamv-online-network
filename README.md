@@ -198,7 +198,7 @@ Conteos recalculados sobre el árbol de trabajo del 2026-12-08 (no sobre un comm
 
 | Comprobación | Resultado |
 |---|---|
-| `npm test` | 1074 pruebas, 1074 aprobadas, 0 fallos |
+| `npm test` | 1077 pruebas, 1077 aprobadas, 0 fallos |
 | `npm run typecheck` | Sin errores |
 | `npm run build` | Build de producción correcto; evidencia SHA-512 escrita |
 | `npm run env:check` | 99 variables documentadas, 95 leídas, 0 sin documentar, 0 sin uso |
@@ -403,7 +403,7 @@ Las versiones exactas se leen de `package.json` y del lockfile; esta lista no im
 | Dimensión | Estado |
 |---|---|
 | Aplicación y documentación | Implementadas |
-| Suite local | 1074/1074 (2026-12-08) |
+| Suite local | 1077/1077 (2026-12-08) |
 | Typecheck y build local | Correctos |
 | Autenticación de extremo a extremo | 15/15 en PostgreSQL desechable (2026-12-08) |
 | Migraciones en base nueva | 27/27 y preflight estricto sin hallazgos (2026-12-08) |

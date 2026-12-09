@@ -90,3 +90,9 @@ test("LATIDO-G container entrypoint matches its Dockerfile command", async () =>
   assert.match(dockerfile, /^CMD \["python", "-m", "latido_g\.http_api"\]$/m);
   assert.match(dockerfile, /^EXPOSE 8080$/m);
 });
+
+test("the evolution engine cron is actually scheduled as the docs claim", () => {
+  assert.deepEqual(config.crons, [
+    { path: "/api/cron/evolution-engine", schedule: "0 6 * * *" },
+  ]);
+});

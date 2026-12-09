@@ -16,7 +16,12 @@ const consentSchema = z.object({
 export async function POST(request: Request) {
   if (!isSameOriginRequest(request)) return apiError("Origen no autorizado.", 403)
 
-  const session = await auth.api.getSession({ headers: request.headers })
+  let session: Awaited<ReturnType<typeof auth.api.getSession>>
+  try {
+    session = await auth.api.getSession({ headers: request.headers })
+  } catch {
+    return apiError("La autenticación no está disponible en este momento. Reintenta.", 503)
+  }
   if (!session?.user) return apiError("Inicia sesión para registrar la aceptación de la política.", 401)
 
   let body: unknown
