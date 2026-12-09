@@ -7,6 +7,7 @@ import { AttachmentList, AttachmentPicker, type PendingFile, type PublicAttachme
 import { ReportButton } from "@/components/forum/forum-report-button";
 import { FORUM_CATEGORY_POLICY } from "@/lib/forum/policy";
 import { SectionAudioGuide } from "@/components/shared/section-audio-guide";
+import { ForumNotifications } from "@/components/forum/forum-notifications";
 
 type Topic = {
   id: string; title: string; body: string; category: "general" | "research" | "projects" | "community";
@@ -200,6 +201,7 @@ export function ForumBoard({ canModerate = false }: { canModerate?: boolean }) {
         <Link className="rounded-full border border-[#c8c5bc] px-5 py-3 text-sm font-semibold text-[#17324a]" href="/foro/reglas">Reglas y temas para empezar</Link>
         <Link className="rounded-full border border-[#c8c5bc] px-5 py-3 text-sm font-semibold text-[#17324a]" href="/comunidad">Directorio comunitario</Link>
         {canModerate && <Link className="rounded-full border border-[#c8c5bc] px-5 py-3 text-sm font-semibold text-[#17324a]" href="/portal/moderacion/foro">Consola de moderación</Link>}
+        {authenticated && <ForumNotifications />}
       </div>
     </header>
 
