@@ -12,7 +12,6 @@ Esta enciclopedia organiza definiciones, diseños, contratos, implementaciones o
 No otorga aprobación institucional, validez jurídica, acreditación académica, revisión por pares, titularidad intelectual ni garantía de seguridad.
 
 ## Navegación principal
-| [17. Investigación global, evidencia y arquitectura](17-investigacion-global-evidencia-arquitectura.md) | Extensión académica: epistemología, fuentes, grafo de conocimiento, procedencia, seguridad, gobernanza y hoja de ruta. |
 
 | Capítulo | Contenido |
 |---|---|
@@ -37,6 +36,7 @@ No otorga aprobación institucional, validez jurídica, acreditación académica
 | [18. Registro de integración y reconciliación](18-registro-de-integracion-y-reconciliacion.md) | Decisiones de fusión, numeración, conflictos abiertos y mapa de integración. |
 | [19. Secciones pendientes de integración](19-secciones-pendientes-de-integracion.md) | Secciones heredadas que aún no se han revisado contra la evidencia. No son canónicas. |
 | [20. Citas, referencias y anexos no canónicos](20-anexos-no-canonicos-y-referencias.md) | Referencias, citas y material de investigación íntegro, marcado como no canónico. |
+| [Suplemento A. Investigación global, evidencia y arquitectura](17-investigacion-global-evidencia-arquitectura.md) | Extensión académica: epistemología, fuentes, grafo de conocimiento, procedencia, seguridad, gobernanza y hoja de ruta. |
 
 ## Acceso público y sostenibilidad
 
