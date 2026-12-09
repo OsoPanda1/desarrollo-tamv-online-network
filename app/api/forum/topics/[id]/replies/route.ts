@@ -98,7 +98,7 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
       return apiError("Alcanzaste el límite de veinte respuestas por hora.", 429);
     }
     const topic = await client.query(
-      "SELECT id, status FROM public.forum_topics WHERE id=$1 AND moderation_status='visible' FOR UPDATE",
+      `SELECT id, status, user_id AS "ownerId", title FROM public.forum_topics WHERE id=$1 AND moderation_status='visible' FOR UPDATE`,
       [id],
     );
     if (!topic.rowCount) {
@@ -115,6 +115,19 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
        RETURNING id, body, created_at AS "createdAt"`,
       [replyId, id, session.user.id, body],
     );
+    // Notify the topic owner inside the same transaction; never notify the actor
+    // about their own reply. The inbox is private and scoped to recipient_user_id.
+    const topicOwnerId = topic.rows[0].ownerId as string;
+    if (topicOwnerId !== session.user.id) {
+      const topicTitle = String(topic.rows[0].title ?? "tu conversación").slice(0, 155);
+      await client.query(
+        `INSERT INTO public.forum_notifications
+          (id, recipient_user_id, actor_user_id, notification_type, topic_id, reply_id, title, body)
+         VALUES ($1,$2,$3,'reply',$4,$5,$6,$7)
+         ON CONFLICT DO NOTHING`,
+        [randomUUID(), topicOwnerId, session.user.id, id, replyId, `Nueva respuesta: ${topicTitle}`, "Alguien respondió a una conversación que iniciaste."],
+      );
+    }
     await insertPendingAttachments(client, { topicId: id, replyId, userId: session.user.id }, attachments.files);
     await client.query("UPDATE public.forum_topics SET last_activity_at=now() WHERE id=$1", [id]);
     await client.query("COMMIT");
