@@ -56,7 +56,6 @@ No otorga aprobación institucional, validez jurídica, acreditación académica
 - [Brechas conocidas](evidence/known-gaps.md)
 - [Auditoría técnica ANUBIS SENTINEL + QIS v2.1 y blueprint defensivo](../security/anubis-sentinel-qis-audit-blueprint-v1.md)
 - [Registro JSON de afirmaciones ANUBIS SENTINEL + QIS (corte 2026-12-09)](evidence/anubis-sentinel-qis-claims-2026-12-09.json)
-- [Registro JSON de afirmaciones ANUBIS SENTINEL + QIS (corte 2026-12-09)](evidence/anubis-sentinel-qis-claims-2026-12-09.json)
 - [Censo completo del corpus local de Downloads (corte 2026-12-04)](evidence/downloads-local-corpus-inventory-2026-12-04.json)
 - [Inventario de procedencia del corpus local de Downloads (corte 2026-12-03, reemplazado por el censo)](evidence/downloads-local-corpus-inventory-2026-12-03.json)
 - [Análisis de brechas del corpus local de Downloads](../audits/downloads-local-corpus-gap-analysis-2026-12-03.md)
