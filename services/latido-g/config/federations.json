@@ -1,11 +1,18 @@
 {
+ "schema": "tamv-latido-g-federations/v2",
  "defined": [
-  "identidad",
-  "gobernanza",
-  "economia"
+  "hcu-fed-identity-trust",
+  "hcu-fed-knowledge-research",
+  "hcu-fed-governance-accountability",
+  "hcu-fed-artificial-intelligence",
+  "hcu-fed-learning-academia",
+  "hcu-fed-economy-participation",
+  "hcu-fed-place-community"
  ],
- "pending_definition_count": 4,
- "note": "El material del proyecto define 3 federaciones (identidad, gobernanza, economia). Heptafederado (7) no esta definido en este chat: las 4 restantes deben ser nombradas por el titular antes de activarse.",
+ "pending_definition_count": 0,
+ "require_all_defined_populated": true,
+ "source": "docs/architecture/federation-reconciliation.md §1; data/seed/hcu-federation-model.json",
+ "note": "Las siete federaciones canónicas TAMV están definidas. Definir un dominio no crea validadores: el motor exige al menos per_federation_threshold claves node activas por federación antes de arrancar; si una queda vacía, el arranque falla cerrado.",
  "per_federation_threshold": 1,
  "min_federations": 2
 }

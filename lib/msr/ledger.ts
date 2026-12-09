@@ -7,7 +7,10 @@
  *
  * Límites explícitos: es un piloto de un solo nodo. No es una red
  * descentralizada, no tiene auditoría externa, no implementa ML-DSA ni ZK-STARK
- * y no debe custodiar valor real.
+ * y no debe custodiar valor real. El reparto del 75 % es una regla contable
+ * sobre créditos internos sin valor monetario; no es una regalía legal sobre
+ * el código Apache-2.0 ni una promesa de pago. El modelo aplicable a ventas
+ * reales está en `docs/legal/MONETIZATION-MODEL.md`.
  */
 import { randomUUID } from "node:crypto";
 

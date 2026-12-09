@@ -18,6 +18,7 @@
 - **Código/know-how privado:** usar licencia privada sólo para componentes excluidos del repositorio público y descritos en un anexo firmado. No tratar una licencia privada como forma de recuperar derechos ya concedidos por Apache-2.0.
 - **Marca y afiliación:** publicar política de marca una vez verificada la titularidad y establecer autorizaciones escritas para uso oficial.
 - **Datos personales:** redactar aviso de privacidad, contratos de tratamiento, términos de membresía, retención, exportación y eliminación por separado. La licencia no es base jurídica para el tratamiento.
+- **Monetización y límites de la licencia abierta:** no presentar el 75 % como regalía sobre material Apache-2.0, CC BY u ODbL. El reparto sólo aplica a ventas netas del marketplace procesadas por TAMV; los servicios y módulos privados se cobran por contrato. La política ejecutable es `lib/licensing/monetization.ts` y su alcance está en `docs/legal/MONETIZATION-MODEL.md`.
 
 ## Fase C — aportaciones y cadena de titularidad
 
@@ -45,6 +46,7 @@
 - Cada dataset público con procedencia, manifiesto, derechos de contenido y revisión de privacidad.
 - Cada módulo privado separado técnicamente y excluido de los bundles/repositorios públicos.
 - Cada contribución con evidencia de procedencia y términos aceptados; en el marco de colaboración, aceptación del CLA vigente cuando corresponda.
+- Ninguna superficie pública promete regalías por reutilizar software Apache-2.0, documentación CC BY u ODbL; el 75 % se limita a ventas netas del marketplace y enlaza al modelo de monetización.
 - Política de marcas, aviso de privacidad y términos de afiliación publicados en documentos independientes.
 - No existen afirmaciones de empresa constituida, titularidad de marca registrada, certificación o afiliación oficial sin documentación.
 

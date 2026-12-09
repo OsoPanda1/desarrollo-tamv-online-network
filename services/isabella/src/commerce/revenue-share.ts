@@ -11,6 +11,11 @@
  *
  * Esto calcula; NO paga. El pago real (Stripe Connect, KYC, retenciones fiscales) es otra capa.
  * Invariante: suma(líneas) + plataforma + noAsignado === neto.
+ *
+ * Alcance de licencias: este reparto aplica al neto de ventas o servicios concretos
+ * procesados por TAMV. No es una regalía sobre la reutilización de software Apache-2.0,
+ * documentación CC BY 4.0 ni datasets ODbL, cuya licencia ya concede uso comercial.
+ * Ver `docs/legal/MONETIZATION-MODEL.md` y `lib/licensing/monetization.ts`.
  */
 
 import type { PlanId, SubscriptionStatus } from './types';

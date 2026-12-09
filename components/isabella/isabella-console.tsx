@@ -3,6 +3,8 @@
 import { useState, type FormEvent } from "react";
 import { AlertTriangle, ArrowUpRight, LoaderCircle, Send, ShieldCheck } from "lucide-react";
 
+import { ListenButton } from "@/components/shared/listen-button";
+
 type ChatMessage = { role: "user" | "assistant"; content: string };
 
 function publicError(code: string | undefined): string {
@@ -97,6 +99,13 @@ export function IsabellaConsole() {
             <article key={index} className={item.role === "user" ? "ml-auto max-w-[90%] rounded-2xl bg-sky-50 p-4 text-slate-900" : "mr-auto max-w-[95%] rounded-2xl border border-slate-200 bg-slate-50 p-4 text-slate-800"}>
               <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">{item.role === "user" ? "Tú" : "Isabella · respuesta"}</p>
               <p className="whitespace-pre-wrap break-words text-sm leading-6">{item.content}</p>
+              {item.role === "assistant" && (
+                <ListenButton
+                  text={item.content}
+                  label="Escuchar respuesta"
+                  className="mt-3 inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-sky-500 hover:text-sky-800"
+                />
+              )}
             </article>
           ))}
           {pending && <div className="flex items-center gap-2 text-sm text-slate-500"><LoaderCircle className="animate-spin" size={16} /> Evaluando política y procesando solicitud…</div>}

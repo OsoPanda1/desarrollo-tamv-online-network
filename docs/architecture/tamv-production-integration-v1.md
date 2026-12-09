@@ -20,7 +20,9 @@ Regla del [índice de docs](../README.md): un documento o plantilla no prueba qu
 
 Objetivo: integrar los sistemas de TAMV para un despliegue estable, auditable y escalable, y declarar con precisión qué está hecho y qué falta.
 
-Principios de referencia: soberanía digital, prioridad al creador (reparto 75/25), ética operativa en tiempo de cómputo (EOCT), transparencia verificable (BookPI) y antifragilidad (capas L0–L3 y meta-gobernanza L4).
+Principios de referencia: soberanía digital, prioridad al creador, ética operativa en tiempo de cómputo (EOCT), transparencia verificable (BookPI) y antifragilidad (capas L0–L3 y meta-gobernanza L4).
+
+La prioridad al creador se concreta en el [modelo de monetización](../legal/MONETIZATION-MODEL.md): el reparto del 75 % aplica al neto de una venta del marketplace procesada por TAMV, no a la reutilización del software Apache-2.0 ni de la documentación CC BY 4.0.
 
 ## 2. Capas
 
@@ -44,7 +46,7 @@ Principios de referencia: soberanía digital, prioridad al creador (reparto 75/2
 | SG01 | Anubis Sentinel (detección, forense, rollback) | L3 | Planificado | — | No localizado como módulo. |
 | XR01 | DreamSpaces | L2 | No verificado | — | |
 | XR02 | KAOS Audio 3D | L2 | No verificado | — | |
-| EC01 | Economía (split 75/25, créditos, subastas) | L1 | No verificado | — | Revisar antes de citar cifras de reparto como implementadas. |
+| EC01 | Economía (split 75/25, créditos, subastas) | L1 | Parcial | `lib/licensing/monetization.ts`, `tests/licensing-monetization.test.mjs`, `lib/msr/ledger.ts` (piloto) | La política de reparto y su calculadora existen y están probadas. No hay marketplace, checkout, verificación fiscal ni payouts. El 75 % sólo aplica a ventas netas del marketplace, no a reutilización de material abierto. Ver [modelo de monetización](../legal/MONETIZATION-MODEL.md). |
 | GW01 | Gateway (auth, ABAC, rate limits, observabilidad) | L1 | Parcial | `lib/rate-limit/distributed.ts`, `lib/rate-limit/server.ts`, `lib/http.ts`, `app/api/health/*` | Límites de tasa presentes. ABAC general por atributos: **no localizado**. |
 | NO01 | Notifications (SSE/WebSocket) | L1 | No verificado | — | |
 | CT01 | Catalog | L1 | No verificado | — | |

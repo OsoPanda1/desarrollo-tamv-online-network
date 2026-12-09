@@ -4,6 +4,10 @@
  * Planes, billing, escrow, payouts, royalties y SCER (75% comunidad / 25% desarrollo soberano).
  * Toda transacción es registrable y auditable. Fail-closed: sin fondos suficientes, sin ejecución.
  *
+ * Alcance: los porcentajes aquí descritos reparten ingresos de ventas o servicios concretos
+ * procesados por la plataforma. No constituyen una regalía exigible por reutilizar software
+ * Apache-2.0, documentación CC BY 4.0 u ODbL. Ver `docs/legal/MONETIZATION-MODEL.md`.
+ *
  * CAPABILITY ≠ AUTHORITY ≠ EXECUTION ≠ EVIDENCE ≠ LEARNING ≠ PRODUCTION.
  */
 export type PlanTier = 'free' | 'personal' | 'professional' | 'enterprise';

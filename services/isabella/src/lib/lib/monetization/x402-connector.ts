@@ -7,7 +7,9 @@
  * Reglas de Gobernanza C.R.O.W.N.:
  * 1. Suscripción mensual activa obligatoria (subscriptionStatus === 'ACTIVE') para monetizar.
  * 2. HTTP 402 Payment Required con payload firmado ECDSA P-384 real (no formato prefijo).
- * 3. Reparto inmutable 75% Creador / 25% Plataforma en contabilidad WORM BookPI con SHA3-512 y ECDSA P-384.
+ * 3. Reparto 75% Creador / 25% Plataforma sobre el neto de ventas o servicios procesados
+ *    por TAMV en contabilidad WORM BookPI. No es una regalía sobre reutilización de material
+ *    Apache-2.0/CC BY/ODbL; ver `docs/legal/MONETIZATION-MODEL.md`.
  *
  * Corrección de auditoría P0:
  * - verifyX402PaymentSignature ahora exige firma ECDSA P-384 verificable + bindings

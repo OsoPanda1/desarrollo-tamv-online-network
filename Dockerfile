@@ -12,10 +12,11 @@ WORKDIR /app
 
 # Dependencias completas (para compilar).
 FROM base AS deps
-COPY package.json pnpm-lock.yaml ./
-# Sin --frozen-lockfile: pnpm 12.x puede fallar en OpenShift al resolver
-# packageManagerDependencies aunque el lockfile esté al día (ver build #2).
-RUN --mount=type=cache,id=tamv-pnpm,target=/pnpm/store pnpm install --no-frozen-lockfile
+# pnpm-workspace.yaml NO es opcional: contiene overrides/settings que forman
+# parte del lockfile. Sin él, pnpm considera el lockfile desactualizado y
+# --frozen-lockfile falla con ERR_PNPM_FROZEN_LOCKFILE_WITH_OUTDATED_LOCKFILE.
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN --mount=type=cache,id=tamv-pnpm,target=/pnpm/store pnpm install --frozen-lockfile
 
 FROM base AS build
 COPY --from=deps /app/node_modules ./node_modules
@@ -24,8 +25,8 @@ RUN pnpm run build
 
 # Solo dependencias de producción para el runtime.
 FROM base AS prod-deps
-COPY package.json pnpm-lock.yaml ./
-RUN --mount=type=cache,id=tamv-pnpm,target=/pnpm/store pnpm install --no-frozen-lockfile --prod
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN --mount=type=cache,id=tamv-pnpm,target=/pnpm/store pnpm install --frozen-lockfile --prod
 
 FROM base AS runtime
 ENV NODE_ENV=production PORT=3000 HOSTNAME=0.0.0.0

@@ -4,6 +4,18 @@
 
 These instruments have different scopes. Do not interpret this file as proof that every file in the repository is owned by the maintainer or cleared for redistribution.
 
+## Commercial boundary
+
+Open licenses are not a revenue restriction. Apache-2.0 and CC BY 4.0 already allow commercial reuse, so TAMV cannot charge a royalty for reusing software or documentation published under them, and must not promise one.
+
+Monetization is therefore separated from those licenses:
+
+- **Open assets:** no payment is owed for reuse. Revenue comes from services, hosting, support, memberships or private assets, never from restricting the open license.
+- **Marketplace:** a creator may sell an original work that was **not** already published under CC BY, ODbL or an equivalent open license. TAMV may process the sale and apply the 75 % net creator share described in [the monetization model](docs/legal/MONETIZATION-MODEL.md).
+- **Private modules and services:** charged under a signed commercial license or service contract, only for rights the licensor actually holds.
+
+The executable policy is `lib/licensing/monetization.ts`. It rejects selling public assets and rejects a marketplace creator share below 75 % of net. It does not process payments, verify tax identity or prove that any payout occurred.
+
 ## Scope matrix
 
 | Material | Default scope | Notes |

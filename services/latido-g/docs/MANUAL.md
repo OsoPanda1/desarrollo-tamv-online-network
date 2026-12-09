@@ -10,7 +10,7 @@ Blueprint, filosofía, métodos, protocolos y manuales de operación y desarroll
 | TIME UP a tamvonlinenetwork@outlook.es | Declarado y confirmado por el titular | Implementado (conector; envío real requiere backend/SMTP del titular) |
 | Sin capacidad sobre activos del usuario | Declarado y confirmado por el titular | asset_capability=NONE en la política |
 | Triple capa encriptada de TAMV | No especificada en este chat | Interpretación propuesta (AEAD + envoltura X25519/HKDF + firma Ed25519); requiere la especificación real |
-| Sistema heptafederado (7) | No definido; el material solo define 3 federaciones (identidad, gobernanza, economía) | Quórum federado implementado y configurable; 4 federaciones pendientes de nombrar |
+| Sistema heptafederado (7) | Definido por el mapa canónico del repositorio (`docs/architecture/federation-reconciliation.md` §1) y materializado en `config/federations.json` | Roster de 7 federaciones implementado; el motor exige al menos un validador activo por federación y falla cerrado si alguna queda vacía. No implica siete redes independientes desplegadas |
 | Hyper Core Turbo | No definido en este chat | No se afirma ninguna velocidad; se miden palancas concretas (sección 6) |
 
 
@@ -81,7 +81,9 @@ Capa 1: contenido con ChaCha20-Poly1305. Capa 2: clave simétrica derivada con X
 
 ## 4.3 Quórum federado
 
-El bloque se acepta si hay al menos per_federation_threshold firmas válidas en al menos min_federations federaciones distintas. Configuración actual: 3 federaciones definidas (identidad, gobernanza, economía), umbral 1 y mínimo 2. Pasar a 7 requiere que el titular defina las 4 restantes.
+El bloque se acepta si hay al menos per_federation_threshold firmas válidas en al menos min_federations federaciones distintas.
+
+Configuración actual: las siete federaciones canónicas están definidas en `config/federations.json` (identidad y confianza; conocimiento e investigación; gobernanza y responsabilidad; inteligencia artificial; aprendizaje y academia; economía y participación; territorio y comunidad), umbral por federación 1 y mínimo 2 federaciones firmantes. `require_all_defined_populated` obliga a que las siete tengan al menos un validador node activo antes de arrancar; una federación vacía produce `FEDERATION_WITHOUT_VALIDATORS` y el servicio no inicia. Los nombres canónicos y sus identificadores son los mismos siete dominios de `data/seed/hcu-federation-model.json`.
 
 
 # 5. Manual de operación
@@ -188,7 +190,7 @@ La firma cubre, en este orden, el dominio TAMV:LATIDO-G:ENGINE-REQUEST:v1.1 segu
 
 ## 9.3 Claves y quórum
 
-LATIDO_G_API_KEYS_JSON contiene claves públicas Ed25519 en hex raw de 32 bytes. Cada entrada tiene key_id, public_key, role (reader, node, operator) y status; las entradas node deben incluir federation. La configuración actual define tres federaciones: identidad, gobernanza y economia, con un validador mínimo en al menos dos federaciones. Las cuatro federaciones pendientes no se activan por inferencia.
+LATIDO_G_API_KEYS_JSON contiene claves públicas Ed25519 en hex raw de 32 bytes. Cada entrada tiene key_id, public_key, role (reader, node, operator) y status; las entradas node deben incluir federation. La configuración exige exactamente los siete identificadores canónicos (`hcu-fed-identity-trust`, `hcu-fed-knowledge-research`, `hcu-fed-governance-accountability`, `hcu-fed-artificial-intelligence`, `hcu-fed-learning-academia`, `hcu-fed-economy-participation`, `hcu-fed-place-community`). Cada federación necesita al menos `per_federation_threshold` validadores node activos; no se activan federaciones por inferencia ni se aceptan rosters parciales.
 
 Las claves privadas de operadores y validadores permanecen en sus equipos o HSM/KMS; no se aceptan claves privadas en LATIDO_G_API_KEYS_JSON. La clave Ed25519 de TIME UP se carga desde LATIDO_G_TIMEUP_PRIVATE_KEY_FILE (secreto montado) o, solo para entornos controlados, desde una variable de entorno. Si faltan las claves API, la configuración de quórum o el firmante TIME UP, v1.1 devuelve 503 y no acepta bloques.
 

@@ -6,6 +6,12 @@ de Edwin Oswaldo Castillo Trejo (Anubis Villaseñor).
 **Estado: piloto de un solo nodo.** Sirve para operar un piloto controlado. No es una red
 descentralizada, no ha tenido auditoría externa y no debe custodiar valor real.
 
+El reparto del 75 % de este piloto es una regla contable interna sobre créditos TC sin valor real.
+No es una regalía legal sobre código Apache-2.0, no es una promesa de pago y no se aplica a la
+reutilización de documentación CC BY 4.0. El modelo aplicable a ventas reales está en
+[`docs/legal/MONETIZATION-MODEL.md`](../docs/legal/MONETIZATION-MODEL.md) y sólo cubre ventas del
+marketplace procesadas por TAMV.
+
 ## Qué hace y qué no
 
 | Especificación | En 0.1.0 |
@@ -13,7 +19,7 @@ descentralizada, no ha tenido auditoría externa y no debe custodiar valor real.
 | Células soberanas con reloj de Lamport | Sí |
 | ID-NVIDA | Sí: DID derivado de las claves públicas del usuario |
 | Firma híbrida | Sí: Ed25519 + ML-DSA-65 (FIPS 204), ambas obligatorias |
-| Quantum-Split, creador ≥ 75 % | Sí, verificado en claro por el nodo |
+| Quantum-Split | Sí como regla del ledger interno del piloto: 75 % al creador sobre el neto registrado. No es dinero real ni una regalía legal |
 | Reparación sin borrado | Sí, quórum 2 de 3 del Consejo |
 | Congelamiento por Guardianía | Sí |
 | BookPI, 7 federaciones, épocas Merkle, pruebas de inclusión | Sí |
@@ -126,7 +132,7 @@ Las escrituras reciben `{"body":{chain,type,actor,nonce,expires,payload},"signat
 ## Decisiones que tomé donde el documento no cierra (revísalas)
 
 - **El 10 % restante** del 85/5/10 va a `cell-infraestructura`.
-- **Redondeo:** el Fondo Fénix redondea hacia arriba; el creador nunca queda bajo el 75 % real.
+- **Redondeo:** el Fondo Fénix redondea a favor del creador en el ledger interno. Esto no convierte el piloto en un sistema de pagos ni en una obligación legal de remuneración.
 - **Saldo inicial 0.** Los ejemplos `curl` del documento permitían crear células con 1000 TC:
   cualquiera podría imprimir dinero.
 - **El riesgo EOCT no lo declara el usuario.** Si lo calcula su propio equipo, puede mentir sobre

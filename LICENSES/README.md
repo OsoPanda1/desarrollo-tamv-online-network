@@ -17,8 +17,15 @@ TAMV no tiene una única licencia universal para todos los activos. Cada archivo
 | 3. Bases de datos públicas seleccionadas | Open Data Commons Open Database License 1.0 (ODbL 1.0) | Únicamente datasets identificados, revisados y publicados con manifiesto de procedencia | No cubre por sí sola datos personales ni concede derechos sobre marcas; comprobar aplicabilidad y compatibilidad jurídica en cada país |
 | 4. Activos privados TAMV | Licencia Privada TAMV Online Network, documento en `TAMV-PRIVATE-LICENSE-DRAFT.md` | Sólo módulos, especificaciones, know-how y entregables listados en un anexo privado, cuyos derechos estén acreditados | No se aplica retroactivamente a código ya publicado bajo Apache-2.0 ni revoca derechos de terceros |
 | 5. Identidad y afiliación | Política de marca + términos de membresía/afiliación + aviso de privacidad y contratos pertinentes | Marcas, membresías, perfiles, credenciales, aportaciones y servicios | No es una licencia de software ni una licencia de datos personales; requiere instrumentos separados |
+| 6. Marketplace y servicios | Términos del marketplace + contrato de venta + contrato de servicios | Obras originales no publicadas antes bajo una licencia abierta; integración, soporte, formación y acceso alojado | No convierte en vendible el software Apache-2.0 ni la documentación CC BY; no permite revender obras ya licenciadas como abiertas |
 
 Estas son capas de gobernanza; no se deben sumar automáticamente a un mismo archivo. La licencia concreta se decide por activo y compatibilidad.
+
+## Monetización y licencias abiertas
+
+La capa 1 (Apache-2.0) y la capa 2 (CC BY 4.0) permiten reutilización comercial. Por diseño, TAMV **no puede** cobrar una regalía por reutilizar ese material ni prometer que lo hará. El modelo de ingresos se apoya en las capas 4 y 6: módulos privados, servicios profesionales, membresías y ventas del marketplace.
+
+El reparto del **75 % al creador** sólo aplica al **neto de una venta concreta procesada por TAMV** para una obra original listada en el marketplace, después de comisiones del procesador y devoluciones. No es una regalía sobre código abierto, documentación CC BY ni datasets ODbL, y no es un ingreso garantizado. La regla completa, sus límites y lo que aún no está implementado están en [`docs/legal/MONETIZATION-MODEL.md`](../docs/legal/MONETIZATION-MODEL.md). El cálculo ejecutable y sus pruebas viven en `lib/licensing/monetization.ts` y `tests/licensing-monetization.test.mjs`.
 
 ## Por qué no se usa una sola licencia para todo
 

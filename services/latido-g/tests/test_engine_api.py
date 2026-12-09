@@ -12,7 +12,8 @@ from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
 from latido_g import http_api
-from latido_g.engine_api import request_signing_bytes
+from latido_g.engine_api import EngineAPI, request_signing_bytes
+from latido_g.federations import CANONICAL_FEDERATION_IDS
 from latido_g.ledger import Block, GENESIS
 
 
@@ -52,23 +53,33 @@ def _call(base, path, method="GET", body=b"", headers=None):
         return error.code, error.read(), dict(error.headers)
 
 
+def _node_key(federation):
+    key = Ed25519PrivateKey.generate()
+    return key, {
+        "key_id": f"node-{federation}",
+        "public_key": _public_hex(key),
+        "role": "node",
+        "federation": federation,
+        "status": "active",
+    }
+
+
 @pytest.fixture
 def configured_server(monkeypatch, tmp_path):
     reader = Ed25519PrivateKey.generate()
     operator = Ed25519PrivateKey.generate()
-    node_identity = Ed25519PrivateKey.generate()
-    node_governance = Ed25519PrivateKey.generate()
     timeup = Ed25519PrivateKey.generate()
+    nodes = {federation: _node_key(federation) for federation in CANONICAL_FEDERATION_IDS}
     keys = [
         {"key_id": "reader-1", "public_key": _public_hex(reader), "role": "reader", "status": "active"},
         {"key_id": "operator-1", "public_key": _public_hex(operator), "role": "operator", "status": "active"},
-        {"key_id": "node-identity-1", "public_key": _public_hex(node_identity), "role": "node", "federation": "identidad", "status": "active"},
-        {"key_id": "node-governance-1", "public_key": _public_hex(node_governance), "role": "node", "federation": "gobernanza", "status": "active"},
+        *[record for _, record in nodes.values()],
     ]
     monkeypatch.setenv("LATIDO_G_API_KEYS_JSON", json.dumps({"keys": keys}))
     monkeypatch.setenv("LATIDO_G_FEDERATIONS_JSON", json.dumps({
-        "defined": ["identidad", "gobernanza", "economia"],
-        "pending_definition_count": 4,
+        "defined": list(CANONICAL_FEDERATION_IDS),
+        "pending_definition_count": 0,
+        "require_all_defined_populated": True,
         "per_federation_threshold": 1,
         "min_federations": 2,
     }))
@@ -89,8 +100,9 @@ def configured_server(monkeypatch, tmp_path):
         "server": server,
         "reader": reader,
         "operator": operator,
-        "node_identity": node_identity,
-        "node_governance": node_governance,
+        "node_keys": nodes,
+        "node_identity": nodes[CANONICAL_FEDERATION_IDS[0]][0],
+        "node_governance": nodes[CANONICAL_FEDERATION_IDS[2]][0],
         "keys": keys,
         "ledger_path": ledger_path,
         "timeup_path": tmp_path / "timeup-events.jsonl",
@@ -149,7 +161,8 @@ def test_unsigned_v11_request_is_rejected_and_emits_signed_timeup(configured_ser
 
 
 def test_federated_quorum_commits_jsonl_block_and_exposes_attestations(configured_server):
-    validators = [configured_server["node_identity"], configured_server["node_governance"]]
+    validators = [key for key, _ in configured_server["node_keys"].values()]
+    assert len(validators) == 7
     proposal = _proposal(validators)
     body = json.dumps(proposal, sort_keys=True, separators=(",", ":")).encode()
     headers = _signed_headers("operator-1", configured_server["operator"], "POST", "/v1.1/blocks", body, server_epoch=configured_server["server"].engine_api.boot_epoch)
@@ -159,7 +172,7 @@ def test_federated_quorum_commits_jsonl_block_and_exposes_attestations(configure
     committed = json.loads(raw)["data"]
     assert committed["index"] == 0
     assert committed["hash"] == proposal["hybrid_hash"]
-    assert set(committed["federations_attested"]) == {"identidad", "gobernanza"}
+    assert set(committed["federations_attested"]) == set(CANONICAL_FEDERATION_IDS)
 
     reader_headers = _signed_headers("reader-1", configured_server["reader"], "GET", "/v1.1/events", server_epoch=configured_server["server"].engine_api.boot_epoch)
     events_status, events_raw, events_headers = _call(configured_server["base"], "/v1.1/events", headers=reader_headers)
@@ -171,7 +184,9 @@ def test_federated_quorum_commits_jsonl_block_and_exposes_attestations(configure
     attestation_headers = _signed_headers("reader-1", configured_server["reader"], "GET", attestation_path, server_epoch=configured_server["server"].engine_api.boot_epoch)
     attest_status, attest_raw, _ = _call(configured_server["base"], attestation_path, headers=attestation_headers)
     assert attest_status == 200
-    assert len(json.loads(attest_raw)["data"]["attestations"]) == 2
+    attestations = json.loads(attest_raw)["data"]["attestations"]
+    assert len(attestations) == 7
+    assert {item["federation"] for item in attestations} == set(CANONICAL_FEDERATION_IDS)
 
     reloaded = http_api.EngineAPI.from_env()
     assert reloaded.chain is not None
@@ -234,3 +249,38 @@ def test_public_challenge_exposes_only_ephemeral_epoch(configured_server):
     data = json.loads(raw)["data"]
     assert data["server_epoch"] == configured_server["server"].engine_api.boot_epoch
     assert data["signature_scheme"] == "Ed25519"
+
+
+def _engine_keys(federations, prefix):
+    reader = Ed25519PrivateKey.generate()
+    operator = Ed25519PrivateKey.generate()
+    keys = [
+        {"key_id": f"reader-{prefix}", "public_key": _public_hex(reader), "role": "reader", "status": "active"},
+        {"key_id": f"operator-{prefix}", "public_key": _public_hex(operator), "role": "operator", "status": "active"},
+    ]
+    for federation in federations:
+        _, record = _node_key(federation)
+        record["key_id"] = f"{record['key_id']}-{prefix}"
+        keys.append(record)
+    return keys
+
+
+def test_engine_rejects_a_roster_that_is_not_the_canonical_seven(tmp_path):
+    keys = _engine_keys(CANONICAL_FEDERATION_IDS, "roster")
+    with pytest.raises(ValueError, match="FEDERATION_CONFIGURATION_INVALID"):
+        EngineAPI(ledger_path=tmp_path / "ledger.jsonl", keys=keys, federation_config={
+            "defined": list(CANONICAL_FEDERATION_IDS[:3]),
+            "per_federation_threshold": 1,
+            "min_federations": 2,
+        })
+
+
+def test_engine_refuses_a_defined_federation_without_active_validators(tmp_path):
+    keys = _engine_keys(CANONICAL_FEDERATION_IDS[:-1], "empty")
+    with pytest.raises(ValueError, match="FEDERATION_WITHOUT_VALIDATORS"):
+        EngineAPI(ledger_path=tmp_path / "ledger.jsonl", keys=keys, federation_config={
+            "defined": list(CANONICAL_FEDERATION_IDS),
+            "require_all_defined_populated": True,
+            "per_federation_threshold": 1,
+            "min_federations": 2,
+        })

@@ -23,6 +23,7 @@ from urllib.parse import urlsplit
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey, Ed25519PublicKey
 
+from latido_g.federations import CANONICAL_FEDERATION_IDS, validate_canonical_roster
 from latido_g.ledger import Block, Chain, GENESIS, federated_quorum
 from latido_g.timeup import FileSink, TimeUpConnector
 
@@ -143,6 +144,7 @@ class EngineAPI:
         self.configured = bool(keys and federation_config)
         self.chain: Chain | None = None
         self.federation_config = federation_config or {}
+        self.validators_by_federation: dict[str, set[str]] = {}
 
         if not self.configured:
             if self.ledger_path.exists() and self.ledger_path.stat().st_size:
@@ -150,14 +152,16 @@ class EngineAPI:
             return
 
         assert keys is not None and federation_config is not None
-        defined = federation_config.get("defined")
+        try:
+            defined = validate_canonical_roster(federation_config.get("defined"))
+        except ValueError as exc:
+            raise ValueError("FEDERATION_CONFIGURATION_INVALID") from exc
         per_fed = federation_config.get("per_federation_threshold")
         min_fed = federation_config.get("min_federations")
-        if (not isinstance(defined, list) or not defined or len(defined) > 7
-                or not all(isinstance(item, str) and item for item in defined)
-                or len(set(defined)) != len(defined)
-                or type(per_fed) is not int or per_fed < 1
-                or type(min_fed) is not int or min_fed < 1 or min_fed > len(defined)):
+        require_all_populated = federation_config.get("require_all_defined_populated", True)
+        if (type(per_fed) is not int or per_fed < 1
+                or type(min_fed) is not int or min_fed < 1 or min_fed > len(defined)
+                or type(require_all_populated) is not bool):
             raise ValueError("FEDERATION_CONFIGURATION_INVALID")
 
         for key in keys:
@@ -175,9 +179,13 @@ class EngineAPI:
                 if federation not in validators_by_federation:
                     raise ValueError("VALIDATOR_FEDERATION_UNDEFINED")
                 validators_by_federation[federation].add(key["public_key"])
+        empty_federations = [name for name, members in validators_by_federation.items() if len(members) < per_fed]
+        if require_all_populated and empty_federations:
+            raise ValueError("FEDERATION_WITHOUT_VALIDATORS:" + ",".join(empty_federations))
         eligible_federations = sum(1 for members in validators_by_federation.values() if len(members) >= per_fed)
         if eligible_federations < min_fed:
             raise ValueError("FEDERATED_QUORUM_CANNOT_BE_MET")
+        self.validators_by_federation = validators_by_federation
         validators = {key for members in validators_by_federation.values() for key in members}
         quorum = federated_quorum(validators_by_federation, per_fed, min_fed)
         self.chain = Chain(validators, quorum)
@@ -466,15 +474,17 @@ class EngineAPI:
         deprecated = False
         if path.startswith("/v1.1/"):
             api_path = path[len("/v1.1"):]
+        elif path in UNPREFIXED_PATHS or re.fullmatch(r"/blocks/[0-9]+/attestations", path):
+            # Las rutas heredadas sin prefijo se resuelven antes que la comprobación
+            # de versión: "/version" empieza por "/v" pero no es una versión inválida.
+            api_path = path
+            deprecated = True
         elif path.startswith("/v") and path != "/v1/toy/run":
             version_match = re.match(r"^/v([0-9]+(?:\.[0-9]+)?)(?:/|$)", path)
             if version_match:
                 return self._response(400, {"success": False, "error": "API_VERSION_UNSUPPORTED",
                                             "supported": ["1.1"]})
             return None
-        elif path in UNPREFIXED_PATHS or re.fullmatch(r"/blocks/[0-9]+/attestations", path):
-            api_path = path
-            deprecated = True
         else:
             return None
 
@@ -524,6 +534,16 @@ class EngineAPI:
                 "ledger_blocks": len(self.chain.blocks), "ledger_head": self._head(),
                 "ledger_integrity": "verified", "timeup_signer": "configured",
                 "auto_deploy": False,
+                "federations": {
+                    "canonical": list(CANONICAL_FEDERATION_IDS),
+                    "populated": sorted(
+                        name for name, members in self.validators_by_federation.items() if members
+                    ),
+                    "defined_count": len(self.validators_by_federation),
+                    "populated_count": sum(1 for members in self.validators_by_federation.values() if members),
+                    "per_federation_threshold": self.federation_config["per_federation_threshold"],
+                    "min_federations": self.federation_config["min_federations"],
+                },
             }}, extra_headers=extra)
         if method == "GET" and api_path == "/events":
             lines = []

@@ -121,6 +121,7 @@ Este mapa es, en rigor, un séptimo mapa distinto de los seis de Drive (análisi
 - **Variantes históricas:** los Mapas 1–6 (§2) se conservan únicamente en esta nota, como transcripción documental con su fuente y sección.
 - **Sin correspondencia:** no se establece mapeo entre mapas. Si en el futuro el mantenedor decide una correspondencia, debe documentarse aquí con su justificación y su fuente, no inferirse de la similitud de nombres.
 - **Pregunta abierta relacionada:** la correspondencia semántica entre los 6 dominios HCU históricos y las 7 federaciones sigue abierta (ver `docs/architecture/hcu-reconciliation.md`, §2). Para cobertura de simulación, el perfil independiente `federations-v1` ya proporciona 7 dominios, 21 átomos provisionales y 21 relaciones sintéticas; esto no mapea los seis dominios históricos ni implica integración productiva.
+- **Roster operativo de LATIDO-G:** `services/latido-g/config/federations.json` declara las siete federaciones canónicas con los mismos identificadores que `data/seed/hcu-federation-model.json`. El motor de quórum exige al menos un validador node activo por federación y rechaza rosters parciales o no canónicos. Esto implementa el contrato de siete dominios, no siete redes independientes ni claves de producción: la custodia y el despliegue de validadores por federación siguen siendo responsabilidad del titular.
 
 ## 5. Referencias
 

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react"
 
 // Reads a short text aloud with the browser's built-in speech synthesis.
 // No audio file is shipped or generated; the button only appears where the browser supports it.
-export function ListenButton({ text, label }: { text: string; label: string }) {
+export function ListenButton({ text, label, className }: { text: string; label: string; className?: string }) {
   const [supported, setSupported] = useState(false)
   const [speaking, setSpeaking] = useState(false)
 
@@ -39,7 +39,11 @@ export function ListenButton({ text, label }: { text: string; label: string }) {
     }
   }
 
-  return <button type="button" onClick={toggle} aria-pressed={speaking} style={{ marginTop: 8, font: "inherit", padding: "6px 12px", cursor: "pointer" }}>
+  const style = className
+    ? { font: "inherit", cursor: "pointer" }
+    : { marginTop: 8, font: "inherit", padding: "6px 12px", cursor: "pointer" }
+
+  return <button type="button" className={className} onClick={toggle} aria-pressed={speaking} style={style}>
     {speaking ? "■ " : "▶ "}{label}
   </button>
 }

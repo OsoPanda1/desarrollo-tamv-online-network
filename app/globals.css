@@ -6110,3 +6110,85 @@ a.orcid-id-badge:focus-visible { border-bottom-color: currentColor; }
 .orcid-id-badge__uri { font-variant-numeric: tabular-nums; letter-spacing: 0.01em; overflow-wrap: anywhere; }
 .orcid-id-badge__status { font-size: 0.82em; font-weight: 500; opacity: 0.72; }
 .orcid-id-badge--invalid { border-bottom-style: dashed; opacity: 0.75; }
+
+/* HCU observatory telemetry rail (declared-records readout, not measurement). */
+.hcu-telemetry-section { padding: 26px 0 0; background: #f0eee8; }
+.hcu-telemetry-rail {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin-bottom: 24px;
+  overflow: hidden;
+  border: 1px solid rgba(20, 52, 68, 0.55);
+  border-radius: 2px;
+  background: rgba(90, 150, 165, 0.28);
+  box-shadow: 0 18px 44px rgba(6, 22, 34, 0.16);
+}
+.hcu-telemetry-item {
+  position: relative;
+  min-height: 96px;
+  padding: 15px 17px 13px;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 150% at 12% 0%, rgba(111, 224, 211, 0.14), transparent 52%),
+    linear-gradient(150deg, #0a2233, #071a28 62%, #0a2c3c);
+  color: #eaf9fc;
+}
+.hcu-telemetry-item::after {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 1px;
+  content: "";
+  background: linear-gradient(90deg, transparent, rgba(111, 224, 211, 0.55), transparent);
+  animation: hcu-telemetry-scan 5.5s linear infinite;
+}
+.hcu-telemetry-item > span { display: block; color: #7fc4cf; font: 700 7px/1.5 var(--mono); letter-spacing: 0.16em; }
+.hcu-telemetry-item > strong { display: block; margin-top: 8px; color: #f2feff; font: 500 clamp(28px, 3vw, 40px)/1 var(--serif); letter-spacing: -0.02em; }
+.hcu-telemetry-item > small { display: block; margin-top: 6px; color: #9db9c5; font-size: 8px; line-height: 1.5; }
+.hcu-telemetry-domains {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+  padding: 12px 16px;
+  border-top: 1px solid rgba(111, 224, 211, 0.16);
+  background: linear-gradient(120deg, #071a28, #0b2b3d 55%, #0d3546);
+}
+.hcu-telemetry-domains > span { color: #7fc4cf; font: 700 7px/1.5 var(--mono); letter-spacing: 0.16em; }
+.hcu-telemetry-chips { display: flex; flex-wrap: wrap; gap: 7px 9px; }
+.hcu-telemetry-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border: 1px solid rgba(135, 181, 202, 0.22);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.035);
+  color: #c7e3ec;
+  font-size: 7px;
+  line-height: 1.4;
+}
+.hcu-telemetry-chip i {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--dot, #6fe0d3);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--dot, #6fe0d3) 22%, transparent);
+}
+.hcu-telemetry-chip.is-risk i { background: #ff9ab2; }
+.hcu-telemetry-chip.is-quarantine i { background: #efce7b; border-radius: 0; transform: rotate(45deg); }
+@keyframes hcu-telemetry-scan {
+  0% { transform: translateX(-60%); opacity: 0.2; }
+  50% { opacity: 0.9; }
+  100% { transform: translateX(60%); opacity: 0.2; }
+}
+@media (max-width: 760px) {
+  .hcu-telemetry-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hcu-telemetry-item { min-height: 84px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hcu-telemetry-item::after { animation: none; }
+}

@@ -131,6 +131,10 @@ class Handler(BaseHTTPRequestHandler):
                 "engine_api_ready": engine.ready,
                 "auto_deploy": False,
                 "promotion_over_http": "disabled",
+                "federations": {
+                    "defined": len(engine.federation_config.get("defined", [])),
+                    "populated": len(engine.validators_by_federation),
+                },
             })
             return
         if self._dispatch_engine("GET"):

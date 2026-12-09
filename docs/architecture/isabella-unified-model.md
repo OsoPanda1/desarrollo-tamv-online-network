@@ -22,7 +22,7 @@ Isabella tenía tres piezas con nombres parecidos. Se unifican así:
 
 - **Promoción y firma de cadena por HTTP**: `Promoter.promote` necesita llaves de firmantes y una cadena de validadores. Esas operaciones no se exponen en red; quedan en proceso, bajo control del operador.
 - **Envío de alertas (`timeup`)**: el sink SMTP y HTTP existe, pero no se probó contra un servidor real. No se activa desde la API.
-- **Cuatro federaciones adicionales**: el titular no las ha definido. `config/federations.json` declara `pending_definition_count: 4` y no se activan.
+- **Siete federaciones canónicas**: `config/federations.json` declara las siete áreas del mapa canónico del repositorio (`docs/architecture/federation-reconciliation.md` §1), con los mismos identificadores que `data/seed/hcu-federation-model.json`. El motor exige al menos un validador node activo por federación y falla cerrado si alguna queda vacía. Definir el roster no demuestra siete redes independientes desplegadas: las claves reales por federación son una obligación operativa del titular.
 - **"Triple capa" del sobre cifrado** y **"Hyper Core Turbo"**: sin especificación del titular. El sobre de LATIDO-G es una interpretación propia y así está declarado.
 
 ## Superficie de la API

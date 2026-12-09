@@ -33,6 +33,7 @@ Los títulos anteriores son referencias de búsqueda, no una declaración de que
 | Marca y afiliación | Política de marca y autorización contractual independiente | Registro de permisos, uso de marca y canal de reclamaciones |
 | Datos personales | Aviso de privacidad, términos y acuerdos aplicables | Minimización, control de acceso, retención, exportación y eliminación |
 | Contribuciones | DCO inicial; CLA sólo cuando exista necesidad justificada de derechos adicionales | Evidencia de procedencia y aceptación versionada |
+| Monetización | Servicios, membresías, módulos privados y venta de obras originales en marketplace; nunca regalía sobre material ya licenciado como abierto | `lib/licensing/monetization.ts`, términos del marketplace y conciliación de pagos |
 
 ## Compatibilidad: preguntas obligatorias por componente
 
