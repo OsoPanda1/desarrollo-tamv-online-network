@@ -44,6 +44,8 @@ Mantén atribución de cada contribución. Para investigación usa CRediT cuando
 ## Documentos
 
 - [Carta de gobernanza comunitaria](governance-charter.md)
+- [Estado verificable de la comunidad](status.md)
+- [Gobernanza del repositorio (raíz)](../../GOVERNANCE.md)
 - [Integridad y revisión de investigación](research-integrity.md)
 - [Inventario de portafolio y límites de reutilización](repository-portfolio.md)
 - [Plantilla de decisión comunitaria (JSON)](decision-record-template.json)

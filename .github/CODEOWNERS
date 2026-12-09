@@ -1,0 +1,38 @@
+# CODEOWNERS — TAMV Online Network
+#
+# Este archivo sólo enruta revisiones en GitHub. No demuestra revisión
+# independiente, auditoría externa ni autoridad legal. Al existir un solo
+# titular con permisos de escritura, las áreas sensibles siguen requiriendo
+# revisión humana explícita y se declaran como no revisadas por terceros.
+#
+# Ver GOVERNANCE.md y docs/community/governance-charter.md.
+
+# Default: repository owner (bus factor = 1, declarado).
+* @OsoPanda1
+
+# Governance and community process
+/GOVERNANCE.md @OsoPanda1
+/CODE_OF_CONDUCT.md @OsoPanda1
+/CONTRIBUTING.md @OsoPanda1
+/docs/community/ @OsoPanda1
+/docs/governance/ @OsoPanda1
+/data/community/ @OsoPanda1
+/lib/community/ @OsoPanda1
+/app/api/v1/community/ @OsoPanda1
+/app/comunidad/ @OsoPanda1
+
+# Licensing, monetization and legal claims
+/LICENSES.md @OsoPanda1
+/LICENSES/ @OsoPanda1
+/docs/legal/ @OsoPanda1
+/lib/licensing/ @OsoPanda1
+
+# Security, identity and cryptography
+/SECURITY.md @OsoPanda1
+/lib/auth/ @OsoPanda1
+/lib/security/ @OsoPanda1
+
+# CI, builds and deployment definitions
+/.github/workflows/ @OsoPanda1
+/Dockerfile @OsoPanda1
+/vercel.json @OsoPanda1

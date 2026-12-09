@@ -1016,6 +1016,42 @@ paths:
           description: Not modified; the submitted ETag matches the current graph.
         "503":
           description: The public evidence registers could not be validated.
+  /api/v1/community/status:
+    get:
+      operationId: getCommunityStatus
+      tags: [Community]
+      summary: Machine-readable status of the seven community working groups
+      description: >-
+        Reports per-group conditions using Kubernetes `conditions` field names
+        (type, status, reason, message, lastTransitionTime). It does not use the
+        deprecated `ComponentStatus` API (removed from Kubernetes in v1.19) and
+        is not a certification, external audit or production authorization.
+        A condition is True only when its probe demonstrates it; the absence of
+        a probe is reported as Unknown, never as healthy. Human ratification is
+        Unknown until a signed decision record exists.
+      responses:
+        "200":
+          description: Community status built from artifacts and probes.
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+            X-Content-Type-Options:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [success, data]
+                properties:
+                  success: { type: boolean, const: true }
+                  data: { $ref: "#/components/schemas/CommunityStatus" }
+        "429":
+          description: Public rate limit exceeded.
+        "503":
+          description: The status probe could not build a response, or rate limiting is misconfigured.
 components:
   responses:
     CatalogUnavailable:
@@ -1104,6 +1140,61 @@ components:
             preparedFailureCases: { type: integer, minimum: 0 }
         digestSha256: { type: string, pattern: "^[a-f0-9]{64}$" }
         limitations: { type: array, items: { type: string } }
+    CommunityStatus:
+      type: object
+      additionalProperties: false
+      required: [apiVersion, kind, generatedAt, overall, summary, governance, components, limitations]
+      properties:
+        apiVersion: { type: string, const: "community.tamv.online/v1alpha1" }
+        kind: { type: string, const: "CommunityStatus" }
+        generatedAt: { type: string, format: date-time }
+        overall: { type: string, enum: [operational, partial, degraded, unverified] }
+        summary:
+          type: object
+          additionalProperties: false
+          required: [components, operational, degraded, unverified]
+          properties:
+            components: { type: integer, minimum: 0 }
+            operational: { type: integer, minimum: 0 }
+            degraded: { type: integer, minimum: 0 }
+            unverified: { type: integer, minimum: 0 }
+        governance:
+          type: object
+          additionalProperties: false
+          required: [groupsSchema, status, legalEntity]
+          properties:
+            groupsSchema: { type: string }
+            status: { type: string, const: proposed }
+            legalEntity: { type: "null" }
+        components:
+          type: array
+          maxItems: 7
+          items: { $ref: "#/components/schemas/CommunityComponentStatus" }
+        limitations: { type: array, items: { type: string } }
+    CommunityComponentStatus:
+      type: object
+      additionalProperties: false
+      required: [id, federationCode, nameEs, nameEn, assessedState, conditions]
+      properties:
+        id: { type: string }
+        federationCode: { type: string, pattern: "^F[1-7]$" }
+        nameEs: { type: string }
+        nameEn: { type: string }
+        assessedState: { type: string, enum: [operational, degraded, unverified] }
+        conditions:
+          type: array
+          maxItems: 4
+          items: { $ref: "#/components/schemas/CommunityCondition" }
+    CommunityCondition:
+      type: object
+      additionalProperties: false
+      required: [type, status, reason, message, lastTransitionTime]
+      properties:
+        type: { type: string, enum: [ArtifactPresent, ConfigurationValid, RuntimeReachable, HumanRatified] }
+        status: { type: string, enum: ["True", "False", "Unknown"] }
+        reason: { type: string }
+        message: { type: string }
+        lastTransitionTime: { type: string, format: date-time }
     TamvPassVerification:
       type: object
       additionalProperties: false

@@ -4028,6 +4028,41 @@ body:has(.tamv-origins-page) .isabella-launcher > svg {
 .community-dev-bridge>div>svg { width:1.5rem; height:1.5rem; margin-top:.6rem; color:var(--pearl-teal); }
 @media(max-width:800px){.community-dev-hero,.community-dev-resource{grid-template-columns:1fr}.community-dev-paths{grid-template-columns:1fr}.community-dev-bridge{align-items:flex-start;flex-direction:column}}
 
+/* Community status — evidence, not a badge */
+.community-status-summary { display:grid; gap:1rem; padding:clamp(1.4rem,3vw,2.2rem); border:1px solid var(--pearl-line); border-radius:1.1rem; background:linear-gradient(135deg,#fff 0%,#f0f7f5 100%); }
+.community-status-summary dl { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; margin:0; }
+.community-status-summary dl div { padding:.8rem 0; border-top:1px solid var(--pearl-line); }
+.community-status-summary dt { color:var(--pearl-muted); font-size:.8rem; text-transform:uppercase; letter-spacing:.08em; }
+.community-status-summary dd { margin:.25rem 0 0; color:var(--pearl-ink); font-size:1.5rem; font-weight:800; }
+.community-status-generated { margin:0; color:var(--pearl-muted); font-size:.85rem; }
+.community-status-pill { display:inline-flex; align-items:center; gap:.35rem; padding:.3rem .7rem; border-radius:999px; font-size:.78rem; font-weight:800; letter-spacing:.04em; border:1px solid transparent; }
+.community-status-pill.is-true { color:#0b5d47; background:#e3f6ee; border-color:#a9e2cd; }
+.community-status-pill.is-false { color:#8a1c1c; background:#fdeaea; border-color:#f3bcbc; }
+.community-status-pill.is-partial { color:#7a4b05; background:#fdf1dc; border-color:#f0d39a; }
+.community-status-pill.is-unknown { color:#4a5568; background:#eef1f5; border-color:#cfd6e0; }
+.community-status-list { display:grid; gap:1rem; margin-top:1.2rem; }
+.community-status-card { padding:clamp(1.2rem,3vw,1.8rem); border:1px solid var(--pearl-line); border-radius:1rem; background:#fff; }
+.community-status-card header { display:flex; align-items:flex-start; justify-content:space-between; gap:1rem; padding-bottom:.9rem; border-bottom:1px solid var(--pearl-line); }
+.community-status-card h2 { margin:.25rem 0 0; color:var(--pearl-ink); font-size:1.25rem; font-weight:750; }
+.community-status-code { color:var(--pearl-teal-strong); font-size:.78rem; font-weight:800; letter-spacing:.12em; }
+.community-status-card ul { display:grid; gap:.85rem; margin:1rem 0 0; padding:0; list-style:none; }
+.community-status-card li { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.35rem .9rem; align-items:center; }
+.community-status-card li>div { display:flex; flex-wrap:wrap; align-items:baseline; gap:.5rem; }
+.community-status-card li strong { color:var(--pearl-ink); font-size:.95rem; }
+.community-status-reason { color:var(--pearl-muted); font-size:.75rem; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.community-status-card li p { grid-column:1/-1; margin:0; color:var(--pearl-muted); font-size:.88rem; line-height:1.6; }
+.community-status-limits { margin-top:1.2rem; padding:clamp(1.2rem,3vw,1.8rem); border:1px solid var(--pearl-line); border-radius:1rem; background:var(--pearl-soft); }
+.community-status-limits h2 { margin:0 0 .6rem; color:var(--pearl-ink); font-size:1.15rem; font-weight:750; }
+.community-status-limits ul { margin:0; padding-left:1.1rem; color:var(--pearl-muted); line-height:1.7; }
+.community-status-links { display:flex; flex-wrap:wrap; gap:1rem; margin-top:1.2rem; }
+.community-status-links a { display:inline-flex; align-items:center; gap:.45rem; color:var(--pearl-teal-strong); font-weight:750; text-decoration:none; }
+.community-status-links svg { width:1rem; height:1rem; }
+.community-status-unavailable { display:flex; align-items:flex-start; gap:1rem; padding:clamp(1.4rem,3vw,2rem); border:1px solid var(--pearl-line); border-radius:1rem; background:#fff; }
+.community-status-unavailable svg { width:1.5rem; height:1.5rem; color:var(--pearl-teal); }
+.community-status-unavailable h2 { margin:0; color:var(--pearl-ink); }
+.community-status-unavailable p { margin:.4rem 0 0; color:var(--pearl-muted); line-height:1.65; }
+@media(max-width:700px){.community-status-summary dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 .study-reference-index { margin-top:2rem; padding:clamp(1.4rem,3vw,2.2rem); border:1px solid var(--pearl-line); border-radius:1rem; background:#fff; }
 .study-reference-index h2 { margin:.5rem 0; color:var(--pearl-ink); font-size:clamp(1.4rem,2.5vw,2rem); font-weight:750; }
 .study-reference-index>p:not(.eyebrow) { color:var(--pearl-muted); line-height:1.7; }
