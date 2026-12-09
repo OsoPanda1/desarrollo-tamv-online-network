@@ -5,7 +5,9 @@
 
 FROM node:22-bookworm-slim AS base
 ENV NEXT_TELEMETRY_DISABLED=1 PNPM_HOME=/pnpm PATH=/pnpm:$PATH
-RUN corepack enable
+# Activa la versión exacta declarada en package.json para que --frozen-lockfile
+# no falle por diferencias de versión de pnpm en el entorno de build.
+RUN corepack enable && corepack prepare pnpm@12.16.1 --activate
 WORKDIR /app
 
 # Dependencias completas (para compilar).
