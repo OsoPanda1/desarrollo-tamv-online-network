@@ -401,7 +401,7 @@ Una edición no se etiqueta como canónica hasta que:
 Las siguientes referencias respaldan métodos y estándares generales. No constituyen una validación de TAMV. Consultar las páginas oficiales para la versión vigente y registrar fecha de acceso al incorporarlas al corpus.
 
 1. Wilkinson, M. D. et al. (2016). “The FAIR Guiding Principles for scientific data management and stewardship.” *Scientific Data*, 3, 160018. DOI: [10.1038/sdata.2016.18](https://doi.org/10.1038/sdata.2016.18).
-2. Chue Hong, N. P. et al. (2022). “FAIR Principles for Research Software (FAIR4RS Principles).” Research Data Alliance. DOI: [10.15497/RDA00065](https://doi.org/10.15497/RDA00065).
+2. Chue Hong, N. P. et al. (2021). “FAIR Principles for Research Software (FAIR4RS Principles).” Research Data Alliance. DOI: [10.15497/RDA00065](https://doi.org/10.15497/RDA00065).
 3. Barker, M. et al. (2022). “Introducing the FAIR Principles for research software.” *Scientific Data*, 9, 622. DOI: [10.1038/s41597-022-01710-x](https://doi.org/10.1038/s41597-022-01710-x).
 4. W3C (2013). [PROV-O: The PROV Ontology](https://www.w3.org/TR/prov-o/). W3C Recommendation.
 5. Research Object Crate Community (2025). [RO-Crate Metadata Specification 1.2](https://w3id.org/ro/crate/1.2). DOI: [10.5281/zenodo.13751027](https://doi.org/10.5281/zenodo.13751027).
@@ -412,7 +412,7 @@ Las siguientes referencias respaldan métodos y estándares generales. No consti
 10. European Union (2024). [Regulation (EU) 2024/1689 (Artificial Intelligence Act)](https://eur-lex.europa.eu/eli/reg/2024/1689/oj).
 11. FORCE11 (2016). [Software Citation Principles](https://doi.org/10.7717/peerj-cs.86).
 12. Carroll, S. R. et al. (2020). “The CARE Principles for Indigenous Data Governance.” *Data Science Journal*, 19, 43. DOI: [10.5334/dsj-2020-043](https://doi.org/10.5334/dsj-2020-043).
-13. Bilder, G., Lin, J. & Neylon, C. (2015). [Principles for Open Scholarly Infrastructure](https://openscholarlyinfrastructure.org/).
+13. Bilder, G., Lin, J. & Neylon, C. (2015). [Principles for Open Scholarly Infrastructures](https://openscholarlyinfrastructure.org/). DOI de la versión depositada: [10.59350/b7mtv-gpn88](https://doi.org/10.59350/b7mtv-gpn88).
 14. World Wide Web Consortium. [JSON-LD 1.1](https://www.w3.org/TR/json-ld11/).
 15. W3C. [Shapes Constraint Language (SHACL)](https://www.w3.org/TR/shacl/).
 16. W3C Web Accessibility Initiative. [Web Content Accessibility Guidelines (WCAG) 2.2](https://www.w3.org/TR/WCAG22/).
@@ -421,7 +421,7 @@ Las siguientes referencias respaldan métodos y estándares generales. No consti
 19. Hicks, D. et al. (2015). “Bibliometrics: The Leiden Manifesto for research metrics.” *Nature*, 520, 429–431. DOI: [10.1038/520429a](https://doi.org/10.1038/520429a).
 20. DORA (2013; current declaration and updates). [San Francisco Declaration on Research Assessment](https://sfdora.org/read/).
 
-**Control bibliográfico:** antes de una presentación académica formal, verificar todos los metadatos en el editor o registro DOI; comprobar la edición vigente de los estándares; y agregar fecha de consulta, tipo de fuente y estado de revisión. Las referencias se incluyen como punto de partida, no como revisión sistemática concluida.
+**Control bibliográfico — revisión preliminar del 9 de diciembre de 2026:** una comprobación por título/DOI con CitedEvidence devolvió 13 referencias coincidentes, 1 con diferencias de metadatos, 3 posibles coincidencias y 3 no encontradas en ese índice. Esta herramienta está orientada a literatura académica y no siempre indexa estándares normativos o páginas institucionales; por eso «no encontrada» no significa que el estándar no exista. Se corrigió el año de FAIR4RS a 2021 y se incorporó el DOI de la versión depositada de POSI. Antes de una presentación académica formal, verificar las referencias restantes en editor, DOI/Crossref o fuente normativa oficial; registrar fecha de consulta, tipo de fuente y estado de revisión. Esta lista es un punto de partida, no una revisión sistemática concluida.
 
 ## 15. Fuentes de proyecto para integrar en el registro canónico
 
