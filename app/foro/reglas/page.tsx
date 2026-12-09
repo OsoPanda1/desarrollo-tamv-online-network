@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { TamvAppShell } from "@/components/tamv-app-shell";
+import { SectionAudioGuide } from "@/components/shared/section-audio-guide";
 import { FORUM_CATEGORY_POLICY, FORUM_LIMITS, FORUM_REPORT_REASONS, FORUM_RULES } from "@/lib/forum/policy";
 
 export const metadata: Metadata = {
@@ -18,6 +19,7 @@ export default function ForumRulesPage() {
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#875638]">TAMV · Comunidad</p>
         <h1 className="mt-3 text-4xl font-semibold tracking-tight">Reglas, temas y moderación</h1>
         <p className="mt-4 leading-7 text-muted-foreground">Estas normas aplican a todas las conversaciones y respuestas del foro. Leer es público; participar requiere una cuenta.</p>
+        <SectionAudioGuide title="Reglas, temas y moderación" description="Las reglas explican cómo participar con respeto, proteger datos personales, citar fuentes y reportar contenido. Los reportes no ocultan automáticamente publicaciones; un moderador revisa cada caso y documenta sus decisiones." locale="es" />
       </header>
 
       <section className="mt-10" aria-labelledby="rules-title">
