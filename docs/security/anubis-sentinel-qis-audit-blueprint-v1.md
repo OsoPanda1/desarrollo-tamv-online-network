@@ -164,66 +164,72 @@ Códigos recomendados: 400 esquema inválido; 401 no autenticado; 403 sin permis
 
 ### 8.1 Verificación de firma
 
-    sequenceDiagram
-      actor U as Usuario
-      participant UI as Cliente
-      participant API as Verify API
-      participant REG as Registro de claves confiables
-      participant V as Verificador
-      U->>UI: Documento + sobre de firma
-      UI->>API: POST /signatures/verify
-      API->>API: Validar tamaño y esquema
-      API->>REG: Resolver key_id y estado
-      REG-->>API: Clave pública / estado / identidad verificada
-      API->>V: Verificar digest, canonicalización y firma
-      V-->>API: Resultado técnico
-      API-->>UI: válido / inválido / identidad no verificada
-      UI-->>U: Mostrar cada comprobación por separado
+```mermaid
+sequenceDiagram
+    actor U as Usuario
+    participant UI as Cliente
+    participant API as Verify API
+    participant REG as Registro de claves confiables
+    participant V as Verificador
+    U->>UI: Documento + sobre de firma
+    UI->>API: POST /signatures/verify
+    API->>API: Validar tamaño y esquema
+    API->>REG: Resolver key_id y estado
+    REG-->>API: Clave pública / estado / identidad verificada
+    API->>V: Verificar digest, canonicalización y firma
+    V-->>API: Resultado técnico
+    API-->>UI: válido / inválido / identidad no verificada
+    UI-->>U: Mostrar cada comprobación por separado
+```
 
 ### 8.2 Respuesta defensiva controlada
 
-    sequenceDiagram
-      participant T as Telemetría
-      participant D as Motor de detección
-      participant P as Motor de políticas
-      participant H as Aprobación humana
-      participant SOAR as Orquestador defensivo
-      participant A as Adaptador de activo propio
-      participant L as Ledger de auditoría
-      T->>D: Evento normalizado
-      D->>P: Señal + confianza + activo
-      P->>P: Verificar alcance, propiedad, impacto y reversibilidad
-      alt Acción D0/D1 preaprobada
-        P->>SOAR: Plan con TTL y rollback
-      else Acción D2/D3
-        P->>H: Solicitar aprobación con evidencia
-        H-->>P: Aprobar / rechazar
-        P->>SOAR: Plan autorizado o cancelación
-      end
-      SOAR->>L: Registrar decisión previa
-      SOAR->>A: Ejecutar solo en activo autorizado
-      A-->>SOAR: Resultado
-      SOAR->>L: Registrar resultado y referencia de rollback
-      SOAR-->>P: Estado final
+```mermaid
+sequenceDiagram
+    participant T as Telemetría
+    participant D as Motor de detección
+    participant P as Motor de políticas
+    participant H as Aprobación humana
+    participant SOAR as Orquestador defensivo
+    participant A as Adaptador de activo propio
+    participant L as Ledger de auditoría
+    T->>D: Evento normalizado
+    D->>P: Señal + confianza + activo
+    P->>P: Verificar alcance, propiedad, impacto y reversibilidad
+    alt Acción D0/D1 preaprobada
+      P->>SOAR: Plan con TTL y rollback
+    else Acción D2/D3
+      P->>H: Solicitar aprobación con evidencia
+      H-->>P: Aprobar / rechazar
+      P->>SOAR: Plan autorizado o cancelación
+    end
+    SOAR->>L: Registrar decisión previa
+    SOAR->>A: Ejecutar solo en activo autorizado
+    A-->>SOAR: Resultado
+    SOAR->>L: Registrar resultado y referencia de rollback
+    SOAR-->>P: Estado final
+```
 
 ### 8.3 Flujo de evidencia versionada
 
-    flowchart TD
-      A[Fuente primaria] --> B[Captura con fecha y hash]
-      B --> C[Registro de afirmación con ID]
-      C --> D{¿Qué tipo de evidencia existe?}
-      D -->|Solo documento/idea| E[VISION o SPECIFICATION]
-      D -->|Código identificable| F[IMPLEMENTED provisional]
-      F --> G{¿Prueba reproducible pasó?}
-      G -->|No| H[IMPLEMENTED, no probado]
-      G -->|Sí| I[TESTED en entorno declarado]
-      I --> J{¿Telemetría y release verificables?}
-      J -->|No| K[No afirmar producción]
-      J -->|Sí| L[DEPLOYED con límites y fecha]
-      E --> M[Revisión independiente]
-      H --> M
-      K --> M
-      L --> M
+```mermaid
+flowchart TD
+    A[Fuente primaria] --> B[Captura con fecha y hash]
+    B --> C[Registro de afirmación con ID]
+    C --> D{¿Qué tipo de evidencia existe?}
+    D -->|Solo documento/idea| E[VISION o SPECIFICATION]
+    D -->|Código identificable| F[IMPLEMENTED provisional]
+    F --> G{¿Prueba reproducible pasó?}
+    G -->|No| H[IMPLEMENTED, no probado]
+    G -->|Sí| I[TESTED en entorno declarado]
+    I --> J{¿Telemetría y release verificables?}
+    J -->|No| K[No afirmar producción]
+    J -->|Sí| L[DEPLOYED con límites y fecha]
+    E --> M[Revisión independiente]
+    H --> M
+    K --> M
+    L --> M
+```
 
 ## 9. Runbooks operativos mínimos
 
