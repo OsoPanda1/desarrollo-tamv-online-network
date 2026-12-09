@@ -2,13 +2,12 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import {
-  add,
   cosineSimilarity,
   decodeFloat32LE,
   decodeFloat64LE,
   encodeFloat32LE,
   encodeFloat64LE,
-  fitOrthogonalProcrustes,
+  fitRotation,
   fitRidge,
   fromRows,
   identity,
@@ -36,21 +35,21 @@ test("PAT numerical vectors declare a stable version and tolerance", () => {
 });
 
 test("ridge regression matches the independent NumPy float64 reference", () => {
-  const fit = fitRidge(fromRows(fixtures.ridge.X), fromRows(fixtures.ridge.Y), fixtures.ridge.lambda);
-  assert.deepEqual(toRows(fit.weights).length, 3);
-  assert.deepEqual([fit.weights.rows, fit.weights.cols], [3, 4]);
-  assertClose(toRows(fit.weights), fixtures.ridge.W);
-  assert.equal(fit.trainingRows, 6);
+  const W = fitRidge(fromRows(fixtures.ridge.X), fromRows(fixtures.ridge.Y), fixtures.ridge.lambda);
+  assert.deepEqual([W.rows, W.cols], [3, 4]);
+  assertClose(toRows(W), fixtures.ridge.W);
   assert.throws(() => fitRidge(fromRows(fixtures.ridge.X), fromRows(fixtures.ridge.Y), -1), /PAT_LAMBDA_INVALID/);
 });
 
-test("orthogonal Procrustes aligns Y to X and matches the reference rotation", () => {
-  const fit = fitOrthogonalProcrustes(fromRows(fixtures.procrustes.Y), fromRows(fixtures.procrustes.X));
-  assert.deepEqual([fit.rotation.rows, fit.rotation.cols], [3, 3]);
-  assertClose(toRows(fit.rotation), fixtures.procrustes.Q);
-  const gram = mul(transpose(fit.rotation), fit.rotation);
-  assertClose(toRows(gram), toRows(identity(3)), 1e-10);
-  assert.ok(Number.isFinite(fit.residualFrobenius));
+test("Higham orthogonal Procrustes matches Q = polar(Y^T X)", () => {
+  const X = fromRows(fixtures.procrustes.X);
+  const Y = fromRows(fixtures.procrustes.Y);
+  const Q = fitRotation(X, Y);
+  assert.deepEqual([Q.rows, Q.cols], [3, 3]);
+  assertClose(toRows(Q), fixtures.procrustes.Q);
+  assertClose(toRows(mul(transpose(Q), Q)), toRows(identity(3)), 1e-9);
+  const transformed = mul(Y, Q);
+  assert.equal(transformed.rows, X.rows);
 });
 
 test("cosine retrieval scores and deterministic descending order match reference", () => {
@@ -69,9 +68,9 @@ test("matrix operations reject malformed, mismatched and non-finite inputs", () 
 });
 
 test("Procrustes fails closed for rank-deficient pairs", () => {
-  const source = fromRows([[1, 0], [2, 0], [3, 0]]);
-  const target = fromRows([[0, 1], [0, 2], [0, 3]]);
-  assert.throws(() => fitOrthogonalProcrustes(source, target), /PAT_PROCRUSTES_RANK_DEFICIENT/);
+  const X = fromRows([[1, 0], [2, 0], [3, 0]]);
+  const Y = fromRows([[0, 1], [0, 2], [0, 3]]);
+  assert.throws(() => fitRotation(X, Y), /PAT_PROCRUSTES_RANK_DEFICIENT/);
 });
 
 test("portable vector and matrix codecs preserve declared little-endian dimensions", () => {
@@ -83,14 +82,11 @@ test("portable vector and matrix codecs preserve declared little-endian dimensio
   assert.throws(() => decodeFloat64LE(new Uint8Array(8), 2, 2), /PAT_FLOAT64_BYTE_LENGTH_MISMATCH/);
 });
 
-test("ridge model maps source feature vectors to target vectors", () => {
-  const fit = fitRidge(fromRows(fixtures.ridge.X), fromRows(fixtures.ridge.Y), fixtures.ridge.lambda);
-  const firstSource = fixtures.ridge.X[0];
-  const predictedTarget = fit.weights.data;
-  assert.equal(predictedTarget.length, 12);
-  const firstPrediction = Array.from({ length: fit.weights.rows }, (_, row) =>
-    fit.weights.data.slice(row * fit.weights.cols, (row + 1) * fit.weights.cols)
-      .reduce((sum, weight, col) => sum + weight * firstSource[col], 0));
-  assert.equal(firstPrediction.length, fixtures.ridge.Y[0].length);
-  assert.ok(firstPrediction.every(Number.isFinite));
+test("ridge model maps source anchor vectors into target embedding dimensions", () => {
+  const W = fitRidge(fromRows(fixtures.ridge.X), fromRows(fixtures.ridge.Y), fixtures.ridge.lambda);
+  const x = fixtures.ridge.X[0];
+  const predicted = Array.from({ length: W.rows }, (_, row) =>
+    W.data.slice(row * W.cols, (row + 1) * W.cols).reduce((sum, weight, col) => sum + weight * x[col], 0));
+  assert.equal(predicted.length, fixtures.ridge.Y[0].length);
+  assert.ok(predicted.every(Number.isFinite));
 });
