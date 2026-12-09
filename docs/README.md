@@ -17,6 +17,7 @@ This index organizes repository sources. Documentation describes contracts, deci
 - [Research integrity protocol](community/research-integrity.md): provenance, methods, ethics, review, authorship, and correction.
 - [OsoPanda1 portfolio and reuse triage](community/repository-portfolio.md): initial license-aware assessment; not a full portfolio or legal audit.
 - [Community decision record template](community/decision-record-template.json): machine-readable proposal template, not approval.
+- [Community module map](community/modules.md): declared vs verified modules, upstream licenses and explicit blockers.
 - [Collaboration framework](collaboration/README.md): existing implementation and its actual activation blockers.
 - [Licensing status](governance/licensing-status.md) and [asset/licensing map](../LICENSES/README.md): scope, exclusions, and review requirements.
 - [Production integration knowledge v1](architecture/tamv-production-integration-v1.md): layers, module inventory with verified status, endpoint mapping, algorithm specs marked as spec, security and SLO targets.

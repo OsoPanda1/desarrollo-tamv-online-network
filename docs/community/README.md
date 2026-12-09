@@ -49,4 +49,5 @@ Mantén atribución de cada contribución. Para investigación usa CRediT cuando
 - [Integridad y revisión de investigación](research-integrity.md)
 - [Inventario de portafolio y límites de reutilización](repository-portfolio.md)
 - [Plantilla de decisión comunitaria (JSON)](decision-record-template.json)
+- [Mapa de módulos comunitarios](modules.md)
 - [Índice de documentación](../README.md)

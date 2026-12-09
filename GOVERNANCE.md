@@ -27,6 +27,8 @@ Los siete grupos se mapean uno a uno con las siete federaciones canónicas de [`
 
 Nombrar un grupo **no** crea un órgano ratificado, una entidad legal ni capacidad operativa. Mientras no exista un registro firmado, la autoridad de decisión es `proposal-only`.
 
+El estado declarado y verificado de cada módulo comunitario, con su evidencia, sus licencias upstream y sus bloqueos, está en [`data/community/modules.json`](data/community/modules.json) y [`docs/community/modules.md`](docs/community/modules.md). Un módulo no se promueve por tener documentación: el estado verificado sólo puede igualar o degradar al declarado.
+
 ## 4. Cómo se decide
 
 ### Cambio ordinario

@@ -17,6 +17,7 @@ const publicPaths = [
   "/investigadores",
   "/comunidad",
   "/comunidad/estado",
+  "/comunidad/modulos",
   "/formacion",
   "/hcu",
   "/fuentes",

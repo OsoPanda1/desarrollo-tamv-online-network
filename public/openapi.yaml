@@ -1052,6 +1052,41 @@ paths:
           description: Public rate limit exceeded.
         "503":
           description: The status probe could not build a response, or rate limiting is misconfigured.
+  /api/v1/community/modules:
+    get:
+      operationId: getCommunityModules
+      tags: [Community]
+      summary: Registry of community modules with declared and verified state
+      description: >-
+        Reports each module's declared state and a verified state that can only
+        stay equal or degrade. It does not prove deployment, certification,
+        external audit or production authorization. Upstream repositories are
+        design references and none is incorporated. The 75/25 split is a
+        contractual marketplace calculation, not a royalty on Apache-2.0,
+        CC BY 4.0 or ODbL material.
+      responses:
+        "200":
+          description: Module registry built from declared states and observed artifacts.
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+            X-Content-Type-Options:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [success, data]
+                properties:
+                  success: { type: boolean, const: true }
+                  data: { $ref: "#/components/schemas/CommunityModules" }
+        "429":
+          description: Public rate limit exceeded.
+        "503":
+          description: The registry failed its evidence rules, so nothing is published.
 components:
   responses:
     CatalogUnavailable:
@@ -1195,6 +1230,85 @@ components:
         reason: { type: string }
         message: { type: string }
         lastTransitionTime: { type: string, format: date-time }
+    CommunityModules:
+      type: object
+      additionalProperties: false
+      required: [schema, generatedAt, governance, summary, modules, limitations]
+      properties:
+        schema: { type: string, const: "tamv-community-modules/v1" }
+        generatedAt: { type: string, format: date-time }
+        governance:
+          type: object
+          additionalProperties: false
+          required: [status, ratification, legalEntity, canonicalFederationSource, licenseCheckedAt, licenseCheckMethod]
+          properties:
+            status: { type: string, const: proposed }
+            ratification: { type: string, const: none }
+            legalEntity: { type: "null" }
+            canonicalFederationSource: { type: string }
+            licenseCheckedAt: { type: string, format: date }
+            licenseCheckMethod: { type: string }
+        summary:
+          type: object
+          additionalProperties: false
+          required: [modules, implementedLocal, partialLocal, declared, blocked, upstreamRepos, incorporatedRepos, evidencePaths, evidenceMissing]
+          properties:
+            modules: { type: integer, minimum: 0 }
+            implementedLocal: { type: integer, minimum: 0 }
+            partialLocal: { type: integer, minimum: 0 }
+            declared: { type: integer, minimum: 0 }
+            blocked: { type: integer, minimum: 0 }
+            upstreamRepos: { type: integer, minimum: 0 }
+            incorporatedRepos: { type: integer, minimum: 0 }
+            evidencePaths: { type: integer, minimum: 0 }
+            evidenceMissing: { type: integer, minimum: 0 }
+        modules:
+          type: array
+          maxItems: 50
+          items: { $ref: "#/components/schemas/CommunityModule" }
+        limitations: { type: array, items: { type: string } }
+    CommunityModule:
+      type: object
+      additionalProperties: false
+      required: [id, specArea, nameEs, nameEn, federationCodes, declaredState, verifiedState, evidence, tests, upstream, blockedBy, notIncludedEs, notIncludedEn]
+      properties:
+        id: { type: string }
+        specArea: { type: string }
+        nameEs: { type: string }
+        nameEn: { type: string }
+        federationCodes:
+          type: array
+          minItems: 1
+          items: { type: string, pattern: "^F[1-7]$" }
+        declaredState: { type: string, enum: [implemented-local, partial-local, declared, blocked] }
+        verifiedState: { type: string, enum: [implemented-local, partial-local, declared, blocked] }
+        evidence:
+          type: array
+          items: { $ref: "#/components/schemas/CommunityModuleArtifact" }
+        tests:
+          type: array
+          items: { $ref: "#/components/schemas/CommunityModuleArtifact" }
+        upstream:
+          type: array
+          items: { $ref: "#/components/schemas/CommunityModuleUpstream" }
+        blockedBy: { type: array, items: { type: string } }
+        notIncludedEs: { type: array, items: { type: string } }
+        notIncludedEn: { type: array, items: { type: string } }
+    CommunityModuleArtifact:
+      type: object
+      additionalProperties: false
+      required: [path, observed]
+      properties:
+        path: { type: string }
+        observed: { type: boolean }
+    CommunityModuleUpstream:
+      type: object
+      additionalProperties: false
+      required: [repo, license, integration]
+      properties:
+        repo: { type: string }
+        license: { type: string }
+        integration: { type: string, enum: [none, reference] }
     TamvPassVerification:
       type: object
       additionalProperties: false
