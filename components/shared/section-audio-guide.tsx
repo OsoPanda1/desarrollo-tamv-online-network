@@ -28,7 +28,7 @@ export function SectionAudioGuide({
     setSupported(
       typeof window !== "undefined" &&
       "speechSynthesis" in window &&
-      typeof window.SpeechSynthesisUtterance !== "undefined",
+      typeof SpeechSynthesisUtterance !== "undefined",
     );
     return () => {
       if (typeof window !== "undefined" && "speechSynthesis" in window) {
