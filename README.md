@@ -8,6 +8,35 @@ TAMV Online Network — *Tecnología Avanzada Mexicana Versátil* — es una ini
 
 ---
 
+## Estado operativo de la comunidad (corte 2026-12-09)
+
+El foro comunitario cuenta en el código con lectura pública, búsqueda y filtros, publicación autenticada, respuestas, reacciones, adjuntos, reportes, moderación y políticas compartidas. Las rutas se encuentran bajo `app/api/forum/`; las reglas y límites canónicos están en `lib/forum/policy.ts`; las reglas de permisos están en `lib/forum/permissions.ts`; y el esquema se evoluciona mediante las migraciones de `migrations/`.
+
+**No confundir implementación con producción:** el estado de la base de datos, la aplicación de todas las migraciones, la configuración de variables de entorno, las pruebas de navegador y el estado del despliegue deben comprobarse en el entorno de destino. No se afirma que las migraciones estén aplicadas en producción ni que el flujo de punta a punta haya sido verificado en esta revisión.
+
+### Modelo de participación y seguridad
+
+- La lectura del foro es pública; publicar, responder y reaccionar requiere sesión válida.
+- Las categorías, los límites de longitud, los tipos y tamaños de adjuntos y las razones de reporte se centralizan en `lib/forum/policy.ts`.
+- Las rutas del servidor validan el origen de las escrituras, la sesión, el cuerpo de la solicitud, los límites por hora y el estado visible del contenido.
+- Las funciones de moderación requieren roles autorizados y justificación; las decisiones se registran en el esquema de auditoría.
+- Los adjuntos admitidos son PNG, JPEG, WebP, PDF, texto plano y Markdown, sujetos a los límites declarados por la política.
+- Se incorporó una bandeja privada de notificaciones para nuevas respuestas a conversaciones propias: migración `0026_forum_notifications.sql`, API autenticada `GET/PATCH /api/forum/notifications` e interfaz en el encabezado del foro. La escritura de la notificación se realiza en la misma transacción que la respuesta. Las notificaciones por resolución de reportes y otras acciones de moderación siguen pendientes; tampoco se debe afirmar que existen propuestas internas persistentes, exportación completa de actividad o eliminación integral de datos comunitarios sin rutas y pruebas correspondientes.
+
+### Accesibilidad de audio
+
+Las secciones que utilizan `components/shared/page-intro.tsx` incorporan un control de narración local mediante la síntesis de voz del navegador. El foro y su página de reglas tienen orientación de audio específica. La voz se genera en el dispositivo: el texto no se envía a un proveedor de audio. La disponibilidad, las voces instaladas y la pronunciación dependen del navegador y sistema operativo; el contenido textual sigue siendo la fuente accesible principal. Esto no equivale a archivos de audio pregrabados ni garantiza narración automática de cada componente de cada ruta.
+
+### Validación mínima antes de liberar
+
+1. Instalar dependencias usando el lockfile y ejecutar `pnpm typecheck`, `pnpm test` y `pnpm build`.
+2. Ejecutar el preflight de base de datos y revisar el plan de migraciones antes de aplicarlas; no ejecutar cambios destructivos automáticamente.
+3. En staging con PostgreSQL, verificar alta/inicio de sesión, lectura anónima, creación, respuestas, reacciones, adjuntos, límites por hora, bloqueo, reportes, moderación y aislamiento de roles.
+4. Ejecutar pruebas de navegador en escritorio y móvil, incluyendo síntesis de voz disponible/no disponible, foco de teclado, lector de pantalla y preferencia de movimiento/reducción de audio.
+5. Verificar el despliegue por SHA, variables de entorno, conexión PostgreSQL, logs y endpoints reales. Si falta una dependencia externa, documentar el bloqueo en lugar de simular éxito.
+
+---
+
 ## 1. Dónde nace
 
 TAMV nace en **Real del Monte (Mineral del Monte), Hidalgo, México**, un pueblo minero de larga tradición técnica y comunitaria. Desde ahí se diseña y se documenta el proyecto, y ahí se usa como primer territorio de validación: el nodo cero que da nombre a la etapa inicial de su infraestructura.

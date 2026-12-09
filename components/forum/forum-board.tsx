@@ -6,6 +6,8 @@ import { authClient } from "@/lib/auth-client";
 import { AttachmentList, AttachmentPicker, type PendingFile, type PublicAttachment } from "@/components/forum/forum-attachments";
 import { ReportButton } from "@/components/forum/forum-report-button";
 import { FORUM_CATEGORY_POLICY } from "@/lib/forum/policy";
+import { SectionAudioGuide } from "@/components/shared/section-audio-guide";
+import { ForumNotifications } from "@/components/forum/forum-notifications";
 
 type Topic = {
   id: string; title: string; body: string; category: "general" | "research" | "projects" | "community";
@@ -190,6 +192,7 @@ export function ForumBoard({ canModerate = false }: { canModerate?: boolean }) {
       <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#875638]">TAMV · Comunidad y conversación</p>
       <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">Foro comunitario</h1>
       <p className="mt-4 max-w-3xl leading-7 text-[#4e606e]">Conversaciones persistentes sobre investigación, proyectos y comunidad. Leer es público; abrir conversaciones y responder requiere una cuenta. La participación no implica aceptación de propuestas ni validación editorial.</p>
+      <SectionAudioGuide title="Foro comunitario TAMV" description="Aquí puedes leer conversaciones públicas, buscar por título o contenido, filtrar por categoría y reaccionar. Para abrir temas o responder necesitas iniciar sesión. Consulta las reglas antes de publicar; los reportes son revisados por moderadores y las acciones de moderación dejan registro." locale="es" />
       <div className="mt-6 flex flex-wrap gap-3">
         {authenticated ? <Link className="rounded-full bg-[#17324a] px-5 py-3 text-sm font-semibold text-white" href="/portal">Ir a mi portal</Link> : <>
           <Link className="rounded-full bg-[#17324a] px-5 py-3 text-sm font-semibold text-white" href="/sign-up?next=%2Fforo">Crear cuenta</Link>
@@ -198,6 +201,7 @@ export function ForumBoard({ canModerate = false }: { canModerate?: boolean }) {
         <Link className="rounded-full border border-[#c8c5bc] px-5 py-3 text-sm font-semibold text-[#17324a]" href="/foro/reglas">Reglas y temas para empezar</Link>
         <Link className="rounded-full border border-[#c8c5bc] px-5 py-3 text-sm font-semibold text-[#17324a]" href="/comunidad">Directorio comunitario</Link>
         {canModerate && <Link className="rounded-full border border-[#c8c5bc] px-5 py-3 text-sm font-semibold text-[#17324a]" href="/portal/moderacion/foro">Consola de moderación</Link>}
+        {authenticated && <ForumNotifications />}
       </div>
     </header>
 

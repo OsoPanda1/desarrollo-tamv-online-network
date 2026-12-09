@@ -123,3 +123,37 @@ Falta o es débil:
 - No se ejecutó ninguna prueba de navegador ni contra base de datos.
 - No se revisó el contenido de producción ni las migraciones aplicadas en ninguna base.
 - Las cifras de límites provienen del código actual de la rama, no de una configuración desplegada.
+
+
+## Addendum — revisión de continuidad (2026-12-09)
+
+Esta revisión conserva el veredicto previo como auditoría estática histórica: no debe interpretarse como prueba de ejecución en el SHA actual. El árbol actual incluye el módulo del foro y migraciones adicionales; antes de liberar debe comprobarse que el ejecutor de migraciones descubre todas las migraciones, resuelve correctamente la numeración histórica repetida y aplica los cambios en orden seguro. No renumerar ni modificar migraciones ya aplicadas sin una estrategia explícita de compatibilidad.
+
+### Cambios de accesibilidad añadidos en la rama de revisión
+
+- Se añade `components/shared/section-audio-guide.tsx`, un control de síntesis de voz local con botones de escuchar/repetir y detener, idioma español de México/inglés, estado accesible y fallback cuando la función no está soportada.
+- Se integra en el componente compartido `PageIntro`, por lo que cubre las páginas que usan ese componente.
+- Se agrega orientación específica al encabezado del foro y a la página de reglas.
+- Se incorpora la bandeja de notificaciones: API privada `GET/PATCH /api/forum/notifications`, UI autenticada y creación transaccional de avisos para autores cuando alguien responde a sus temas. Requiere aplicar la migración `0026_forum_notifications.sql` antes de habilitar el código en un entorno desplegado.
+- No se generan archivos de audio pregrabados; no se envía el texto a terceros. Las páginas sin `PageIntro` o sin integración explícita aún requieren inventario y cobertura adicional.
+
+### Hallazgos que permanecen abiertos
+
+1. **Pruebas E2E:** siguen siendo necesarias pruebas reales de navegador y base de datos. Las pruebas unitarias/contractuales no cubren por sí solas sesiones, cookies, adjuntos y flujos de moderación de extremo a extremo.
+2. **Notificaciones:** esta rama añade notificaciones persistentes para nuevas respuestas a conversaciones propias, bandeja autenticada y marcado como leído. La notificación se inserta en la misma transacción que la respuesta. Las notificaciones por resolución de reportes y otras acciones de moderación siguen pendientes; el flujo nuevo necesita pruebas E2E con PostgreSQL.
+3. **Privacidad y ciclo de vida:** revisar exportación y eliminación de cuenta para garantizar que el contenido del foro, adjuntos, reacciones y reportes cumpla la política de retención, trazabilidad y derechos aplicables. No borrar evidencia de moderación sin una política definida.
+4. **Propuestas comunitarias:** el flujo de propuesta enlaza a GitHub Issues; no es un flujo persistente de propuestas dentro de TAMV.
+5. **Despliegue:** no aplicar migraciones de producción ni declarar listo el release hasta disponer de DATABASE_URL configurada, backup probado, migraciones revisadas y verificación del SHA desplegado.
+6. **Audio en todas las secciones:** la integración compartida cubre páginas que usan `PageIntro`; las demás rutas y componentes necesitan un inventario verificable antes de afirmar cobertura universal.
+
+### Criterio de aceptación para declarar el foro operativo
+
+- Anónimo: puede leer sólo contenido visible y reportar no está permitido sin sesión.
+- Miembro autenticado: puede crear tema, responder en tema abierto, reaccionar, adjuntar formatos permitidos y reportar contenido ajeno, dentro de límites.
+- Autor: puede retirar su propio contenido según política.
+- Moderador autorizado: puede resolver reportes, ocultar/restaurar/retirar contenido, bloquear/desbloquear temas y registrar motivo.
+- Usuario sin privilegios: no puede ejecutar acciones de moderación alterando manualmente peticiones HTTP.
+- Datos: migraciones aplicadas de forma reproducible, restricciones/índices presentes, y consultas paginadas sin filtrar contenido oculto.
+- Accesibilidad: controles utilizables con teclado y lector de pantalla; la falta de síntesis de voz no bloquea el acceso al contenido.
+
+La auditoría sólo podrá elevar el estado a «verificado en producción» cuando esos criterios se hayan ejecutado en un entorno real y se adjunte evidencia asociada al commit desplegado.
