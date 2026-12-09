@@ -134,12 +134,13 @@ Esta revisión conserva el veredicto previo como auditoría estática histórica
 - Se añade `components/shared/section-audio-guide.tsx`, un control de síntesis de voz local con botones de escuchar/repetir y detener, idioma español de México/inglés, estado accesible y fallback cuando la función no está soportada.
 - Se integra en el componente compartido `PageIntro`, por lo que cubre las páginas que usan ese componente.
 - Se agrega orientación específica al encabezado del foro y a la página de reglas.
+- Se incorpora la bandeja de notificaciones: API privada `GET/PATCH /api/forum/notifications`, UI autenticada y creación transaccional de avisos para autores cuando alguien responde a sus temas. Requiere aplicar la migración `0026_forum_notifications.sql` antes de habilitar el código en un entorno desplegado.
 - No se generan archivos de audio pregrabados; no se envía el texto a terceros. Las páginas sin `PageIntro` o sin integración explícita aún requieren inventario y cobertura adicional.
 
 ### Hallazgos que permanecen abiertos
 
 1. **Pruebas E2E:** siguen siendo necesarias pruebas reales de navegador y base de datos. Las pruebas unitarias/contractuales no cubren por sí solas sesiones, cookies, adjuntos y flujos de moderación de extremo a extremo.
-2. **Notificaciones:** la auditoría anterior no encontró notificaciones para respuestas o resoluciones de reportes. No deben considerarse implementadas hasta añadir persistencia, autorización, interfaz y pruebas.
+2. **Notificaciones:** esta rama añade notificaciones persistentes para nuevas respuestas a conversaciones propias, bandeja autenticada y marcado como leído. La notificación se inserta en la misma transacción que la respuesta. Las notificaciones por resolución de reportes y otras acciones de moderación siguen pendientes; el flujo nuevo necesita pruebas E2E con PostgreSQL.
 3. **Privacidad y ciclo de vida:** revisar exportación y eliminación de cuenta para garantizar que el contenido del foro, adjuntos, reacciones y reportes cumpla la política de retención, trazabilidad y derechos aplicables. No borrar evidencia de moderación sin una política definida.
 4. **Propuestas comunitarias:** el flujo de propuesta enlaza a GitHub Issues; no es un flujo persistente de propuestas dentro de TAMV.
 5. **Despliegue:** no aplicar migraciones de producción ni declarar listo el release hasta disponer de DATABASE_URL configurada, backup probado, migraciones revisadas y verificación del SHA desplegado.
