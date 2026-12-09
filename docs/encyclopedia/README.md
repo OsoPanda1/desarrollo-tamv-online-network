@@ -38,6 +38,12 @@ No otorga aprobación institucional, validez jurídica, acreditación académica
 | [20. Citas, referencias y anexos no canónicos](20-anexos-no-canonicos-y-referencias.md) | Referencias, citas y material de investigación íntegro, marcado como no canónico. |
 | [Suplemento A. Investigación global, evidencia y arquitectura](17-investigacion-global-evidencia-arquitectura.md) | Extensión académica: epistemología, fuentes, grafo de conocimiento, procedencia, seguridad, gobernanza y hoja de ruta. |
 
+## Artefactos transversales de arquitectura y seguridad
+
+- [ANUBIS SENTINEL — blueprint de ciberdefensa verificable](../security/anubis-sentinel-defense-blueprint-v1.md): arquitectura defensiva, modelo de amenazas, diagramas, runbooks y auditoría del prototipo de firma. **Especificación en revisión; no prueba despliegue.**
+- [Contrato OpenAPI propuesto de ANUBIS SENTINEL](../security/openapi-anubis-sentinel-v1.yaml): contrato propuesto, no inventario de endpoints implementados.
+- [Núcleo de política defensiva](../../lib/security/anubis-policy.ts) y [pruebas de regresión](../../tests/anubis-policy.test.mjs): evaluación determinista fail-closed; la autorización final y cualquier ejecución siguen requiriendo validación en servidor.
+
 ## Acceso público y sostenibilidad
 
 - [Portal público de la enciclopedia y modelo de membresías](public-access-and-sustainability.md). El portal web está en `/enciclopedia`; los capítulos actualmente públicos no se consideran contenido premium protegido.
