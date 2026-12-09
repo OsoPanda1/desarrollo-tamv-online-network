@@ -36,6 +36,7 @@ No otorga aprobación institucional, validez jurídica, acreditación académica
 | [18. Registro de integración y reconciliación](18-registro-de-integracion-y-reconciliacion.md) | Decisiones de fusión, numeración, conflictos abiertos y mapa de integración. |
 | [19. Secciones pendientes de integración](19-secciones-pendientes-de-integracion.md) | Secciones heredadas que aún no se han revisado contra la evidencia. No son canónicas. |
 | [20. Citas, referencias y anexos no canónicos](20-anexos-no-canonicos-y-referencias.md) | Referencias, citas y material de investigación íntegro, marcado como no canónico. |
+| [21. Síntesis crítica de literatura y requisitos](21-sintesis-critica-literatura-y-requisitos.md) | Síntesis exploratoria de literatura sobre evidencia por afirmación, interoperabilidad, soberanía comunitaria, auditoría, cadena de suministro y evaluación. |
 
 ## Acceso público y sostenibilidad
 
@@ -54,6 +55,7 @@ No otorga aprobación institucional, validez jurídica, acreditación académica
 - [Repositorios públicos relacionados](evidence/related-public-repositories.json)
 - [Brechas conocidas](evidence/known-gaps.md)
 - [Auditoría técnica ANUBIS SENTINEL + QIS v2.1 y blueprint defensivo](../security/anubis-sentinel-qis-audit-blueprint-v1.md)
+- [Registro JSON de afirmaciones ANUBIS SENTINEL + QIS (corte 2026-12-09)](evidence/anubis-sentinel-qis-claims-2026-12-09.json)
 - [Registro JSON de afirmaciones ANUBIS SENTINEL + QIS (corte 2026-12-09)](evidence/anubis-sentinel-qis-claims-2026-12-09.json)
 - [Censo completo del corpus local de Downloads (corte 2026-12-04)](evidence/downloads-local-corpus-inventory-2026-12-04.json)
 - [Inventario de procedencia del corpus local de Downloads (corte 2026-12-03, reemplazado por el censo)](evidence/downloads-local-corpus-inventory-2026-12-03.json)
