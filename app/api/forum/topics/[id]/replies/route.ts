@@ -119,7 +119,7 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
     // about their own reply. The inbox is private and scoped to recipient_user_id.
     const topicOwnerId = topic.rows[0].ownerId as string;
     if (topicOwnerId !== session.user.id) {
-      const topicTitle = String(topic.rows[0].title ?? "tu conversación").slice(0, 180);
+      const topicTitle = String(topic.rows[0].title ?? "tu conversación").slice(0, 155);
       await client.query(
         `INSERT INTO public.forum_notifications
           (id, recipient_user_id, actor_user_id, notification_type, topic_id, reply_id, title, body)
