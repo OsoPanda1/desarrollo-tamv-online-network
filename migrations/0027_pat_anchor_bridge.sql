@@ -48,6 +48,7 @@ CREATE TABLE IF NOT EXISTS public.pat_corpus_text (
   corpus_id text NOT NULL REFERENCES public.pat_corpus(id) ON DELETE RESTRICT,
   ordinal integer NOT NULL CHECK (ordinal >= 0),
   text_sha256 text NOT NULL CHECK (text_sha256 ~ '^[0-9a-f]{64}$'),
+  rights_ref text NOT NULL CHECK (length(btrim(rights_ref)) BETWEEN 1 AND 500),
   body_ciphertext bytea NOT NULL CHECK (octet_length(body_ciphertext) BETWEEN 29 AND 4000028),
   provenance jsonb NOT NULL DEFAULT '{}'::jsonb CHECK (jsonb_typeof(provenance) = 'object'),
   PRIMARY KEY (corpus_id, ordinal)
@@ -72,7 +73,7 @@ CREATE TABLE IF NOT EXISTS public.pat_corpus_embedding (
   corpus_id text NOT NULL,
   ordinal integer NOT NULL,
   encoder_id text NOT NULL REFERENCES public.pat_text_encoder(id) ON DELETE RESTRICT,
-  vector bytea NOT NULL CHECK (octet_length(vector) > 0 AND octet_length(vector) % 4 = 0),
+  vector_ciphertext bytea NOT NULL CHECK (octet_length(vector_ciphertext) >= 32),
   vector_sha256 text NOT NULL CHECK (vector_sha256 ~ '^[0-9a-f]{64}$'),
   created_at timestamptz NOT NULL DEFAULT now(),
   PRIMARY KEY (corpus_id, ordinal, encoder_id),
@@ -136,6 +137,7 @@ CREATE INDEX IF NOT EXISTS pat_map_domain_status_idx ON public.pat_map(domain, s
 CREATE TABLE IF NOT EXISTS public.pat_eval_run (
   id text PRIMARY KEY,
   map_id text NOT NULL REFERENCES public.pat_map(id) ON DELETE RESTRICT,
+  receipt_id text,
   metric text NOT NULL,
   score double precision NOT NULL CHECK (score BETWEEN -1 AND 1),
   control_no_input double precision NOT NULL CHECK (control_no_input BETWEEN -1 AND 1),
