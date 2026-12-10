@@ -53,7 +53,8 @@
     "context:index:json": "node scripts/context-index.mjs --json",
     "latamv:policy:tool": "node --experimental-strip-types scripts/latamv-policy-sign.mjs",
     "pat:check": "node --experimental-strip-types scripts/pat-integrity-check.mjs",
-    "pat:test": "node --experimental-strip-types --test tests/pat-*.test.mjs"
+    "pat:test": "node --experimental-strip-types --test tests/pat-*.test.mjs",
+    "pat:import": "node --experimental-strip-types scripts/pat-import.mjs"
   },
   "dependencies": {
     "@ai-sdk/react": "^4.0.192",
