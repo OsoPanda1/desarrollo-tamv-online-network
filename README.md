@@ -452,6 +452,7 @@ Las versiones exactas se leen de `package.json` y del lockfile; esta lista no im
 ## 12. Documentación canónica
 
 - [Índice de documentación](docs/README.md).
+- [Runbook de diagnóstico nativo de GitHub Actions](docs/operations/github-actions-troubleshooting.md) y workflow [TAMV Actions Doctor](.github/workflows/actions-doctor.yml). La acción compuesta de toolchain está en [.github/actions/setup-tamv-toolchain](.github/actions/setup-tamv-toolchain/action.yml).
 - [Manual de integridad editorial](docs/governance/manual-integridad-editorial.md).
 - [Referencia técnica detallada](docs/overview/technical-reference.md).
 - [Estado integral del repositorio — corte 2026-12-03](docs/audits/repository-state-2026-12-03.md).
