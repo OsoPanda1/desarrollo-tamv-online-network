@@ -703,3 +703,8 @@ El repositorio incluye una acción local reutilizable para evaluar capacidades a
 La acción aplica denegación por defecto, no ejecuta comandos ni despliega por sí misma, y genera un recibo JSON con resumen SHA-256. El resumen permite detectar cambios respecto del digest registrado, pero no equivale a una firma digital ni a un registro inmutable. La aprobación debe proceder de un entorno protegido de GitHub; un input proporcionado por un pull request no es una fuente de autorización confiable.
 
 La acción es una implementación propia de TAMV inspirada en patrones generales de gobernanza presentes en proyectos como [EDDI](https://github.com/labsai/EDDI). No incorpora ni copia su código fuente. Antes de publicarla para consumo externo, sus pruebas multiplataforma deben completarse y la distribución debe fijarse a un SHA completo de una versión revisada.
+
+
+## Ejecución autónoma de pruebas y evidencia local
+
+TAMV incorpora un runner nativo alternativo para ejecutar verificaciones cuando GitHub Actions no asigna runners o no entrega logs útiles. Consulte [la guía del runner nativo](docs/ci/TAMV-NATIVE-TEST-RUNNER.md) y ejecute `node tools/tamv-native-runner.mjs quick` tras instalar las dependencias bloqueadas. Genera logs, códigos de salida, informes y hashes SHA-256 en `.tamv/evidence/`. La evidencia local no se presenta como un check de GitHub ni como certificación de producción. El workflow self-hosted es manual y exige registrar una máquina confiable; nunca ejecuta código de PR no confiable.
