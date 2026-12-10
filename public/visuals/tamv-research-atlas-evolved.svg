@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 810" role="img" aria-labelledby="title desc">
+  <title id="title">TAMV Research Atlas — infraestructura de conocimiento conectado</title>
+  <desc id="desc">Composición institucional y futurista con un globo de las Américas conectado por órbitas, nodos de investigación, un observatorio de evidencia y una arquitectura de conocimiento abierta.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071827"/>
+      <stop offset=".52" stop-color="#0d2b43"/>
+      <stop offset="1" stop-color="#132f45"/>
+    </linearGradient>
+    <radialGradient id="halo" cx=".5" cy=".43" r=".6">
+      <stop offset="0" stop-color="#b9e8ff" stop-opacity=".48"/>
+      <stop offset=".5" stop-color="#4ca7d5" stop-opacity=".13"/>
+      <stop offset="1" stop-color="#4ca7d5" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4dfb9"/>
+      <stop offset=".45" stop-color="#d2a66c"/>
+      <stop offset="1" stop-color="#8d5c39"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#bde7f7" stop-opacity=".06"/>
+    </linearGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="28"/></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="8"/></filter>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#020812" flood-opacity=".42"/>
+    </filter>
+    <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <clipPath id="globeClip"><circle cx="932" cy="390" r="228"/></clipPath>
+  </defs>
+
+  <rect width="1440" height="810" fill="url(#bg)"/>
+  <rect width="1440" height="810" fill="url(#halo)"/>
+  <ellipse cx="932" cy="390" rx="330" ry="300" fill="#53aeda" opacity=".07" filter="url(#blur)"/>
+
+  <g opacity=".13" stroke="#c0e9fb" fill="none">
+    <path d="M0 126H1440M0 194H1440M0 616H1440M0 684H1440"/>
+    <path d="M84 0V810M154 0V810M1284 0V810M1354 0V810"/>
+  </g>
+
+  <g transform="translate(84 86)">
+    <text fill="#e5c79a" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="4">TAMV ONLINE NETWORK</text>
+    <text y="56" fill="#fffefa" font-family="Georgia,serif" font-size="46">Research Atlas</text>
+    <text y="94" fill="#b9d2df" font-family="Arial,sans-serif" font-size="16">Interoperabilidad · evidencia · gobernanza · memoria viva</text>
+  </g>
+
+  <g transform="translate(84 215)" filter="url(#shadow)">
+    <rect width="360" height="360" rx="24" fill="#0b2133" fill-opacity=".82" stroke="#8fb8cc" stroke-opacity=".27"/>
+    <rect x="22" y="22" width="316" height="52" rx="14" fill="url(#glass)" stroke="#9bcbe0" stroke-opacity=".23"/>
+    <text x="44" y="55" fill="#f0d8b3" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="2.4">EVIDENCE OBSERVATORY</text>
+
+    <g transform="translate(34 108)">
+      <circle cx="48" cy="48" r="48" fill="#0e3148" stroke="#5da8ce" stroke-opacity=".46"/>
+      <circle cx="48" cy="48" r="31" fill="none" stroke="#9ddcf3" stroke-width="2"/>
+      <circle cx="48" cy="48" r="9" fill="#e2bc83" filter="url(#glow)"/>
+      <path d="M48 15v15M48 66v15M15 48h15M66 48h15" stroke="#9ddcf3" stroke-width="2" opacity=".55"/>
+      <text x="105" y="40" fill="#fffefa" font-family="Arial,sans-serif" font-size="18" font-weight="700">Verificable</text>
+      <text x="105" y="66" fill="#9db6c3" font-family="Arial,sans-serif" font-size="12">huellas · firmas · procedencia</text>
+    </g>
+
+    <g transform="translate(34 204)">
+      <circle cx="48" cy="48" r="48" fill="#0e3148" stroke="#5da8ce" stroke-opacity=".46"/>
+      <path d="M26 58h44M34 46h28M42 34h12M31 68h34" stroke="#d9b77f" stroke-width="3" stroke-linecap="round"/>
+      <text x="105" y="40" fill="#fffefa" font-family="Arial,sans-serif" font-size="18" font-weight="700">Gobernanza</text>
+      <text x="105" y="66" fill="#9db6c3" font-family="Arial,sans-serif" font-size="12">políticas · permisos · límites</text>
+    </g>
+
+    <g transform="translate(34 300)">
+      <circle cx="48" cy="48" r="48" fill="#0e3148" stroke="#5da8ce" stroke-opacity=".46"/>
+      <path d="M30 57c11-23 24-23 36 0M38 43c0-7 5-12 10-12s10 5 10 12" fill="none" stroke="#9ddcf3" stroke-width="3"/>
+      <text x="105" y="40" fill="#fffefa" font-family="Arial,sans-serif" font-size="18" font-weight="700">Cognición</text>
+      <text x="105" y="66" fill="#9db6c3" font-family="Arial,sans-serif" font-size="12">texto · visión · grafos · agentes</text>
+    </g>
+  </g>
+
+  <g filter="url(#shadow)">
+    <circle cx="932" cy="390" r="260" fill="#091a29" stroke="#7ebad3" stroke-opacity=".24" stroke-width="2"/>
+    <circle cx="932" cy="390" r="228" fill="#071522" stroke="#e0c08a" stroke-opacity=".55" stroke-width="2.2"/>
+    <g clip-path="url(#globeClip)" fill="none" stroke="#68b9df" stroke-opacity=".22">
+      <ellipse cx="932" cy="390" rx="208" ry="52"/>
+      <ellipse cx="932" cy="390" rx="208" ry="104"/>
+      <ellipse cx="932" cy="390" rx="208" ry="158"/>
+      <ellipse cx="932" cy="390" rx="64" ry="220"/>
+      <ellipse cx="932" cy="390" rx="122" ry="220"/>
+      <ellipse cx="932" cy="390" rx="180" ry="220"/>
+    </g>
+
+    <g clip-path="url(#globeClip)">
+      <path d="M810 260c22 24 40 35 63 54 24 19 31 36 41 52l-8 29-28 4-7 27-30 8-17-18-17-54-11-61z" fill="url(#gold)" opacity=".88"/>
+      <path d="M930 318l31 9 17 17 37 8 20 21-2 32-18 12-13 30-23 7-12 35-27 14-16-20 3-36-21-35 8-40z" fill="url(#gold)" opacity=".92"/>
+      <path d="M1018 401l26-18 38 8 28 33 25 21 8 40-24 37-40 2-35-20-22-37-3-37z" fill="#c9965d" opacity=".82"/>
+      <path d="M1076 284l27 24 36 7 32 31 7 35-31 5-22-22-33-1-26-20z" fill="#d6b47f" opacity=".62"/>
+    </g>
+
+    <g fill="#e3c48f" filter="url(#glow)">
+      <circle cx="818" cy="303" r="6"/><circle cx="891" cy="429" r="5"/><circle cx="968" cy="350" r="5"/><circle cx="1048" cy="421" r="6"/><circle cx="1106" cy="327" r="5"/><circle cx="1165" cy="455" r="6"/><circle cx="1004" cy="518" r="5"/>
+    </g>
+
+    <g fill="none" stroke="#78d0ef" stroke-opacity=".45" stroke-width="1.5">
+      <path d="M818 303C906 212 1058 240 1106 327"/>
+      <path d="M891 429C962 362 1073 363 1165 455"/>
+      <path d="M968 350C1002 412 1031 473 1004 518"/>
+      <path d="M1048 421C1094 417 1119 435 1165 455"/>
+    </g>
+
+    <circle cx="932" cy="390" r="282" fill="none" stroke="url(#gold)" stroke-width="2.5" stroke-dasharray="7 12" opacity=".8"/>
+    <ellipse cx="932" cy="390" rx="350" ry="120" fill="none" stroke="#8bd6f1" stroke-opacity=".3" stroke-width="2"/>
+    <ellipse cx="932" cy="390" rx="330" ry="84" fill="none" stroke="#e2bc83" stroke-opacity=".28" stroke-width="1.5"/>
+  </g>
+
+  <g transform="translate(706 640)" filter="url(#shadow)">
+    <rect width="452" height="92" rx="18" fill="#0a2031" stroke="#83b6cc" stroke-opacity=".32"/>
+    <text x="28" y="34" fill="#e6c48d" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">LATAMV · BOOKPI · MCP · PAT</text>
+    <text x="28" y="63" fill="#fffefa" font-family="Georgia,serif" font-size="25">Open knowledge. Controlled access.</text>
+  </g>
+
+  <g transform="translate(1188 232)" filter="url(#shadow)">
+    <rect width="170" height="270" rx="18" fill="#fffefa" fill-opacity=".96" stroke="#d8d1c6"/>
+    <text x="22" y="34" fill="#8f6143" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="2">RESEARCH STACK</text>
+    <g transform="translate(22 62)" font-family="Arial,sans-serif">
+      <rect width="126" height="34" rx="9" fill="#edf6fa"/><text x="63" y="22" text-anchor="middle" fill="#2b6684" font-size="11" font-weight="700">Papers</text>
+      <rect y="46" width="126" height="34" rx="9" fill="#f6efe3"/><text x="63" y="68" text-anchor="middle" fill="#8a5d3f" font-size="11" font-weight="700">Evidence</text>
+      <rect y="92" width="126" height="34" rx="9" fill="#edf6fa"/><text x="63" y="114" text-anchor="middle" fill="#2b6684" font-size="11" font-weight="700">Researchers</text>
+      <rect y="138" width="126" height="34" rx="9" fill="#f6efe3"/><text x="63" y="160" text-anchor="middle" fill="#8a5d3f" font-size="11" font-weight="700">Code</text>
+    </g>
+    <path d="M24 222h122" stroke="#d8d1c6"/>
+    <text x="85" y="246" text-anchor="middle" fill="#687681" font-family="Arial,sans-serif" font-size="10">TAMV × alphaXiv</text>
+  </g>
+
+  <text x="84" y="766" fill="#a9c0ca" font-family="Arial,sans-serif" font-size="11" letter-spacing="1.8">INFRAESTRUCTURA CONCEPTUAL · LA VISUALIZACIÓN NO IMPLICA VALIDACIÓN INDEPENDIENTE DE CADA DATO</text>
+</svg>
