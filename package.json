@@ -51,7 +51,9 @@
     "knowledge:ingest": "node scripts/ingest-tamv-public-sources.mjs",
     "context:index": "node scripts/context-index.mjs",
     "context:index:json": "node scripts/context-index.mjs --json",
-    "latamv:policy:tool": "node --experimental-strip-types scripts/latamv-policy-sign.mjs"
+    "latamv:policy:tool": "node --experimental-strip-types scripts/latamv-policy-sign.mjs",
+    "pat:check": "node --experimental-strip-types scripts/pat-integrity-check.mjs",
+    "pat:test": "node --experimental-strip-types --test tests/pat-*.test.mjs"
   },
   "dependencies": {
     "@ai-sdk/react": "^4.0.192",
