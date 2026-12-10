@@ -36,7 +36,7 @@ describe('AlphaXiv MCP bridge client', () => {
       return new Response('data: ' + JSON.stringify({
         jsonrpc: '2.0',
         id: request.id,
-        result: { tools: [{ name: 'discover_papers', description: 'Find research', inputSchema: { type: 'object', properties: { keywords: { type: 'array' } } }] },
+        result: { tools: [{ name: 'discover_papers', description: 'Find research', inputSchema: { type: 'object', properties: { keywords: { type: 'array' } } } }] },
       }) + '\n\n', { status: 200, headers: { 'content-type': 'text/event-stream' } });
     });
     globalThis.fetch = fetchMock as typeof fetch;
