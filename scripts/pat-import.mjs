@@ -114,10 +114,11 @@ try {
   }
 
   const pairsSha256 = requireString(map.pairsSha256, "map.pairsSha256");
+  if (map.corpusId !== corpusId) exitWith("map.corpusId must equal corpus.id");
   const matrixHash = sha256(matrix.bytes);
   await client.query(
-    "INSERT INTO public.pat_map (id, domain, anchor_id, encoder_id, kind, n_pairs, lambda, matrix_ciphertext, matrix_sha256, matrix_dtype, rows, cols, pairs_sha256, receipt_id, status, metadata) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,'float64-le',$10,$11,$12,$13,$14,$15)",
-    [mapId, domain, anchorId, encoderId, requireString(map.kind, "map.kind"), Number(map.nPairs), map.lambda == null ? null : Number(map.lambda), encryptPatBytes(matrix.bytes, keyResult.key, "map:" + mapId + ":matrix:" + matrix.rows + "x" + matrix.cols), matrixHash, matrix.rows, matrix.cols, pairsSha256, typeof map.receiptId === "string" ? map.receiptId : null, mapStatus, map.metadata && typeof map.metadata === "object" && !Array.isArray(map.metadata) ? map.metadata : {}],
+    "INSERT INTO public.pat_map (id, domain, corpus_id, anchor_id, encoder_id, kind, n_pairs, lambda, matrix_ciphertext, matrix_sha256, matrix_dtype, rows, cols, pairs_sha256, receipt_id, status, metadata) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,'float64-le',$11,$12,$13,$14,$15,$16)",
+    [mapId, domain, corpusId, anchorId, encoderId, requireString(map.kind, "map.kind"), Number(map.nPairs), map.lambda == null ? null : Number(map.lambda), encryptPatBytes(matrix.bytes, keyResult.key, "map:" + mapId + ":matrix:" + matrix.rows + "x" + matrix.cols), matrixHash, matrix.rows, matrix.cols, pairsSha256, typeof map.receiptId === "string" ? map.receiptId : null, mapStatus, map.metadata && typeof map.metadata === "object" && !Array.isArray(map.metadata) ? map.metadata : {}],
   );
 
   if (Array.isArray(bundle.evaluations)) {
