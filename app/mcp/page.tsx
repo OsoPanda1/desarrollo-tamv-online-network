@@ -124,8 +124,8 @@ export default async function McpPage({ searchParams }: { searchParams: SearchPa
           </div>
           <p className={styles.submissionNote}>
             {english
-              ? "TAMV gates all alphaXiv account-write tools by default. ALPHAXIV_MCP_ALLOW_MUTATIONS=true is an operator-only opt-in, not an automatic publication switch. alphaXiv review outcomes (published, rejected or in review) remain authoritative."
-              : "TAMV bloquea por defecto todas las herramientas que escriben en la cuenta alphaXiv. ALPHAXIV_MCP_ALLOW_MUTATIONS=true es una habilitación del operador, no una publicación automática. Los resultados de revisión de alphaXiv (publicado, rechazado o en revisión) siguen siendo la autoridad."}
+              ? "alphaXiv feeds may include linked blog posts; the supplied MCP catalogue has no standalone blog-post creation tool. Public submission here is the PDF-based publish_paper flow for the AI-paper section. TAMV gates account-write tools by default: ALPHAXIV_MCP_ALLOW_MUTATIONS=true is an operator-only opt-in, not an automatic publication switch. alphaXiv review outcomes remain authoritative."
+              : "Los feeds de alphaXiv pueden incluir entradas de blog enlazadas; el catálogo MCP descrito no incluye una herramienta independiente para crear entradas de blog. El envío público disponible es publish_paper, basado en PDF y destinado a la sección de artículos de IA. TAMV bloquea por defecto las herramientas de escritura: ALPHAXIV_MCP_ALLOW_MUTATIONS=true requiere habilitación del operador y no publica automáticamente. Los resultados de revisión de alphaXiv siguen siendo la autoridad."}
           </p>
         </section>
         <section className={styles.flowSection} aria-labelledby="mcp-flow-heading">
