@@ -105,6 +105,8 @@ ALLOW = IDENTITY × AUTHORITY × POLICY × EVIDENCE × SAFETY
 - **BookPI** (`src/bookpi`): evidencia criptográfica append-only. Hash canónico: SHA-256 sobre JSON canónico con `prevHash`. Integridad ligada a secreto: SHA3-512(secreto || hash del evento). Ledger legacy: `VOLATILE_IN_MEMORY` (ver §Memoria y persistencia).
 - **Blackout**: alcance `VOICE_SYNTHESIS` en `src/governance/blackout.ts`.
 - **MCP fail-closed**: sin `MCP_SERVER_TOKEN` no se exponen herramientas.
+- **MCP dual-protocol**: `/api/mcp` admite la ruta stateless `2026-07-28` (`server/discover`, `_meta`, `resultType`, metadata de servidor) y el handshake heredado `2025-11-25`; alphaXiv upstream permanece fijado a la revisión que anuncia su documentación.
+- **MCP AlphaXiv default-deny**: herramientas de escritura, biblioteca privada y `discover_papers` tienen permisos separados, cerrados por defecto, con catálogo upstream validado antes de reenviar una llamada.
 - **Profit Guard** (`src/economy/profit-guard.ts`): `minimumProfitablePrice(cost, marginBps)` = `cost * (1 + marginBps/10000)` redondeado a centavos. Nunca por debajo del costo.
 - **Sandbox** (`src/agents/sandbox.ts`): `path.relative`, rechaza `..`, rutas absolutas, NUL y symlinks; límites de tamaño; SHA3-512.
 
