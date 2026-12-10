@@ -703,3 +703,10 @@ El repositorio incluye una acción local reutilizable para evaluar capacidades a
 La acción aplica denegación por defecto, no ejecuta comandos ni despliega por sí misma, y genera un recibo JSON con resumen SHA-256. El resumen permite detectar cambios respecto del digest registrado, pero no equivale a una firma digital ni a un registro inmutable. La aprobación debe proceder de un entorno protegido de GitHub; un input proporcionado por un pull request no es una fuente de autorización confiable.
 
 La acción es una implementación propia de TAMV inspirada en patrones generales de gobernanza presentes en proyectos como [EDDI](https://github.com/labsai/EDDI). No incorpora ni copia su código fuente. Antes de publicarla para consumo externo, sus pruebas multiplataforma deben completarse y la distribución debe fijarse a un SHA completo de una versión revisada.
+
+
+## ORCID institucional: preflight y evidencia de preparación
+
+La integración ORCID incluye vinculación OAuth, cifrado de tokens, sincronización de obras, coautoría y una vista previa revisable de datos públicos para completar el perfil. Ejecuta `pnpm orcid:csp:preflight` para revisar la configuración sin exponer secretos; usa `pnpm orcid:csp:preflight:json` para conservar un informe y `pnpm orcid:csp:preflight:strict` para un control que devuelve error cuando detecta bloqueos. La matriz oficial de preparación y las brechas pendientes están en [docs/architecture/orcid-csp-readiness.md](docs/architecture/orcid-csp-readiness.md).
+
+**TAMV no está certificado por ORCID.** La revisión de código no acredita migraciones aplicadas, aprobación de scopes, retorno OAuth real, envío de correo ni aceptación de ORCID. Los estados especificado, implementado, probado, producción y certificado se mantienen separados.
