@@ -140,6 +140,8 @@ export default async function McpPage({ searchParams }: { searchParams: SearchPa
               <li>{english ? "ALPHAXIV_MCP_API_KEY is server-only and must never use a NEXT_PUBLIC_ prefix." : "ALPHAXIV_MCP_API_KEY es solo de servidor y nunca debe llevar el prefijo NEXT_PUBLIC_."}</li>
               <li>{english ? "OAuth browser login is not implemented by this API-key bridge; no OAuth support is claimed." : "Este puente con clave API no implementa el inicio de sesión OAuth de navegador; no se afirma soporte OAuth."}</li>
               <li>{english ? "Upstream tools that write to the account are disabled by default and require an explicit operator opt-in." : "Las herramientas que escriben en la cuenta upstream están desactivadas por defecto y requieren habilitación explícita del operador."}</li>
+              <li>{english ? "Personal library, notes and personalized feeds need ALPHAXIV_MCP_ALLOW_PRIVATE_LIBRARY=true, independently of the write toggle." : "Biblioteca personal, notas y feeds personalizados requieren ALPHAXIV_MCP_ALLOW_PRIVATE_LIBRARY=true, independiente del permiso de escritura."}</li>
+              <li>{english ? "discover_papers can consume assistant quota and stays disabled unless ALPHAXIV_MCP_ALLOW_MODEL_DISCOVERY=true." : "discover_papers puede consumir cuota de asistente y sigue deshabilitado hasta ALPHAXIV_MCP_ALLOW_MODEL_DISCOVERY=true."}</li>
             </ul>
           </div>
           <figure className={styles.flowVisual}>
@@ -166,6 +168,8 @@ export default async function McpPage({ searchParams }: { searchParams: SearchPa
             <div className={styles.setupRow}><span>MCP_SERVER_TOKEN</span><strong>{english ? "Inbound bearer required" : "Bearer de entrada requerido"}</strong></div>
             <div className={styles.setupRow}><span>MCP protocol</span><strong>2025-11-25</strong></div>
             <div className={styles.setupRow}><span>ALPHAXIV_MCP_ALLOW_MUTATIONS</span><strong>{english ? "false · default deny" : "false · denegado por defecto"}</strong></div>
+            <div className={styles.setupRow}><span>ALPHAXIV_MCP_ALLOW_PRIVATE_LIBRARY</span><strong>{english ? "false · privacy gate" : "false · acceso privado bloqueado"}</strong></div>
+            <div className={styles.setupRow}><span>ALPHAXIV_MCP_ALLOW_MODEL_DISCOVERY</span><strong>{english ? "false · quota gate" : "false · cuota protegida"}</strong></div>
             <div className={styles.setupRow}><span>{english ? "Transport" : "Transporte"}</span><strong>HTTP POST · JSON-RPC · SSE</strong></div>
             <p>{english
               ? "No credentials belong in Git, query strings, browser bundles or public client configuration. Rotate the provider key immediately if exposed."
