@@ -1,10 +1,53 @@
-# TAMV Online Network
+<div align="center">
 
-**Infraestructura digital soberana, abierta y verificable para la investigación, la memoria territorial y la evidencia pública, nacida en Real del Monte, Hidalgo, México.**
+<img src="./public/tamv-official.jpg" alt="Logotipo de TAMV Online Network" width="240" />
 
-TAMV Online Network — *Tecnología Avanzada Mexicana Versátil* — es una iniciativa independiente que conecta investigación, software, ciencia abierta, comunidades digitales y memoria territorial. Este repositorio contiene la aplicación institucional bilingüe, sus contratos de API, la capa de gobernanza y evidencia, el módulo de recibos verificables (MSR v2), la base de conocimiento, las migraciones, las pruebas y la documentación técnica.
+<h1>TAMV ONLINE NETWORK</h1>
 
-> **Límite de estado.** La presencia de código o documentación no demuestra por sí sola que una función esté desplegada, configurada o validada en producción. Cada afirmación de este README se contrasta con el commit, la prueba o la observación que la respalda. Las auditorías de referencia son el [estado integral del 2026-12-03](docs/audits/repository-state-2026-12-03.md) y la [auditoría de contratos y migraciones del 2026-12-04](docs/audits/repository-audit-2026-12-04.md); ninguna sustituye la ejecución sobre el SHA actual.
+<p><strong>Tecnología Avanzada Mexicana Versátil · Infraestructura Digital Soberana y Ciencia Abierta</strong></p>
+
+<p><code>Arquitectura de 7 Federaciones (F1–F7; modelo documentado)</code> · <code>Gobernanza Isabella con políticas fail-closed</code> · <code>Trazabilidad criptográfica MSR / BookPI</code></p>
+
+</div>
+
+| Identidad científica y persistencia | Repositorios e indexación abierta | Ecosistema, herramientas y licencias |
+| :--- | :--- | :--- |
+| [![ORCID](https://img.shields.io/badge/ORCID-0009--0008--5050--1539-0B0D11?style=flat-square&logo=orcid&logoColor=38B7A6)](https://orcid.org/0009-0008-5050-1539) <br> [![ISNI](https://img.shields.io/badge/ISNI-0000000531699229-0B0D11?style=flat-square&logoColor=D6A54A)](https://isni.org/isni/0000000531699229) <br> [![Frontiers Loop](https://img.shields.io/badge/Frontiers_Loop_ID-3117809-0B0D11?style=flat-square&logoColor=38B7A6)](https://loop.frontiersin.org/people/3117809) <br> [![DataCite](https://img.shields.io/badge/DataCite-DOI_Metadata_Registry-161B22?style=flat-square&logoColor=D6A54A)](https://datacite.org) | [![Zenodo](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.19411506-0B0D11?style=flat-square&logo=zenodo&logoColor=38B7A6)](https://doi.org/10.5281/zenodo.19411506) <br> [![Zenodo DOI](https://img.shields.io/badge/Zenodo_DOI-10.5281%2Fzenodo.23034325-161B22?style=flat-square&logo=zenodo&logoColor=D6A54A)](https://doi.org/10.5281/zenodo.23034325) <br> [![OpenAIRE link](https://img.shields.io/badge/DOI_referenciado-10.5281%2Fzenodo.19564367-161B22?style=flat-square&logoColor=38B7A6)](https://doi.org/10.5281/zenodo.19564367) <br> [![OSF](https://img.shields.io/badge/OSF-10.17605%2FOSF.IO%2FT3WMY-0B0D11?style=flat-square&logo=osf&logoColor=D6A54A)](https://doi.org/10.17605/OSF.IO/T3WMY) <br> [![OSF](https://img.shields.io/badge/OSF-10.17605%2FOSF.IO%2FP68BC-161B22?style=flat-square&logo=osf&logoColor=38B7A6)](https://doi.org/10.17605/OSF.IO/P68BC) <br> [![Figshare](https://img.shields.io/badge/Figshare-32098846-0B0D11?style=flat-square&logo=figshare&logoColor=38B7A6)](https://doi.org/10.6084/m9.figshare.32098846) <br> [![Figshare](https://img.shields.io/badge/Figshare-33029609-161B22?style=flat-square&logo=figshare&logoColor=D6A54A)](https://doi.org/10.6084/m9.figshare.33029609) <br> [![alphaXiv](https://img.shields.io/badge/alphaXiv-Research_Corpus-0B0D11?style=flat-square&logoColor=D6A54A)](https://alphaxiv.org) | [![Portal TAMV](https://img.shields.io/badge/Portal-TAMV_Online_Network-0B0D11?style=flat-square&logo=vercel&logoColor=38B7A6)](https://desarrollo-tamv-online-network.vercel.app) <br> [![AI Lounge](https://img.shields.io/badge/AI_Lounge-TAMV_Profile-161B22?style=flat-square&logoColor=D6A54A)](https://lounge.ai/@tamvonline) <br> [![AI Lounge Invite](https://img.shields.io/badge/AI_Lounge-Invite_TAMVONLINE-0B0D11?style=flat-square&logoColor=38B7A6)](https://lounge.ai/join/TAMVONLINE) <br> [![Red Hat](https://img.shields.io/badge/Red_Hat-Developer_Sandbox_Reference-0B0D11?style=flat-square&logo=redhat&logoColor=EE0000)](https://developers.redhat.com) <br> [![Skills.sh](https://img.shields.io/badge/TAMV_Creator_Intelligence-41_skills_declared-161B22?style=flat-square&logoColor=38B7A6)](https://skills.sh) <br> [![Licensing](https://img.shields.io/badge/Licensing-Apache_2.0_%7C_CC_BY_4.0_%7C_scoped_data-0B0D11?style=flat-square&logoColor=D6A54A)](./LICENSES.md) |
+
+> **Límite de estado y afiliación.** Los perfiles, DOI, enlaces de catálogo, insignias y referencias de plataformas facilitan la consulta; no constituyen por sí solos revisión por pares, certificación, acreditación, respaldo institucional, alianza comercial ni prueba de despliegue activo. Los DOI y registros que se enumeran abajo son referencias declaradas por el proyecto y sus metadatos deben comprobarse en sus páginas de destino antes de atribuirles un alcance específico. La disponibilidad del portal se debe verificar por separado. La integración no implica respaldo oficial de Frontiers, OpenAIRE, CERN, Red Hat, AI Lounge, Vercel, Supabase ni alphaXiv.
+
+---
+
+## Resumen institucional y arquitectura
+
+**TAMV Online Network** es una iniciativa tecnológica independiente nacida en Real del Monte (Mineral del Monte), Hidalgo, México. Conecta software, investigación, ciencia abierta, gobernanza de IA y memoria territorial. La arquitectura de siete federaciones (F1–F7) se presenta aquí como un **modelo de referencia documentado**; no equivale a demostrar que existen siete redes federadas independientes desplegadas en producción.
+
+- **Gobernanza Isabella / LATAMV.** El repositorio incorpora compuertas de autorización, políticas *fail-closed*, validación de afirmaciones y límites entre capacidad, autoridad, ejecución, evidencia y producción. La existencia de esos componentes no certifica el sistema completo ni reemplaza una auditoría externa.
+- **Integridad y trazabilidad (MSR / BookPI).** El código documenta canonicalización, huellas criptográficas, firmas Ed25519, árboles de Merkle y recibos verificables. Los checkpoints descritos son locales; no se afirma que el proyecto sea una blockchain, que tenga consenso distribuido ni que todos los registros dispongan de anclaje temporal externo.
+- **Economía de creadores.** El modelo documentado contempla una participación del 75 % para el creador sobre el neto definido por la política y el resto para la plataforma. Es un modelo normativo del proyecto, no una prueba de pagos, liquidaciones o checkout productivo activos.
+- **Infraestructura e interoperabilidad.** La base incluye la aplicación web, herramientas de gobernanza y una integración MCP de alphaXiv en el servicio Isabella. Vercel, Supabase/PostGIS, OpenShift y otras plataformas son referencias de infraestructura o integración: su mención no implica que todas estén activas en producción ni que exista una alianza o aval de sus proveedores.
+- **Licenciamiento por alcance.** El software original se ofrece bajo Apache-2.0 cuando proceda; la documentación narrativa original, bajo CC BY 4.0; ODbL-1.0 solo para datasets identificados y autorizados de forma explícita; y la licencia privada TAMV sigue siendo un borrador para activos concretos. Los avisos por archivo y los derechos de terceros prevalecen. Véase [LICENSES.md](LICENSES.md) y el [índice de licencias](LICENSES/README.md).
+
+### Registro consolidado de identificadores y publicaciones
+
+| Plataforma / registro | Identificador o enlace persistente | Qué permite consultar / límite de interpretación |
+| :--- | :--- | :--- |
+| **ORCID** | [0009-0008-5050-1539](https://orcid.org/0009-0008-5050-1539) | Perfil público de autor e identificador de investigador; no equivale a título académico ni a revisión por pares. |
+| **ISNI** | [0000000531699229](https://isni.org/isni/0000000531699229) | Registro numérico enlazado; la correspondencia y los metadatos vigentes deben comprobarse en ISNI. |
+| **Etiqueta de ecosistema declarada** | <code>TAMVONLINE-ECOSISTEM-LATAM</code> | Cadena descriptiva del proyecto; aquí no se presenta como identificador numérico ISNI registrado. |
+| **Zenodo** | [10.5281/zenodo.19411506](https://doi.org/10.5281/zenodo.19411506) · [10.5281/zenodo.23034325](https://doi.org/10.5281/zenodo.23034325) | Registros citados por el proyecto. Verificar título, autores, fecha, versión, licencia y contenido en la página de cada DOI. |
+| **Zenodo / DOI citado junto a OpenAIRE** | [10.5281/zenodo.19564367](https://doi.org/10.5281/zenodo.19564367) | Referencia bibliográfica declarada; no se interpreta como certificación de OpenAIRE. |
+| **OSF** | [10.17605/OSF.IO/T3WMY](https://doi.org/10.17605/OSF.IO/T3WMY) · [10.17605/OSF.IO/P68BC](https://doi.org/10.17605/OSF.IO/P68BC) | Registros indicados por el proyecto; revisar visibilidad, metadatos y estado de cada registro. |
+| **Figshare** | [10.6084/m9.figshare.32098846](https://doi.org/10.6084/m9.figshare.32098846) · [10.6084/m9.figshare.33029609](https://doi.org/10.6084/m9.figshare.33029609) | Referencias a artefactos o publicaciones; confirmar el contenido en el registro de origen. |
+| **Frontiers / Loop** | [Loop ID 3117809](https://loop.frontiersin.org/people/3117809) | Enlace a perfil de Loop, no afirmación de afiliación laboral, aval editorial ni aceptación de un manuscrito. |
+| **alphaXiv** | [alphaxiv.org](https://alphaxiv.org) | Plataforma externa de investigación; la integración MCP y sus permisos se describen en [Servidor MCP alphaXiv](#servidor-mcp-de-investigación-alphaxiv). |
+| **AI Lounge** | [Perfil TAMV](https://lounge.ai/@tamvonline) · [enlace de invitación declarado](https://lounge.ai/join/TAMVONLINE) | Perfil y enlace de comunidad; no se declara embajada oficial ni aval de la plataforma. |
+| **Red Hat / OpenShift** | [Developer Sandbox](https://developers.redhat.com) | Enlace a recursos del proveedor; no demuestra que TAMV tenga un clúster desplegado, crédito aprobado o alianza formal. |
+| **Portal TAMV** | [URL de portal indicada](https://desarrollo-tamv-online-network.vercel.app) | Dirección de referencia; estado HTTP, despliegue por SHA y variables de entorno deben verificarse en el momento de uso. |
+
+<div align="center">
+<sub>Proyecto independiente impulsado desde Real del Monte, Hidalgo, México · Investigación, tecnología y memoria viva · Orgullosamente Latinoamericanos</sub>
+</div>
 
 ---
 
