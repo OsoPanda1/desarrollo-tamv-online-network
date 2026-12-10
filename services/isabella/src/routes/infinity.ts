@@ -175,7 +175,10 @@ export function registerInfinityRoutes(deps: InfinityRouteDeps): void {
         storedAt: saved.created_at,
       });
     } catch (error) {
-      const status = typeof error === 'object' && error !== null && 'status' in error\n        ? (error as { status?: unknown }).status\n        : undefined;
+      const status =
+        typeof error === 'object' && error !== null && 'status' in error
+          ? (error as { status?: unknown }).status
+          : undefined;
       if (status === 409) {
         res.status(409).json({ success: false, error: 'ASSESSMENT_ID_EXISTS' });
         return;
