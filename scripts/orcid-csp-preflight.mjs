@@ -70,6 +70,11 @@ const checks = [
     detail: "Verify the exported authenticated identifier against a real downstream consumer.",
   },
   {
+    id: "unauthenticated_display_icon",
+    status: exists("public/orcid-id-icon-unauthenticated.svg") && /authenticated \&\&/.test(read("components/orcid/orcid-id-badge.tsx")) ? "present_needs_visual_review" : "missing",
+    detail: "The official ORCID unauthenticated iD icon must be obtained from the ORCID Brand Library and used unchanged; the authenticated green icon is not a substitute.",
+  },
+  {
     id: "csp_readiness_matrix",
     status: exists("docs/architecture/orcid-csp-readiness.md") ? "present" : "missing",
     detail: "The matrix is a gap register, not an ORCID certification or external audit result.",
