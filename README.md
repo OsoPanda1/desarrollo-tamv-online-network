@@ -710,3 +710,11 @@ La acción es una implementación propia de TAMV inspirada en patrones generales
 La integración ORCID incluye vinculación OAuth, cifrado de tokens, sincronización de obras, coautoría y una vista previa revisable de datos públicos para completar el perfil. Ejecuta `pnpm orcid:csp:preflight` para revisar la configuración sin exponer secretos; usa `pnpm orcid:csp:preflight:json` para conservar un informe y `pnpm orcid:csp:preflight:strict` para un control que devuelve error cuando detecta bloqueos. La matriz oficial de preparación y las brechas pendientes están en [docs/architecture/orcid-csp-readiness.md](docs/architecture/orcid-csp-readiness.md).
 
 **TAMV no está certificado por ORCID.** La revisión de código no acredita migraciones aplicadas, aprobación de scopes, retorno OAuth real, envío de correo ni aceptación de ORCID. Los estados especificado, implementado, probado, producción y certificado se mantienen separados.
+
+
+## Vercel CI setup decision
+
+TAMV's existing CI pipeline is GitHub Actions, while Vercel Git integration handles project deployments. The upstream `vercel/ci` setup skill requires a root Turborepo configuration and a declared `turbo` dependency; this repository currently does not meet that prerequisite, so native Vercel CI onboarding is intentionally not enabled. See [Vercel CI setup assessment](docs/architecture/vercel-ci-setup.md) before changing the deployment topology.
+
+To invoke the official agent skill, use `npx skills use vercel/ci@vercel-ci-setup`. The skill identifier is `vercel-ci-setup`; do not add the command as a CI workflow step. Native Vercel CI should be reconsidered only after its upstream prerequisites are met and the team explicitly chooses that topology.
+
