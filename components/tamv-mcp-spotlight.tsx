@@ -35,7 +35,7 @@ export function TamvMcpSpotlight({ locale = "es" }: { locale?: Locale }) {
         </div>
         <figure className={styles.figure}>
           <Image
-            src="/visuals/tamv-pat-bridge.webp"
+            src="/visuals/tamv-pat-bridge.svg"
             alt={english
               ? "TAMV PAT research bridge: an illuminated networked globe, ethical AI scales, and multimodal research anchors."
               : "Puente de investigación TAMV PAT: globo conectado, balanza de ética en IA y anclas multimodales para investigación."}
