@@ -32,7 +32,7 @@ export function fitRidgeWithMetadata(X: Matrix, Y: Matrix, lambda: number): {
  * Q = polar(YᵀX) minimizes ||YQ-X||_F; as column vectors, Q maps anchor -> text.
  * No centering, scaling, or translation is silently applied.
  */
-export function fitRotation(X: Matrix, Y: Matrix, maxIter = 100, tol = 1e-13): Matrix {
+function fitRotationInternal(X: Matrix, Y: Matrix, maxIter = 100, tol = 1e-13): { rotation: Matrix; iterations: number } {
   assertMatrix(X); assertMatrix(Y);
   if (X.rows !== Y.rows || X.rows < 2) throw new RangeError("PAT_PAIRED_ROW_COUNT_MISMATCH");
   if (X.cols !== Y.cols) throw new RangeError("PAT_PROCRUSTES_DIMENSION_MISMATCH");
@@ -40,7 +40,6 @@ export function fitRotation(X: Matrix, Y: Matrix, maxIter = 100, tol = 1e-13): M
   if (!Number.isFinite(tol) || tol <= 0 || tol > 1e-3) throw new RangeError("PAT_ROTATION_TOLERANCE_INVALID");
 
   let Q = mul(transpose(Y), X);
-  let converged = false;
   for (let iteration = 0; iteration < maxIter; iteration++) {
     let inverseTranspose: Matrix;
     try {
@@ -56,21 +55,24 @@ export function fitRotation(X: Matrix, Y: Matrix, maxIter = 100, tol = 1e-13): M
     }
     if (!Array.from(next.data).every(Number.isFinite)) throw new Error("PAT_ROTATION_NONFINITE");
     Q = next;
-    if (difference < tol) { converged = true; break; }
+    if (difference < tol) return { rotation: Q, iterations: iteration + 1 };
   }
-  if (!converged) throw new Error("PAT_ROTATION_DID_NOT_CONVERGE");
-  return Q;
+  throw new Error("PAT_ROTATION_DID_NOT_CONVERGE");
+}
+
+export function fitRotation(X: Matrix, Y: Matrix, maxIter = 100, tol = 1e-13): Matrix {
+  return fitRotationInternal(X, Y, maxIter, tol).rotation;
 }
 
 export function fitOrthogonalProcrustes(X: Matrix, Y: Matrix, maxIter = 100, tol = 1e-13): ProcrustesFit {
-  const rotation = fitRotation(X, Y, maxIter, tol);
+  const { rotation, iterations } = fitRotationInternal(X, Y, maxIter, tol);
   const transformedText = mul(Y, rotation);
   let residualSquared = 0;
   for (let i = 0; i < transformedText.data.length; i++) {
     const delta = transformedText.data[i] - X.data[i];
     residualSquared += delta * delta;
   }
-  return { rotation, trainingRows: X.rows, residualFrobenius: Math.sqrt(residualSquared), iterations: maxIter };
+  return { rotation, trainingRows: X.rows, residualFrobenius: Math.sqrt(residualSquared), iterations };
 }
 
 /** Apply a targetDim×sourceDim map to one source column-vector. */

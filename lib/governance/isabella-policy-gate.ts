@@ -132,6 +132,12 @@ function capabilityForRoute(method: string, path: readonly string[], env: Env, c
   if (method === "POST" && route === "mnemos/record") {
     return { ...base, federation: "persistence", surface: "filesystem", action: "write", resourceId: "isabella:mnemos:record", riskScore: 35 };
   }
+  if (method === "GET" && route === "pat/maps") {
+    return { ...base, federation: "cognition", surface: "filesystem", action: "read", resourceId: "tamv:pat:maps", riskScore: 10 };
+  }
+  if (method === "POST" && route === "pat/read") {
+    return { ...base, federation: "cognition", surface: "network", action: "invoke", resourceId: "provider:deepseek", riskScore: 55 };
+  }
   return null;
 }
 

@@ -1,0 +1,157 @@
+openapi: 3.1.0
+info:
+  title: TAMV PAT API
+  version: 1.0.0
+  description: >
+    Puente de Anclas TAMV. Retrieval sobre mapas de alineación versionados,
+    artefactos cifrados y corpus con procedencia. Todas las salidas del lector
+    conservan estado epistémico "hypothesis"; la síntesis externa es opcional y
+    sólo se ejecuta si gobernanza, política jurisdiccional, configuración del
+    proveedor y consentimiento/basis documentado lo permiten.
+servers:
+  - url: /
+tags:
+  - name: PAT
+    description: Retrieval y catálogo del Puente de Anclas TAMV.
+  - name: Privacy
+    description: Workflow operativo de derechos del titular.
+
+paths:
+  /api/v1/pat/audit:
+    get:
+      operationId: listPatProcessingAudit
+      tags: [PAT]
+      security: [{ betterAuth: [] }]
+      parameters:
+        - in: query
+          name: limit
+          schema: { type: integer, minimum: 1, maximum: 500, default: 100 }
+      responses:
+        '200':
+          description: Evidencia de tratamiento PAT visible para administradores.
+        '401':
+          description: Sesión requerida.
+        '403':
+          description: Requiere rol admin.
+        '503':
+          description: Esquema PAT no aplicado.
+
+  /api/v1/pat/maps:
+    get:
+      operationId: listPatMaps
+      tags: [PAT]
+      security: [{ betterAuth: [] }]
+      parameters:
+        - in: query
+          name: domain
+          schema: { type: string, maxLength: 160 }
+      responses:
+        '200':
+          description: Catálogo de mapas PAT.
+        '401':
+          description: Sesión requerida.
+        '403':
+          description: Rol o gobernanza insuficientes.
+        '503':
+          description: Esquema PAT no aplicado o gobernanza no configurada.
+
+  /api/v1/pat/read:
+    post:
+      operationId: readThroughPatMap
+      tags: [PAT]
+      security: [{ betterAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [map_id, query_vector, question]
+              properties:
+                map_id: { type: string, minLength: 1, maxLength: 180 }
+                query_vector:
+                  type: array
+                  minItems: 1
+                  maxItems: 65536
+                  items: { type: number }
+                question: { type: string, minLength: 2, maxLength: 4000 }
+                top_k: { type: integer, minimum: 1, maximum: 10, default: 5 }
+                synthesize: { type: boolean, default: true }
+                jurisdiction:
+                  type: string
+                  enum: [MX, EU, UK, BR, US-CA, CA, CH, GLOBAL]
+      responses:
+        '200':
+          description: Hipótesis recuperadas y, cuando permitido, síntesis externa.
+        '401':
+          description: Sesión requerida.
+        '403':
+          description: Gobernanza, rol u origen insuficientes.
+        '404':
+          description: Mapa no disponible o no probado.
+        '422':
+          description: Vector, pregunta o identificador inválidos.
+        '503':
+          description: Cifrado, corpus, migración, proveedor o integridad no disponibles.
+
+  /api/v1/pat/privacy/requests:
+    get:
+      operationId: listPatDataSubjectRequests
+      tags: [Privacy]
+      security: [{ betterAuth: [] }]
+      responses:
+        '200': { description: Solicitudes del titular autenticado. }
+        '401': { description: Sesión requerida. }
+    post:
+      operationId: createPatDataSubjectRequest
+      tags: [Privacy]
+      security: [{ betterAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [jurisdiction, request_type]
+              properties:
+                jurisdiction:
+                  type: string
+                  enum: [MX, EU, UK, BR, US-CA, CA, CH, GLOBAL]
+                request_type:
+                  type: string
+                  enum: [access, rectification, erasure, restriction, objection, portability, opt_out_admt]
+      responses:
+        '201': { description: Solicitud creada y registrada. }
+        '401': { description: Sesión requerida. }
+        '403': { description: Origen no permitido. }
+        '422': { description: Jurisdicción o derecho no soportado. }
+        '503': { description: Esquema de privacidad no aplicado. }
+    patch:
+      operationId: updatePatDataSubjectRequest
+      tags: [Privacy]
+      security: [{ betterAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, status]
+              properties:
+                id: { type: string }
+                status:
+                  type: string
+                  enum: [received, triage, in_progress, fulfilled, partially_fulfilled, denied, closed]
+                note: { type: string, maxLength: 2000 }
+      responses:
+        '200': { description: Solicitud actualizada por administrador. }
+        '403': { description: Requiere rol admin u origen autorizado. }
+
+components:
+  securitySchemes:
+    betterAuth:
+      type: apiKey
+      in: cookie
+      name: better-auth.session_token
+      description: Sesión gestionada por Better Auth; el cliente no puede seleccionar actorId.
