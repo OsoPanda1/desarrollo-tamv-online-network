@@ -304,6 +304,8 @@ export function getAlphaXivMcpStatus(env: NodeJS.ProcessEnv = process.env): Read
     initialization: 'per-exchange initialize/initialized handshake; no session ID is stored or forwarded',
     authentication: 'server-side Bearer API key; never returned to clients',
     writeToolsEnabled: env.ALPHAXIV_MCP_ALLOW_MUTATIONS === 'true',
+    privateLibraryEnabled: env.ALPHAXIV_MCP_ALLOW_PRIVATE_LIBRARY === 'true',
+    modelDiscoveryEnabled: env.ALPHAXIV_MCP_ALLOW_MODEL_DISCOVERY === 'true',
     sessionHeader: 'Mcp-Session-Id is not forwarded or persisted',
     toolDiscovery: 'dynamic upstream tools/list; TAMV names use alphaxiv__ prefix',
   };
