@@ -1,0 +1,86 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import {
+  ALPHAXIV_MCP_ENDPOINT,
+  AlphaXivMcpError,
+  callAlphaXivTool,
+  getAlphaXivMcpStatus,
+  listAlphaXivTools,
+} from '../../src/mcp/alphaxiv-client';
+
+const originalFetch = globalThis.fetch;
+const originalKey = process.env.ALPHAXIV_MCP_API_KEY;
+
+afterEach(() => {
+  globalThis.fetch = originalFetch;
+  if (originalKey === undefined) delete process.env.ALPHAXIV_MCP_API_KEY;
+  else process.env.ALPHAXIV_MCP_API_KEY = originalKey;
+  vi.restoreAllMocks();
+});
+
+describe('AlphaXiv MCP bridge client', () => {
+  it('fails closed when the server-side API key is absent', async () => {
+    delete process.env.ALPHAXIV_MCP_API_KEY;
+    await expect(listAlphaXivTools()).rejects.toMatchObject({ code: 'ALPHAXIV_NOT_CONFIGURED' });
+    expect(getAlphaXivMcpStatus().status).toBe('not-configured');
+  });
+
+  it('discovers tools dynamically, namespaces them, and sends credentials only upstream', async () => {
+    process.env.ALPHAXIV_MCP_API_KEY = 'server-only-test-key';
+    const fetchMock = vi.fn(async (url: string | URL | Request, init?: RequestInit) => {
+      expect(String(url)).toBe(ALPHAXIV_MCP_ENDPOINT);
+      const request = JSON.parse(String(init?.body)) as { id: string; method: string };
+      expect(request.method).toBe('tools/list');
+      const headers = new Headers(init?.headers);
+      expect(headers.get('authorization')).toBe('Bearer server-only-test-key');
+      expect(headers.get('mcp-session-id')).toBeNull();
+      return new Response('data: ' + JSON.stringify({
+        jsonrpc: '2.0',
+        id: request.id,
+        result: { tools: [{ name: 'discover_papers', description: 'Find research', inputSchema: { type: 'object', properties: { keywords: { type: 'array' } } }] },
+      }) + '\n\n', { status: 200, headers: { 'content-type': 'text/event-stream' } });
+    });
+    globalThis.fetch = fetchMock as typeof fetch;
+
+    const tools = await listAlphaXivTools();
+    expect(tools).toHaveLength(1);
+    expect(tools[0].name).toBe('alphaxiv__discover_papers');
+    expect(tools[0].inputSchema).toEqual({ type: 'object', properties: { keywords: { type: 'array' } } });
+  });
+
+  it('forwards tool arguments through JSON-RPC tools/call', async () => {
+    process.env.ALPHAXIV_MCP_API_KEY = 'server-only-test-key';
+    const fetchMock = vi.fn(async (_url: string | URL | Request, init?: RequestInit) => {
+      const request = JSON.parse(String(init?.body)) as { id: string; method: string; params: { name: string; arguments: Record<string, unknown> } };
+      expect(request.method).toBe('tools/call');
+      expect(request.params.name).toBe('get_hot_feed');
+      expect(request.params.arguments).toEqual({ limit: 3 });
+      return Response.json({
+        jsonrpc: '2.0',
+        id: request.id,
+        result: { content: [{ type: 'text', text: '{"papers":[]}' }] },
+      });
+    });
+    globalThis.fetch = fetchMock as typeof fetch;
+
+    await expect(callAlphaXivTool('get_hot_feed', { limit: 3 })).resolves.toMatchObject({
+      content: [{ type: 'text', text: '{"papers":[]}' }],
+    });
+  });
+
+  it('does not return response secrets and uses stable error codes on upstream transport failures', async () => {
+    process.env.ALPHAXIV_MCP_API_KEY = 'server-only-test-key';
+    globalThis.fetch = vi.fn(async () => { throw new Error('upstream internals with secret'); }) as typeof fetch;
+    await expect(listAlphaXivTools()).rejects.toMatchObject({
+      code: 'ALPHAXIV_UPSTREAM_UNAVAILABLE',
+      message: 'AlphaXiv MCP could not be reached or timed out.',
+    });
+  });
+
+  it('rejects malformed tool identifiers before making an upstream request', async () => {
+    process.env.ALPHAXIV_MCP_API_KEY = 'server-only-test-key';
+    const fetchMock = vi.fn();
+    globalThis.fetch = fetchMock as typeof fetch;
+    await expect(callAlphaXivTool('../publish_paper', {})).rejects.toBeInstanceOf(AlphaXivMcpError);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+});
