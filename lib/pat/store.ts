@@ -181,6 +181,18 @@ export async function loadPatProcessingPolicy(domain: string, jurisdiction: stri
   return result.rows[0] ?? null;
 }
 
+export async function hasPatPolicyConsent(userId: string, domain: string, jurisdiction: string, policyVersion: string): Promise<boolean> {
+  const key = `pat:${domain}:${jurisdiction}`;
+  const result = await pool.query(
+    `SELECT 1
+       FROM public.account_policy_consents
+      WHERE user_id = $1 AND policy_key = $2 AND policy_version = $3
+      LIMIT 1`,
+    [userId, key, policyVersion],
+  );
+  return result.rows.length > 0;
+}
+
 export async function appendPatAuditEvent(
   actorId: string,
   action: string,
