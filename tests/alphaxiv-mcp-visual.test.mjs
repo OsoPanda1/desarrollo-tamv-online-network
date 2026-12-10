@@ -19,7 +19,7 @@ test("MCP explainer distinguishes declared integration from verified deployment"
   const page = read("app/mcp/page.tsx")
   const flow = read("public/visuals/alphaxiv-mcp-flow.svg")
   assert.match(page, /api\.alphaxiv\.org\/mcp\/v1/)
-  assert.match(page, /no se afirma que la conexión esté activa/)
+  assert.match(page, /[Ee]l código por sí solo no demuestra que el despliegue público esté activo/)
   assert.match(page, /ALPHAXIV_MCP_API_KEY/)
   assert.match(page, /no implementa el inicio de sesión OAuth/)
   assert.match(flow, /La clave API permanece en el servidor/)
