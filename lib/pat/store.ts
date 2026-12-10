@@ -5,7 +5,7 @@ import { canonicalJson } from "@/lib/msr/v2/canonical";
 import { pool } from "@/lib/db";
 import { decodeFloat32LE, decodeFloat64LE } from "./codec.ts";
 import { decryptPatBytes, decryptPatText, loadPatStorageEncryptionKey } from "./crypto.ts";
-import type { AlignmentMap, PatHypothesis } from "./types.ts";
+import type { AlignmentMap } from "./types.ts";
 
 function sha256(value: Uint8Array): string {
   return createHash("sha256").update(value).digest("hex");
@@ -71,6 +71,8 @@ export async function loadPatMap(mapId: string, allowedStatuses = ["contract_tes
     anchorId: row.anchor_id,
     encoderId: row.encoder_id,
     kind: row.kind,
+    sourceDim: row.anchor_dim,
+    targetDim: row.encoder_dim,
     nPairs: row.n_pairs,
     lambda: row.lambda,
     matrix: decodeFloat64LE(plaintext, row.rows, row.cols),

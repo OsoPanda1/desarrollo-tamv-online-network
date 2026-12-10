@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
 const HEADERS = { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" };
 function fail(status: number, error: string, detail?: string) { return NextResponse.json({ ok: false, error, ...(detail ? { detail } : {}) }, { status, headers: HEADERS }); }
 function safeQuestion(value: unknown): string | null { if (typeof value !== "string") return null; const q = value.trim(); return q.length >= 2 && q.length <= 4000 ? q : null; }
-function safeTopK(value: unknown): number { if (value === undefined) return 5; return Number.isSafeInteger(value) && value >= 1 && value <= 10 ? value : 0; }
+function safeTopK(value: unknown): number { if (value === undefined) return 5; return typeof value === "number" && Number.isSafeInteger(value) && value >= 1 && value <= 10 ? value : 0; }
 
 export async function POST(request: Request) {
   const auth = await authorizePatRequest(request, ["pat", "read"], ["member", "reviewer", "editor", "admin"]);

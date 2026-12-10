@@ -59,7 +59,7 @@ test("declared limits stay within the database constraints", () => {
 })
 
 test("migration creates append-only audit tables without inventing credentials", () => {
-  const migration = read("../migrations/0026_community_membership.sql")
+  const migration = read("../migrations/0030_community_membership.sql")
   assert.match(migration, /CREATE TABLE IF NOT EXISTS public\.community_applications/)
   assert.match(migration, /CREATE TABLE IF NOT EXISTS public\.community_memberships/)
   assert.match(migration, /CREATE TABLE IF NOT EXISTS public\.community_membership_events/)

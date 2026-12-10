@@ -18,7 +18,8 @@ test("homepage includes the research MCP visual entry point", () => {
 test("MCP explainer distinguishes declared integration from verified deployment", () => {
   const page = read("app/mcp/page.tsx")
   const flow = read("public/visuals/alphaxiv-mcp-flow.svg")
-  assert.match(page, /api\.alphaxiv\.org\/mcp\/v1/)\n  assert.match(page, /\/visuals\/tamv-research-atlas-evolved\.svg/)
+  assert.match(page, /api\.alphaxiv\.org\/mcp\/v1/)
+  assert.match(page, /\/visuals\/tamv-research-atlas-evolved\.svg/)
   assert.match(page, /[Ee]l código por sí solo no demuestra que el despliegue público esté activo/)
   assert.match(page, /ALPHAXIV_MCP_API_KEY/)
   assert.match(page, /no implementa el inicio de sesión OAuth/)
@@ -29,7 +30,7 @@ test("MCP explainer distinguishes declared integration from verified deployment"
 test("alphaXiv client fixes the upstream URL and does not forward MCP session identifiers", () => {
   const client = read("services/isabella/src/mcp/alphaxiv-client.ts")
   assert.match(client, /https:\/\/api\.alphaxiv\.org\/mcp\/v1/)
-  assert.match(client, /authorization:\s*'Bearer '\s*\+\s*apiKey/)
+  assert.match(client, /authorization:\s*'Bearer '\s*\+\s*options\.apiKey/)
   assert.match(client, /redirect:\s*'error'/)
   assert.doesNotMatch(client, /mcp-session-id['"]\s*:/i)
   assert.match(client, /MAX_RESPONSE_BYTES/)

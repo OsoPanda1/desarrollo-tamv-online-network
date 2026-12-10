@@ -43,7 +43,7 @@ export default async function CommunityMembershipModerationPage() {
     </header>
     <PortalNav active="/portal/moderacion/membresias" />
     {unavailable
-      ? <div className="empty-panel"><h2>La cola no está disponible.</h2><p>Revisa que la migración 0026 esté aplicada en esta base de datos. No se registrará ninguna decisión mientras falte la tabla de incorporaciones.</p></div>
+      ? <div className="empty-panel"><h2>La cola no está disponible.</h2><p>Revisa que la migración 0030 esté aplicada en esta base de datos. No se registrará ninguna decisión mientras falte la tabla de incorporaciones.</p></div>
       : <CommunityReviewBoard items={items} />}
   </section></TamvAppShell>
 }

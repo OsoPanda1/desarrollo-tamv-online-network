@@ -213,7 +213,7 @@ test("audit request draft is explicitly unsent, access-free and carries only sub
 });
 
 test("hub is discoverable from top, audience, governance, footer and sitemap routes", () => {
-  assert.equal(discoveryNavigation.length, 10);
+  assert.equal(discoveryNavigation.length, 11);
   assert.ok(discoveryNavigation.some((link) => link.href === "/soberania-digital"));
   assert.ok(userNavigation.flatMap((group) => group.links).some((link) => link.href === "/soberania-digital"));
   assert.ok(organizationNavigation.flatMap((group) => group.links).some((link) => link.href === "/soberania-digital"));

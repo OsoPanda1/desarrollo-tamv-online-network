@@ -130,7 +130,7 @@ export function CommunityMembershipPanel({
     <h2>Comunidad y ruta de investigación.</h2>
     <p>Una aceptación registra una decisión humana. No verifica identidad académica, no certifica calidad y no crea una entidad legal ni un ROR ID. Puedes solicitar una ruta a la vez y retirar una solicitud abierta.</p>
 
-    {unavailable && <p className="form-error" role="alert">La tabla de incorporaciones no está disponible. Revisa que la migración 0026 esté aplicada; no se enviará ninguna solicitud mientras falte.</p>}
+    {unavailable && <p className="form-error" role="alert">La tabla de incorporaciones no está disponible. Revisa que la migración 0030 esté aplicada; no se enviará ninguna solicitud mientras falte.</p>}
     {error && <p className="form-error" role="alert">{error}</p>}
     {notice && <p className="form-status" role="status">{notice}</p>}
 

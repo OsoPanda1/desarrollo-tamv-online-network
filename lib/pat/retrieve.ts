@@ -44,7 +44,8 @@ export function topK(
     if (!candidate?.vec || !Number.isSafeInteger(candidate.vec.length) || candidate.vec.length !== normalizedQuery.length) {
       throw new RangeError("PAT_CORPUS_DIMENSION_MISMATCH:" + index);
     }
-    const vec = Array.from(candidate.vec);
+    const vec: number[] = [];
+    for (let index = 0; index < candidate.vec.length; index += 1) vec.push(candidate.vec[index]);
     if (!vec.every(Number.isFinite)) throw new TypeError("PAT_CORPUS_NONFINITE:" + index);
     return { ...candidate, vec, score: cosineSimilarity(vec, normalizedQuery), _index: index };
   });

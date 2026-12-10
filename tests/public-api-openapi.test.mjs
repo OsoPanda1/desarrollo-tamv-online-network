@@ -183,6 +183,10 @@ test("the public contract uses an explicit allowlist for every GET route", () =>
     "/api/v1/orcid/works/[proposalId]",
     "/api/v1/research/proposals",
     "/api/v1/researcher-profile",
+    "/api/forum/notifications",
+    "/api/v1/pat/audit",
+    "/api/v1/pat/maps",
+    "/api/v1/pat/privacy/requests",
   ]);
 
   const allGets = getRoutes().sort();
