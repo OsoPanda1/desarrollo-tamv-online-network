@@ -1,6 +1,7 @@
 import { getRequestSession } from "@/lib/auth-helpers"
 import { apiError, apiJson, isSameOriginRequest } from "@/lib/http"
 import { getOrcidConnectionView } from "@/lib/orcid/service"
+import { loadOrcidConfig } from "@/lib/orcid/config"
 import { fetchOrcidPublicRecord } from "@/lib/orcid/public-record"
 import { toOrcidProfileSuggestions } from "@/lib/orcid/profile-import"
 import { enforcePublicRateLimit } from "@/lib/rate-limit/server"
@@ -33,7 +34,10 @@ export async function POST(request: Request) {
       return apiError("Vincula primero tu ORCID mediante OAuth; no se aceptan identificadores escritos manualmente para esta operación.", 409)
     }
 
-    const result = await fetchOrcidPublicRecord(connection.orcid)
+    const config = loadOrcidConfig(process.env, { allowLoopbackRedirect: process.env.NODE_ENV === "development" })
+    if (!config.ok) return apiError("La integración ORCID no está configurada correctamente.", 503)
+
+    const result = await fetchOrcidPublicRecord(connection.orcid, { baseUrl: config.config.publicApiBaseUrl })
     if (!result.ok) {
       const message = result.reason === "invalid_orcid"
         ? "El identificador de la conexión ORCID no supera la validación."
