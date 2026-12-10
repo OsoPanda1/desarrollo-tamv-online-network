@@ -14,7 +14,7 @@ export type OrcidProfileSuggestions = {
  * affiliation as verified; it returns a proposal for the researcher to review.
  */
 export function toOrcidProfileSuggestions(record: OrcidPublicRecord): OrcidProfileSuggestions {
-  const firstEmployment = record.employments[0]
+  const firstEmployment = record.employments.find((employment) => employment.endYear === null) ?? record.employments[0]
   return {
     publicName: record.name,
     affiliation: firstEmployment?.organization ?? null,
