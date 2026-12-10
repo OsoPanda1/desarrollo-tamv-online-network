@@ -71,6 +71,8 @@
 - [ ] `MCP_SERVER_TOKEN` (para fail-closed MCP)
 - [ ] `ALPHAXIV_MCP_API_KEY` (opcional; clave de servidor alphaXiv MCP, requerida para descubrir herramientas externas)
 - [ ] `ALPHAXIV_MCP_ALLOW_MUTATIONS=false` (mantener desactivado salvo aprobación explícita de escritura en la cuenta alphaXiv)
+- [ ] `ALPHAXIV_MCP_ALLOW_PRIVATE_LIBRARY=false` (acceso a biblioteca, notas y feeds personales; habilitar solo con autorización de privacidad)
+- [ ] `ALPHAXIV_MCP_ALLOW_MODEL_DISCOVERY=false` (discover_papers consume cuota de asistente; habilitar con límites de uso)
 - [ ] `OTEL_EXPORTER_OTLP_ENDPOINT` (observabilidad)
 - [ ] `ISABELLA_VERIFIED_KNOWLEDGE_BACKEND` (mongodb o supabase)
 - [ ] `MONGODB_URI` (si backend=mongodb)
