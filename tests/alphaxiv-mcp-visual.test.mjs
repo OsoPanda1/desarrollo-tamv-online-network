@@ -51,6 +51,8 @@ test("alphaXiv write-tool policy defaults to disabled and can only be enabled ex
   assert.match(server, /ALPHAXIV_MCP_ALLOW_MODEL_DISCOVERY === \x27true\x27/)
   assert.match(server, /if \(!alphaXivMutationsEnabled\(\) && !isAlphaXivReadOnlyTool\(name\)\)/)
   assert.match(env, /ALPHAXIV_MCP_ALLOW_MUTATIONS=false/)
+  assert.match(env, /ALPHAXIV_MCP_ALLOW_PRIVATE_LIBRARY=false/)
+  assert.match(env, /ALPHAXIV_MCP_ALLOW_MODEL_DISCOVERY=false/)
   assert.match(docs, /hidden and rejected by default/)
 })
 
