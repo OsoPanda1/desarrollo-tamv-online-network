@@ -8,15 +8,15 @@ test("ORCID profile import: produces bounded suggestions without asserting verif
     name: "Ada Lovelace",
     keywords: ["AI", "  AI ", "", "Open science"],
     employments: [
-      { organization: "Research Lab", role: "Researcher", department: null, startYear: 2024, endYear: null },
-      { organization: "Second Lab", role: null, department: null, startYear: null, endYear: null },
+      { organization: "Former Lab", role: "Researcher", department: null, startYear: 2020, endYear: 2023 },
+      { organization: "Current Lab", role: null, department: null, startYear: 2024, endYear: null },
     ],
     works: [],
     fetchedAt: "2026-12-10T00:00:00.000Z",
   })
   assert.deepEqual(suggestions, {
     publicName: "Ada Lovelace",
-    affiliation: "Research Lab",
+    affiliation: "Current Lab",
     researchLines: ["AI", "Open science"],
     sourceOrcid: "0000-0002-1825-0097",
     fetchedAt: "2026-12-10T00:00:00.000Z",
