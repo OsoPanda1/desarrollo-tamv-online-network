@@ -30,7 +30,7 @@ export default async function McpPage({ searchParams }: { searchParams: SearchPa
   const english = locale === "en"
   return (
     <TamvAppShell locale={locale} vertical="study">
-      <main className={styles.page} lang={locale}>
+      <div className={styles.page} lang={locale}>
         <PageIntro
           number="MCP"
           eyebrow={english ? "OPEN RESEARCH INFRASTRUCTURE" : "INFRAESTRUCTURA DE INVESTIGACIÓN ABIERTA"}
@@ -137,7 +137,7 @@ export default async function McpPage({ searchParams }: { searchParams: SearchPa
           <Link href={english ? "/estudio?lang=en" : "/estudio"}><ArrowLeft aria-hidden="true" /> {english ? "Back to study and research" : "Volver a estudio e investigación"}</Link>
           <Link href="https://www.alphaxiv.org" target="_blank" rel="noopener noreferrer">{english ? "Visit alphaXiv" : "Visitar alphaXiv"} <ArrowUpRight aria-hidden="true" /></Link>
         </div>
-      </main>
+      </div>
     </TamvAppShell>
   )
 }
