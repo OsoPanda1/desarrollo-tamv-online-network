@@ -1,0 +1,36 @@
+import test from "node:test"
+import assert from "node:assert/strict"
+import { readFileSync } from "node:fs"
+import { resolve } from "node:path"
+
+const read = (path) => readFileSync(resolve(process.cwd(), path), "utf8")
+
+test("homepage includes the research MCP visual entry point", () => {
+  const home = read("components/tamv-institutional-site.tsx")
+  const spotlight = read("components/tamv-mcp-spotlight.tsx")
+  const styles = read("components/tamv-mcp-spotlight.module.css")
+  assert.match(home, /TamvMcpSpotlight/)
+  assert.match(spotlight, /\/visuals\/tamv-pat-bridge\.webp/)
+  assert.match(spotlight, /\/mcp/)
+  assert.match(styles, /prefers-reduced-motion/)
+})
+
+test("MCP explainer distinguishes declared integration from verified deployment", () => {
+  const page = read("app/mcp/page.tsx")
+  const flow = read("public/visuals/alphaxiv-mcp-flow.svg")
+  assert.match(page, /api\.alphaxiv\.org\/mcp\/v1/)
+  assert.match(page, /no se afirma que la conexión esté activa/)
+  assert.match(page, /ALPHAXIV_MCP_API_KEY/)
+  assert.match(page, /no implementa el inicio de sesión OAuth/)
+  assert.match(flow, /La clave API permanece en el servidor/)
+  assert.match(flow, /TAMV GOVERNED GATEWAY/)
+})
+
+test("alphaXiv client fixes the upstream URL and does not forward MCP session identifiers", () => {
+  const client = read("services/isabella/src/mcp/alphaxiv-client.ts")
+  assert.match(client, /https:\/\/api\.alphaxiv\.org\/mcp\/v1/)
+  assert.match(client, /authorization:\s*'Bearer '\s*\+\s*apiKey/)
+  assert.match(client, /redirect:\s*'error'/)
+  assert.doesNotMatch(client, /mcp-session-id['"]\s*:/i)
+  assert.match(client, /MAX_RESPONSE_BYTES/)
+})
