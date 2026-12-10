@@ -198,7 +198,7 @@ export default async function McpPage({ searchParams }: { searchParams: SearchPa
           <div className={styles.setupCard}>
             <div className={styles.setupRow}><span>ALPHAXIV_MCP_API_KEY</span><strong>{english ? "Server secret required" : "Secreto del servidor requerido"}</strong></div>
             <div className={styles.setupRow}><span>MCP_SERVER_TOKEN</span><strong>{english ? "Inbound bearer required" : "Bearer de entrada requerido"}</strong></div>
-            <div className={styles.setupRow}><span>MCP protocol</span><strong>2025-11-25</strong></div>
+            <div className={styles.setupRow}><span>{english ? "Protocol compatibility" : "Compatibilidad de protocolo"}</span><strong>2026-07-28 (TAMV) · 2025-11-25 (alphaXiv)</strong></div>
             <div className={styles.setupRow}><span>ALPHAXIV_MCP_ALLOW_MUTATIONS</span><strong>{english ? "false · default deny" : "false · denegado por defecto"}</strong></div>
             <div className={styles.setupRow}><span>ALPHAXIV_MCP_ALLOW_PRIVATE_LIBRARY</span><strong>{english ? "false · privacy gate" : "false · acceso privado bloqueado"}</strong></div>
             <div className={styles.setupRow}><span>ALPHAXIV_MCP_ALLOW_MODEL_DISCOVERY</span><strong>{english ? "false · quota gate" : "false · cuota protegida"}</strong></div>
