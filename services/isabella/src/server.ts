@@ -259,26 +259,34 @@ import { classifyWithGenesisTurbo, type GenesisResult } from './lib/native-ml/ge
 import { LatinoGenesis, SEED_LATAM, type IngestRecord } from './linguistics';
 import { AlphaXivMcpError, callAlphaXivTool, getAlphaXivMcpStatus, listAlphaXivTools } from './mcp/alphaxiv-client';
 
-const ALPHAXIV_MUTATING_TOOLS = new Set([
-  'follow_researcher',
-  'unfollow_researcher',
-  'save_papers_to_folder',
-  'remove_papers_from_folder',
-  'move_papers_between_folders',
-  'create_folder',
-  'rename_folder',
-  'delete_folder',
-  'save_private_paper',
-  'edit_private_paper_metadata',
-  'publish_paper',
+// Default-deny: only known read-only research tools are exposed unless the
+// operator explicitly opts in to the full upstream account capability set.
+// Unknown future tools remain hidden until classified, preventing a new
+// upstream write capability from becoming public by accident.
+const ALPHAXIV_READ_ONLY_TOOLS = new Set([
+  'get_for_you_feed',
+  'get_hot_feed',
+  'discover_papers',
+  'get_paper_content',
+  'answer_pdf_queries',
+  'read_files_from_github_repository',
+  'find_researchers',
+  'get_researcher',
+  'get_researcher_papers',
+  'resolve_researchers',
+  'list_followed_researchers',
+  'list_library',
+  'get_paper_notes',
+  'list_annotated_papers',
+  'get_upload_instructions',
 ]);
 
 function alphaXivMutationsEnabled(): boolean {
   return process.env.ALPHAXIV_MCP_ALLOW_MUTATIONS === 'true';
 }
 
-function isAlphaXivMutation(toolName: string): boolean {
-  return ALPHAXIV_MUTATING_TOOLS.has(toolName.replace(/^alphaxiv__/, ''));
+function isAlphaXivReadOnlyTool(toolName: string): boolean {
+  return ALPHAXIV_READ_ONLY_TOOLS.has(toolName.replace(/^alphaxiv__/, ''));
 }
 
 const app: Application = express();
@@ -4084,7 +4092,7 @@ app.post('/api/mcp', async (req, res) => {
     let alphaXivTools = [];
     if (process.env.ALPHAXIV_MCP_API_KEY?.trim()) {
       try {
-        alphaXivTools = (await listAlphaXivTools({ protocolVersion })).filter((tool) => alphaXivMutationsEnabled() || !isAlphaXivMutation(tool.name));
+        alphaXivTools = (await listAlphaXivTools({ protocolVersion })).filter((tool) => alphaXivMutationsEnabled() || isAlphaXivReadOnlyTool(tool.name));
       } catch (error) {
         const errorCode = error instanceof AlphaXivMcpError ? error.code : 'ALPHAXIV_DISCOVERY_ERROR';
         console.error('[MCP] AlphaXiv tools/list failed:', errorCode);
@@ -4126,14 +4134,22 @@ app.post('/api/mcp', async (req, res) => {
 
     if (name.startsWith('alphaxiv__')) {
       const upstreamToolName = name.slice('alphaxiv__'.length);
-      if (isAlphaXivMutation(name) && !alphaXivMutationsEnabled()) {
+      if (!alphaXivMutationsEnabled() && !isAlphaXivReadOnlyTool(name)) {
         reply({
-          content: [{ type: 'text', text: 'AlphaXiv write tools are disabled by server policy. An operator must explicitly set ALPHAXIV_MCP_ALLOW_MUTATIONS=true after reviewing account permissions and client access.' }],
+          content: [{ type: 'text', text: 'AlphaXiv tool is not in the default read-only allowlist. An operator must explicitly enable ALPHAXIV_MCP_ALLOW_MUTATIONS=true after reviewing account permissions and client access.' }],
           isError: true,
         });
         return;
       }
       try {
+        const upstreamTools = await listAlphaXivTools({ protocolVersion });
+        if (!upstreamTools.some((tool) => tool.name === name)) {
+          reply({
+            content: [{ type: 'text', text: 'AlphaXiv tool is not present in the current upstream catalogue.' }],
+            isError: true,
+          });
+          return;
+        }
         const result = await callAlphaXivTool(upstreamToolName, args, { protocolVersion });
         reply(result);
       } catch (error) {
