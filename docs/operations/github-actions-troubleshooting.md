@@ -110,3 +110,37 @@ Cuando una ejecución de TAMV falle:
 - [Uso seguro de GitHub Actions](https://docs.github.com/en/actions/reference/security/secure-use)
 - [Crear una acción JavaScript](https://docs.github.com/en/actions/tutorials/create-actions/create-a-javascript-action)
 
+
+
+## 8. Toolchain reutilizable y evolución de acciones
+
+El repositorio incorpora `.github/actions/setup-tamv-toolchain/action.yml`, una **acción compuesta local** que fija por defecto Node.js 24 y pnpm 12.16.1. El CI principal la reutiliza para evitar divergencias entre jobs. Permite sobrescribir las versiones explícitamente para pruebas de compatibilidad, pero la CI de release debe usar los valores predeterminados salvo que un cambio de runtime esté aprobado.
+
+Uso en un workflow del mismo repositorio:
+
+```yaml
+- name: Set up TAMV toolchain
+  uses: ./.github/actions/setup-tamv-toolchain
+```
+
+La acción instala las herramientas mediante acciones de terceros fijadas a SHA completo y activa la caché de pnpm. No descarga un ejecutable CLI de terceros ni inventa una CLI de TAMV: el repositorio no declara un binario CLI distribuible independiente. Si en el futuro se publica uno, debe añadirse un instalador separado que valide versión, plataforma, checksum/firma y extracción segura antes de modificar `PATH`.
+
+### Publicación segura de acciones
+
+- Valida `action.yml`, compatibilidad, permisos mínimos y ejemplos en CI antes de publicar.
+- Desarrolla en ramas, revisa por PR y lanza solo desde un commit revisado de `main`.
+- Para consumir una acción desde otro repositorio, prefiere un SHA completo e inmutable. Las etiquetas móviles como `@v1` son cómodas pero pueden cambiar de destino.
+- Si se publican releases de GitHub, usa tags semánticos (`v1.0.0`) y habilita la función de **releases inmutables** del repositorio cuando esté disponible. No intentes mover tags ligados a releases inmutables.
+- Para tags Git no ligados a una release inmutable, documenta el procedimiento de actualización de tags mayores/menores y exige revisión autorizada; nunca fuerces tags automáticamente desde un workflow de PR.
+- Mantén README de uso, changelog, licencia, SECURITY.md y guía de contribución. No publiques una release porque el archivo exista: exige evidencia de pruebas.
+
+### Validación manual del contrato de la acción
+
+```bash
+test -f .github/actions/setup-tamv-toolchain/action.yml
+grep -F 'using: composite' .github/actions/setup-tamv-toolchain/action.yml
+grep -F 'pnpm@12.16.1' package.json
+grep -F 'node": "24.x' package.json
+```
+
+Estos comandos validan la presencia del contrato y la coherencia documental básica; no sustituyen una ejecución real de GitHub Actions.
