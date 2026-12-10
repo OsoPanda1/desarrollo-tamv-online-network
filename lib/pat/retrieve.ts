@@ -48,5 +48,12 @@ export function topK(
   return ranked
     .sort((a, b) => b.score - a.score || a._index - b._index)
     .slice(0, Math.min(limit, ranked.length))
-    .map(({ _index: _ignored, ...candidate }) => candidate);
+    .map((candidate) => ({
+      corpusId: candidate.corpusId,
+      ordinal: candidate.ordinal,
+      text: candidate.text,
+      vec: candidate.vec,
+      ...(candidate.provenance === undefined ? {} : { provenance: candidate.provenance }),
+      score: candidate.score,
+    }));
 }
