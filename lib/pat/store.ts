@@ -1,6 +1,7 @@
 import "server-only";
 
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
+import { canonicalJson } from "@/lib/msr/v2/canonical";
 import { pool } from "@/lib/db";
 import { decodeFloat32LE, decodeFloat64LE } from "./codec.ts";
 import { decryptPatBytes, decryptPatText, loadPatStorageEncryptionKey } from "./crypto.ts";
@@ -205,13 +206,9 @@ export async function appendPatAuditEvent(
     await client.query("SELECT pg_advisory_xact_lock(20261209, 27)");
     const previous = await client.query("SELECT record_hash FROM public.pat_audit_event ORDER BY sequence DESC LIMIT 1");
     const prevHash = previous.rows[0]?.record_hash ?? "0".repeat(64);
-    const id = cryptoRandomId();
+    const id = `pat-${randomUUID()}`;
     const createdAt = new Date().toISOString();
-    const canonical = JSON.stringify(
-      Object.fromEntries(
-        Object.entries({ id, actorId, action, targetId, payload, prevHash, createdAt }).sort(([a], [b]) => a.localeCompare(b)),
-      ),
-    );
+    const canonical = canonicalJson({ id, actorId, action, targetId, payload, prevHash, createdAt });
     const recordHash = sha256(Buffer.from(canonical, "utf8"));
     const inserted = await client.query(
       `INSERT INTO public.pat_audit_event
@@ -230,16 +227,13 @@ export async function appendPatAuditEvent(
   }
 }
 
-function cryptoRandomId(): string {
-  return `pat-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
-}
 
 export async function createPatDataSubjectRequest(
   userId: string,
   requestType: string,
   jurisdiction: string,
 ) {
-  const id = cryptoRandomId();
+  const id = `pat-dsr-${randomUUID()}`;
   const result = await pool.query(
     `INSERT INTO public.pat_data_subject_request
       (id, user_id, request_type, jurisdiction)
