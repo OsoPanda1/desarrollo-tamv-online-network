@@ -194,6 +194,85 @@ export async function hasPatPolicyConsent(userId: string, domain: string, jurisd
   return result.rows.length > 0;
 }
 
+export async function appendPatProcessingEvent(
+  actorId: string,
+  policyId: string,
+  action: string,
+  purpose: string,
+  jurisdiction: string,
+  legalBasis: string,
+  aiDisclosed: boolean,
+  externalTransfer: boolean,
+  metadata: Record<string, unknown>,
+): Promise<{ sequence: string; eventHash: string }> {
+  const client = await pool.connect();
+  try {
+    await client.query("BEGIN");
+    await client.query("SELECT pg_advisory_xact_lock(20261209, 28)");
+    const previous = await client.query("SELECT event_hash FROM public.pat_processing_event ORDER BY sequence DESC LIMIT 1");
+    const previousHash = previous.rows[0]?.event_hash ?? "0".repeat(64);
+    const id = "pat-processing-" + randomUUID();
+    const createdAt = new Date().toISOString();
+    const canonical = canonicalJson({
+      id,
+      policyId,
+      actorId,
+      action,
+      purpose,
+      jurisdiction,
+      legalBasis,
+      aiDisclosed,
+      externalTransfer,
+      metadata,
+      previousHash,
+      createdAt,
+    });
+    const eventHash = sha256(Buffer.from(canonical, "utf8"));
+    const inserted = await client.query(
+      `INSERT INTO public.pat_processing_event
+        (id, policy_id, actor_id, action, purpose, jurisdiction, legal_basis,
+         ai_disclosed, external_transfer, metadata, previous_hash, event_hash, created_at)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10::jsonb,$11,$12,$13)
+       RETURNING sequence`,
+      [
+        id,
+        policyId,
+        actorId,
+        action,
+        purpose,
+        jurisdiction,
+        legalBasis,
+        aiDisclosed,
+        externalTransfer,
+        JSON.stringify(metadata),
+        previousHash,
+        eventHash,
+        createdAt,
+      ],
+    );
+    await client.query("COMMIT");
+    return { sequence: String(inserted.rows[0].sequence), eventHash };
+  } catch (error) {
+    await client.query("ROLLBACK").catch(() => undefined);
+    throw error;
+  } finally {
+    client.release();
+  }
+}
+
+export async function listPatProcessingEvents(limit = 100) {
+  if (!Number.isSafeInteger(limit) || limit < 1 || limit > 500) throw new RangeError("PAT_AUDIT_LIMIT_INVALID");
+  const result = await pool.query(
+    `SELECT sequence, id, policy_id, actor_id, action, purpose, jurisdiction, legal_basis,
+            ai_disclosed, external_transfer, metadata, previous_hash, event_hash, created_at
+       FROM public.pat_processing_event
+      ORDER BY sequence DESC
+      LIMIT $1`,
+    [limit],
+  );
+  return result.rows;
+}
+
 export async function appendPatAuditEvent(
   actorId: string,
   action: string,
