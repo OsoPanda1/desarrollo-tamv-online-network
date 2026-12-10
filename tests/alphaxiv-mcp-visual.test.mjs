@@ -46,3 +46,15 @@ test("alphaXiv write-tool policy defaults to disabled and can only be enabled ex
   assert.match(env, /ALPHAXIV_MCP_ALLOW_MUTATIONS=false/)
   assert.match(docs, /hidden and rejected by default/)
 })
+
+
+test("submission policy requires upload instructions, truthful AI disclosure, and default-deny account writes", () => {
+  const page = read("app/mcp/page.tsx")
+  const docs = read("docs/mcp/alphaxiv-mcp-bridge.md")
+  assert.match(page, /mcp-submissions-heading/)
+  assert.match(page, /get_upload_instructions/)
+  assert.match(page, /50 MB/)
+  assert.match(page, /ai_disclosure/)
+  assert.match(page, /ALPHAXIV_MCP_ALLOW_MUTATIONS=true/)
+  assert.match(docs, /hidden and rejected by default/)
+})
