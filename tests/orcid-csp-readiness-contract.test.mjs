@@ -20,7 +20,7 @@ test("ORCID unauthenticated display: official asset gap remains a visible prefli
   const badge = read("../components/orcid/orcid-id-badge.tsx")
   assert.match(preflight, /unauthenticated_display_icon/)
   assert.match(preflight, /orcid-id-icon-unauthenticated\.svg/)
-  assert.match(badge, /authenticated \?\? false/)
+  assert.match(badge, /authenticated = false/)
   assert.match(badge, /unauthenticated/)
 })
 
