@@ -21,7 +21,7 @@ export async function POST(request: Request) {
   const body = await readPatJson(request, 262144); if (!body.ok) return body.response;
   if (!isRecord(body.value)) return fail(422, "PAT_BODY_INVALID");
   const mapId = body.value.map_id; const question = safeQuestion(body.value.question); const queryVector = body.value.query_vector;
-  const topKLimit = safeTopK(body.value.top_k); const synthesize = body.value.synthesize !== false; const requestedJurisdiction = body.value.jurisdiction;
+  const topKLimit = safeTopK(body.value.top_k); const synthesize = body.value.synthesize !== false;
   if (!isIdentifier(mapId) || !question || !isFiniteVector(queryVector, 65536) || topKLimit === 0) return fail(422, "PAT_INPUT_INVALID");
 
   try {
@@ -34,7 +34,7 @@ export async function POST(request: Request) {
     const hypotheses = topK(mapped, corpus.map((row) => ({ corpusId: row.corpusId, ordinal: row.ordinal, text: row.text, vec: row.vector, provenance: row.provenance })), topKLimit);
     let synthesis: string | null = null;
     let modelStatus: "not_requested" | "not_configured" | "policy_blocked" | "synthesized" | "claim_guard_blocked" = synthesize ? "not_configured" : "not_requested";
-    let jurisdiction: string | null = resolvePatJurisdiction(requestedJurisdiction, process.env.TAMV_PRIMARY_JURISDICTION);
+    const jurisdiction: string | null = resolvePatJurisdiction(process.env.TAMV_PRIMARY_JURISDICTION);
 
     if (synthesize && jurisdiction) {
       const policy = await loadPatProcessingPolicy(map.domain, jurisdiction);
