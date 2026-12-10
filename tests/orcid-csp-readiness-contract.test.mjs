@@ -15,6 +15,15 @@ test("ORCID CSP readiness: all official Repository Systems criteria remain indiv
   assert.match(matrix, /multi-tenant credential vault/)
 })
 
+test("ORCID unauthenticated display: official asset gap remains a visible preflight blocker", () => {
+  const preflight = read("../scripts/orcid-csp-preflight.mjs")
+  const badge = read("../components/orcid/orcid-id-badge.tsx")
+  assert.match(preflight, /unauthenticated_display_icon/)
+  assert.match(preflight, /orcid-id-icon-unauthenticated\.svg/)
+  assert.match(badge, /authenticated \?\? false/)
+  assert.match(badge, /unauthenticated/)
+})
+
 test("ORCID profile import: route is session-bound, read-only and requires active OAuth connection", () => {
   const route = read("../app/api/v1/orcid/profile/import/route.ts")
   assert.match(route, /isSameOriginRequest/)
