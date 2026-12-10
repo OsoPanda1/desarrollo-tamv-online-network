@@ -17,6 +17,25 @@ tags:
     description: Workflow operativo de derechos del titular.
 
 paths:
+  /api/v1/pat/audit:
+    get:
+      operationId: listPatProcessingAudit
+      tags: [PAT]
+      security: [{ betterAuth: [] }]
+      parameters:
+        - in: query
+          name: limit
+          schema: { type: integer, minimum: 1, maximum: 500, default: 100 }
+      responses:
+        '200':
+          description: Evidencia de tratamiento PAT visible para administradores.
+        '401':
+          description: Sesión requerida.
+        '403':
+          description: Requiere rol admin.
+        '503':
+          description: Esquema PAT no aplicado.
+
   /api/v1/pat/maps:
     get:
       operationId: listPatMaps
