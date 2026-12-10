@@ -301,6 +301,7 @@ export function getAlphaXivMcpStatus(env: NodeJS.ProcessEnv = process.env): Read
     endpoint: ALPHAXIV_MCP_ENDPOINT,
     protocolVersion: ALPHAXIV_MCP_PROTOCOL_VERSION,
     transport: 'stateless HTTP POST with JSON-RPC and SSE-compatible responses',
+    initialization: 'per-exchange initialize/initialized handshake; no session ID is stored or forwarded',
     authentication: 'server-side Bearer API key; never returned to clients',
     writeToolsEnabled: env.ALPHAXIV_MCP_ALLOW_MUTATIONS === 'true',
     sessionHeader: 'Mcp-Session-Id is not forwarded or persisted',
