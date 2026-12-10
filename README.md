@@ -635,7 +635,7 @@ TAMV integra un puente de Model Context Protocol (MCP) en el servicio Isabella p
 - **Entrada TAMV:** `POST /api/mcp`; requiere el `MCP_SERVER_TOKEN` existente y autenticación Bearer antes de ejecutar herramientas.
 - **Secreto upstream:** `ALPHAXIV_MCP_API_KEY`, solo en el gestor de secretos/runtime de Isabella. No usar `NEXT_PUBLIC_`, no añadirlo al código del navegador ni guardarlo en Git.
 - **Catálogo dinámico:** los nombres de herramientas alphaXiv se exponen con el prefijo `alphaxiv__` para separarlos de las herramientas nativas de Isabella.
-- **Transporte:** HTTP POST con JSON-RPC 2.0; acepta respuestas JSON y Server-Sent Events (SSE), sin persistir ni reenviar `Mcp-Session-Id`. El cliente fija el endpoint, limita el tiempo de espera y el tamaño de respuesta.
+- **Transporte:** HTTP POST con JSON-RPC 2.0; negocia el protocolo mediante `initialize`/`notifications/initialized` para cada intercambio independiente, acepta respuestas JSON y Server-Sent Events (SSE), y no persiste ni reenvía `Mcp-Session-Id`. El cliente fija el endpoint, limita el tiempo de espera y el tamaño de respuesta.
 - **Familias de herramientas:** feeds y descubrimiento de artículos, lectura de papers y PDF, exploración de repositorios, descubrimiento de investigadores, biblioteca/notas y otras herramientas que la cuenta upstream permita.
 - **Escrituras upstream:** seguir investigadores, alterar carpetas/metadatos y publicar documentos quedan ocultos y bloqueados por defecto. Solo se habilitan mediante `ALPHAXIV_MCP_ALLOW_MUTATIONS=true`, tras revisar la cuenta alphaXiv y limitar los clientes MCP entrantes.
 
