@@ -43,7 +43,7 @@ jobs:
         run: |
           set -euo pipefail
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$TARGET_RUN_ID" > run.json
-          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$TARGET_RUN_ID/jobs?per_page=100" > jobs-pages.json
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$TARGET_RUN_ID/jobs?per_page=100" > jobs-pages.json
           node <<'NODE'
           const fs = require('node:fs');
           const raw = JSON.parse(fs.readFileSync('jobs-pages.json', 'utf8'));
