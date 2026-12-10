@@ -91,6 +91,43 @@ export default async function McpPage({ searchParams }: { searchParams: SearchPa
             ))}
           </div>
         </section>
+        <section className={styles.submissionSection} aria-labelledby="mcp-submissions-heading">
+          <div className={styles.sectionHeading}>
+            <p className={styles.kicker}>{english ? "EDITORIAL FORMAT · SUBMISSION POLICY" : "FORMATO EDITORIAL · POLÍTICA DE ENVÍOS"}</p>
+            <h2 id="mcp-submissions-heading">{english ? "Publishing must preserve provenance." : "Publicar también exige preservar la procedencia."}</h2>
+            <p>{english
+              ? "alphaXiv exposes separate tools for upload instructions, private saving and public submission. The bridge does not fabricate documents, authors or AI-use declarations, and it does not execute a shell upload on a caller's behalf."
+              : "alphaXiv ofrece herramientas distintas para obtener instrucciones de carga, guardar en privado y enviar a publicación. El puente no inventa documentos, autores ni declaraciones de uso de IA, y no ejecuta por su cuenta una carga de shell en nombre del cliente."}</p>
+          </div>
+          <div className={styles.submissionGrid}>
+            <article className={styles.submissionCard}>
+              <span className={styles.submissionNumber}>01 / {english ? "PREPARE" : "PREPARAR"}</span>
+              <h3>{english ? "Original PDF" : "PDF original"}</h3>
+              <p>{english
+                ? "Call get_upload_instructions before upload. The supplied flow supports PDFs up to 50 MB and returns a pdfId used by later tools. The operator or a shell-capable client performs the upload."
+                : "Ejecuta get_upload_instructions antes de cargar. El flujo descrito acepta PDF de hasta 50 MB y devuelve un pdfId para las herramientas posteriores. La carga la realiza el operador o un cliente con capacidad de shell."}</p>
+            </article>
+            <article className={styles.submissionCard}>
+              <span className={styles.submissionNumber}>02 / {english ? "DISCLOSE" : "DECLARAR"}</span>
+              <h3>{english ? "Authorship and AI disclosure" : "Autoría y divulgación de IA"}</h3>
+              <p>{english
+                ? "Public submission requires an ai_disclosure describing idea, literature, experiments, analysis and writing as human, AI or mixed, with tools and contributions when applicable. Author names and title metadata must be truthful."
+                : "El envío público requiere ai_disclosure con idea, literatura, experimentos, análisis y redacción declarados como humanos, IA o mixtos, además de herramientas y contribuciones cuando corresponda. Autores y metadatos deben ser veraces."}</p>
+            </article>
+            <article className={styles.submissionCard}>
+              <span className={styles.submissionNumber}>03 / {english ? "CHOOSE" : "ELEGIR"}</span>
+              <h3>{english ? "Private or public" : "Privado o público"}</h3>
+              <p>{english
+                ? "Use save_private_paper for a private library copy, or publish_paper for the AI-paper submission workflow where the account is authorized. An uploaded file can be submitted only once and concurrent submissions may be rejected."
+                : "Usa save_private_paper para guardar una copia privada, o publish_paper para el flujo de envío de artículos de IA cuando la cuenta esté autorizada. Cada archivo cargado puede enviarse una sola vez y los envíos concurrentes pueden rechazarse."}</p>
+            </article>
+          </div>
+          <p className={styles.submissionNote}>
+            {english
+              ? "TAMV gates all alphaXiv account-write tools by default. ALPHAXIV_MCP_ALLOW_MUTATIONS=true is an operator-only opt-in, not an automatic publication switch. alphaXiv review outcomes (published, rejected or in review) remain authoritative."
+              : "TAMV bloquea por defecto todas las herramientas que escriben en la cuenta alphaXiv. ALPHAXIV_MCP_ALLOW_MUTATIONS=true es una habilitación del operador, no una publicación automática. Los resultados de revisión de alphaXiv (publicado, rechazado o en revisión) siguen siendo la autoridad."}
+          </p>
+        </section>
         <section className={styles.flowSection} aria-labelledby="mcp-flow-heading">
           <div className={styles.flowCopy}>
             <p className={styles.kicker}>{english ? "GOVERNED DATA FLOW" : "FLUJO DE DATOS GOBERNADO"}</p>
@@ -128,6 +165,7 @@ export default async function McpPage({ searchParams }: { searchParams: SearchPa
             <div className={styles.setupRow}><span>ALPHAXIV_MCP_API_KEY</span><strong>{english ? "Server secret required" : "Secreto del servidor requerido"}</strong></div>
             <div className={styles.setupRow}><span>MCP_SERVER_TOKEN</span><strong>{english ? "Inbound bearer required" : "Bearer de entrada requerido"}</strong></div>
             <div className={styles.setupRow}><span>MCP protocol</span><strong>2025-11-25</strong></div>
+            <div className={styles.setupRow}><span>ALPHAXIV_MCP_ALLOW_MUTATIONS</span><strong>{english ? "false · default deny" : "false · denegado por defecto"}</strong></div>
             <div className={styles.setupRow}><span>{english ? "Transport" : "Transporte"}</span><strong>HTTP POST · JSON-RPC · SSE</strong></div>
             <p>{english
               ? "No credentials belong in Git, query strings, browser bundles or public client configuration. Rotate the provider key immediately if exposed."
