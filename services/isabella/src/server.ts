@@ -259,6 +259,28 @@ import { classifyWithGenesisTurbo, type GenesisResult } from './lib/native-ml/ge
 import { LatinoGenesis, SEED_LATAM, type IngestRecord } from './linguistics';
 import { AlphaXivMcpError, callAlphaXivTool, getAlphaXivMcpStatus, listAlphaXivTools } from './mcp/alphaxiv-client';
 
+const ALPHAXIV_MUTATING_TOOLS = new Set([
+  'follow_researcher',
+  'unfollow_researcher',
+  'save_papers_to_folder',
+  'remove_papers_from_folder',
+  'move_papers_between_folders',
+  'create_folder',
+  'rename_folder',
+  'delete_folder',
+  'save_private_paper',
+  'edit_private_paper_metadata',
+  'publish_paper',
+]);
+
+function alphaXivMutationsEnabled(): boolean {
+  return process.env.ALPHAXIV_MCP_ALLOW_MUTATIONS === 'true';
+}
+
+function isAlphaXivMutation(toolName: string): boolean {
+  return ALPHAXIV_MUTATING_TOOLS.has(toolName.replace(/^alphaxiv__/, ''));
+}
+
 const app: Application = express();
 const latinoGenesis = new LatinoGenesis(SEED_LATAM);
 // La inferencia gratuita sin clave reenvía el prompt y parte del historial a proveedores externos.
@@ -4062,7 +4084,7 @@ app.post('/api/mcp', async (req, res) => {
     let alphaXivTools = [];
     if (process.env.ALPHAXIV_MCP_API_KEY?.trim()) {
       try {
-        alphaXivTools = await listAlphaXivTools({ protocolVersion });
+        alphaXivTools = (await listAlphaXivTools({ protocolVersion })).filter((tool) => alphaXivMutationsEnabled() || !isAlphaXivMutation(tool.name));
       } catch (error) {
         const errorCode = error instanceof AlphaXivMcpError ? error.code : 'ALPHAXIV_DISCOVERY_ERROR';
         console.error('[MCP] AlphaXiv tools/list failed:', errorCode);
@@ -4104,6 +4126,13 @@ app.post('/api/mcp', async (req, res) => {
 
     if (name.startsWith('alphaxiv__')) {
       const upstreamToolName = name.slice('alphaxiv__'.length);
+      if (isAlphaXivMutation(name) && !alphaXivMutationsEnabled()) {
+        reply({
+          content: [{ type: 'text', text: 'AlphaXiv write tools are disabled by server policy. An operator must explicitly set ALPHAXIV_MCP_ALLOW_MUTATIONS=true after reviewing account permissions and client access.' }],
+          isError: true,
+        });
+        return;
+      }
       try {
         const result = await callAlphaXivTool(upstreamToolName, args, { protocolVersion });
         reply(result);
