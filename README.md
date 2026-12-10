@@ -505,3 +505,123 @@ pnpm knowledge:ingest -- --dry-run
 The metadata collector uses the checked-in source allowlist, checks each site's `robots.txt`, limits response sizes and timeouts, keeps requests sequential, and writes item-level metadata with an observed-response SHA-256 fingerprint. Its default mode does **not** retain page bodies. Full-content retention requires an explicit flag and a source whose license state and capture mode have been approved.
 
 The policy explicitly rejects the claim that every byte on the public internet has been archived. Instead, it requires measurable coverage, item-level provenance, SHA-256 hashes, rights review, conflict tracking and explicit reporting of inaccessible or unreviewed sources.
+---
+
+## 16. TAMV PAT — Puente de Anclas TAMV
+
+**TAMV PAT** es el subsistema de alineación y lectura multimodal gobernada del repositorio. Su objetivo es permitir que una representación de una modalidad —por ejemplo imagen, audio, grafo o señal— pueda proyectarse hacia un espacio textual mediante un mapa reproducible y después recuperar hipótesis textuales sin confundir similitud matemática con verificación factual.
+
+### Qué hace
+
+1. **Ancla:** codificador congelado cuya definición registra nombre, revisión, hash de pesos, dimensión y la invariante saw_text = false.
+2. **Corpus:** textos con procedencia, licencia, referencia de derechos y hash por elemento.
+3. **Embedding:** representación vectorial almacenada cifrada y serializada como float32 little-endian.
+4. **Mapa:** ridge regression o rotación ortogonal de Procrustes/Higham, serializada como float64 little-endian.
+5. **Retrieval:** similitud coseno y ranking determinista.
+6. **Lector:** recuperación de hipótesis y, opcionalmente, síntesis mediante el gateway gobernado de Isabella.
+7. **Evidencia:** hash de artefactos, ledger append-only PAT y trazabilidad con la canonicalización MSR.
+
+### Qué ya está cableado en esta rama
+
+| Capa | Estado |
+|---|---|
+| Matemática NumPy-conforme | Implementada |
+| AES-256-GCM de artefactos | Implementada |
+| PostgreSQL 0027 | Implementada |
+| Política jurisdiccional 0028 | Implementada |
+| Better Auth | Conectada |
+| LATAMV signed governance gate | Conectada |
+| Isabella model gateway | Conectado para síntesis opcional |
+| ClaimGuard | Conectado |
+| Auditoría durable | Conectada |
+| OpenAPI | Versionado |
+| Importador de artefactos | Ejecutable |
+| DSR / derechos del titular | API y persistencia implementadas |
+| Router PAT | Implementado |
+
+### Rutas reales
+
+```text
+GET  /api/v1/pat/maps
+POST /api/v1/pat/read
+GET  /api/v1/pat/privacy/requests
+POST /api/v1/pat/privacy/requests
+PATCH /api/v1/pat/privacy/requests
+```
+
+Las rutas requieren Better Auth y, para PAT maps/read, el policy gate firmado de Isabella. Sin política vigente, el comportamiento es fail-closed.
+
+### Persistencia y cifrado
+
+La migración 0027_pat_anchor_bridge.sql almacena matrices, embeddings y texto en forma cifrada. La migración 0028_pat_compliance.sql añade políticas por jurisdicción, solicitudes de derechos y eventos de tratamiento.
+
+La configuración server-only es:
+
+```env
+PAT_STORAGE_ENCRYPTION_KEY=
+TAMV_PRIMARY_JURISDICTION=
+```
+
+La clave debe tener exactamente 32 bytes y almacenarse sólo en el gestor de secretos del entorno. No debe aparecer bajo NEXT_PUBLIC_*.
+
+### Operación
+
+```bash
+pnpm pat:check
+pnpm pat:test
+pnpm pat:import ./bundle.json
+pnpm db:migrate:plan
+pnpm typecheck
+pnpm build
+```
+
+El importador exige hashes coherentes y rightsRef por texto. Los estados contract_tested y verified requieren evidencia de evaluación; el software no los otorga por inferencia.
+
+### Modelo epistémico
+
+PAT puede devolver una hipótesis con score y procedencia. No afirma:
+
+- que el score sea probabilidad;
+- que el texto recuperado sea verdadero;
+- que la modalidad haya sido observada por un humano;
+- que una firma de integridad equivalga a identidad;
+- que el sistema esté certificado o compliant por tener una política.
+
+### Licenciamiento y atribución
+
+El código original se rige por la licencia de software del repositorio. La atribución metodológica a Balestriero y LeCun se conserva en NOTICE.md; los activos de terceros conservan sus licencias.
+
+### Marco global de privacidad y uso
+
+La matriz técnica está en docs/legal/PAT-GLOBAL-COMPLIANCE-MATRIX.md. El principio es: el software implementa controles; la legalidad depende de la jurisdicción, entidad, finalidad, datos, contratos y operación real.
+
+### Dossier técnico
+
+La documentación de implementación está en docs/PAT-production-v1.md, el contrato OpenAPI en docs/api/openapi-pat-v1.yaml y la atribución/licenciamiento específico en NOTICE.md.
+
+> **Estado de release:** esta sección describe la rama feat/pat-production-v1. La implementación queda versionada en Git; su promoción a producción exige ejecutar y registrar pnpm pat:test, pnpm typecheck, pnpm build, migraciones en staging y pruebas end-to-end contra PostgreSQL real. La existencia del código no sustituye esa evidencia.
+
+## 17. Leyes, estándares y obligaciones globales
+
+TAMV trata la privacidad, seguridad, propiedad intelectual y transparencia de IA como controles dependientes del contexto. El repositorio no promete cumplimiento universal automático.
+
+La matriz PAT toma como referencias técnicas el GDPR de la UE, el EU AI Act cuando sea aplicable, la LFPDPPP de México, la LGPD de Brasil, CCPA/CPRA en California, PIPEDA en Canadá, UK GDPR/Data Protection Act 2018 en Reino Unido y revised FADP en Suiza. Para cada nuevo país deben añadirse jurisdicción, finalidad, base jurídica, retención, derechos, transferencias y avisos correspondientes.
+
+El principio operativo es más estricto que el mínimo documental: **cuando el sistema no conoce la jurisdicción o la base jurídica configurada, debe bloquear el tratamiento que requiera ese dato**.
+
+## 18. Evidencia y auditoría de esta evolución
+
+La evolución PAT se documenta mediante:
+
+- commits Git versionados;
+- migraciones numeradas;
+- vectores reproducibles;
+- pruebas Node;
+- OpenAPI 3.1;
+- auditoría hash-chain persistente;
+- política jurisdiccional;
+- procedimientos de importación;
+- NOTICE.md;
+- dossier técnico.
+
+No se declara CI verde, despliegue PAT en producción ni aplicación de las migraciones 0027/0028 en producción hasta contar con evidencia del entorno correspondiente.

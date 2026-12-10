@@ -53,3 +53,14 @@ The scope separation above must remain aligned with file-level notices and be re
 ## Expanded asset-level policy
 
 The directory [LICENSES/](LICENSES/README.md) documents the layered model, canonical license identifiers, exclusions, trademark/affiliation boundaries and implementation plan. The ODbL identifier is a reserved standard instrument, not a declaration that every existing dataset is already licensed under ODbL. A dataset becomes eligible only after a rights and privacy review, named manifest, provenance record and explicit release notice. The private license remains a draft until reviewed, completed with real parties/assets, and signed.
+
+
+## TAMV PAT — Puente de Anclas
+
+TAMV PAT sigue esta misma separación de derechos. El código original de PAT queda dentro del alcance de Apache-2.0 cuando el archivo no indique otra cosa; la documentación narrativa original queda bajo CC BY 4.0 cuando corresponda.
+
+Los modelos, codificadores, pesos, datasets, embeddings derivados, textos de terceros y otros artefactos externos no quedan relicenciados por PAT. El registro de un hash o una licencia declarada en pat_anchor, pat_corpus, pat_text_encoder o pat_corpus_text es una condición de procedencia, no una garantía de derechos de explotación.
+
+Cada bundle que se importe mediante scripts/pat-import.mjs debe contener referencia de derechos por documento (rightsRef) y licencia de corpus. La ausencia de derechos o una discrepancia de hash bloquea la importación.
+
+La atribución metodológica de PAT se conserva en NOTICE.md y no cambia la titularidad de las ideas científicas citadas.
