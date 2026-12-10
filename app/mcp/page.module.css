@@ -1,0 +1,61 @@
+.page { color: #172b3d; background: #f7f6f2; }
+.hero, .flowSection, .setupSection { width: min(1240px, calc(100% - 56px)); margin: 0 auto; }
+.hero {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, .88fr);
+  gap: clamp(28px, 6vw, 82px); align-items: center; padding: 56px 0 78px;
+}
+.heroCopy { max-width: 650px; }
+.kicker { margin: 0 0 15px; color: #946542; font-size: 10px; font-weight: 750; letter-spacing: .15em; }
+.heroCopy h2, .sectionHeading h2, .flowCopy h2, .setupSection h2 {
+  margin: 0; color: #173149; font-size: clamp(30px, 4vw, 50px); font-weight: 500; line-height: 1.08; letter-spacing: -.048em;
+}
+.heroCopy > p:not(.kicker):not(.caveat) { margin: 21px 0 0; color: #586772; font-size: 14px; line-height: 1.85; }
+.endpoint { display: flex; flex-direction: column; gap: 7px; margin-top: 19px; padding: 14px 15px; border-left: 2px solid #b98256; background: #eeece5; }
+.endpoint span { color: #8d6549; font-size: 9px; font-weight: 750; letter-spacing: .12em; }
+.endpoint code { overflow-wrap: anywhere; color: #173149; font: 12px/1.7 ui-monospace, SFMono-Regular, Consolas, monospace; }
+.caveat { margin: 15px 0 0; color: #7a858d; font-size: 10px; line-height: 1.75; }
+.heroImage { margin: 0; padding: 0; overflow: hidden; border: 1px solid #1f3545; background: #0a1420; box-shadow: 12px 12px 0 #e6e2d8; }
+.heroImage img { display: block; width: 100%; height: auto; object-fit: cover; }
+.heroImage figcaption { padding: 13px 16px; color: #ebd4b5; font-size: 9px; font-weight: 750; letter-spacing: .12em; }
+.capabilitySection { padding: 74px max(28px, calc((100% - 1240px)/2)) 88px; background: #eae7de; border-block: 1px solid #ded9cf; }
+.sectionHeading { max-width: 760px; margin-bottom: 33px; }
+.sectionHeading > p:last-child { max-width: 730px; margin: 18px 0 0; color: #68737c; font-size: 13px; line-height: 1.8; }
+.capabilityGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.capabilityCard { position: relative; min-height: 230px; padding: 23px; border: 1px solid #d7d1c7; background: #fbfaf6; }
+.cardIndex { position: absolute; top: 18px; right: 18px; color: #a9a095; font: 10px ui-monospace, monospace; }
+.capabilityCard > svg { width: 23px; height: 23px; color: #a6734d; stroke-width: 1.7; }
+.capabilityCard h3 { max-width: 260px; margin: 29px 0 8px; color: #173149; font: 25px/1.1 Georgia, serif; }
+.capabilityCard p { margin: 0; color: #67747d; font-size: 11px; line-height: 1.8; }
+.flowSection { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: clamp(28px, 5vw, 65px); align-items: center; padding: 82px 0; }
+.flowCopy > p:not(.kicker) { margin: 21px 0 0; color: #586772; font-size: 13px; line-height: 1.9; }
+.flowCopy ul { display: grid; gap: 12px; margin: 24px 0 0; padding: 0; list-style: none; }
+.flowCopy li { position: relative; padding: 0 0 0 18px; color: #475b69; font-size: 11px; line-height: 1.75; }
+.flowCopy li::before { content: ""; position: absolute; top: .68em; left: 0; width: 6px; height: 6px; border-radius: 50%; background: #b98256; }
+.flowVisual { min-width: 0; margin: 0; overflow: hidden; border: 1px solid #dad5cc; background: #f1efe8; box-shadow: 8px 8px 0 #eeece5; }
+.flowVisual img { display: block; width: 100%; height: auto; }
+.flowVisual figcaption { padding: 10px 13px; color: #7b858b; font-size: 9px; }
+.setupSection { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, .8fr); gap: clamp(25px, 6vw, 80px); padding: 66px 0 70px; border-top: 1px solid #ddd9d0; }
+.setupSection > div:first-child > p:last-child { margin: 20px 0 0; color: #586772; font-size: 13px; line-height: 1.9; }
+.setupCard { padding: 20px; background: #173149; color: #fffefa; box-shadow: 8px 8px 0 #e8e4db; }
+.setupRow { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,.16); }
+.setupRow span { color: #d9b58e; font: 10px/1.6 ui-monospace, monospace; }
+.setupRow strong { max-width: 52%; color: #f6f0e4; text-align: right; font-size: 10px; line-height: 1.6; }
+.setupCard > p { margin: 17px 0 0; color: #c5d0d8; font-size: 10px; line-height: 1.8; }
+.footerNav { display: flex; justify-content: space-between; gap: 20px; width: min(1240px, calc(100% - 56px)); margin: 0 auto; padding: 22px 0 50px; border-top: 1px solid #ddd9d0; }
+.footerNav a { display: inline-flex; align-items: center; gap: 8px; color: #875a3c; text-decoration: none; font-size: 11px; font-weight: 700; }
+.footerNav a:hover { color: #173149; }
+.footerNav svg { width: 14px; height: 14px; }
+@media (max-width: 900px) {
+  .hero, .flowSection, .setupSection { grid-template-columns: 1fr; }
+  .heroImage { max-width: 620px; }
+  .flowVisual { grid-row: 1; }
+}
+@media (max-width: 680px) {
+  .hero, .flowSection, .setupSection, .footerNav { width: min(100% - 36px, 620px); }
+  .capabilitySection { padding-inline: 18px; }
+  .capabilityGrid { grid-template-columns: 1fr; }
+  .capabilityCard { min-height: 190px; }
+  .setupRow { align-items: flex-start; flex-direction: column; gap: 4px; }
+  .setupRow strong { max-width: none; text-align: left; }
+  .footerNav { flex-direction: column; }
+}
