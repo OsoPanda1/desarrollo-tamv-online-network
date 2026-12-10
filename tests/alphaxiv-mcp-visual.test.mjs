@@ -69,3 +69,14 @@ test("submission policy requires upload instructions, truthful AI disclosure, an
   assert.match(page, /ALPHAXIV_MCP_ALLOW_MODEL_DISCOVERY=true/)
   assert.match(docs, /hidden and rejected by default/)
 })
+
+ 
+test("blog guidance distinguishes TAMV recommendations from alphaXiv capabilities", () => {
+  const page = read("app/mcp/page.tsx")
+  const docs = read("docs/mcp/alphaxiv-mcp-bridge.md")
+  assert.match(page, /mcp-blog-format-heading/)
+  assert.match(page, /no es un formato oficial de alphaXiv/)
+  assert.match(page, /no demuestra que TAMV pueda crear o publicar entradas de blog/)
+  assert.match(docs, /TAMV editorial recommendation/)
+  assert.match(docs, /get_upload_instructions/)
+})
