@@ -25,6 +25,7 @@ export const primaryNavigation: NavigationLink[] = [
 
 export const discoveryNavigation: NavigationLink[] = [
   { href: "/investigacion", labelEs: "Investigación", labelEn: "Research" },
+  { href: "/mcp", labelEs: "Servidor MCP", labelEn: "MCP server" },
   { href: "/multiverso", labelEs: "Grafo de conocimiento", labelEn: "Knowledge graph" },
   { href: "/investigadores", labelEs: "Perfiles", labelEn: "Profiles" },
   { href: "/ecosistema", labelEs: "Ecosistema", labelEn: "Ecosystem" },
