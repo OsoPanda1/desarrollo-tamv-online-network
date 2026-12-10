@@ -17,6 +17,8 @@ Do not use a NEXT_PUBLIC_ prefix, commit real values, place them in URLs, or put
 
 Account-mutating tools (follow/unfollow, folder membership and lifecycle, private upload metadata, and publication) are hidden and rejected by default. An operator must deliberately set `ALPHAXIV_MCP_ALLOW_MUTATIONS=true` after reviewing the connected alphaXiv account, inbound clients and publication policy. This switch is global to the Isabella service; do not enable it for untrusted or public MCP callers.
 
+Personalized feeds, followed-researcher lists, library folders, notes and annotated-paper lists additionally require `ALPHAXIV_MCP_ALLOW_PRIVATE_LIBRARY=true`. This privacy gate remains independent of the write gate. Model-backed `discover_papers` is separately disabled until `ALPHAXIV_MCP_ALLOW_MODEL_DISCOVERY=true` because it can consume the connected account's assistant quota. Unknown future tools remain hidden unless the operator deliberately opens the full capability set.
+
 The bridge deliberately implements the non-interactive API-key route. It does not implement alphaXiv's interactive OAuth 2.1 flow. Do not claim OAuth support for this integration until a separately reviewed authorization-code flow, callback validation, token storage, refresh, revocation and CSRF protections exist.
 
 ## Protocol and behavior
