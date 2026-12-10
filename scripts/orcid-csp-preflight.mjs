@@ -16,6 +16,8 @@ const encryption = loadOrcidTokenEncryptionKey(process.env)
 const callbackPath = "/api/v1/orcid/oauth/callback"
 const callbackMatches = config.ok && new URL(config.config.redirectUri).pathname === callbackPath
 const scopes = config.ok ? config.config.scopes : []
+const authForm = read("components/auth-form.tsx")
+const hasOrcidSignInProvider = /signIn\\.social/.test(authForm) && /orcid/i.test(authForm)
 const checks = [
   {
     id: "oauth_config",
@@ -54,7 +56,7 @@ const checks = [
   },
   {
     id: "orcid_login_signup",
-    status: /orcid/i.test(read("components/auth-form.tsx")) ? "inspect_manually" : "missing",
+    status: hasOrcidSignInProvider ? "inspect_manually" : "missing",
     detail: "A connected-account link is not equivalent to ORCID sign-in/sign-up. Confirm the actual authentication provider flow before marking this criterion met.",
   },
   {
