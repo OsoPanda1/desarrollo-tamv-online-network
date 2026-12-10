@@ -9,6 +9,7 @@ import { localizedPath, type Locale } from "@/lib/i18n"
 import { TamvLatinAmericanPride } from "@/components/shared/tamv-latin-american-pride"
 import { ListenButton } from "@/components/shared/listen-button"
 import { TamvHomeBriefing, TamvHomePillars } from "./tamv-home-briefing"
+import { TamvMcpSpotlight } from "./tamv-mcp-spotlight"
 import { TamvTerritorialSandbox } from "./tamv-territorial-sandbox"
 
 export function TamvInstitutionalSite({ locale = "es" }: { locale?: Locale }) {
@@ -44,6 +45,7 @@ export function TamvInstitutionalSite({ locale = "es" }: { locale?: Locale }) {
           </picture>
         </section>
         <TamvHomeBriefing locale={locale} />
+        <TamvMcpSpotlight locale={locale} />
         <section className="tamv-vertical-selector" aria-labelledby="tamv-vertical-title" lang={locale}>
           <div className="container">
             <p className="tamv-vertical-eyebrow">{english ? "ONE NETWORK · TWO WAYS TO PARTICIPATE" : "UNA RED · DOS FORMAS DE PARTICIPAR"}</p>
@@ -142,6 +144,7 @@ export function TamvInstitutionalSite({ locale = "es" }: { locale?: Locale }) {
             <a href={localizedPath("/guia", locale)}>{english ? "Practical guide" : "Guía práctica"}</a>
             <a href={localizedPath("/estudio", locale)}>{english ? "Study & research" : "Estudio e investigación"}</a>
             <a href={localizedPath("/investigacion", locale)}>{english ? "Research" : "Investigación"}</a>
+            <a href={english ? "/mcp?lang=en" : "/mcp"}>{english ? "MCP Server" : "Servidor MCP"}</a>
             <a href={localizedPath("/ecosistema", locale)}>{english ? "Ecosystem" : "Ecosistema"}</a>
             <a href={localizedPath("/desarrolladores", locale)}>{english ? "Developers" : "Desarrolladores"}</a>
             <a href={localizedPath("/estandar", locale)}>{english ? "Open integrity standard" : "Estándar de integridad abierta"}</a>

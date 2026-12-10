@@ -1,0 +1,143 @@
+import type { Metadata } from "next"
+import Image from "next/image"
+import Link from "next/link"
+import { ArrowLeft, ArrowUpRight, BookOpenCheck, Code2, Fingerprint, Network, Search, ShieldCheck, UsersRound } from "lucide-react"
+import { TamvAppShell } from "@/components/tamv-app-shell"
+import { PageIntro } from "@/components/shared/page-intro"
+import { resolveLocale } from "@/lib/i18n"
+import styles from "./page.module.css"
+
+type SearchParams = Promise<{ lang?: string }>
+
+export async function generateMetadata({ searchParams }: { searchParams: SearchParams }): Promise<Metadata> {
+  const english = resolveLocale((await searchParams).lang) === "en"
+  return english
+    ? { title: "TAMV MCP Server | alphaXiv Research Bridge", description: "Learn how TAMV can connect authorized agents to alphaXiv research through a server-side Model Context Protocol bridge." }
+    : { title: "Servidor MCP TAMV | Puente de investigación alphaXiv", description: "Conoce cómo TAMV conecta agentes autorizados con investigación de alphaXiv mediante un puente Model Context Protocol de servidor." }
+}
+
+const capabilities = [
+  { icon: Search, es: "Descubrimiento de literatura", en: "Literature discovery", detailEs: "Feeds, búsquedas por tema, ranking de trabajos y lectura de artículos.", detailEn: "Feeds, topic search, ranked papers and paper reading." },
+  { icon: BookOpenCheck, es: "Lectura y análisis", en: "Reading and analysis", detailEs: "Contenido de artículos, consultas por páginas de PDF y extracción de pasajes para citar.", detailEn: "Paper content, PDF page queries and extraction of citable passages." },
+  { icon: Code2, es: "Repositorios y código", en: "Repositories and code", detailEs: "Exploración de repositorios públicos enlazados con la investigación.", detailEn: "Exploration of public repositories linked to research." },
+  { icon: UsersRound, es: "Investigadores", en: "Researchers", detailEs: "Búsqueda de autores, perfiles, trabajos recientes y relaciones de coautoría.", detailEn: "Author search, profiles, recent work and co-author relationships." },
+  { icon: Network, es: "Biblioteca personal", en: "Personal library", detailEs: "Carpetas, notas y seguimiento de artículos con las autorizaciones de la cuenta.", detailEn: "Folders, notes and paper tracking under the account's permissions." },
+  { icon: ShieldCheck, es: "Publicación y procedencia", en: "Publication and provenance", detailEs: "Flujos de carga y publicación donde la cuenta tiene autorización; la divulgación del uso de IA debe ser veraz.", detailEn: "Upload and publication workflows when the account is authorized; AI-use disclosure must be truthful." },
+]
+
+export default async function McpPage({ searchParams }: { searchParams: SearchParams }) {
+  const locale = resolveLocale((await searchParams).lang)
+  const english = locale === "en"
+  return (
+    <TamvAppShell locale={locale} vertical="study">
+      <main className={styles.page} lang={locale}>
+        <PageIntro
+          number="MCP"
+          eyebrow={english ? "OPEN RESEARCH INFRASTRUCTURE" : "INFRAESTRUCTURA DE INVESTIGACIÓN ABIERTA"}
+          title={english ? "Research, connected with control." : "Investigación conectada, con control."}
+          accent={english ? "TAMV × alphaXiv Model Context Protocol" : "Model Context Protocol de TAMV × alphaXiv"}
+          description={english
+            ? "A server-side integration concept for authorized AI clients to discover papers, inspect research sources and organize literature. Credentials stay on the server; tool availability depends on runtime configuration."
+            : "Una integración de servidor para que clientes de IA autorizados descubran artículos, inspeccionen fuentes y organicen literatura. Las credenciales permanecen en el servidor; la disponibilidad depende de la configuración del runtime."}
+          locale={locale}
+        />
+        <section className={styles.hero} aria-labelledby="mcp-hero-heading">
+          <div className={styles.heroCopy}>
+            <p className={styles.kicker}>{english ? "TAMV PAT · RESEARCH BRIDGE" : "TAMV PAT · PUENTE DE INVESTIGACIÓN"}</p>
+            <h2 id="mcp-hero-heading">{english ? "From an idea to its evidence trail." : "De una pregunta a su rastro de evidencia."}</h2>
+            <p>{english
+              ? "The bridge forwards MCP tool discovery and authorized calls to alphaXiv's native endpoint. It does not scrape the corpus in browser JavaScript or embed an API key in the website."
+              : "El puente reenvía el descubrimiento de herramientas MCP y las llamadas autorizadas al endpoint nativo de alphaXiv. No consulta el corpus desde JavaScript del navegador ni incrusta claves API en el sitio."}</p>
+            <div className={styles.endpoint}>
+              <span>{english ? "ALPHAXIV UPSTREAM" : "ENDPOINT ALPHAXIV"}</span>
+              <code>https://api.alphaxiv.org/mcp/v1</code>
+            </div>
+            <div className={styles.endpoint}>
+              <span>{english ? "TAMV SERVICE ROUTE" : "RUTA DEL SERVICIO TAMV"}</span>
+              <code>POST /api/mcp</code>
+            </div>
+            <p className={styles.caveat}>{english
+              ? "The TAMV route is implemented in the Isabella service. A live public deployment and alphaXiv credential are not implied by the source code alone."
+              : "La ruta TAMV se implementa en el servicio Isabella. El código por sí solo no demuestra que el despliegue público esté activo ni que exista una credencial alphaXiv configurada."}</p>
+          </div>
+          <figure className={styles.heroImage}>
+            <Image
+              src="/visuals/tamv-pat-bridge.svg"
+              alt={english ? "TAMV PAT visual: global research networks, multimodal anchors and responsible AI governance." : "Imagen TAMV PAT: redes globales de investigación, anclas multimodales y gobernanza de IA responsable."}
+              width={520}
+              height={293}
+              priority
+              sizes="(max-width: 900px) 100vw, 48vw"
+            />
+            <figcaption>{english ? "Research · Evidence · Governance" : "Investigación · Evidencia · Gobernanza"}</figcaption>
+          </figure>
+        </section>
+        <section className={styles.capabilitySection} aria-labelledby="mcp-capabilities">
+          <div className={styles.sectionHeading}>
+            <p className={styles.kicker}>{english ? "TOOL FAMILIES" : "FAMILIAS DE HERRAMIENTAS"}</p>
+            <h2 id="mcp-capabilities">{english ? "One protocol, several research workflows." : "Un protocolo, varios flujos de investigación."}</h2>
+            <p>{english
+              ? "The exact tool catalogue is discovered dynamically from alphaXiv rather than hard-coded in TAMV, so upstream changes can be observed at connection time."
+              : "El catálogo exacto se descubre dinámicamente desde alphaXiv, en lugar de fijarse en TAMV; así se observan los cambios del proveedor al conectar."}</p>
+          </div>
+          <div className={styles.capabilityGrid}>
+            {capabilities.map(({ icon: Icon, es, en, detailEs, detailEn }, index) => (
+              <article className={styles.capabilityCard} key={es}>
+                <span className={styles.cardIndex}>0{index + 1}</span>
+                <Icon aria-hidden="true" />
+                <h3>{english ? en : es}</h3>
+                <p>{english ? detailEn : detailEs}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+        <section className={styles.flowSection} aria-labelledby="mcp-flow-heading">
+          <div className={styles.flowCopy}>
+            <p className={styles.kicker}>{english ? "GOVERNED DATA FLOW" : "FLUJO DE DATOS GOBERNADO"}</p>
+            <h2 id="mcp-flow-heading">{english ? "The browser never receives the upstream secret." : "El navegador nunca recibe el secreto upstream."}</h2>
+            <p>{english
+              ? "The request is authenticated at the TAMV boundary, forwarded over HTTPS with a server-held AlphaXiv key, bounded by a timeout and response-size limit, then returned to the MCP client. Session IDs are not persisted."
+              : "La petición se autentica en el límite de TAMV, se reenvía por HTTPS con una clave alphaXiv custodiada por el servidor, queda limitada por timeout y tamaño de respuesta, y vuelve al cliente MCP. No se persisten identificadores de sesión."}</p>
+            <ul>
+              <li>{english ? "Bearer token for the TAMV inbound boundary." : "Token Bearer para la frontera de entrada de TAMV."}</li>
+              <li>{english ? "ALPHAXIV_MCP_API_KEY is server-only and must never use a NEXT_PUBLIC_ prefix." : "ALPHAXIV_MCP_API_KEY es solo de servidor y nunca debe llevar el prefijo NEXT_PUBLIC_."}</li>
+              <li>{english ? "OAuth browser login is not implemented by this API-key bridge; no OAuth support is claimed." : "Este puente con clave API no implementa el inicio de sesión OAuth de navegador; no se afirma soporte OAuth."}</li>
+            </ul>
+          </div>
+          <figure className={styles.flowVisual}>
+            <Image
+              src="/visuals/alphaxiv-mcp-flow.svg"
+              alt={english ? "Architecture diagram from authorized clients through the TAMV gateway to alphaXiv, showing server-side credential custody." : "Diagrama de arquitectura desde clientes autorizados, a través de la pasarela TAMV, hasta alphaXiv; muestra la custodia de credenciales en el servidor."}
+              width={1440}
+              height={780}
+              sizes="(max-width: 900px) 100vw, 58vw"
+            />
+            <figcaption>{english ? "Conceptual architecture · deployment evidence required" : "Arquitectura conceptual · requiere evidencia de despliegue"}</figcaption>
+          </figure>
+        </section>
+        <section className={styles.setupSection} aria-labelledby="mcp-setup-heading">
+          <div>
+            <p className={styles.kicker}>{english ? "OPERATOR SETUP" : "CONFIGURACIÓN DEL OPERADOR"}</p>
+            <h2 id="mcp-setup-heading">{english ? "Enable the bridge in the runtime." : "Habilita el puente en el runtime."}</h2>
+            <p>{english
+              ? "Create an alphaXiv API key in the provider's MCP/API settings for unattended clients, then add it to the Isabella service secret store. Configure a separate high-entropy MCP_SERVER_TOKEN for inbound TAMV clients."
+              : "Crea una clave alphaXiv en la sección MCP/API del proveedor para clientes no interactivos y guárdala en el gestor de secretos del servicio Isabella. Configura también un MCP_SERVER_TOKEN independiente y de alta entropía para los clientes de entrada de TAMV."}</p>
+          </div>
+          <div className={styles.setupCard}>
+            <div className={styles.setupRow}><span>ALPHAXIV_MCP_API_KEY</span><strong>{english ? "Server secret required" : "Secreto del servidor requerido"}</strong></div>
+            <div className={styles.setupRow}><span>MCP_SERVER_TOKEN</span><strong>{english ? "Inbound bearer required" : "Bearer de entrada requerido"}</strong></div>
+            <div className={styles.setupRow}><span>MCP protocol</span><strong>2025-11-25</strong></div>
+            <div className={styles.setupRow}><span>{english ? "Transport" : "Transporte"}</span><strong>HTTP POST · JSON-RPC · SSE</strong></div>
+            <p>{english
+              ? "No credentials belong in Git, query strings, browser bundles or public client configuration. Rotate the provider key immediately if exposed."
+              : "Ninguna credencial debe residir en Git, parámetros de URL, paquetes del navegador ni configuración pública de clientes. Rota de inmediato la clave del proveedor si queda expuesta."}</p>
+          </div>
+        </section>
+        <div className={styles.footerNav}>
+          <Link href={english ? "/estudio?lang=en" : "/estudio"}><ArrowLeft aria-hidden="true" /> {english ? "Back to study and research" : "Volver a estudio e investigación"}</Link>
+          <Link href="https://www.alphaxiv.org" target="_blank" rel="noopener noreferrer">{english ? "Visit alphaXiv" : "Visitar alphaXiv"} <ArrowUpRight aria-hidden="true" /></Link>
+        </div>
+      </main>
+    </TamvAppShell>
+  )
+}
