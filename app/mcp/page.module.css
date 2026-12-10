@@ -26,6 +26,24 @@
 .capabilityCard > svg { width: 23px; height: 23px; color: #a6734d; stroke-width: 1.7; }
 .capabilityCard h3 { max-width: 260px; margin: 29px 0 8px; color: #173149; font: 25px/1.1 Georgia, serif; }
 .capabilityCard p { margin: 0; color: #67747d; font-size: 11px; line-height: 1.8; }
+.submissionSection {
+  padding: 74px max(28px, calc((100% - 1240px)/2)) 82px;
+  background: #fffefa;
+  border-block: 1px solid #ded9cf;
+}
+.submissionSection .sectionHeading { max-width: 860px; }
+.submissionGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.submissionCard {
+  min-height: 250px; padding: 24px; border: 1px solid #ded8ce;
+  background: linear-gradient(150deg, #fbfaf6 0%, #f1efe8 100%);
+}
+.submissionNumber { color: #9b6d49; font: 10px/1.5 ui-monospace, monospace; letter-spacing: .1em; }
+.submissionCard h3 { margin: 31px 0 10px; color: #173149; font: 26px/1.1 Georgia, serif; }
+.submissionCard p { margin: 0; color: #66737c; font-size: 11px; line-height: 1.85; }
+.submissionNote {
+  margin: 18px 0 0; padding: 16px 18px; border-left: 2px solid #b98256;
+  background: #f2eee6; color: #52616c; font-size: 11px; line-height: 1.8;
+}
 .flowSection { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: clamp(28px, 5vw, 65px); align-items: center; padding: 82px 0; }
 .flowCopy > p:not(.kicker) { margin: 21px 0 0; color: #586772; font-size: 13px; line-height: 1.9; }
 .flowCopy ul { display: grid; gap: 12px; margin: 24px 0 0; padding: 0; list-style: none; }
@@ -52,9 +70,10 @@
 }
 @media (max-width: 680px) {
   .hero, .flowSection, .setupSection, .footerNav { width: min(100% - 36px, 620px); }
-  .capabilitySection { padding-inline: 18px; }
-  .capabilityGrid { grid-template-columns: 1fr; }
+  .capabilitySection, .submissionSection { padding-inline: 18px; }
+  .capabilityGrid, .submissionGrid { grid-template-columns: 1fr; }
   .capabilityCard { min-height: 190px; }
+  .submissionCard { min-height: 0; }
   .setupRow { align-items: flex-start; flex-direction: column; gap: 4px; }
   .setupRow strong { max-width: none; text-align: left; }
   .footerNav { flex-direction: column; }
