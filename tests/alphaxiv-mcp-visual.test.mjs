@@ -44,5 +44,5 @@ test("alphaXiv write-tool policy defaults to disabled and can only be enabled ex
   assert.match(server, /isAlphaXivMutation\(tool\.name\)/)
   assert.match(server, /if \(isAlphaXivMutation\(name\) && !alphaXivMutationsEnabled\(\)\)/)
   assert.match(env, /ALPHAXIV_MCP_ALLOW_MUTATIONS=false/)
-  assert.match(docs, /disabled and rejected by default/)
+  assert.match(docs, /hidden and rejected by default/)
 })
