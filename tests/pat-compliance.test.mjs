@@ -16,4 +16,6 @@ test("rights workflow is explicit and bounded", () => {
   assert.equal(eu.privacyByDesign, true);
   assert.doesNotThrow(() => assertPatRightAllowed("US-CA", "opt_out_admt"));
   assert.throws(() => assertPatRightAllowed("MX", "opt_out_admt"), /PAT_RIGHT_NOT_SUPPORTED_FOR_JURISDICTION/);
+  assert.throws(() => assertPatRightAllowed("MX", "portability"), /PAT_RIGHT_NOT_SUPPORTED_FOR_JURISDICTION/);
+  assert.throws(() => assertPatRightAllowed("CA", "erasure"), /PAT_RIGHT_NOT_SUPPORTED_FOR_JURISDICTION/);
 });
