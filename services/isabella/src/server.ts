@@ -257,6 +257,7 @@ import { EconomicLedger, TreasuryRuntime, AffiliateLedger } from './economy';
 import { generateControls } from './evolution/catalog';
 import { classifyWithGenesisTurbo, type GenesisResult } from './lib/native-ml/genesis-turbo';
 import { LatinoGenesis, SEED_LATAM, type IngestRecord } from './linguistics';
+import { AlphaXivMcpError, callAlphaXivTool, getAlphaXivMcpStatus, listAlphaXivTools } from './mcp/alphaxiv-client';
 
 const app: Application = express();
 const latinoGenesis = new LatinoGenesis(SEED_LATAM);
@@ -3964,7 +3965,7 @@ app.get('/api/v1/isabella/providers', (_req, res) => {
   });
 });
 
-// Minimal MCP-compatible JSON-RPC endpoint (tools/list, tools/call).
+// TAMV-native MCP endpoint with optional server-side alphaXiv tool federation.
 app.post('/api/mcp', async (req, res) => {
   const mcpToken = process.env.MCP_SERVER_TOKEN;
   if (!mcpToken) {
@@ -3982,48 +3983,140 @@ app.post('/api/mcp', async (req, res) => {
       .json({ jsonrpc: '2.0', id: null, error: { code: -32001, message: 'Unauthorized' } });
     return;
   }
+
   const body = (req.body ?? {}) as Record<string, unknown>;
   const id = body.id ?? null;
   const method = typeof body.method === 'string' ? body.method : '';
+  const params = (body.params && typeof body.params === 'object' && !Array.isArray(body.params))
+    ? body.params as Record<string, unknown>
+    : {};
+  const acceptedVersions = new Set([
+    '2025-11-25',
+    '2025-06-18',
+    '2025-03-26',
+    '2024-11-05',
+    '2024-10-07',
+  ]);
+  const requestedVersion = req.get('MCP-Protocol-Version') ?? (
+    typeof params.protocolVersion === 'string' ? params.protocolVersion : undefined
+  );
+  const protocolVersion = requestedVersion && acceptedVersions.has(requestedVersion)
+    ? requestedVersion
+    : '2025-11-25';
   const reply = (result: unknown) => res.json({ jsonrpc: '2.0', id, result });
   const fail = (code: number, message: string) =>
     res.json({ jsonrpc: '2.0', id, error: { code, message } });
 
-  if (method === 'tools/list') {
+  if (body.jsonrpc !== '2.0' || typeof body.method !== 'string') {
+    fail(-32600, 'Invalid JSON-RPC 2.0 request');
+    return;
+  }
+  if (method === 'initialize') {
     reply({
-      tools: [
-        {
-          name: 'isabella_status',
-          description: 'Estado del runtime de Isabella',
-          inputSchema: { type: 'object', properties: {} },
-        },
-        {
-          name: 'isabella_foundational',
-          description: 'Genera respuesta con el LLM fundacional',
-          inputSchema: {
-            type: 'object',
-            properties: { input: { type: 'string' } },
-            required: ['input'],
-          },
-        },
-        {
-          name: 'isabella_rag_search',
-          description: 'Busca en el RAG soberano',
-          inputSchema: {
-            type: 'object',
-            properties: { q: { type: 'string' }, k: { type: 'number' } },
-            required: ['q'],
-          },
-        },
-      ],
+      protocolVersion,
+      capabilities: { tools: { listChanged: false } },
+      serverInfo: { name: 'tamv-isabella-mcp', version: '1.1.0' },
     });
+    return;
+  }
+  if (method === 'notifications/initialized') {
+    res.status(202).end();
+    return;
+  }
+  if (method === 'ping') {
+    reply({});
+    return;
+  }
+
+  if (method === 'tools/list') {
+    const localTools = [
+      {
+        name: 'isabella_status',
+        description: 'Estado del runtime de Isabella',
+        inputSchema: { type: 'object', properties: {} },
+      },
+      {
+        name: 'isabella_foundational',
+        description: 'Genera respuesta con el LLM fundacional',
+        inputSchema: {
+          type: 'object',
+          properties: { input: { type: 'string' } },
+          required: ['input'],
+        },
+      },
+      {
+        name: 'isabella_rag_search',
+        description: 'Busca en el RAG soberano',
+        inputSchema: {
+          type: 'object',
+          properties: { q: { type: 'string' }, k: { type: 'number' } },
+          required: ['q'],
+        },
+      },
+      {
+        name: 'alphaxiv_status',
+        description: 'Estado de configuración no sensible del puente AlphaXiv MCP',
+        inputSchema: { type: 'object', properties: {} },
+      },
+    ];
+    let alphaXivTools = [];
+    if (process.env.ALPHAXIV_MCP_API_KEY?.trim()) {
+      try {
+        alphaXivTools = await listAlphaXivTools({ protocolVersion });
+      } catch (error) {
+        const errorCode = error instanceof AlphaXivMcpError ? error.code : 'ALPHAXIV_DISCOVERY_ERROR';
+        console.error('[MCP] AlphaXiv tools/list failed:', errorCode);
+      }
+    }
+    reply({ tools: [...localTools, ...alphaXivTools] });
     return;
   }
 
   if (method === 'tools/call') {
-    const params = (body.params ?? {}) as Record<string, unknown>;
     const name = typeof params.name === 'string' ? params.name : '';
-    const args = (params.arguments ?? {}) as Record<string, unknown>;
+    const args = (params.arguments && typeof params.arguments === 'object' && !Array.isArray(params.arguments))
+      ? params.arguments as Record<string, unknown>
+      : {};
+
+    if (name === 'alphaxiv_status') {
+      let upstream: Readonly<Record<string, unknown>> = {
+        connectivity: 'not-checked',
+        toolCount: 0,
+      };
+      try {
+        const tools = await listAlphaXivTools({ protocolVersion });
+        upstream = { connectivity: 'reachable', toolCount: tools.length };
+      } catch (error) {
+        upstream = {
+          connectivity: 'unavailable-or-not-configured',
+          errorCode: error instanceof AlphaXivMcpError ? error.code : 'ALPHAXIV_DISCOVERY_ERROR',
+          toolCount: 0,
+        };
+      }
+      reply({
+        content: [{
+          type: 'text',
+          text: JSON.stringify({ ...getAlphaXivMcpStatus(), upstream }),
+        }],
+      });
+      return;
+    }
+
+    if (name.startsWith('alphaxiv__')) {
+      const upstreamToolName = name.slice('alphaxiv__'.length);
+      try {
+        const result = await callAlphaXivTool(upstreamToolName, args, { protocolVersion });
+        reply(result);
+      } catch (error) {
+        const errorCode = error instanceof AlphaXivMcpError ? error.code : 'ALPHAXIV_PROXY_ERROR';
+        reply({
+          content: [{ type: 'text', text: 'AlphaXiv MCP call failed (' + errorCode + ').' }],
+          isError: true,
+        });
+      }
+      return;
+    }
+
     try {
       if (name === 'isabella_status') {
         reply({
@@ -4056,15 +4149,14 @@ app.post('/api/mcp', async (req, res) => {
         return;
       }
       fail(-32601, 'Tool not found');
-    } catch (error) {
-      fail(-32000, error instanceof Error ? error.message : String(error));
+    } catch {
+      fail(-32000, 'MCP tool execution failed');
     }
     return;
   }
 
   fail(-32601, 'Method not found');
 });
-
 app.get('/api/v1/i18n/locale', (_req, res) => {
   const locale = getLocaleFromEnv();
   res.json({
