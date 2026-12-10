@@ -17,7 +17,7 @@ const callbackPath = "/api/v1/orcid/oauth/callback"
 const callbackMatches = config.ok && new URL(config.config.redirectUri).pathname === callbackPath
 const scopes = config.ok ? config.config.scopes : []
 const authForm = read("components/auth-form.tsx")
-const hasOrcidSignInProvider = /signIn\\.social/.test(authForm) && /orcid/i.test(authForm)
+const hasOrcidSignInProvider = /signIn[.]social/.test(authForm) && /orcid/i.test(authForm)
 const checks = [
   {
     id: "oauth_config",
