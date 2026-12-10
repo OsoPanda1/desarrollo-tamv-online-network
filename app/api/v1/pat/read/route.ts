@@ -86,7 +86,7 @@ export async function POST(request: Request) {
       mapStatus: map.status, governanceRevision: auth.actor.governanceRevision,
     });
     return NextResponse.json({ ok: true,
-      map: { id: map.id, domain: map.domain, kind: map.kind, status: map.status, encoder: { id: map.encoderId, name: map.encoderName, revision: map.encoderRev, dimension: map.encoderDim }, anchorDimension: map.anchorDim, nPairs: map.nPairs },
+      map: { id: map.id, domain: map.domain, corpusId: map.corpusId, kind: map.kind, status: map.status, encoder: { id: map.encoderId, name: map.encoderName, revision: map.encoderRev, dimension: map.encoderDim }, anchorDimension: map.anchorDim, nPairs: map.nPairs },
       hypotheses, synthesis, epistemicStatus: "hypothesis", aiDisclosure: synthesis !== null, modelStatus,
       auditId: audit.recordHash, governanceRevision: auth.actor.governanceRevision }, { headers: HEADERS });
   } catch (error) {
