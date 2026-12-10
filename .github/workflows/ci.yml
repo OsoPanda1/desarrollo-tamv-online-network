@@ -67,8 +67,24 @@ jobs:
         run: pnpm presentation:check
       - name: Audit institutional static site locales
         run: node WEBINSTITUCIONAL-TAMVONLINE/tools/i18n.mjs audit
+      - name: Authorize test capability and write governance receipt
+        id: tamv-governance
+        uses: ./.github/actions/tamv-governance-gate
+        with:
+          capability: test
+          policy-json: '{"allowedCapabilities":["test","typecheck","build","audit"],"requireApprovalFor":["publish","deploy","release"]}'
+          mode: enforce
       - name: Automated tests
+        if: steps.tamv-governance.outputs.allowed == 'true'
         run: pnpm test
+      - name: Preserve governance decision receipt
+        if: always() && steps.tamv-governance.outputs.receipt-path != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: tamv-governance-receipt
+          path: .tamv/audit/
+          if-no-files-found: error
+          retention-days: 14
       - name: TypeScript validation
         run: pnpm typecheck
       - name: Production build
