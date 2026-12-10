@@ -71,7 +71,7 @@ const checks = [
   },
   {
     id: "unauthenticated_display_icon",
-    status: exists("public/orcid-id-icon-unauthenticated.svg") && /!authenticated/.test(read("components/orcid/orcid-id-badge.tsx")) && /orcid-id-icon-unauthenticated\\.svg/.test(read("components/orcid/orcid-id-badge.tsx")) ? "present_needs_visual_review" : "missing",
+    status: exists("public/orcid-id-icon-unauthenticated.svg") && /!authenticated/.test(read("components/orcid/orcid-id-badge.tsx")) && /orcid-id-icon-unauthenticated[.]svg/.test(read("components/orcid/orcid-id-badge.tsx")) ? "present_needs_visual_review" : "missing",
     detail: "The official ORCID unauthenticated iD icon must be obtained from the ORCID Brand Library and used unchanged; the authenticated green icon is not a substitute.",
   },
   {
