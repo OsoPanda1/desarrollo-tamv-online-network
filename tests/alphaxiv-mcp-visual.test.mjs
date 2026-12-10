@@ -10,7 +10,7 @@ test("homepage includes the research MCP visual entry point", () => {
   const spotlight = read("components/tamv-mcp-spotlight.tsx")
   const styles = read("components/tamv-mcp-spotlight.module.css")
   assert.match(home, /TamvMcpSpotlight/)
-  assert.match(spotlight, /\/visuals\/tamv-pat-bridge\.webp/)
+  assert.match(spotlight, /\/visuals\/tamv-pat-bridge\.svg/)
   assert.match(spotlight, /\/mcp/)
   assert.match(styles, /prefers-reduced-motion/)
 })
