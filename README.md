@@ -505,3 +505,17 @@ pnpm knowledge:ingest -- --dry-run
 The metadata collector uses the checked-in source allowlist, checks each site's `robots.txt`, limits response sizes and timeouts, keeps requests sequential, and writes item-level metadata with an observed-response SHA-256 fingerprint. Its default mode does **not** retain page bodies. Full-content retention requires an explicit flag and a source whose license state and capture mode have been approved.
 
 The policy explicitly rejects the claim that every byte on the public internet has been archived. Instead, it requires measurable coverage, item-level provenance, SHA-256 hashes, rights review, conflict tracking and explicit reporting of inaccessible or unreviewed sources.
+
+
+## Servidor MCP de investigación alphaXiv
+
+TAMV incorpora un puente MCP en el servicio Isabella para conectar clientes autorizados con el corpus de investigación de alphaXiv. La guía visual e instrucciones operativas se encuentran en [`/mcp`](app/mcp/page.tsx) y [`docs/mcp/alphaxiv-mcp-bridge.md`](docs/mcp/alphaxiv-mcp-bridge.md).
+
+- **Endpoint upstream fijo:** `https://api.alphaxiv.org/mcp/v1`.
+- **Endpoint TAMV existente:** `POST /api/mcp`; requiere `MCP_SERVER_TOKEN` y valida Bearer antes de ejecutar herramientas.
+- **Clave alphaXiv:** `ALPHAXIV_MCP_API_KEY`, configurada solo en el gestor de secretos/runtime de Isabella. Nunca usar prefijo `NEXT_PUBLIC_`, incorporarla al navegador ni guardarla en Git.
+- **Descubrimiento dinámico:** el catálogo llega de `tools/list`; las herramientas remotas usan el prefijo `alphaxiv__` para distinguirlas de las nativas.
+- **Transporte:** HTTP POST con JSON-RPC 2.0; el cliente acepta respuestas JSON y SSE, no usa ni persiste `Mcp-Session-Id` y limita timeout/tamaño de respuesta.
+- **Alcance funcional:** feeds y descubrimiento de artículos, lectura de papers/PDF, exploración de repositorios, investigadores, biblioteca/notas y otras herramientas autorizadas por la cuenta upstream.
+
+**Estado de evidencia:** el código y la documentación están en esta rama de trabajo; la disponibilidad remota, la clave de proveedor, el despliegue y la conexión real todavía requieren configuración y pruebas de runtime. El puente por clave API no implementa el flujo interactivo OAuth 2.1 de alphaXiv. La configuración de credenciales y, en su caso, la habilitación de herramientas mutables deben realizarse de forma explícita por el operador.
