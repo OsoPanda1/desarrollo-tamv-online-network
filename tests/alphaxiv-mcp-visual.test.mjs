@@ -33,7 +33,7 @@ test("alphaXiv client fixes the upstream URL and does not forward MCP session id
   assert.match(client, /redirect:\s*'error'/)
   assert.doesNotMatch(client, /mcp-session-id['"]\s*:/i)
   assert.match(client, /MAX_RESPONSE_BYTES/)
-  assert.match(client, /notifications\\/initialized/)
+  assert.match(client, /notifications\/initialized/)
   assert.match(client, /initialize.*protocolVersion/s)
 })
 
