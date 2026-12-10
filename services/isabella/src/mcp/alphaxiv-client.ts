@@ -137,24 +137,37 @@ function parseJsonRpc(body: string, contentType: string, expectedId: string): Js
   return response;
 }
 
-async function alphaXivRpc(
+async function sendAlphaXivRpc(
   method: string,
-  params?: Readonly<Record<string, unknown>>,
-  options: { readonly apiKey?: string; readonly protocolVersion?: string } = {}
-): Promise<JsonRpcResponse> {
-  const apiKey = options.apiKey ?? apiKeyFromEnv();
-  const id = randomUUID();
-  const request = { jsonrpc: '2.0', id, method, ...(params ? { params } : {}) };
+  params: Readonly<Record<string, unknown>> | undefined,
+  options: { readonly apiKey: string; readonly protocolVersion: string },
+  requestOptions: {
+    readonly includeId?: boolean;
+    readonly includeProtocolVersionHeader?: boolean;
+  } = {}
+): Promise<JsonRpcResponse | undefined> {
+  const id = requestOptions.includeId === false ? undefined : randomUUID();
+  const request = {
+    jsonrpc: '2.0',
+    ...(id ? { id } : {}),
+    method,
+    ...(params ? { params } : {}),
+  };
+  const headers: Record<string, string> = {
+    authorization: 'Bearer ' + options.apiKey,
+    'content-type': 'application/json',
+    accept: 'application/json, text/event-stream',
+  };
+  // MCP initialization must not carry the negotiated-version header.
+  if (requestOptions.includeProtocolVersionHeader !== false) {
+    headers['mcp-protocol-version'] = normalizeProtocolVersion(options.protocolVersion);
+  }
+
   let response: Response;
   try {
     response = await fetch(ALPHAXIV_MCP_ENDPOINT, {
       method: 'POST',
-      headers: {
-        authorization: 'Bearer ' + apiKey,
-        'content-type': 'application/json',
-        accept: 'application/json, text/event-stream',
-        'mcp-protocol-version': normalizeProtocolVersion(options.protocolVersion),
-      },
+      headers,
       body: JSON.stringify(request),
       cache: 'no-store',
       redirect: 'error',
@@ -172,6 +185,12 @@ async function alphaXivRpc(
     throw new AlphaXivMcpError(code, 'AlphaXiv MCP rejected the request (HTTP ' + response.status + ').');
   }
 
+  // Notifications intentionally have no JSON-RPC id and no response body to parse.
+  if (!id) {
+    await response.body?.cancel();
+    return undefined;
+  }
+
   const contentType = (response.headers.get('content-type') ?? '').toLowerCase();
   const body = await readBodyLimited(response);
   const rpcResponse = parseJsonRpc(body, contentType, id);
@@ -180,6 +199,51 @@ async function alphaXivRpc(
     throw new AlphaXivMcpError(code, rpcResponse.error.message || 'AlphaXiv MCP returned a JSON-RPC error.');
   }
   return rpcResponse;
+}
+
+/**
+ * alphaXiv uses stateless HTTP. Each independent upstream exchange therefore
+ * performs the MCP initialize/initialized handshake without storing or
+ * forwarding a session ID, then executes the requested JSON-RPC operation.
+ */
+async function alphaXivRpc(
+  method: string,
+  params?: Readonly<Record<string, unknown>>,
+  options: { readonly apiKey?: string; readonly protocolVersion?: string } = {}
+): Promise<JsonRpcResponse> {
+  const apiKey = options.apiKey ?? apiKeyFromEnv();
+  const requestedVersion = normalizeProtocolVersion(options.protocolVersion);
+  const authOptions = { apiKey, protocolVersion: requestedVersion };
+
+  const initialize = await sendAlphaXivRpc(
+    'initialize',
+    {
+      protocolVersion: requestedVersion,
+      capabilities: {},
+      clientInfo: { name: 'tamv-alphaxiv-mcp-bridge', version: '1.0.0' },
+    },
+    authOptions,
+    { includeProtocolVersionHeader: false }
+  );
+  const initializeResult = initialize?.result as { readonly protocolVersion?: unknown } | undefined;
+  const negotiatedVersion = initializeResult?.protocolVersion;
+  if (typeof negotiatedVersion !== 'string' || ![
+    '2025-11-25',
+    '2025-06-18',
+    '2025-03-26',
+    '2024-11-05',
+    '2024-10-07',
+  ].includes(negotiatedVersion)) {
+    throw new AlphaXivMcpError('ALPHAXIV_INVALID_INITIALIZATION', 'AlphaXiv MCP did not negotiate a supported protocol version.');
+  }
+
+  const negotiatedOptions = { apiKey, protocolVersion: negotiatedVersion };
+  await sendAlphaXivRpc('notifications/initialized', undefined, negotiatedOptions, { includeId: false });
+  const response = await sendAlphaXivRpc(method, params, negotiatedOptions);
+  if (!response) {
+    throw new AlphaXivMcpError('ALPHAXIV_INVALID_RESPONSE', 'AlphaXiv MCP returned no response for a request.');
+  }
+  return response;
 }
 
 /** Discover the authoritative upstream catalogue; names are prefixed at the TAMV boundary. */
