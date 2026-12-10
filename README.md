@@ -686,3 +686,20 @@ TAMV integra un puente de Model Context Protocol (MCP) en el servicio Isabella p
 - **Datos personales y cuota:** feeds personalizados, biblioteca/notas y listas de seguimiento requieren `ALPHAXIV_MCP_ALLOW_PRIVATE_LIBRARY=true`. `discover_papers` queda deshabilitado hasta `ALPHAXIV_MCP_ALLOW_MODEL_DISCOVERY=true` porque consume cuota del asistente.
 
 **Límite de evidencia:** el código y la documentación no prueban por sí solos que las credenciales estén configuradas, que el endpoint público esté desplegado o que exista una conexión alphaXiv funcional en producción. Esta integración utiliza una clave API de servidor; no afirma implementar el flujo interactivo OAuth 2.1.
+
+
+---
+
+## Acciones personalizadas y gobernanza de ejecución
+
+El repositorio incluye una acción local reutilizable para evaluar capacidades antes de permitir que un flujo continúe. Está diseñada siguiendo tres principios útiles para operaciones de agentes y automatización: capacidades explícitas, aprobación humana para acciones sensibles y recibos de auditoría.
+
+- Acción: [TAMV Governance Gate](.github/actions/tamv-governance-gate/README.md)
+- Implementación: [.github/actions/tamv-governance-gate/index.js](.github/actions/tamv-governance-gate/index.js)
+- Contrato de entradas y salidas: [.github/actions/tamv-governance-gate/action.yml](.github/actions/tamv-governance-gate/action.yml)
+- Pruebas unitarias: [.github/actions/tamv-governance-gate/test/index.test.js](.github/actions/tamv-governance-gate/test/index.test.js)
+- Flujo de pruebas multiplataforma: [.github/workflows/tamv-governance-gate-test.yml](.github/workflows/tamv-governance-gate-test.yml)
+
+La acción aplica denegación por defecto, no ejecuta comandos ni despliega por sí misma, y genera un recibo JSON con resumen SHA-256. El resumen permite detectar cambios respecto del digest registrado, pero no equivale a una firma digital ni a un registro inmutable. La aprobación debe proceder de un entorno protegido de GitHub; un input proporcionado por un pull request no es una fuente de autorización confiable.
+
+La acción es una implementación propia de TAMV inspirada en patrones generales de gobernanza presentes en proyectos como [EDDI](https://github.com/labsai/EDDI). No incorpora ni copia su código fuente. Antes de publicarla para consumo externo, sus pruebas multiplataforma deben completarse y la distribución debe fijarse a un SHA completo de una versión revisada.
