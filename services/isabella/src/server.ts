@@ -259,10 +259,9 @@ import { classifyWithGenesisTurbo, type GenesisResult } from './lib/native-ml/ge
 import { LatinoGenesis, SEED_LATAM, type IngestRecord } from './linguistics';
 import { AlphaXivMcpError, callAlphaXivTool, getAlphaXivMcpStatus, listAlphaXivTools } from './mcp/alphaxiv-client';
 
-// Default-deny: only known read-only research tools are exposed unless the
-// operator explicitly opts in to the full upstream account capability set.
-// Unknown future tools remain hidden until classified, preventing a new
-// upstream write capability from becoming public by accident.
+// Default-deny: only known research reads are exposed unless explicitly approved.
+// Private/account-personal data is subject to its own opt-in, independent of writes.
+// Unknown future capabilities remain hidden until classified.
 const ALPHAXIV_READ_ONLY_TOOLS = new Set([
   'get_for_you_feed',
   'get_hot_feed',
@@ -281,12 +280,41 @@ const ALPHAXIV_READ_ONLY_TOOLS = new Set([
   'get_upload_instructions',
 ]);
 
+const ALPHAXIV_PRIVATE_TOOLS = new Set([
+  'get_for_you_feed',
+  'list_followed_researchers',
+  'list_library',
+  'get_paper_notes',
+  'list_annotated_papers',
+]);
+
 function alphaXivMutationsEnabled(): boolean {
   return process.env.ALPHAXIV_MCP_ALLOW_MUTATIONS === 'true';
 }
 
+function alphaXivPrivateLibraryEnabled(): boolean {
+  return process.env.ALPHAXIV_MCP_ALLOW_PRIVATE_LIBRARY === 'true';
+}
+
+function upstreamAlphaXivToolName(toolName: string): string {
+  return toolName.replace(/^alphaxiv__/, '');
+}
+
+function isAlphaXivPrivateTool(toolName: string): boolean {
+  return ALPHAXIV_PRIVATE_TOOLS.has(upstreamAlphaXivToolName(toolName));
+}
+
 function isAlphaXivReadOnlyTool(toolName: string): boolean {
-  return ALPHAXIV_READ_ONLY_TOOLS.has(toolName.replace(/^alphaxiv__/, ''));
+  const upstreamName = upstreamAlphaXivToolName(toolName);
+  if (ALPHAXIV_PRIVATE_TOOLS.has(upstreamName)) {
+    return alphaXivPrivateLibraryEnabled() && ALPHAXIV_READ_ONLY_TOOLS.has(upstreamName);
+  }
+  return ALPHAXIV_READ_ONLY_TOOLS.has(upstreamName);
+}
+
+function isAlphaXivToolExposed(toolName: string): boolean {
+  if (isAlphaXivPrivateTool(toolName) && !alphaXivPrivateLibraryEnabled()) return false;
+  return alphaXivMutationsEnabled() || isAlphaXivReadOnlyTool(toolName);
 }
 
 const app: Application = express();
@@ -4092,7 +4120,7 @@ app.post('/api/mcp', async (req, res) => {
     let alphaXivTools = [];
     if (process.env.ALPHAXIV_MCP_API_KEY?.trim()) {
       try {
-        alphaXivTools = (await listAlphaXivTools({ protocolVersion })).filter((tool) => alphaXivMutationsEnabled() || isAlphaXivReadOnlyTool(tool.name));
+        alphaXivTools = (await listAlphaXivTools({ protocolVersion })).filter((tool) => isAlphaXivToolExposed(tool.name));
       } catch (error) {
         const errorCode = error instanceof AlphaXivMcpError ? error.code : 'ALPHAXIV_DISCOVERY_ERROR';
         console.error('[MCP] AlphaXiv tools/list failed:', errorCode);
@@ -4134,6 +4162,13 @@ app.post('/api/mcp', async (req, res) => {
 
     if (name.startsWith('alphaxiv__')) {
       const upstreamToolName = name.slice('alphaxiv__'.length);
+      if (isAlphaXivPrivateTool(name) && !alphaXivPrivateLibraryEnabled()) {
+        reply({
+          content: [{ type: 'text', text: 'AlphaXiv private-library tools are disabled by server policy. An operator must explicitly set ALPHAXIV_MCP_ALLOW_PRIVATE_LIBRARY=true after reviewing account ownership and caller access.' }],
+          isError: true,
+        });
+        return;
+      }
       if (!alphaXivMutationsEnabled() && !isAlphaXivReadOnlyTool(name)) {
         reply({
           content: [{ type: 'text', text: 'AlphaXiv tool is not in the default read-only allowlist. An operator must explicitly enable ALPHAXIV_MCP_ALLOW_MUTATIONS=true after reviewing account permissions and client access.' }],
