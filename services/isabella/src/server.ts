@@ -4183,14 +4183,10 @@ app.post('/api/mcp', async (req, res) => {
       return;
     }
     reply({
-      supportedVersions: [
-        TAMV_MCP_MODERN_PROTOCOL_VERSION,
-        TAMV_MCP_LEGACY_PROTOCOL_VERSION,
-        '2025-06-18',
-        '2025-03-26',
-        '2024-11-05',
-        '2024-10-07',
-      ],
+      // Only advertise versions understood with the modern stateless dialect.
+      // Legacy revisions are negotiated through the initialize response, not
+      // advertised as if they used the modern per-request metadata shape.
+      supportedVersions: [TAMV_MCP_MODERN_PROTOCOL_VERSION],
       capabilities: { tools: { listChanged: false } },
       instructions: 'TAMV Isabella MCP gateway. Tool access is authenticated and policy-gated. AlphaXiv account writes, private library access and model-backed discovery require separate operator opt-ins.',
       ttlMs: 0,
