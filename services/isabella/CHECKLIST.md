@@ -70,6 +70,7 @@
 - [ ] `ALLOWED_ORIGINS` (HTTPS exactos, sin localhost/rutas/*)
 - [ ] `MCP_SERVER_TOKEN` (para fail-closed MCP)
 - [ ] `ALPHAXIV_MCP_API_KEY` (opcional; clave de servidor alphaXiv MCP, requerida para descubrir herramientas externas)
+- [ ] `ALPHAXIV_MCP_ALLOW_MUTATIONS=false` (mantener desactivado salvo aprobación explícita de escritura en la cuenta alphaXiv)
 - [ ] `OTEL_EXPORTER_OTLP_ENDPOINT` (observabilidad)
 - [ ] `ISABELLA_VERIFIED_KNOWLEDGE_BACKEND` (mongodb o supabase)
 - [ ] `MONGODB_URI` (si backend=mongodb)
