@@ -238,6 +238,7 @@ export function getAlphaXivMcpStatus(env: NodeJS.ProcessEnv = process.env): Read
     protocolVersion: ALPHAXIV_MCP_PROTOCOL_VERSION,
     transport: 'stateless HTTP POST with JSON-RPC and SSE-compatible responses',
     authentication: 'server-side Bearer API key; never returned to clients',
+    writeToolsEnabled: env.ALPHAXIV_MCP_ALLOW_MUTATIONS === 'true',
     sessionHeader: 'Mcp-Session-Id is not forwarded or persisted',
     toolDiscovery: 'dynamic upstream tools/list; TAMV names use alphaxiv__ prefix',
   };
