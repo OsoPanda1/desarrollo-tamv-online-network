@@ -331,6 +331,23 @@ export {
   type A2AEvaluation,
 } from './evolution-fabric';
 
+export {
+  LATAMV_CONTROL_IDS,
+  LATAMV_CONTROLS,
+  LatamvInputError,
+  assessLatamv,
+  listLatamvPacks,
+  type LatamvControlId,
+  type LatamvControlStatus,
+  type LatamvJurisdiction,
+  type LatamvControlDeclaration,
+  type LatamvControlDefinition,
+  type LatamvPack,
+  type LatamvAssessedControl,
+  type LatamvAssessmentInput,
+  type LatamvAssessmentResult,
+} from './latamv-governance';
+
 import { summarizeArchitecture, auditArchitecture } from './architecture';
 import { summarizeCatalog, auditCatalog } from './catalog';
 import { describeNativeSkills } from './skills';
