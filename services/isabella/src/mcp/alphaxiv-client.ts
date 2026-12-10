@@ -89,7 +89,6 @@ async function readBodyLimited(response: Response): Promise<string> {
 }
 
 function parseServerSentEvents(body: string, expectedId: string): JsonRpcResponse {
-  let last: JsonRpcResponse | undefined;
   for (const block of body.split(/\r?\n\r?\n/)) {
     const data = block
       .split(/\r?\n/)
@@ -101,17 +100,21 @@ function parseServerSentEvents(body: string, expectedId: string): JsonRpcRespons
       const value = JSON.parse(data) as JsonRpcResponse;
       if (!value || typeof value !== 'object' || value.jsonrpc !== '2.0') continue;
       if (value.id === expectedId) return value;
-      last = value;
     } catch {
       // Ignore non-JSON SSE comments and provider keep-alive frames.
     }
   }
-  if (last) return last;
-  throw new AlphaXivMcpError('ALPHAXIV_INVALID_RESPONSE', 'AlphaXiv MCP returned no usable JSON-RPC response.');
+  throw new AlphaXivMcpError('ALPHAXIV_INVALID_RESPONSE', 'AlphaXiv MCP returned no JSON-RPC response matching the request identifier.');
 }
 
 function parseJsonRpc(body: string, contentType: string, expectedId: string): JsonRpcResponse {
-  if (contentType.includes('text/event-stream')) return parseServerSentEvents(body, expectedId);
+  if (contentType.includes('text/event-stream')) {
+    const eventResponse = parseServerSentEvents(body, expectedId);
+    if (eventResponse.id !== expectedId) {
+      throw new AlphaXivMcpError('ALPHAXIV_INVALID_RESPONSE', 'AlphaXiv MCP response identifier did not match the request.');
+    }
+    return eventResponse;
+  }
   if (!contentType.includes('application/json')) {
     throw new AlphaXivMcpError('ALPHAXIV_INVALID_CONTENT_TYPE', 'AlphaXiv MCP returned an unsupported content type.');
   }
@@ -128,7 +131,7 @@ function parseJsonRpc(body: string, contentType: string, expectedId: string): Js
   if (response.jsonrpc !== '2.0') {
     throw new AlphaXivMcpError('ALPHAXIV_INVALID_RESPONSE', 'AlphaXiv MCP response did not identify JSON-RPC 2.0.');
   }
-  if (response.id !== expectedId && response.id !== null) {
+  if (response.id !== expectedId) {
     throw new AlphaXivMcpError('ALPHAXIV_INVALID_RESPONSE', 'AlphaXiv MCP response identifier did not match the request.');
   }
   return response;
