@@ -1,125 +1,92 @@
-# ORCID CSP: preparación para Repository Systems
+# ORCID CSP readiness — TAMV Repository Systems
 
-- **Categoría objetivo:** Repository Systems.
-- **Estado:** preparación técnica en curso. **TAMV no es un ORCID Certified
-  Service Provider y este documento no lo declara como tal.**
-- **Fecha de corte:** 7 de diciembre de 2026.
-- **Fuente de criterios:** [CSP Criteria: Repository
-  Systems](https://info.orcid.org/vendors-and-service-providers/csp-criteria-repository-systems/)
-  (consultada el 7 de diciembre de 2026).
+- **Target category:** Repository Systems, with a secondary gap review against Research Information Systems where applicable.
+- **Status:** technical preparation; **TAMV is not an ORCID Certified Service Provider** and this document does not claim certification.
+- **Criteria reviewed:** official ORCID CSP criteria, checked 10 December 2026.
+- **Primary source:** https://info.orcid.org/vendors-and-service-providers/csp-criteria-repository-systems/
+- **Related source:** https://info.orcid.org/vendors-and-service-providers/csp-criteria-research-information-systems/
 
-## Cómo leer esta matriz
+## Evidence vocabulary
 
-- **Verificado:** existe implementación en el repositorio y una prueba local que
-  la ejerce con datos o transporte simulados. No implica validación externa.
-- **Parcial:** existe implementación, pero falta un requisito de la propia
-  cláusula o no está conectada a la interfaz que el criterio exige.
-- **Ausente:** no existe implementación.
-- **Externo:** depende de ORCID, de credenciales, de una base de datos real o de
-  un proveedor de correo; no puede cerrarse solo con código.
+- **Local-tested:** repository code and automated tests cover the stated behavior using controlled fixtures or mocked HTTP; this is not external ORCID validation.
+- **Partial:** code exists but one or more requirements, surfaces, operations, or tests remain incomplete.
+- **Missing:** no implementation evidence found in this audit.
+- **External blocker:** requires ORCID credentials/approval, live infrastructure, an email provider, deployed configuration, a real database, or ORCID's review.
+- **Not applicable:** use only with a documented rationale accepted by the certification reviewer.
 
-Ninguna fila de esta matriz debe interpretarse como certificación. La
-certificación la otorga ORCID tras revisar el servicio.
+A file, endpoint, passing mock test, or this matrix alone is not proof that ORCID has approved the service. Do not mark an item complete without linking evidence from the implementation, automated tests, and—where applicable—a real sandbox/production verification.
 
-## Criterios MUST
+## Official Repository Systems criteria
 
-| # | Criterio oficial | Estado | Evidencia en el repositorio | Brecha |
+| # | Official criterion | Status at this revision | Implementation evidence | Remaining gap / acceptance evidence |
 |---|---|---|---|---|
-| 1 | Permitir iniciar sesión con ORCID iD y autenticar el ORCID de autoría/contribución. | **Parcial** | `lib/orcid/oauth.ts`, `lib/orcid/service.ts`, `app/api/v1/orcid/oauth/start`, `app/api/v1/orcid/oauth/callback`, panel en `/portal/perfil`. State de un solo uso, PKCE, cookie HttpOnly, token cifrado. | El vínculo existe en ajustes de cuenta, pero ORCID **no** se ofrece en `/sign-in` ni en `/sign-up` al mismo nivel que los demás métodos, como exige la cláusula. Tampoco se ha probado un retorno real. |
-| 2 | Permitir que administración recoja iDs autenticados y permiso cuando los metadatos incluyan iDs no autenticados. | **Ausente** | — | No hay flujo administrativo que detecte un iD declarado/no autenticado y pida a la persona autenticarlo. `researcher_profiles.orcid` se guarda como declarado, pero no hay recordatorio ni permiso. |
-| 3 | Recoger ORCID autenticados de las personas contribuyentes. | **Parcial** | `lib/orcid/coauthors.ts`, `app/api/v1/orcid/coauthor-invitations`, `/portal/invitaciones/orcid/[token]`. Invitación con token de un solo uso, hash SHA-256, caducidad y confirmación con ORCID autenticado. | El enlace se genera, pero **no se envía por correo** (no hay proveedor). La entrega es manual y depende del propietario. |
-| 4 | Mostrar los ORCID en los resultados de investigación alojados. | **Verificado (local)** | `components/orcid/orcid-id-badge.tsx`, uso en `/investigacion/publicaciones` y `/investigadores`. Enlace a `https://orcid.org/<id>`, icono oficial y sufijo de no autenticado. | Falta revisión visual con contenido real y confirmar que todas las superficies de obra (no solo publicaciones) muestran el iD. |
-| 5 | Añadir los resultados alojados al registro ORCID de autoría. | **Parcial** | `lib/orcid/works.ts`, `lib/orcid/sync.ts`, `POST /api/v1/orcid/works/[proposalId]`, tablas `orcid_work_syncs` y `orcid_api_events`. `POST`/`PUT` con `put-code` persistido y visibilidad decidida en servidor. | Es **bajo demanda**, no automático por defecto. No se ha probado contra sandbox ni producción. Requiere `/activities/update` aprobado. |
-| 6 | Incluir ORCID autenticados en los metadatos enviados aguas abajo. | **Verificado (local)** | `GET /api/v1/exports/research` añade `author[]` con `"tamv:authenticated"` calculado desde `orcid_connections`, no desde el iD declarado. | No se ha validado con un consumidor descendente real (DOI, OAI-PMH u otro). |
-| 7 | Permitir que cada organización miembro use sus propias credenciales ORCID al configurar el sistema. | **Parcial** | `lib/orcid/config.ts` lee credenciales del entorno y soporta `ORCID_ENV`. | Es una configuración por despliegue, no un modelo multiinquilino con credenciales por organización. Para una instancia única de TAMV puede bastar; como proveedor de plataforma, falta. |
-| 8 | Documentar el uso de ORCID en materiales de formación y promoción. | **Parcial** | `docs/architecture/orcid-oauth-config.md`, `docs/architecture/orcid-csp-readiness.md`, página pública `/docs/orcid-integration`. | Falta revisión de ORCID y materiales de formación/promoción enlazados desde la web institucional. |
+| 1 | Sign in with ORCID and authenticate authors' / contributors' iDs; offer ORCID on sign-in and registration alongside other methods, plus account linking. | **Partial** | `lib/orcid/oauth.ts`, `lib/orcid/service.ts`, `app/api/v1/orcid/oauth/start/route.ts`, `app/api/v1/orcid/oauth/callback/route.ts`, `components/portal/orcid-connection-panel.tsx`. | OAuth currently links an already authenticated TAMV account; it is not an ORCID sign-in/sign-up provider. Add a secure identity-to-account login flow and official ORCID-branded buttons on both pages; test account collision, replay, cancellation and redirect allowlisting. |
+| 2 | Allow administrators to associate ORCID iDs with authors/contributors (optional capability if offered). | **Missing** | No complete librarian/admin workflow found in the reviewed paths. | If TAMV offers this capability, require privileged role authorization, verify the iD format/check digit, label it unauthenticated, retain provenance, and never imply that an admin-entered iD was authenticated. |
+| 3 | Administrators can prompt owners of non-authenticated iDs to authenticate and grant permission; notifications can be configured. | **Missing** | Co-author invitation primitives exist in `lib/orcid/coauthors.ts` and `app/api/v1/orcid/coauthor-invitations`. | No admin queue for declared IDs, no notification preference and no transactional email delivery. Implement owner-authentication workflow and prove delivery, expiry, one-time claim, and consent audit. |
+| 4 | Collect authenticated ORCID iDs from all contributors and invite contributors to authenticate/confirm. | **Partial** | One-time hashed co-author invitations, OAuth-backed claims and authenticated-coauthor export exist. | Invitation URL is currently returned for manual delivery. Add opt-in transactional email, delivery status, retries and abuse controls; test that the invited email and authenticated user flow are properly associated without treating the invite itself as proof of authorship. |
+| 5 | Display ORCID iDs on hosted research outputs according to ORCID display guidelines. | **Partial / locally tested** | `components/orcid/orcid-id-badge.tsx`; use in researcher/publication surfaces; official authenticated icon asset `public/orcid-id-icon.svg`. | The current unauthenticated branch omits the required special unauthenticated ORCID icon; only the suffix is shown. Obtain the correct official asset from the ORCID Brand Library and implement it unchanged. Then audit every output type and public profile, verify accessible rendering, and capture deployed review evidence.
+| 6 | Use public ORCID record data to populate researcher profiles where applicable; refresh changes with researcher confirmation. | **Partial; preview now implemented** | `lib/orcid/public-record.ts` bounded read-only Public API client; `lib/orcid/profile-import.ts` mapping; `POST /api/v1/orcid/profile/import`; profile UI preview/apply flow. | Import is user-triggered and suggestions must be manually applied/saved. No scheduled refresh, configurable field selection, change detection or administrator import policy yet. Imported affiliation is not verified by TAMV. |
+| 7 | Provide administrator settings to import ORCID data for all known IDs or authenticated IDs only; on-demand or scheduled; selectable data types and work types/sources. | **Missing** | Public-record client and profile import preview are not an import-management system. | Add an admin policy/configuration model, permission checks, queue/job, idempotency, per-field selection, refresh schedule, provenance, retry/backoff, deletion/visibility handling, and audit logs. Do not run a scheduled importer until these controls and consent/visibility rules are in place. |
+| 8 | Add hosted research outputs to authors' ORCID records and keep them updated. Automatic updates should be the default, with user choice to disable, where supported. | **Partial** | `lib/orcid/works.ts`, `lib/orcid/sync.ts`, `POST /api/v1/orcid/works/[proposalId]`, `orcid_work_syncs` and `orcid_api_events`; `put-code` supports updates rather than duplicate creation. | Current behavior is on-demand, not automatic by default. Requires Member API approval for `/activities/update`, applied migrations and sandbox tests. Add explicit account-level auto-sync preference, opt-out, queue/retry/idempotency and only publish eligible works with proper user consent and visibility controls. |
+| 9 | Include authenticated ORCID iDs in downstream metadata and explicitly identify them as authenticated. | **Local-tested** | `app/api/v1/exports/research/route.ts` derives authentication from active OAuth/co-author records and exports `tamv:authenticated`. | Validate actual downstream schema/consumer behavior (e.g. DOI agency or OAI-PMH) and ensure authentication flags are preserved without leaking non-public data. |
+| 10 | Let each ORCID member organization use its own credentials when configuring the system. | **Partial** | `lib/orcid/config.ts` reads deployment-level environment secrets and supports sandbox/production selection. | Single deployment environment is not a multi-tenant credential vault. If TAMV is offered to multiple member organizations, implement organization-scoped encrypted credentials, least-privilege administration, secret rotation, tenant isolation and audit. Never share TAMV's credentials across member tenants. |
+| 11 | Document ORCID functionality in setup guides, training and promotional materials. | **Partial** | `app/docs/orcid-integration/page.tsx`, `docs/architecture/orcid-oauth-config.md`, this readiness matrix. | Publish a complete operator setup guide and user training material linked from institutional pages; include screenshots, common failures, data/consent boundaries and ORCID-branded assets. Share materials with ORCID for review when applying. |
 
-## Criterios SHOULD
+## Cross-cutting ORCID Member Integration minimums
 
-| Criterio oficial | Estado | Evidencia | Brecha |
-|---|---|---|---|
-| Usar datos del registro ORCID para poblar perfiles de investigación. | **Parcial** | `lib/orcid/public-record.ts` lee `pub.orcid.org` con `fetch` inyectable, timeout y motivos cerrados. | No está conectado a la edición del perfil ni a una importación programada. No se ha probado contra el registro real. |
+These apply separately from CSP classification and must be checked before requesting production/member integration review:
 
-## Criterios MAY
+- Obtain ORCID iDs through OAuth; do not let users search for or manually type an iD as a substitute for authentication.
+- Use HTTPS for production redirect URIs and API calls.
+- Store the authenticated iD and the relevant token response securely; never expose client secrets or tokens to browser code or logs.
+- Use only the scopes the application is approved for and the user has granted.
+- Display authenticated ORCID iDs according to ORCID's current branding/display guidelines.
+- Explain to researchers why ORCID is requested and what the integration does.
+- Use the current API version and the appropriate HTTP method/content type for each operation.
 
-| Criterio oficial | Estado | Evidencia | Brecha |
-|---|---|---|---|
-| Permitir que administración asocie ORCID a autores/contribuyentes. | **Ausente** | — | No hay interfaz administrativa ni flujo de asociación. |
+Reference: https://info.orcid.org/documentation/integration-guide/minimum-requirements-for-member-integrations/
 
-## Requisitos del apartado Overview
+## Implemented safeguards reviewed
 
-| Requisito | Estado | Evidencia | Brecha |
-|---|---|---|---|
-| Avisar y permitir autenticar un iD no autenticado asociado por administración. | **Ausente** | — | Requiere panel administrativo y envío de enlace. |
-| Configurar si las notificaciones de autenticación son automáticas o iniciadas por administración. | **Ausente** | — | No existe configuración. |
-| Recoger correos de coautores y contactarlos al depositar. | **Parcial** | La invitación guarda el correo y genera un enlace. | No se envía correo; no hay proveedor. |
-| Importar datos de ORCID para todos los iDs o solo los autenticados. | **Ausente** | — | No hay importador ni configuración. |
-| Importar bajo demanda o periódicamente. | **Ausente** | — | No hay programación ni job. |
-| Elegir tipos de información a importar. | **Ausente** | — | No hay selector. |
-| Actualización automática por defecto al añadir obras. | **Ausente** | La sincronización es explícita. | Falta un valor por defecto automático y su consentimiento. |
-| Indicar explícitamente en los metadatos que el ORCID fue autenticado. | **Verificado (local)** | `tamv:authenticated` en el exporte. | Validar con consumidores reales. |
-| Persistir el `put-code` para actualizar sin duplicar. | **Verificado (local)** | `orcid_work_syncs.put_code`, `lib/orcid/works.ts`. | Probar contra sandbox. |
+- OAuth state is single-use and expires; the code verifier is held in an HttpOnly cookie.
+- Tokens are encrypted at rest using AES-256-GCM with user/ORCID-bound additional authenticated data.
+- Public-record reads are bounded, read-only and do not send an Authorization header.
+- Profile import is a preview; it does not persist data or elevate verification status.
+- Work writes use the ORCID connected to the signed-in user, require the write scope and persist a `put-code`.
+- Co-author invitation tokens are stored as hashes and are single-use/expiring.
+- Downstream exports derive authentication from OAuth-backed records, not from a manually declared profile field.
 
-## Lo que ya está implementado y probado localmente
+## Critical external blockers / go-live checklist
 
-- Configuración con `ORCID_ENV=sandbox|production` y alcances acotados.
-- OAuth con state de un solo uso, PKCE y cookie HttpOnly.
-- Cifrado AES-256-GCM con AAD por usuario y ORCID.
-- Refresco de token con rechazo de identidad distinta.
-- Cliente de escritura de obras con `POST`, `PUT`, `DELETE` y `put-code`.
-- Sincronización bajo demanda con visibilidad decidida en servidor.
-- Invitaciones de coautoría con token hash y confirmación autenticada.
-- Exportación con bandera explícita de autenticación.
-- Badge ORCID con activo oficial y estado no autenticado correcto.
+- [ ] Register the exact production callback `https://<host>/api/v1/orcid/oauth/callback` in the ORCID client configuration; current deployment registration must be checked and corrected before live OAuth.
+- [ ] Obtain and document Sandbox client credentials and a test record; exercise OAuth, cancellation, replay, token refresh, revoke and API error handling against ORCID itself.
+- [ ] Obtain ORCID approval for `/activities/update` before attempting work writes; do not request write scopes by default before they are approved and justified.
+- [ ] Configure `ORCID_CLIENT_ID`, `ORCID_CLIENT_SECRET`, `ORCID_REDIRECT_URI`, `ORCID_TOKEN_ENCRYPTION_KEY`, and `ORCID_ENV=sandbox` in a secret manager for sandbox. Never commit credentials.
+- [ ] Apply and verify migrations `0016_orcid_oauth.sql` and `0023_orcid_repository.sql` against the intended database; preserve migration ledger evidence.
+- [ ] Configure a transactional email provider before enabling co-author/admin notifications.
+- [ ] Decide whether TAMV is a single institutional deployment or a multi-tenant platform. If multi-tenant, credential isolation is a hard requirement.
+- [ ] Complete ORCID sign-in/sign-up, administrator workflows, import configuration/scheduling, and default automatic work-sync behavior before asserting all Repository Systems MUST criteria are implemented.
+- [ ] Run tests, typecheck, production build, security review and real sandbox end-to-end tests on a runner that actually executes; retain immutable commit-linked evidence.
+- [ ] Publish bilingual user/administrator training and setup documentation.
+- [ ] Submit the integration to ORCID for review. Only ORCID can grant CSP certification.
 
-## Lo que falta para poder solicitar la certificación
+## Status policy
 
-1. **ORCID en el inicio de sesión y registro.** Añadir un botón oficial de ORCID
-   en `/sign-in` y `/sign-up`, no solo en ajustes. Es un MUST.
-2. **Flujo administrativo de iDs no autenticados.** Detectar iDs declarados o
-   asociados por administración y enviar un enlace para autenticarlos. Es un
-   MUST.
-3. **Entrega real de invitaciones.** Integrar un proveedor de correo
-   transaccional, plantar la plantilla y registrar el envío. Hoy el enlace es
-   manual.
-4. **Actualización automática por defecto.** Añadir preferencia por obra o por
-   cuenta para depositar automáticamente, con posibilidad de desactivar.
-5. **Importación desde ORCID.** Cablear `public-record.ts` a la edición del
-   perfil, con configuración administrativa de tipos y frecuencia.
-6. **Asociación administrativa y panel de administración.** No existe
-   `app/admin`; hay APIs administrativas sueltas. Falta la superficie para
-   bibliotecarios/administradores.
-7. **Multiinquilino de credenciales.** Si TAMV se ofrece como plataforma a varias
-   organizaciones, cada una debe poder aportar sus credenciales sin compartir
-   las de TAMV.
-8. **Prueba externa completa.** Registrar la callback exacta, obtener sandbox,
-   aprobar `/activities/update`, aplicar migraciones y ejecutar el flujo real.
-9. **Materiales de formación y promoción.** Publicar guía y enlaces que ORCID
-   pueda revisar.
+- **Specified ≠ implemented ≠ tested ≠ production ≠ certified.**
+- Mock tests prove code paths under fixtures, not network compatibility with ORCID.
+- A successful OAuth link proves authorization of that ORCID account, not employment, institutional affiliation or authorship.
+- Public ORCID affiliation data is a source assertion, not TAMV verification.
+- Never mark a criterion "complete" based only on documentation, a successful build, or a valid ORCID checksum.
 
-## Bloqueos externos actuales
 
-- La Redirect URI registrada en la aplicación ORCID de producción apunta a la
-  raíz del sitio, no a `/api/v1/orcid/oauth/callback`. El retorno real fallaría.
-- No hay credenciales sandbox ni aprobación de `/activities/update`.
-- No hay proveedor de correo configurado.
-- No hay `DATABASE_URL` local ni acceso a las variables sensibles de Postgres en
-  Vercel; la migración `0023_orcid_repository.sql` no se ha aplicado en una base
-  real.
-- No se ha ejecutado una revisión de ORCID. La certificación no se solicita ni
-  se obtiene desde el repositorio.
+## Reproducible preflight
 
-## Honestidad sobre el estado
+Run from the repository root after installing the pinned Node/pnpm toolchain:
 
-- **Verificado:** el código compila, las pruebas locales pasan y las rutas
-  aplican sesión, misma origen, rate limit y validación de entrada.
-- **Declarado:** el flujo está diseñado para cumplir los criterios MUST, pero no
-  ha sido aceptado por ORCID.
-- **Desconocido:** el comportamiento real de la Member API con las credenciales
-  de TAMV y la aceptación de PKCE por parte de ORCID.
-- **Ausente:** administración de iDs no autenticados, importación configurable,
-  actualización automática por defecto, envío de correo y credenciales por
-  organización.
+```bash
+pnpm orcid:csp:preflight
+pnpm orcid:csp:preflight:json
+pnpm orcid:csp:preflight:strict
+```
 
-Cualquier afirmación de "certificado" o "cumple todos los criterios" sin la
-revisión de ORCID sería falsa.
+The preflight reports configuration shape and repository evidence without printing secret values. The JSON form is suitable for attaching to an audit package. Strict mode exits non-zero when production OAuth configuration is structurally blocked or required implementation checks remain missing. It intentionally cannot prove that migrations are applied, that ORCID has approved a scope, that email delivery works, or that ORCID will certify the service. A `present_unverified` migration status means only that a migration file exists.

@@ -54,7 +54,10 @@
     "latamv:policy:tool": "node --experimental-strip-types scripts/latamv-policy-sign.mjs",
     "pat:check": "node --experimental-strip-types scripts/pat-integrity-check.mjs",
     "pat:test": "node --experimental-strip-types --test tests/pat-*.test.mjs",
-    "pat:import": "node --experimental-strip-types scripts/pat-import.mjs"
+    "pat:import": "node --experimental-strip-types scripts/pat-import.mjs",
+    "orcid:csp:preflight": "node --experimental-strip-types scripts/orcid-csp-preflight.mjs",
+    "orcid:csp:preflight:json": "node --experimental-strip-types scripts/orcid-csp-preflight.mjs --json",
+    "orcid:csp:preflight:strict": "node --experimental-strip-types scripts/orcid-csp-preflight.mjs --strict"
   },
   "dependencies": {
     "@ai-sdk/react": "^4.0.192",
