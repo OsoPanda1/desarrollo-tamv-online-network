@@ -62,7 +62,7 @@ export default async function McpPage({ searchParams }: { searchParams: SearchPa
           </div>
           <figure className={styles.heroImage}>
             <Image
-              src="/visuals/tamv-pat-bridge.webp"
+              src="/visuals/tamv-pat-bridge.svg"
               alt={english ? "TAMV PAT visual: global research networks, multimodal anchors and responsible AI governance." : "Imagen TAMV PAT: redes globales de investigación, anclas multimodales y gobernanza de IA responsable."}
               width={520}
               height={293}
