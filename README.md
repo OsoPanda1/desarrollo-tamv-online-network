@@ -517,5 +517,6 @@ TAMV incorpora un puente MCP en el servicio Isabella para conectar clientes auto
 - **Descubrimiento dinámico:** el catálogo llega de `tools/list`; las herramientas remotas usan el prefijo `alphaxiv__` para distinguirlas de las nativas.
 - **Transporte:** HTTP POST con JSON-RPC 2.0; el cliente acepta respuestas JSON y SSE, no usa ni persiste `Mcp-Session-Id` y limita timeout/tamaño de respuesta.
 - **Alcance funcional:** feeds y descubrimiento de artículos, lectura de papers/PDF, exploración de repositorios, investigadores, biblioteca/notas y otras herramientas autorizadas por la cuenta upstream.
+- **Escrituras upstream:** seguir investigadores, modificar carpetas/metadata y publicar documentos quedan ocultos y bloqueados por defecto. Requieren `ALPHAXIV_MCP_ALLOW_MUTATIONS=true` explícito, revisión de permisos y clientes confiables.
 
 **Estado de evidencia:** el código y la documentación están en esta rama de trabajo; la disponibilidad remota, la clave de proveedor, el despliegue y la conexión real todavía requieren configuración y pruebas de runtime. El puente por clave API no implementa el flujo interactivo OAuth 2.1 de alphaXiv. La configuración de credenciales y, en su caso, la habilitación de herramientas mutables deben realizarse de forma explícita por el operador.
