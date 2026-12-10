@@ -34,3 +34,15 @@ test("PAT topK rejects corpus dimension mismatches and non-finite vectors", () =
   assert.throws(() => topK([1, 0], [{ corpusId: "c1", ordinal: 0, text: "bad", vec: [1] }]), /PAT_CORPUS_DIMENSION_MISMATCH/);
   assert.throws(() => topK([1, 0], [{ corpusId: "c1", ordinal: 0, text: "bad", vec: [1, Number.POSITIVE_INFINITY] }]), /PAT_CORPUS_NONFINITE/);
 });
+
+test("PAT topK accepts Float64Array query and corpus vectors from the map runtime", () => {
+  const query = new Float64Array([1, 0]);
+  const typedCorpus = [
+    { corpusId: "c1", ordinal: 0, text: "typed-aligned", vec: new Float64Array([1, 0]) },
+    { corpusId: "c1", ordinal: 1, text: "typed-orthogonal", vec: new Float64Array([0, 1]) },
+  ];
+  const result = topK(query, typedCorpus, 1);
+  assert.equal(result.length, 1);
+  assert.equal(result[0].text, "typed-aligned");
+  assert.deepEqual(result[0].vec, [1, 0]);
+});
