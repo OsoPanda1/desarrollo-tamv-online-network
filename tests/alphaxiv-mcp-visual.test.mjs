@@ -75,7 +75,7 @@ test("blog guidance distinguishes TAMV recommendations from alphaXiv capabilitie
   const page = read("app/mcp/page.tsx")
   const docs = read("docs/mcp/alphaxiv-mcp-bridge.md")
   assert.match(page, /mcp-blog-format-heading/)
-  assert.match(page, /no es un formato oficial de alphaXiv/)
+  assert.match(page, /no un formato oficial de alphaXiv/)
   assert.match(page, /no demuestra que TAMV pueda crear o publicar entradas de blog/)
   assert.match(docs, /TAMV editorial recommendation/)
   assert.match(docs, /get_upload_instructions/)
