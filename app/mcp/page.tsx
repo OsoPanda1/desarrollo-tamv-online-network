@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowLeft, ArrowUpRight, BookOpenCheck, Code2, Fingerprint, Network, Search, ShieldCheck, UsersRound } from "lucide-react"
+import { ArrowLeft, ArrowUpRight, BookOpenCheck, Code2, Network, Search, ShieldCheck, UsersRound } from "lucide-react"
 import { TamvAppShell } from "@/components/tamv-app-shell"
 import { PageIntro } from "@/components/shared/page-intro"
 import { resolveLocale } from "@/lib/i18n"
