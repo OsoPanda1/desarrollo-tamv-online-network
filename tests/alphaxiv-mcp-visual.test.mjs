@@ -44,7 +44,7 @@ test("alphaXiv write-tool policy defaults to disabled and can only be enabled ex
   const docs = read("docs/mcp/alphaxiv-mcp-bridge.md")
   assert.match(server, /ALPHAXIV_MCP_ALLOW_MUTATIONS === 'true'/)
   assert.match(server, /ALPHAXIV_READ_ONLY_TOOLS = new Set\(\[/)
-  assert.match(server, /isAlphaXivReadOnlyTool\(tool\.name\)/)
+  assert.match(server, /isAlphaXivToolExposed\(tool\.name\)/)
   assert.match(server, /ALPHAXIV_PRIVATE_TOOLS = new Set\(\[/)
   assert.match(server, /ALPHAXIV_MODEL_BUDGET_TOOLS = new Set\(\[\x27discover_papers\x27\]\)/)
   assert.match(server, /ALPHAXIV_MCP_ALLOW_PRIVATE_LIBRARY === \x27true\x27/)
