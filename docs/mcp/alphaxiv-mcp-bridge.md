@@ -50,6 +50,12 @@ Example server-side configuration (values are placeholders):
 
 Never place the placeholder values above in production.
 
+## Blog format and submission policy
+
+The tool descriptions supplied for this integration state that alphaXiv feeds can include linked blog posts, but they do not identify a dedicated MCP tool for creating a blog post. TAMV therefore presents a **TAMV editorial recommendation**, not an official alphaXiv blog-format specification: focused title and abstract; question/context; linked source evidence and methods; findings, uncertainties and limitations; persistent references; truthful authorship and AI-use disclosure.
+
+The supplied publishing tool is PDF-oriented: call `get_upload_instructions` before uploading (the provided instructions state a 50 MB maximum); then choose the private-save flow or `publish_paper` for alphaXiv's AI-paper section if the account is authorized. Public publication requires a truthful `ai_disclosure` covering the stages listed by the provider. A blog URL appearing in a feed is not evidence that TAMV can create or publish a blog post via MCP.
+
 ## Security and evidence boundaries
 
 Implemented in code: fixed upstream URL, server-only key lookup, Bearer boundary on the existing TAMV endpoint, dynamic tool discovery, namespaced forwarding, request timeout, bounded upstream response size, protocol-version normalization and error redaction.
