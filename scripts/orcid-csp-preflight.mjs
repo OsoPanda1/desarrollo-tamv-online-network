@@ -14,7 +14,7 @@ const read = (path) => {
 const config = loadOrcidConfig(process.env, { allowLoopbackRedirect: process.env.NODE_ENV === "development" })
 const encryption = loadOrcidTokenEncryptionKey(process.env)
 const callbackPath = "/api/v1/orcid/oauth/callback"
-const callbackMatches = config.ok && new URL(config.config.redirectUri).pathname === callbackPath
+const callbackMatches = config.ok && new URL(config.config.redirectUri).protocol === "https:" && new URL(config.config.redirectUri).pathname === callbackPath
 const scopes = config.ok ? config.config.scopes : []
 const authForm = read("components/auth-form.tsx")
 const hasOrcidSignInProvider = /signIn[.]social/.test(authForm) && /orcid/i.test(authForm)
@@ -32,7 +32,7 @@ const checks = [
   {
     id: "redirect_callback",
     status: callbackMatches ? "configured" : config.ok ? "invalid" : "blocked",
-    detail: callbackMatches ? "Configured redirect path matches the implemented callback path." : "Register the exact HTTPS callback path " + callbackPath + " in the ORCID client.",
+    detail: callbackMatches ? "Configured HTTPS redirect path matches the implemented callback path; the exact URI must still be confirmed in the ORCID client console." : "Register the exact HTTPS callback path " + callbackPath + " in the ORCID client.",
   },
   {
     id: "write_scope",
@@ -86,7 +86,7 @@ const report = {
   generatedAt: new Date().toISOString(),
   environment: config.ok ? config.config.environment : process.env.ORCID_ENV === "sandbox" ? "sandbox" : "unknown",
   readyForCertificationRequest: false,
-  readyForProductionOAuth: Boolean(config.ok && encryption.ok && callbackMatches),
+  readyForProductionOAuth: Boolean(config.ok && config.config.environment === "production" && encryption.ok && callbackMatches),
   checks,
   blockers: blockers.map(({ id, status, detail }) => ({ id, status, detail })),
   note: "Static/runtime configuration preflight only. It cannot confirm database migration state, ORCID client approval, real OAuth, email delivery, downstream interoperability, or CSP acceptance.",
