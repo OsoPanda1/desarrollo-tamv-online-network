@@ -16,7 +16,15 @@ export type ProfileFormValue = {
   verificationStatus: string
 }
 
-export function ProfileForm({ initial }: { initial: ProfileFormValue }) {
+type OrcidSuggestions = {
+  publicName: string | null
+  affiliation: string | null
+  researchLines: string[]
+  sourceOrcid: string
+  fetchedAt: string
+}
+
+export function ProfileForm({ initial, canImportOrcid = false }: { initial: ProfileFormValue; canImportOrcid?: boolean }) {
   const [publicName, setPublicName] = useState(initial.publicName)
   const [affiliation, setAffiliation] = useState(initial.affiliation ?? "")
   const [orcid, setOrcid] = useState(initial.orcid ?? "")
@@ -27,6 +35,37 @@ export function ProfileForm({ initial }: { initial: ProfileFormValue }) {
   const [status, setStatus] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
+  const [importLoading, setImportLoading] = useState(false)
+  const [suggestions, setSuggestions] = useState<OrcidSuggestions | null>(null)
+
+  async function previewOrcidImport() {
+    if (importLoading || !canImportOrcid) return
+    setError(null)
+    setStatus(null)
+    setImportLoading(true)
+    try {
+      const response = await fetch("/api/v1/orcid/profile/import", { method: "POST" })
+      const result = await response.json() as { suggestions?: OrcidSuggestions; error?: string; persisted?: boolean }
+      if (!response.ok || !result.suggestions) throw new Error(result.error ?? "No fue posible leer el registro público ORCID.")
+      if (result.persisted !== false) throw new Error("La respuesta de importación no confirmó el modo de solo lectura.")
+      setSuggestions(result.suggestions)
+      setStatus("Se prepararon sugerencias públicas. Ningún dato se ha guardado.")
+    } catch (importError) {
+      setError(importError instanceof Error ? importError.message : "No fue posible leer el registro público ORCID.")
+    } finally {
+      setImportLoading(false)
+    }
+  }
+
+  function applySuggestions() {
+    if (!suggestions) return
+    if (suggestions.publicName) setPublicName(suggestions.publicName.slice(0, 100))
+    if (suggestions.affiliation) setAffiliation(suggestions.affiliation.slice(0, 180))
+    if (suggestions.researchLines.length) setResearchLines(suggestions.researchLines.slice(0, 12).join("\n"))
+    setOrcid(suggestions.sourceOrcid)
+    setStatus("Sugerencias aplicadas al formulario, aún sin guardar. Revisa los campos y pulsa Guardar perfil.")
+    setSuggestions(null)
+  }
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -53,6 +92,22 @@ export function ProfileForm({ initial }: { initial: ProfileFormValue }) {
   return (
     <form className="portal-form" onSubmit={submit}>
       {tri && <div className="identity-chip"><span>IDENTIDAD TAMV</span><strong>{tri}</strong><small>Identificador interno; no sustituye ORCID ni verifica afiliación.</small></div>}
+      {canImportOrcid && <section className="portal-content-card" aria-labelledby="orcid-import-heading">
+        <p className="eyebrow">ORCID · IMPORTACIÓN PÚBLICA</p>
+        <h3 id="orcid-import-heading">Reutilizar datos de tu registro</h3>
+        <p>Lee nombre, palabras clave y una afiliación pública del ORCID que vinculaste mediante OAuth. TAMV no guarda nada automáticamente ni convierte una afiliación importada en verificada.</p>
+        <button className="button button-secondary" type="button" onClick={previewOrcidImport} disabled={importLoading || loading}>
+          {importLoading ? "Consultando ORCID…" : "Consultar sugerencias ORCID"}
+        </button>
+        {suggestions && <div className="form-status" role="status">
+          <p><strong>Registro consultado:</strong> <a href={`https://orcid.org/${suggestions.sourceOrcid}`} target="_blank" rel="noopener noreferrer">{suggestions.sourceOrcid}</a></p>
+          <p><strong>Nombre:</strong> {suggestions.publicName ?? "Sin dato público"}</p>
+          <p><strong>Afiliación:</strong> {suggestions.affiliation ?? "Sin dato público"}</p>
+          <p><strong>Palabras clave:</strong> {suggestions.researchLines.length ? suggestions.researchLines.join(", ") : "Sin palabras clave públicas"}</p>
+          <p><small>Consulta UTC: {suggestions.fetchedAt}. Revisa las sugerencias antes de aplicarlas.</small></p>
+          <button className="button button-copper" type="button" onClick={applySuggestions}>Aplicar sugerencias al formulario</button>
+        </div>}
+      </section>}
       <PortalFieldGroup>
         <PortalField id="profile-public-name" label="Nombre público"><Input id="profile-public-name" value={publicName} onChange={(event) => setPublicName(event.target.value)} minLength={2} maxLength={100} required /></PortalField>
         <PortalField id="profile-affiliation" label="Afiliación (opcional)"><Input id="profile-affiliation" value={affiliation} onChange={(event) => setAffiliation(event.target.value)} maxLength={180} /></PortalField>
