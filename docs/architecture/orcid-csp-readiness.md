@@ -77,3 +77,16 @@ Reference: https://info.orcid.org/documentation/integration-guide/minimum-requir
 - A successful OAuth link proves authorization of that ORCID account, not employment, institutional affiliation or authorship.
 - Public ORCID affiliation data is a source assertion, not TAMV verification.
 - Never mark a criterion "complete" based only on documentation, a successful build, or a valid ORCID checksum.
+
+
+## Reproducible preflight
+
+Run from the repository root after installing the pinned Node/pnpm toolchain:
+
+```bash
+pnpm orcid:csp:preflight
+pnpm orcid:csp:preflight:json
+pnpm orcid:csp:preflight:strict
+```
+
+The preflight reports configuration shape and repository evidence without printing secret values. The JSON form is suitable for attaching to an audit package. Strict mode exits non-zero when production OAuth configuration is structurally blocked or required implementation checks remain missing. It intentionally cannot prove that migrations are applied, that ORCID has approved a scope, that email delivery works, or that ORCID will certify the service. A `present_unverified` migration status means only that a migration file exists.
