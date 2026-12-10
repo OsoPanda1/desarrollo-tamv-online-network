@@ -32,18 +32,19 @@ export interface PatMapRecord extends AlignmentMap {
 
 export async function loadPatMap(mapId: string, allowedStatuses = ["contract_tested", "verified"] as const): Promise<PatMapRecord | null> {
   const result = await pool.query<{
-    id: string; domain: string; anchor_id: string; encoder_id: string; kind: AlignmentMap["kind"];
+    id: string; domain: string; corpus_id: string; anchor_id: string; encoder_id: string; kind: AlignmentMap["kind"];
     n_pairs: number; lambda: number | null; matrix_ciphertext: Buffer; matrix_sha256: string;
     rows: number; cols: number; pairs_sha256: string; receipt_id: string | null; status: AlignmentMap["status"];
     metadata: unknown; encoder_name: string; encoder_rev: string; encoder_dim: number; anchor_dim: number;
   }>(
-    `SELECT m.id, m.domain, m.anchor_id, m.encoder_id, m.kind, m.n_pairs, m.lambda,
+    `SELECT m.id, m.domain, m.corpus_id, m.anchor_id, m.encoder_id, m.kind, m.n_pairs, m.lambda,
             m.matrix_ciphertext, m.matrix_sha256, m.rows, m.cols, m.pairs_sha256,
             m.receipt_id, m.status, m.metadata,
             e.encoder_name, e.encoder_rev, e.dim AS encoder_dim, a.dim AS anchor_dim
        FROM public.pat_map m
        JOIN public.pat_text_encoder e ON e.id = m.encoder_id
        JOIN public.pat_anchor a ON a.id = m.anchor_id
+       JOIN public.pat_corpus c ON c.id = m.corpus_id
       WHERE m.id = $1
         AND m.status = ANY($2::text[])
       LIMIT 1`,
@@ -131,15 +132,10 @@ export async function loadPatCorpus(
        FROM public.pat_corpus_text t
        JOIN public.pat_corpus_embedding e
          ON e.corpus_id = t.corpus_id AND e.ordinal = t.ordinal
-      WHERE e.encoder_id = $1
-        AND EXISTS (
-          SELECT 1 FROM public.pat_corpus c
-           WHERE c.id = t.corpus_id
-             AND c.domain = $2
-        )
+      WHERE t.corpus_id = $1
       ORDER BY t.ordinal ASC
       LIMIT $3`,
-    [map.encoderId, map.domain, limit],
+    [map.corpusId, limit],
   );
 
   const key = keyOrThrow();
