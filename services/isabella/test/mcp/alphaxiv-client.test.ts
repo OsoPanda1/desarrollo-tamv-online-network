@@ -76,6 +76,34 @@ describe('AlphaXiv MCP bridge client', () => {
     });
   });
 
+  it('rejects SSE responses with an unrelated JSON-RPC identifier', async () => {
+    process.env.ALPHAXIV_MCP_API_KEY = 'server-only-test-key';
+    globalThis.fetch = vi.fn(async () => new Response('data: ' + JSON.stringify({
+      jsonrpc: '2.0',
+      id: 'unrelated-request-id',
+      result: { tools: [] },
+    }) + '\n\n', { status: 200, headers: { 'content-type': 'text/event-stream' } })) as typeof fetch;
+
+    await expect(listAlphaXivTools()).rejects.toMatchObject({
+      code: 'ALPHAXIV_INVALID_RESPONSE',
+    });
+  });
+
+  it('rejects upstream responses larger than the configured byte budget', async () => {
+    process.env.ALPHAXIV_MCP_API_KEY = 'server-only-test-key';
+    globalThis.fetch = vi.fn(async () => new Response('', {
+      status: 200,
+      headers: {
+        'content-type': 'application/json',
+        'content-length': String(8 * 1024 * 1024 + 1),
+      },
+    })) as typeof fetch;
+
+    await expect(listAlphaXivTools()).rejects.toMatchObject({
+      code: 'ALPHAXIV_RESPONSE_TOO_LARGE',
+    });
+  });
+
   it('rejects malformed tool identifiers before making an upstream request', async () => {
     process.env.ALPHAXIV_MCP_API_KEY = 'server-only-test-key';
     const fetchMock = vi.fn();
