@@ -625,3 +625,18 @@ La evolución PAT se documenta mediante:
 - dossier técnico.
 
 No se declara CI verde, despliegue PAT en producción ni aplicación de las migraciones 0027/0028 en producción hasta contar con evidencia del entorno correspondiente.
+
+
+## Servidor MCP de investigación alphaXiv
+
+TAMV integra un puente de Model Context Protocol (MCP) en el servicio Isabella para conectar clientes autorizados con el corpus de investigación de alphaXiv. La página de producto y el diagrama de arquitectura están disponibles en [`/mcp`](app/mcp/page.tsx), y la guía operativa detallada está en [`docs/mcp/alphaxiv-mcp-bridge.md`](docs/mcp/alphaxiv-mcp-bridge.md).
+
+- **Endpoint alphaXiv:** `https://api.alphaxiv.org/mcp/v1`.
+- **Entrada TAMV:** `POST /api/mcp`; requiere el `MCP_SERVER_TOKEN` existente y autenticación Bearer antes de ejecutar herramientas.
+- **Secreto upstream:** `ALPHAXIV_MCP_API_KEY`, solo en el gestor de secretos/runtime de Isabella. No usar `NEXT_PUBLIC_`, no añadirlo al código del navegador ni guardarlo en Git.
+- **Catálogo dinámico:** los nombres de herramientas alphaXiv se exponen con el prefijo `alphaxiv__` para separarlos de las herramientas nativas de Isabella.
+- **Transporte:** HTTP POST con JSON-RPC 2.0; acepta respuestas JSON y Server-Sent Events (SSE), sin persistir ni reenviar `Mcp-Session-Id`. El cliente fija el endpoint, limita el tiempo de espera y el tamaño de respuesta.
+- **Familias de herramientas:** feeds y descubrimiento de artículos, lectura de papers y PDF, exploración de repositorios, descubrimiento de investigadores, biblioteca/notas y otras herramientas que la cuenta upstream permita.
+- **Escrituras upstream:** seguir investigadores, alterar carpetas/metadatos y publicar documentos quedan ocultos y bloqueados por defecto. Solo se habilitan mediante `ALPHAXIV_MCP_ALLOW_MUTATIONS=true`, tras revisar la cuenta alphaXiv y limitar los clientes MCP entrantes.
+
+**Límite de evidencia:** el código y la documentación no prueban por sí solos que las credenciales estén configuradas, que el endpoint público esté desplegado o que exista una conexión alphaXiv funcional en producción. Esta integración utiliza una clave API de servidor; no afirma implementar el flujo interactivo OAuth 2.1.
