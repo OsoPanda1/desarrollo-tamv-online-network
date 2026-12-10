@@ -3,7 +3,7 @@ import { guardPublicClaim } from "@/lib/governance/claim-guard";
 import { loadDeepSeekConfig } from "@/lib/isabella/model/config";
 import { chatWithDeepSeek } from "@/lib/isabella/model/gateway";
 import { authorizePatRequest, isFiniteVector, isIdentifier, isRecord, readPatJson } from "@/lib/pat/http";
-import { appendPatAuditEvent, hasPatPolicyConsent, loadPatCorpus, loadPatMap, loadPatProcessingPolicy } from "@/lib/pat/store";
+import { appendPatAuditEvent, appendPatProcessingEvent, hasPatPolicyConsent, loadPatCorpus, loadPatMap, loadPatProcessingPolicy } from "@/lib/pat/store";
 import { applyMap } from "@/lib/pat/map";
 import { topK } from "@/lib/pat/retrieve";
 import { resolvePatJurisdiction } from "@/lib/compliance/pat-jurisdiction";
@@ -58,6 +58,28 @@ export async function POST(request: Request) {
         } else modelStatus = "policy_blocked";
       } else modelStatus = "policy_blocked";
     } else if (synthesize) modelStatus = "policy_blocked";
+
+    if (synthesis !== null && jurisdiction) {
+      const activePolicy = await loadPatProcessingPolicy(map.domain, jurisdiction);
+      if (activePolicy) {
+        await appendPatProcessingEvent(
+          auth.actor.id,
+          String(activePolicy.id),
+          "pat.external_ai_synthesis",
+          "pat_modality_read",
+          jurisdiction,
+          String(activePolicy.legal_basis),
+          true,
+          true,
+          {
+            mapId,
+            modelStatus,
+            hypothesisCount: hypotheses.length,
+            governanceRevision: auth.actor.governanceRevision,
+          },
+        );
+      }
+    }
 
     const audit = await appendPatAuditEvent(auth.actor.id, synthesize ? "pat.read" : "pat.retrieve", mapId, {
       topK: topKLimit, hypothesisCount: hypotheses.length, jurisdiction, synthesize, modelStatus,
