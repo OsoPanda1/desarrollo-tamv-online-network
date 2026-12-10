@@ -128,6 +128,38 @@ export default async function McpPage({ searchParams }: { searchParams: SearchPa
               : "Los feeds de alphaXiv pueden incluir entradas de blog enlazadas; el catálogo MCP descrito no incluye una herramienta independiente para crear entradas de blog. El envío público disponible es publish_paper, basado en PDF y destinado a la sección de artículos de IA. TAMV bloquea por defecto las herramientas de escritura: ALPHAXIV_MCP_ALLOW_MUTATIONS=true requiere habilitación del operador y no publica automáticamente. Los resultados de revisión de alphaXiv siguen siendo la autoridad."}
           </p>
         </section>
+        <section className={styles.blogSection} aria-labelledby="mcp-blog-format-heading">
+          <div className={styles.sectionHeading}>
+            <p className={styles.kicker}>{english ? "BLOG FORMAT · TAMV EDITORIAL GUIDANCE" : "FORMATO DEL BLOG · GUÍA EDITORIAL TAMV"}</p>
+            <h2 id="mcp-blog-format-heading">{english ? "Readable narrative, traceable evidence." : "Narrativa legible, evidencia rastreable."}</h2>
+            <p>{english
+              ? "The supplied alphaXiv MCP catalogue includes feeds that can contain links to blogs, but does not define a standalone tool for creating blog posts. The following is TAMV's recommended editorial structure—not an official alphaXiv format."
+              : "El catálogo MCP de alphaXiv descrito aquí incluye feeds que pueden contener enlaces a blogs, pero no define una herramienta independiente para crear entradas. La siguiente estructura es una recomendación editorial de TAMV, no un formato oficial de alphaXiv."}</p>
+          </div>
+          <div className={styles.blogGrid}>
+            <article className={styles.blogCard}>
+              <span className={styles.submissionNumber}>01 / {english ? "EDITORIAL STRUCTURE" : "ESTRUCTURA EDITORIAL"}</span>
+              <h3>{english ? "A clear, auditable post" : "Una entrada clara y auditable"}</h3>
+              <ol>
+                <li>{english ? "Specific title and short abstract." : "Título específico y resumen breve."}</li>
+                <li>{english ? "Question, context and why the topic matters." : "Pregunta, contexto y relevancia del tema."}</li>
+                <li>{english ? "Evidence, source links, method and reproducibility notes." : "Evidencia, enlaces a fuentes, método y notas de reproducibilidad."}</li>
+                <li>{english ? "Findings, uncertainties, limitations and counter-evidence." : "Hallazgos, incertidumbres, límites y evidencia contraria."}</li>
+                <li>{english ? "References, persistent identifiers and a truthful authorship/AI disclosure." : "Referencias, identificadores persistentes y declaración veraz de autoría/uso de IA."}</li>
+              </ol>
+            </article>
+            <article className={styles.blogCard}>
+              <span className={styles.submissionNumber}>02 / {english ? "WHAT THE MCP DOES" : "QUÉ HACE EL MCP"}</span>
+              <h3>{english ? "Discover, read, then choose a route" : "Descubrir, leer y elegir el flujo adecuado"}</h3>
+              <p>{english
+                ? "Use feeds and paper-reading tools to find and review research. For a private PDF, use the private-save workflow. For public submission to alphaXiv's AI-paper section, the supplied tool is publish_paper and requires a PDF plus AI disclosure. A linked blog in a feed is not proof that TAMV can create or publish a blog entry through MCP."
+                : "Usa los feeds y las herramientas de lectura para encontrar y revisar investigación. Para un PDF privado, usa el flujo de guardado privado. Para enviar públicamente a la sección de artículos de IA de alphaXiv, la herramienta descrita es publish_paper y requiere PDF y divulgación de IA. Que un feed enlace a un blog no demuestra que TAMV pueda crear o publicar entradas de blog mediante MCP."}</p>
+              <p className={styles.blogGuardrail}>{english
+                ? "Policy rule: do not invent author names, paper metadata, source links or AI contributions. Keep the review state returned by alphaXiv as the authoritative outcome."
+                : "Regla de política: no inventar nombres de autores, metadatos, enlaces de fuentes ni contribuciones de IA. El estado de revisión devuelto por alphaXiv es el resultado autoritativo."}</p>
+            </article>
+          </div>
+        </section>
         <section className={styles.flowSection} aria-labelledby="mcp-flow-heading">
           <div className={styles.flowCopy}>
             <p className={styles.kicker}>{english ? "GOVERNED DATA FLOW" : "FLUJO DE DATOS GOBERNADO"}</p>
