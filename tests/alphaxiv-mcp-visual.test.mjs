@@ -80,3 +80,20 @@ test("blog guidance distinguishes TAMV recommendations from alphaXiv capabilitie
   assert.match(docs, /TAMV editorial recommendation/)
   assert.match(docs, /get_upload_instructions/)
 })
+
+ 
+test("inbound MCP advertises modern stateless and legacy initialization modes", () => {
+  const server = read("services/isabella/src/server.ts")
+  const client = read("services/isabella/src/mcp/alphaxiv-client.ts")
+  const page = read("app/mcp/page.tsx")
+  const docs = read("docs/mcp/alphaxiv-mcp-bridge.md")
+  assert.match(server, /TAMV_MCP_MODERN_PROTOCOL_VERSION = '2026-07-28'/)
+  assert.match(server, /method === 'server\/discover'/)
+  assert.match(server, /io\.modelcontextprotocol\/protocolVersion/)
+  assert.match(server, /io\.modelcontextprotocol\/serverInfo/)
+  assert.match(server, /method === 'initialize'/)
+  assert.match(client, /ALPHAXIV_MCP_PROTOCOL_VERSION = '2025-11-25'/)
+  assert.match(page, /2026-07-28 \(TAMV\) · 2025-11-25 \(alphaXiv\)/)
+  assert.match(docs, /TAMV inbound server/)
+  assert.match(docs, /alphaXiv upstream/)
+})
