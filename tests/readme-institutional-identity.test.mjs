@@ -36,7 +36,7 @@ test("README licensing badges remain consistent with the asset-level license pol
   assert.match(readme, /Apache_2\.0_%7C_CC_BY_4\.0_%7C_scoped_data/)
   assert.match(readme, /ODbL-1\.0 solo para datasets identificados/)
   assert.match(readme, /LICENSES\.md/)
-  assert.match(readme, /\[Licencias\]\(LICENSES\.md\)/)
+  assert.match(readme, /\[Licenciamiento\]\(LICENSES\.md\)/)
 })
 
 test("README retains the existing technical and operational documentation after the new introduction", () => {
