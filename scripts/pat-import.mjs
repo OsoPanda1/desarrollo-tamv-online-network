@@ -27,8 +27,7 @@ function matrixFromRows(rows) {
   return { rows: rows.length, cols, bytes: encodeFloat64LE({ rows: rows.length, cols, data: Float64Array.from(flat) }), };
 }
 function exitWith(message) {
-  console.error("PAT_IMPORT_ERROR:", message);
-  process.exit(1);
+  throw new Error("PAT_IMPORT_ERROR: " + message);
 }
 
 const input = process.argv[2];
@@ -57,8 +56,8 @@ if (matrix.rows <= 0 || matrix.cols <= 0) exitWith("map matrix dimensions invali
 if (Number(anchor.dim) !== matrix.cols || Number(encoder.dim) !== matrix.rows) exitWith("map dimensions must match anchor.dim and textEncoder.dim");
 
 const mapStatus = requireString(map.status ?? "catalogued", "map.status");
-if (["contracted","adapter_implemented","contract_tested","verified"].includes(mapStatus) && (!Array.isArray(bundle.evaluations) || bundle.evaluations.length === 0)) {
-  exitWith("contract_tested/verified maps require recorded evaluations in the import bundle");
+if (["contract_tested", "verified"].includes(mapStatus) && (!Array.isArray(bundle.evaluations) || bundle.evaluations.length === 0 || !bundle.evaluations.every((evaluation) => isRecord(evaluation) && evaluation.passedGate === true))) {
+  exitWith("contract_tested/verified maps require at least one evaluation and every imported evaluation must passGate=true");
 }
 
 const pool = new Pool({ connectionString: process.env.DATABASE_URL, max: 1, connectionTimeoutMillis: 10000 });

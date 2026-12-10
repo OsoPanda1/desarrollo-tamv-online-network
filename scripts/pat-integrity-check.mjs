@@ -1,4 +1,4 @@
-import { readFile, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";\nimport { readFile } from "node:fs/promises";
 import { randomBytes } from "node:crypto";
 import assert from "node:assert/strict";
 import { fitRotation, fitRidge } from "../lib/pat/map.ts";

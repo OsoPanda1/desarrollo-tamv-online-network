@@ -4244,7 +4244,7 @@ app.post('/api/mcp', async (req, res) => {
         inputSchema: { type: 'object', properties: {} },
       },
     ];
-    let alphaXivTools = [];
+    let alphaXivTools: Awaited<ReturnType<typeof listAlphaXivTools>> = [];
     if (process.env.ALPHAXIV_MCP_API_KEY?.trim()) {
       try {
         alphaXivTools = (await listAlphaXivTools({ protocolVersion: ALPHAXIV_MCP_PROTOCOL_VERSION }))

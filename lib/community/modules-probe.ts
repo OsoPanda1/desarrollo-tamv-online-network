@@ -41,7 +41,7 @@ export async function collectCommunityModules(now = new Date()): Promise<Communi
   const observed: Record<string, boolean> = {};
   for (const module of registry.modules) {
     for (const path of [...module.evidence, ...module.tests]) {
-      observed[path] = existsSync(join(process.cwd(), path));
+      observed[path] = existsSync(join(/*turbopackIgnore: true*/ process.cwd(), path));
     }
   }
 
