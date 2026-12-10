@@ -288,12 +288,20 @@ const ALPHAXIV_PRIVATE_TOOLS = new Set([
   'list_annotated_papers',
 ]);
 
+// discover_papers invokes model-backed discovery and can spend the connected
+// account's assistant quota; keep that cost center opt-in as well.
+const ALPHAXIV_MODEL_BUDGET_TOOLS = new Set(['discover_papers']);
+
 function alphaXivMutationsEnabled(): boolean {
   return process.env.ALPHAXIV_MCP_ALLOW_MUTATIONS === 'true';
 }
 
 function alphaXivPrivateLibraryEnabled(): boolean {
   return process.env.ALPHAXIV_MCP_ALLOW_PRIVATE_LIBRARY === 'true';
+}
+
+function alphaXivModelDiscoveryEnabled(): boolean {
+  return process.env.ALPHAXIV_MCP_ALLOW_MODEL_DISCOVERY === 'true';
 }
 
 function upstreamAlphaXivToolName(toolName: string): string {
@@ -313,7 +321,9 @@ function isAlphaXivReadOnlyTool(toolName: string): boolean {
 }
 
 function isAlphaXivToolExposed(toolName: string): boolean {
+  const upstreamName = upstreamAlphaXivToolName(toolName);
   if (isAlphaXivPrivateTool(toolName) && !alphaXivPrivateLibraryEnabled()) return false;
+  if (ALPHAXIV_MODEL_BUDGET_TOOLS.has(upstreamName) && !alphaXivModelDiscoveryEnabled()) return false;
   return alphaXivMutationsEnabled() || isAlphaXivReadOnlyTool(toolName);
 }
 
@@ -4165,6 +4175,13 @@ app.post('/api/mcp', async (req, res) => {
       if (isAlphaXivPrivateTool(name) && !alphaXivPrivateLibraryEnabled()) {
         reply({
           content: [{ type: 'text', text: 'AlphaXiv private-library tools are disabled by server policy. An operator must explicitly set ALPHAXIV_MCP_ALLOW_PRIVATE_LIBRARY=true after reviewing account ownership and caller access.' }],
+          isError: true,
+        });
+        return;
+      }
+      if (ALPHAXIV_MODEL_BUDGET_TOOLS.has(upstreamToolName) && !alphaXivModelDiscoveryEnabled()) {
+        reply({
+          content: [{ type: 'text', text: 'AlphaXiv model-backed discovery is disabled by server policy because it can consume the connected account quota. An operator must explicitly set ALPHAXIV_MCP_ALLOW_MODEL_DISCOVERY=true after setting usage limits.' }],
           isError: true,
         });
         return;
