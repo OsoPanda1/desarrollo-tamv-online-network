@@ -1,0 +1,51 @@
+# TAMV–alphaXiv MCP bridge
+
+## Purpose
+
+The Isabella service can expose alphaXiv's research tools through the existing authenticated TAMV MCP endpoint (POST /api/mcp). Tool discovery is dynamic: the bridge reads the upstream tools/list response, prefixes each exposed tool name with alphaxiv__, and forwards an authorized tools/call to the fixed alphaXiv endpoint.
+
+Upstream endpoint: https://api.alphaxiv.org/mcp/v1
+
+## Runtime configuration
+
+Set these values in the server's secret manager or private runtime environment:
+
+- MCP_SERVER_TOKEN: high-entropy Bearer secret required by the inbound TAMV MCP endpoint.
+- ALPHAXIV_MCP_API_KEY: API key created in alphaXiv Settings → MCP/API. It is used only for server-to-server calls.
+
+Do not use a NEXT_PUBLIC_ prefix, commit real values, place them in URLs, or put the upstream key in client MCP configuration. The TAMV incoming token and alphaXiv upstream API key are separate credentials with separate rotation procedures.
+
+The bridge deliberately implements the non-interactive API-key route. It does not implement alphaXiv's interactive OAuth 2.1 flow. Do not claim OAuth support for this integration until a separately reviewed authorization-code flow, callback validation, token storage, refresh, revocation and CSRF protections exist.
+
+## Protocol and behavior
+
+- JSON-RPC 2.0 over HTTPS POST; upstream endpoint is fixed to avoid SSRF.
+- Defaults to MCP protocol revision 2025-11-25 and accepts the documented older revisions.
+- Supports JSON responses and Server-Sent Events responses.
+- No Mcp-Session-Id is stored or forwarded.
+- Tool names are exposed under the alphaxiv__ namespace to avoid collisions with TAMV-native tools.
+- The upstream tool catalogue is discovered from alphaXiv at runtime rather than copied as a static list.
+- Upstream requests use a 60-second timeout and response-body cap; provider error bodies and credentials are not copied into logs.
+
+The existing local tools remain available. If the upstream key is absent, upstream tools are not advertised and the native MCP endpoint continues to fail closed for unauthenticated callers.
+
+## Tool families
+
+The supplied alphaXiv catalogue describes tools for feeds and paper discovery, paper/PDF reading, source repository inspection, researcher discovery and profiles, personal folders and notes, private document uploads and publication. The authoritative names and schemas are obtained from tools/list on each discovery request. Publication and library mutations remain actions under the alphaXiv account's permissions, so the inbound TAMV token must be restricted to trusted clients.
+
+## Endpoint use
+
+A client connects to the Isabella runtime's existing POST /api/mcp endpoint and supplies the inbound TAMV Bearer token. It should initialize MCP, then call tools/list; alphaXiv tools appear with names such as alphaxiv__discover_papers. The client calls tools/call with that namespaced name. TAMV removes the prefix and relays the arguments to alphaXiv with the server-held API key.
+
+Example server-side configuration (values are placeholders):
+
+- MCP_SERVER_TOKEN=<secret generated outside Git>
+- ALPHAXIV_MCP_API_KEY=<API key generated in alphaXiv settings>
+
+Never place the placeholder values above in production.
+
+## Security and evidence boundaries
+
+Implemented in code: fixed upstream URL, server-only key lookup, Bearer boundary on the existing TAMV endpoint, dynamic tool discovery, namespaced forwarding, request timeout, bounded upstream response size, protocol-version normalization and error redaction.
+
+Not proven by this repository change alone: production secret configuration, alphaXiv account authorization, live upstream connectivity, deployed domain/routing, distributed rate limiting, operational monitoring, live end-to-end tests, or successful publication. The website page is explanatory and does not claim that a live connection is configured.
