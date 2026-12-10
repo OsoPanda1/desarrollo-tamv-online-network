@@ -101,7 +101,7 @@ const PROFILES: Record<PatJurisdiction, PatComplianceProfile> = {
     externalAiDisclosure: true,
     restrictedDataRequiresDocumentedBasis: true,
     crossBorderReview: true,
-    rights: ["access","rectification","erasure","objection","portability"],
+    rights: ["access","rectification","erasure","objection"],
     manualLegalReviewForUnknowns: true,
     sourceClass: "official",
   },
