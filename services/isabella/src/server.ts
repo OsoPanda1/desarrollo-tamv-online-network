@@ -257,7 +257,7 @@ import { EconomicLedger, TreasuryRuntime, AffiliateLedger } from './economy';
 import { generateControls } from './evolution/catalog';
 import { classifyWithGenesisTurbo, type GenesisResult } from './lib/native-ml/genesis-turbo';
 import { LatinoGenesis, SEED_LATAM, type IngestRecord } from './linguistics';
-import { AlphaXivMcpError, callAlphaXivTool, getAlphaXivMcpStatus, listAlphaXivTools } from './mcp/alphaxiv-client';
+import { ALPHAXIV_MCP_PROTOCOL_VERSION, AlphaXivMcpError, callAlphaXivTool, getAlphaXivMcpStatus, listAlphaXivTools } from './mcp/alphaxiv-client';
 
 // Default-deny: only known research reads are exposed unless explicitly approved.
 // Private/account-personal data is subject to its own opt-in, independent of writes.
@@ -4033,7 +4033,26 @@ app.get('/api/v1/isabella/providers', (_req, res) => {
   });
 });
 
-// TAMV-native MCP endpoint with optional server-side alphaXiv tool federation.
+const TAMV_MCP_MODERN_PROTOCOL_VERSION = '2026-07-28';
+const TAMV_MCP_LEGACY_PROTOCOL_VERSION = '2025-11-25';
+const TAMV_MCP_LEGACY_PROTOCOL_VERSIONS = new Set([
+  TAMV_MCP_LEGACY_PROTOCOL_VERSION,
+  '2025-06-18',
+  '2025-03-26',
+  '2024-11-05',
+  '2024-10-07',
+]);
+const TAMV_MCP_SERVER_INFO = { name: 'tamv-isabella-mcp', version: '1.2.0' };
+const TAMV_MCP_MODERN_META_KEYS = {
+  protocolVersion: 'io.modelcontextprotocol/protocolVersion',
+  clientCapabilities: 'io.modelcontextprotocol/clientCapabilities',
+  serverInfo: 'io.modelcontextprotocol/serverInfo',
+} as const;
+
+// TAMV serves both MCP eras: stateless 2026-07-28 and the 2025-11-25
+// initialize handshake family. The AlphaXiv upstream itself currently
+// advertises the legacy 2025-11-25 protocol, so only the upstream connector
+// uses that version regardless of the inbound client's protocol era.
 app.post('/api/mcp', async (req, res) => {
   const mcpToken = process.env.MCP_SERVER_TOKEN;
   if (!mcpToken) {
@@ -4058,32 +4077,134 @@ app.post('/api/mcp', async (req, res) => {
   const params = (body.params && typeof body.params === 'object' && !Array.isArray(body.params))
     ? body.params as Record<string, unknown>
     : {};
-  const acceptedVersions = new Set([
-    '2025-11-25',
-    '2025-06-18',
-    '2025-03-26',
-    '2024-11-05',
-    '2024-10-07',
-  ]);
-  const requestedVersion = req.get('MCP-Protocol-Version') ?? (
-    typeof params.protocolVersion === 'string' ? params.protocolVersion : undefined
+  const paramsMeta = (params._meta && typeof params._meta === 'object' && !Array.isArray(params._meta))
+    ? params._meta as Record<string, unknown>
+    : {};
+  const headerProtocolVersion = req.get('MCP-Protocol-Version') ?? undefined;
+  const metaProtocolVersion = typeof paramsMeta[TAMV_MCP_MODERN_META_KEYS.protocolVersion] === 'string'
+    ? paramsMeta[TAMV_MCP_MODERN_META_KEYS.protocolVersion] as string
+    : undefined;
+  const isModernRequest = method !== 'initialize' && (
+    method === 'server/discover' ||
+    headerProtocolVersion === TAMV_MCP_MODERN_PROTOCOL_VERSION ||
+    metaProtocolVersion === TAMV_MCP_MODERN_PROTOCOL_VERSION
   );
-  const protocolVersion = requestedVersion && acceptedVersions.has(requestedVersion)
-    ? requestedVersion
-    : '2025-11-25';
-  const reply = (result: unknown) => res.json({ jsonrpc: '2.0', id, result });
-  const fail = (code: number, message: string) =>
-    res.json({ jsonrpc: '2.0', id, error: { code, message } });
+
+  const reply = (result: unknown) => {
+    if (!isModernRequest) {
+      res.json({ jsonrpc: '2.0', id, result });
+      return;
+    }
+    const resultObject = result && typeof result === 'object' && !Array.isArray(result)
+      ? result as Record<string, unknown>
+      : {};
+    const existingMeta = resultObject._meta && typeof resultObject._meta === 'object' && !Array.isArray(resultObject._meta)
+      ? resultObject._meta as Record<string, unknown>
+      : {};
+    res.json({
+      jsonrpc: '2.0',
+      id,
+      result: {
+        ...resultObject,
+        resultType: typeof resultObject.resultType === 'string' ? resultObject.resultType : 'complete',
+        _meta: {
+          ...existingMeta,
+          [TAMV_MCP_MODERN_META_KEYS.serverInfo]: TAMV_MCP_SERVER_INFO,
+        },
+      },
+    });
+  };
+  const fail = (code: number, message: string, data?: unknown) =>
+    res.json({
+      jsonrpc: '2.0',
+      id,
+      error: { code, message, ...(data === undefined ? {} : { data }) },
+    });
+  const failUnsupportedVersion = (requested: string) => fail(
+    -32022,
+    'Unsupported MCP protocol version',
+    {
+      supported: [TAMV_MCP_MODERN_PROTOCOL_VERSION, TAMV_MCP_LEGACY_PROTOCOL_VERSION],
+      requested,
+    }
+  );
 
   if (body.jsonrpc !== '2.0' || typeof body.method !== 'string') {
     fail(-32600, 'Invalid JSON-RPC 2.0 request');
     return;
   }
+
+  if (isModernRequest) {
+    const requested = headerProtocolVersion ?? metaProtocolVersion ?? '';
+    if (
+      requested !== TAMV_MCP_MODERN_PROTOCOL_VERSION ||
+      headerProtocolVersion !== TAMV_MCP_MODERN_PROTOCOL_VERSION ||
+      metaProtocolVersion !== TAMV_MCP_MODERN_PROTOCOL_VERSION
+    ) {
+      failUnsupportedVersion(requested || 'missing');
+      return;
+    }
+    const clientCapabilities = paramsMeta[TAMV_MCP_MODERN_META_KEYS.clientCapabilities];
+    if (!clientCapabilities || typeof clientCapabilities !== 'object' || Array.isArray(clientCapabilities)) {
+      fail(-32602, 'Modern MCP requests must include clientCapabilities in params._meta');
+      return;
+    }
+    const routedMethod = req.get('Mcp-Method');
+    if (routedMethod && routedMethod !== method) {
+      fail(-32600, 'Mcp-Method header does not match the JSON-RPC method');
+      return;
+    }
+    if (method === 'tools/call') {
+      const routedToolName = req.get('Mcp-Name');
+      const requestedToolName = typeof params.name === 'string' ? params.name : '';
+      if (routedToolName && routedToolName !== requestedToolName) {
+        fail(-32600, 'Mcp-Name header does not match the requested tool');
+        return;
+      }
+    }
+  } else if (method !== 'initialize') {
+    const legacyRequested = headerProtocolVersion ?? metaProtocolVersion;
+    if (legacyRequested && !TAMV_MCP_LEGACY_PROTOCOL_VERSIONS.has(legacyRequested)) {
+      failUnsupportedVersion(legacyRequested);
+      return;
+    }
+  }
+
+  const requestedLegacyVersion = method === 'initialize'
+    ? (typeof params.protocolVersion === 'string' ? params.protocolVersion : undefined)
+    : headerProtocolVersion;
+  const protocolVersion = requestedLegacyVersion && TAMV_MCP_LEGACY_PROTOCOL_VERSIONS.has(requestedLegacyVersion)
+    ? requestedLegacyVersion
+    : TAMV_MCP_LEGACY_PROTOCOL_VERSION;
+
+  if (method === 'server/discover') {
+    if (!isModernRequest) {
+      fail(-32601, 'Method not found: server/discover');
+      return;
+    }
+    reply({
+      supportedVersions: [
+        TAMV_MCP_MODERN_PROTOCOL_VERSION,
+        TAMV_MCP_LEGACY_PROTOCOL_VERSION,
+        '2025-06-18',
+        '2025-03-26',
+        '2024-11-05',
+        '2024-10-07',
+      ],
+      capabilities: { tools: { listChanged: false } },
+      instructions: 'TAMV Isabella MCP gateway. Tool access is authenticated and policy-gated. AlphaXiv account writes, private library access and model-backed discovery require separate operator opt-ins.',
+      ttlMs: 0,
+      cacheScope: 'private',
+      resultType: 'complete',
+    });
+    return;
+  }
+
   if (method === 'initialize') {
     reply({
       protocolVersion,
       capabilities: { tools: { listChanged: false } },
-      serverInfo: { name: 'tamv-isabella-mcp', version: '1.1.0' },
+      serverInfo: TAMV_MCP_SERVER_INFO,
     });
     return;
   }
@@ -4130,7 +4251,8 @@ app.post('/api/mcp', async (req, res) => {
     let alphaXivTools = [];
     if (process.env.ALPHAXIV_MCP_API_KEY?.trim()) {
       try {
-        alphaXivTools = (await listAlphaXivTools({ protocolVersion })).filter((tool) => isAlphaXivToolExposed(tool.name));
+        alphaXivTools = (await listAlphaXivTools({ protocolVersion: ALPHAXIV_MCP_PROTOCOL_VERSION }))
+          .filter((tool) => isAlphaXivToolExposed(tool.name));
       } catch (error) {
         const errorCode = error instanceof AlphaXivMcpError ? error.code : 'ALPHAXIV_DISCOVERY_ERROR';
         console.error('[MCP] AlphaXiv tools/list failed:', errorCode);
@@ -4152,7 +4274,7 @@ app.post('/api/mcp', async (req, res) => {
         toolCount: 0,
       };
       try {
-        const tools = await listAlphaXivTools({ protocolVersion });
+        const tools = await listAlphaXivTools({ protocolVersion: ALPHAXIV_MCP_PROTOCOL_VERSION });
         upstream = { connectivity: 'reachable', toolCount: tools.length };
       } catch (error) {
         upstream = {
@@ -4194,7 +4316,7 @@ app.post('/api/mcp', async (req, res) => {
         return;
       }
       try {
-        const upstreamTools = await listAlphaXivTools({ protocolVersion });
+        const upstreamTools = await listAlphaXivTools({ protocolVersion: ALPHAXIV_MCP_PROTOCOL_VERSION });
         if (!upstreamTools.some((tool) => tool.name === name)) {
           reply({
             content: [{ type: 'text', text: 'AlphaXiv tool is not present in the current upstream catalogue.' }],
@@ -4202,7 +4324,7 @@ app.post('/api/mcp', async (req, res) => {
           });
           return;
         }
-        const result = await callAlphaXivTool(upstreamToolName, args, { protocolVersion });
+        const result = await callAlphaXivTool(upstreamToolName, args, { protocolVersion: ALPHAXIV_MCP_PROTOCOL_VERSION });
         reply(result);
       } catch (error) {
         const errorCode = error instanceof AlphaXivMcpError ? error.code : 'ALPHAXIV_PROXY_ERROR';
