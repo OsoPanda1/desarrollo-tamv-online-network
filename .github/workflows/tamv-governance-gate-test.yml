@@ -1,0 +1,44 @@
+name: TAMV Governance Gate Tests
+
+on:
+  pull_request:
+    paths:
+      - ".github/actions/tamv-governance-gate/**"
+      - ".github/workflows/tamv-governance-gate-test.yml"
+  push:
+    branches: [main]
+    paths:
+      - ".github/actions/tamv-governance-gate/**"
+      - ".github/workflows/tamv-governance-gate-test.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tamv-governance-gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Setup Node.js 24
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Check action and tests syntax
+        run: |
+          node --check .github/actions/tamv-governance-gate/index.js
+          node --check .github/actions/tamv-governance-gate/test/index.test.js
+      - name: Run policy tests
+        run: node --test .github/actions/tamv-governance-gate/test/index.test.js
