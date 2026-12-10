@@ -24,10 +24,11 @@ The bridge deliberately implements the non-interactive API-key route. It does no
 ## Protocol and behavior
 
 - JSON-RPC 2.0 over HTTPS POST; upstream endpoint is fixed to avoid SSRF.
-- Defaults to MCP protocol revision 2025-11-25 and accepts the documented older revisions.
-- Supports JSON responses and Server-Sent Events responses.
+- **TAMV inbound server:** supports modern stateless MCP `2026-07-28` (`server/discover`, per-request `_meta`, result type and server metadata) and the legacy `2025-11-25` initialize handshake, plus the older revisions listed in the provider contract.
+- **alphaXiv upstream:** the bridge intentionally targets `2025-11-25`, the revision advertised by the supplied alphaXiv documentation, rather than assuming alphaXiv accepts later global MCP revisions. The client supports JSON and Server-Sent Events (SSE) responses.
 - No Mcp-Session-Id is stored or forwarded.
-- Each independent upstream operation performs `initialize`, sends `notifications/initialized`, and then issues the desired tool request. The bridge negotiates a supported protocol revision but does not persist a session ID.
+- Each independent upstream operation performs `initialize`, sends `notifications/initialized`, and then issues the requested call. This upstream exchange remains stateless and does not persist a session ID.
+- Modern TAMV responses include server-info metadata and a result type; `Mcp-Method` and `Mcp-Name` headers, when present, are checked against the JSON-RPC request.
 - Tool names are exposed under the alphaxiv__ namespace to avoid collisions with TAMV-native tools.
 - The upstream tool catalogue is discovered from alphaXiv at runtime rather than copied as a static list.
 - With writes disabled, TAMV uses a positive allowlist of known read-only tools; unknown upstream capabilities stay hidden and rejected until classified. Every requested remote tool is checked against the live catalogue before forwarding.
