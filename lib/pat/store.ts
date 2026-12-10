@@ -67,6 +67,7 @@ export async function loadPatMap(mapId: string, allowedStatuses = ["contract_tes
   return {
     id: row.id,
     domain: row.domain,
+    corpusId: row.corpus_id,
     anchorId: row.anchor_id,
     encoderId: row.encoder_id,
     kind: row.kind,
@@ -85,11 +86,11 @@ export async function loadPatMap(mapId: string, allowedStatuses = ["contract_tes
 }
 
 export async function listPatMaps(domain?: string): Promise<Array<{
-  id: string; domain: string; kind: string; nPairs: number; status: string;
+  id: string; domain: string; corpusId: string; kind: string; nPairs: number; status: string;
   encoderId: string; anchorId: string; createdAt: string;
 }>> {
   const result = await pool.query(
-    `SELECT id, domain, kind, n_pairs, status, encoder_id, anchor_id, created_at
+    `SELECT id, domain, corpus_id, kind, n_pairs, status, encoder_id, anchor_id, created_at
        FROM public.pat_map
       WHERE ($1::text IS NULL OR domain = $1)
         AND status IN ('contracted','adapter_implemented','contract_tested','verified')
@@ -100,6 +101,7 @@ export async function listPatMaps(domain?: string): Promise<Array<{
   return result.rows.map((row) => ({
     id: String(row.id),
     domain: String(row.domain),
+    corpusId: String(row.corpus_id),
     kind: String(row.kind),
     nPairs: Number(row.n_pairs),
     status: String(row.status),
@@ -134,7 +136,7 @@ export async function loadPatCorpus(
          ON e.corpus_id = t.corpus_id AND e.ordinal = t.ordinal
       WHERE t.corpus_id = $1
       ORDER BY t.ordinal ASC
-      LIMIT $3`,
+      LIMIT $2`,
     [map.corpusId, limit],
   );
 
