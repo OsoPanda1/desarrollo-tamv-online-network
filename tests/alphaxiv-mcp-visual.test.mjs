@@ -34,3 +34,15 @@ test("alphaXiv client fixes the upstream URL and does not forward MCP session id
   assert.doesNotMatch(client, /mcp-session-id['"]\s*:/i)
   assert.match(client, /MAX_RESPONSE_BYTES/)
 })
+
+
+test("alphaXiv write-tool policy defaults to disabled and can only be enabled explicitly", () => {
+  const server = read("services/isabella/src/server.ts")
+  const env = read("services/isabella/.env.example")
+  const docs = read("docs/mcp/alphaxiv-mcp-bridge.md")
+  assert.match(server, /ALPHAXIV_MCP_ALLOW_MUTATIONS === 'true'/)
+  assert.match(server, /isAlphaXivMutation\(tool\.name\)/)
+  assert.match(server, /if \(isAlphaXivMutation\(name\) && !alphaXivMutationsEnabled\(\)\)/)
+  assert.match(env, /ALPHAXIV_MCP_ALLOW_MUTATIONS=false/)
+  assert.match(docs, /hidden and rejected by default/)
+})

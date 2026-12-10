@@ -30,7 +30,7 @@ export default async function McpPage({ searchParams }: { searchParams: SearchPa
   const english = locale === "en"
   return (
     <TamvAppShell locale={locale} vertical="study">
-      <main className={styles.page} lang={locale}>
+      <div className={styles.page} lang={locale}>
         <PageIntro
           number="MCP"
           eyebrow={english ? "OPEN RESEARCH INFRASTRUCTURE" : "INFRAESTRUCTURA DE INVESTIGACIÓN ABIERTA"}
@@ -102,6 +102,7 @@ export default async function McpPage({ searchParams }: { searchParams: SearchPa
               <li>{english ? "Bearer token for the TAMV inbound boundary." : "Token Bearer para la frontera de entrada de TAMV."}</li>
               <li>{english ? "ALPHAXIV_MCP_API_KEY is server-only and must never use a NEXT_PUBLIC_ prefix." : "ALPHAXIV_MCP_API_KEY es solo de servidor y nunca debe llevar el prefijo NEXT_PUBLIC_."}</li>
               <li>{english ? "OAuth browser login is not implemented by this API-key bridge; no OAuth support is claimed." : "Este puente con clave API no implementa el inicio de sesión OAuth de navegador; no se afirma soporte OAuth."}</li>
+              <li>{english ? "Upstream tools that write to the account are disabled by default and require an explicit operator opt-in." : "Las herramientas que escriben en la cuenta upstream están desactivadas por defecto y requieren habilitación explícita del operador."}</li>
             </ul>
           </div>
           <figure className={styles.flowVisual}>
@@ -137,7 +138,7 @@ export default async function McpPage({ searchParams }: { searchParams: SearchPa
           <Link href={english ? "/estudio?lang=en" : "/estudio"}><ArrowLeft aria-hidden="true" /> {english ? "Back to study and research" : "Volver a estudio e investigación"}</Link>
           <Link href="https://www.alphaxiv.org" target="_blank" rel="noopener noreferrer">{english ? "Visit alphaXiv" : "Visitar alphaXiv"} <ArrowUpRight aria-hidden="true" /></Link>
         </div>
-      </main>
+      </div>
     </TamvAppShell>
   )
 }

@@ -7,7 +7,7 @@ import styles from "./tamv-mcp-spotlight.module.css"
 export function TamvMcpSpotlight({ locale = "es" }: { locale?: Locale }) {
   const english = locale === "en"
   return (
-    <section className={styles.section} aria-labelledby="tamv-mcp-spotlight-title" lang={locale}>
+    <section className={`${styles.section} tamv-mcp-spotlight`} aria-labelledby="tamv-mcp-spotlight-title" lang={locale}>
       <div className={styles.inner}>
         <div className={styles.copy}>
           <p className={styles.eyebrow}>{english ? "OPEN RESEARCH · MCP INTEROPERABILITY" : "INVESTIGACIÓN ABIERTA · INTEROPERABILIDAD MCP"}</p>

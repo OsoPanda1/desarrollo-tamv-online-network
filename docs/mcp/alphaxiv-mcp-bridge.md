@@ -15,6 +15,8 @@ Set these values in the server's secret manager or private runtime environment:
 
 Do not use a NEXT_PUBLIC_ prefix, commit real values, place them in URLs, or put the upstream key in client MCP configuration. The TAMV incoming token and alphaXiv upstream API key are separate credentials with separate rotation procedures.
 
+Account-mutating tools (follow/unfollow, folder membership and lifecycle, private upload metadata, and publication) are hidden and rejected by default. An operator must deliberately set `ALPHAXIV_MCP_ALLOW_MUTATIONS=true` after reviewing the connected alphaXiv account, inbound clients and publication policy. This switch is global to the Isabella service; do not enable it for untrusted or public MCP callers.
+
 The bridge deliberately implements the non-interactive API-key route. It does not implement alphaXiv's interactive OAuth 2.1 flow. Do not claim OAuth support for this integration until a separately reviewed authorization-code flow, callback validation, token storage, refresh, revocation and CSRF protections exist.
 
 ## Protocol and behavior
