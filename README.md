@@ -61,7 +61,7 @@
 | Techo condicional | **80 %** | Si lo declarado se confirma ejecutándolo. |
 | Funciones construidas | ver tabla | Conteo de funciones, no de producción. |
 
-**Producción observada el 2026-12-11** (`https://desarrollo-tamv-online-network.vercel.app`, versión anterior a estos cambios): `/api/health` respondió `ok` y `/isabella` cargó; `/foro` y `/api/health/ready` respondieron con error del servidor. La causa no se pudo comprobar desde fuera.
+**Producción observada el 2026-12-11** (`https://desarrollo-tamv-online-network.vercel.app`, sin que estuvieran desplegados los cambios de esta revisión): `/api/health` respondió `ok` y `/isabella` cargó; `/foro` y `/api/health/ready` respondieron con error del servidor. La causa no se pudo comprobar desde fuera.
 
 <!-- functional-status:start -->
 Revisado el 2026-12-11. **35 funciones**: 25 construidas (**71 %**), de ellas 8 comprobadas en un servidor local (**23 %** del total). Es un conteo de funciones sin ponderar por tamaño ni importancia, y ninguna cifra mide lo que está funcionando en producción.
@@ -384,7 +384,7 @@ El detalle por función está en [Estado real](#estado-real-qué-funciona-y-qué
 | `pnpm smoke:pages` | 65/65 páginas sin parámetros, con y sin base de datos |
 | `pnpm env:check` y `pnpm security:secrets` | Sin variables sin documentar ni credenciales detectadas |
 | `pnpm audit` (raíz y `services/isabella`) | Sin vulnerabilidades conocidas |
-| `services/isabella` | Typecheck correcto y 2951 pruebas aprobadas |
+| `services/isabella` | Typecheck correcto y 2971 pruebas aprobadas |
 | `pnpm audit:gaps -- --strict` | 0 hallazgos altos; 2 avisos de numeración histórica |
 
 Estos resultados son **locales**. No equivalen a CI remoto verde ni a producción verificada.
