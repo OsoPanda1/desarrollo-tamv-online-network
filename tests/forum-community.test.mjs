@@ -51,8 +51,8 @@ test("la huella depende del texto exacto y la cita no inventa DOI", () => {
   assert.match(formatCitation(source, "bibtex").body, /Título \\\{x\\\}/);
 });
 
-test("la migración 0028 es aditiva", () => {
-  const sql = read("migrations/0028_forum_community_features.sql");
+test("la migración 0031 es aditiva", () => {
+  const sql = read("migrations/0031_forum_community_features.sql");
   assert.doesNotMatch(sql, /\bDROP\s+(TABLE|COLUMN)\b|\bTRUNCATE\b|\bDELETE\s+FROM\b/i);
 });
 

@@ -1,5 +1,6 @@
 import { z } from "zod"
 import { isValidAllowedPathPattern, isValidIsoTimestamp, normalizeRepositoryPath } from "./collaboration/policy.ts"
+import { COMMUNITY_MEMBERSHIP_LIMITS } from "./community/membership.ts"
 
 export function isSafeReferenceUrl(value: string) {
   try {
@@ -91,6 +92,24 @@ export const moderationSchema = z.object({
   feedback: z.string().trim().min(10).max(3000),
   conflictOfInterest: z.boolean().default(false),
 })
+
+export const communityApplicationSchema = z.object({
+  track: z.enum(["member", "research"]),
+  displayName: z.string().trim().min(COMMUNITY_MEMBERSHIP_LIMITS.displayNameMin).max(COMMUNITY_MEMBERSHIP_LIMITS.displayNameMax),
+  statement: z.string().trim().min(COMMUNITY_MEMBERSHIP_LIMITS.statementMin).max(COMMUNITY_MEMBERSHIP_LIMITS.statementMax),
+  contribution: z.string().trim().min(COMMUNITY_MEMBERSHIP_LIMITS.contributionMin).max(COMMUNITY_MEMBERSHIP_LIMITS.contributionMax),
+  links: z.array(safeHttpUrl).max(COMMUNITY_MEMBERSHIP_LIMITS.linksMax).default([]),
+  publicDisplay: z.boolean().default(false),
+}).strict()
+
+export const communityApplicationReviewSchema = z.object({
+  outcome: z.enum(["under_review", "accepted", "declined"]),
+  note: z.string().trim().min(COMMUNITY_MEMBERSHIP_LIMITS.decisionNoteMin).max(COMMUNITY_MEMBERSHIP_LIMITS.decisionNoteMax),
+}).strict()
+
+export const communityApplicationWithdrawSchema = z.object({
+  note: z.string().trim().max(500).optional(),
+}).strict()
 
 export const simulationSchema = z.object({
   modelProfile: z.enum(["federations-v1", "public-graph-v1"]).default("public-graph-v1"),

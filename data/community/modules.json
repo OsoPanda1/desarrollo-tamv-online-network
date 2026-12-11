@@ -197,7 +197,7 @@
         "lib/forum/content.ts",
         "lib/forum/community.ts",
         "lib/forum/standing.ts",
-        "migrations/0028_forum_community_features.sql",
+        "migrations/0031_forum_community_features.sql",
         "scripts/smoke-forum.mjs"
       ],
       "tests": [

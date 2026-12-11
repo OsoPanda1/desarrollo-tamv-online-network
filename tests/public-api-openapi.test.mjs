@@ -122,6 +122,7 @@ test("the public contract uses an explicit allowlist for every GET route", () =>
     "/api/v1/achievements",
     "/api/v1/community/status",
     "/api/v1/community/modules",
+    "/api/v1/community/members",
     "/api/v1/ecosystem",
     "/api/v1/ecosystem/metadata",
     "/api/v1/exports/research",
@@ -160,6 +161,7 @@ test("the public contract uses an explicit allowlist for every GET route", () =>
     "/api/v1/msr/[...path]",
     "/api/v1/tts-ledger/[...path]",
     "/api/billing/me",
+    "/api/v1/community/membership",
     "/api/encyclopedia/private",
     "/api/encyclopedia/private/[slug]",
     "/api/encyclopedia/private/admin",
@@ -188,6 +190,10 @@ test("the public contract uses an explicit allowlist for every GET route", () =>
     "/api/v1/orcid/works/[proposalId]",
     "/api/v1/research/proposals",
     "/api/v1/researcher-profile",
+    "/api/forum/notifications",
+    "/api/v1/pat/audit",
+    "/api/v1/pat/maps",
+    "/api/v1/pat/privacy/requests",
   ]);
 
   const allGets = getRoutes().sort();

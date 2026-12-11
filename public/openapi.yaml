@@ -1157,6 +1157,41 @@ paths:
           description: Public rate limit exceeded.
         "503":
           description: The registry failed its evidence rules, so nothing is published.
+  /api/v1/community/members:
+    get:
+      operationId: getCommunityMembers
+      tags: [Community]
+      summary: Public directory of accepted community members who opted in
+      description: >-
+        Lists only accepted memberships whose application explicitly authorized
+        public display. It exposes the chosen display name and, when the person
+        has a public research profile, affiliation and ORCID as declared. It
+        never exposes account emails, private profiles or application bodies.
+        Inclusion is a human decision, not academic verification, certification,
+        external audit or a ROR registration.
+      responses:
+        "200":
+          description: Accepted members that opted in to public display.
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+            X-Content-Type-Options:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [success, data]
+                properties:
+                  success: { type: boolean, const: true }
+                  data: { $ref: "#/components/schemas/CommunityMemberDirectory" }
+        "429":
+          description: Public rate limit exceeded.
+        "503":
+          description: The directory is unavailable because its table could not be read.
 components:
   responses:
     CatalogUnavailable:
@@ -1207,6 +1242,33 @@ components:
           format: date-time
         authorName:
           type: string
+    CommunityMemberDirectory:
+      type: object
+      additionalProperties: false
+      required: [members, summary]
+      properties:
+        members:
+          type: array
+          maxItems: 60
+          items:
+            type: object
+            additionalProperties: false
+            required: [id, track, displayName, acceptedAt, affiliation, orcid]
+            properties:
+              id: { type: string }
+              track: { type: string, enum: [member, research] }
+              displayName: { type: string }
+              acceptedAt: { type: string, format: date-time }
+              affiliation: { type: string, nullable: true }
+              orcid: { type: string, nullable: true }
+        summary:
+          type: object
+          additionalProperties: false
+          required: [total, members, research]
+          properties:
+            total: { type: integer, minimum: 0 }
+            members: { type: integer, minimum: 0 }
+            research: { type: integer, minimum: 0 }
     RuntimeProvenanceStatus:
       type: object
       additionalProperties: false

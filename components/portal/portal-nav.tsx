@@ -4,10 +4,12 @@ import { SignOutButton } from "@/components/portal/sign-out-button"
 const links = [
   ["/portal", "Resumen"],
   ["/portal/perfil", "Identidad"],
+  ["/portal/membresia", "Comunidad"],
   ["/portal/propuestas", "Propuestas"],
   ["/portal/intereses", "Intereses"],
   ["/portal/hcu", "Ejecuciones HCU"],
   ["/portal/moderacion", "Moderación"],
+  ["/portal/moderacion/membresias", "Membresías"],
   ["/portal/moderacion/foro", "Foro · moderación"],
   ["/portal/colaboracion", "Colaboración"],
   ["/portal/integraciones", "Integraciones"],

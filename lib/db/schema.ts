@@ -75,6 +75,62 @@ export const accountPolicyConsents = pgTable("account_policy_consents", {
   index("account_policy_consents_user_accepted_idx").on(table.userId, table.acceptedAt),
 ])
 
+export const communityApplications = pgTable("community_applications", {
+  id: text("id").primaryKey(),
+  userId: text("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
+  track: text("track").$type<"member" | "research">().notNull(),
+  displayName: text("display_name").notNull(),
+  statement: text("statement").notNull(),
+  contribution: text("contribution").notNull(),
+  links: text("links").array().notNull().default(sql`ARRAY[]::text[]`),
+  publicDisplay: boolean("public_display").notNull().default(false),
+  status: text("status").$type<"submitted" | "under_review" | "accepted" | "declined" | "withdrawn">().notNull().default("submitted"),
+  decisionNote: text("decision_note"),
+  decidedBy: text("decided_by").references(() => user.id, { onDelete: "set null" }),
+  decidedAt: timestamptz("decided_at"),
+  createdAt: timestamptz("created_at").notNull().defaultNow(),
+  updatedAt: timestamptz("updated_at").notNull().defaultNow(),
+}, (table) => [
+  uniqueIndex("community_applications_open_track_uq").on(table.userId, table.track).where(sql`${table.status} IN ('submitted', 'under_review')`),
+  index("community_applications_user_created_idx").on(table.userId, table.createdAt),
+  index("community_applications_queue_idx").on(table.status, table.createdAt),
+])
+
+export const communityMemberships = pgTable("community_memberships", {
+  id: text("id").primaryKey(),
+  userId: text("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
+  applicationId: text("application_id").notNull().references(() => communityApplications.id, { onDelete: "restrict" }),
+  track: text("track").$type<"member" | "research">().notNull(),
+  status: text("status").$type<"active" | "suspended" | "revoked">().notNull().default("active"),
+  acceptedAt: timestamptz("accepted_at").notNull().defaultNow(),
+  acceptedBy: text("accepted_by").references(() => user.id, { onDelete: "set null" }),
+  revocationReason: text("revocation_reason"),
+  revokedAt: timestamptz("revoked_at"),
+  createdAt: timestamptz("created_at").notNull().defaultNow(),
+  updatedAt: timestamptz("updated_at").notNull().defaultNow(),
+}, (table) => [
+  uniqueIndex("community_memberships_application_uq").on(table.applicationId),
+  uniqueIndex("community_memberships_live_track_uq").on(table.userId, table.track).where(sql`${table.status} IN ('active', 'suspended')`),
+  index("community_memberships_status_accepted_idx").on(table.status, table.acceptedAt),
+])
+
+export const communityMembershipEvents = pgTable("community_membership_events", {
+  id: text("id").primaryKey(),
+  applicationId: text("application_id").notNull().references(() => communityApplications.id, { onDelete: "restrict" }),
+  membershipId: text("membership_id").references(() => communityMemberships.id, { onDelete: "set null" }),
+  actorUserId: text("actor_user_id").references(() => user.id, { onDelete: "set null" }),
+  action: text("action").$type<
+    "submitted" | "withdrawn" | "under_review" | "accepted" | "declined" | "suspended" | "reactivated" | "revoked"
+  >().notNull(),
+  fromStatus: text("from_status"),
+  toStatus: text("to_status").notNull(),
+  note: text("note"),
+  createdAt: timestamptz("created_at").notNull().defaultNow(),
+}, (table) => [
+  index("community_membership_events_application_idx").on(table.applicationId, table.createdAt),
+  index("community_membership_events_actor_idx").on(table.actorUserId, table.createdAt),
+])
+
 export const membershipSubscriptions = pgTable("membership_subscriptions", {
   id: text("id").primaryKey(),
   userId: text("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),

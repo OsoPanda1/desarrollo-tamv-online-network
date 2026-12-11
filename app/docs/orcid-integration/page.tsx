@@ -27,6 +27,7 @@ export default async function OrcidIntegrationPage({ searchParams }: { searchPar
         "Links an ORCID iD through OAuth with a single-use state, PKCE and an encrypted token.",
         "Distinguishes an authenticated iD from one merely declared in a profile.",
         "Reads a bounded public record from pub.orcid.org; does not label the profile as verified.",
+        "On the research profile page, the owner can preview public ORCID name, keywords and employment data, apply suggestions to the form, review them and save manually.",
         "Writes a published work to the author's ORCID record on request, storing the put-code so it is updated instead of duplicated.",
         "Lets an author generate a one-use invitation so a co-author confirms with their own authenticated ORCID.",
         "Exports authenticated ORCID iDs with an explicit tamv:authenticated flag.",
@@ -40,6 +41,7 @@ export default async function OrcidIntegrationPage({ searchParams }: { searchPar
         "A co-author invitation does not prove prior authorship or peer review.",
         "The integration does not send email: the invitation link is generated for the owner to deliver.",
         "Works are deposited on request, not automatically by default.",
+        "Public-record import is a preview; TAMV does not save suggestions automatically and does not verify imported affiliations.",
       ],
     },
     {
@@ -47,6 +49,7 @@ export default async function OrcidIntegrationPage({ searchParams }: { searchPar
       items: [
         "Sign in and open Tu identidad de investigación to link or revoke your ORCID.",
         "Request /activities/update from ORCID before using work deposit; without that scope the server refuses to write.",
+        "To reuse public profile data, open Tu identidad de investigación, select Consultar sugerencias ORCID, review the preview, apply only the fields you want and then save the profile.",
         "Open a published proposal and use the ORCID panel to deposit the work or generate a co-author invitation.",
         "Confirm a co-author invitation from the link the owner sends you, signing in with the account that links your ORCID.",
       ],
@@ -58,6 +61,7 @@ export default async function OrcidIntegrationPage({ searchParams }: { searchPar
         "Vincula un ORCID mediante OAuth con state de un solo uso, PKCE y token cifrado.",
         "Distingue un ORCID autenticado de uno solo declarado en el perfil.",
         "Lee un registro público acotado de pub.orcid.org; no marca el perfil como verificado.",
+        "En la ficha de investigación, la persona puede consultar nombre, palabras clave y empleo públicos de ORCID, aplicar sugerencias al formulario, revisarlas y guardar manualmente.",
         "Escribe una obra publicada en el registro ORCID de la autoría cuando se solicita, guardando el put-code para actualizarla en lugar de duplicarla.",
         "Permite generar una invitación de un solo uso para que un coautor confirme con su propio ORCID autenticado.",
         "Exporta ORCID autenticados con una bandera explícita tamv:authenticated.",
@@ -71,6 +75,7 @@ export default async function OrcidIntegrationPage({ searchParams }: { searchPar
         "Una invitación de coautoría no prueba autoría previa ni revisión por pares.",
         "La integración no envía correo: el enlace de invitación se genera para que el propietario lo entregue.",
         "Las obras se depositan a solicitud, no automáticamente por defecto.",
+        "La importación pública es una vista previa: TAMV no guarda sugerencias automáticamente ni verifica afiliaciones importadas.",
       ],
     },
     {
@@ -78,6 +83,7 @@ export default async function OrcidIntegrationPage({ searchParams }: { searchPar
       items: [
         "Inicia sesión y abre Tu identidad de investigación para vincular o revocar tu ORCID.",
         "Solicita /activities/update a ORCID antes de usar el depósito de obras; sin ese alcance el servidor se niega a escribir.",
+        "Para reutilizar datos públicos, abre Tu identidad de investigación, pulsa Consultar sugerencias ORCID, revisa la vista previa, aplica solo los campos que quieras y guarda el perfil después.",
         "Abre una propuesta publicada y usa el panel ORCID para depositar la obra o generar una invitación de coautoría.",
         "Confirma una invitación desde el enlace que te entregue el propietario, iniciando sesión con la cuenta que vincula tu ORCID.",
       ],

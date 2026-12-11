@@ -42,4 +42,4 @@ Categorías, búsqueda y orden por actividad, novedad, valoración o sin respues
 
 ## Puesta en marcha
 
-Base existente: `pnpm db:migrate:plan` y `pnpm db:migrate:apply --plan-digest …` (incluye `0028_forum_community_features.sql`). Base vacía: `pnpm db:bootstrap`. Prueba local de extremo a extremo: `pnpm smoke:forum`.
+Base existente: `pnpm db:migrate:plan` y `pnpm db:migrate:apply --plan-digest …` (incluye `0031_forum_community_features.sql`). Base vacía: `pnpm db:bootstrap`. Prueba local de extremo a extremo: `pnpm smoke:forum`.

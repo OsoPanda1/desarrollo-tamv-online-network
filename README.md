@@ -1,27 +1,83 @@
-# TAMV Online Network
+<div align="center">
 
-**Infraestructura digital soberana, abierta y verificable para la investigación, la memoria territorial y la evidencia pública, nacida en Real del Monte, Hidalgo, México.**
+<img src="./public/tamv-official.jpg" alt="Logotipo de TAMV Online Network" width="240" />
 
-TAMV Online Network — *Tecnología Avanzada Mexicana Versátil* — es una iniciativa independiente que conecta investigación, software, ciencia abierta, comunidades digitales y memoria territorial. Este repositorio contiene la aplicación institucional bilingüe, sus contratos de API, la capa de gobernanza y evidencia, el módulo de recibos verificables (MSR v2), la base de conocimiento, las migraciones, las pruebas y la documentación técnica.
+<h1>TAMV ONLINE NETWORK</h1>
 
-> **Límite de estado.** La presencia de código o documentación no demuestra por sí sola que una función esté desplegada, configurada o validada en producción. Cada afirmación de este README se contrasta con el commit, la prueba o la observación que la respalda. Las auditorías de referencia son el [estado integral del 2026-12-03](docs/audits/repository-state-2026-12-03.md) y la [auditoría de contratos y migraciones del 2026-12-04](docs/audits/repository-audit-2026-12-04.md); ninguna sustituye la ejecución sobre el SHA actual.
+<p><strong>Tecnología Avanzada Mexicana Versátil · Infraestructura Digital Soberana y Ciencia Abierta</strong></p>
+
+<p><code>Arquitectura de 7 Federaciones (F1–F7; modelo documentado)</code> · <code>Gobernanza Isabella con políticas fail-closed</code> · <code>Trazabilidad criptográfica MSR / BookPI</code></p>
+
+</div>
+
+| Identidad científica y persistencia | Repositorios e indexación abierta | Ecosistema, herramientas y licencias |
+| :--- | :--- | :--- |
+| [![ORCID](https://img.shields.io/badge/ORCID-0009--0008--5050--1539-0B0D11?style=flat-square&logo=orcid&logoColor=38B7A6)](https://orcid.org/0009-0008-5050-1539) <br> [![ISNI](https://img.shields.io/badge/ISNI-0000000531699229-0B0D11?style=flat-square&logoColor=D6A54A)](https://isni.org/isni/0000000531699229) <br> [![Frontiers Loop](https://img.shields.io/badge/Frontiers_Loop_ID-3117809-0B0D11?style=flat-square&logoColor=38B7A6)](https://loop.frontiersin.org/people/3117809) <br> [![DataCite](https://img.shields.io/badge/DataCite-DOI_Metadata_Registry-161B22?style=flat-square&logoColor=D6A54A)](https://datacite.org) | [![Zenodo](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.19411506-0B0D11?style=flat-square&logo=zenodo&logoColor=38B7A6)](https://doi.org/10.5281/zenodo.19411506) <br> [![Zenodo DOI](https://img.shields.io/badge/Zenodo_DOI-10.5281%2Fzenodo.23034325-161B22?style=flat-square&logo=zenodo&logoColor=D6A54A)](https://doi.org/10.5281/zenodo.23034325) <br> [![OpenAIRE link](https://img.shields.io/badge/DOI_referenciado-10.5281%2Fzenodo.19564367-161B22?style=flat-square&logoColor=38B7A6)](https://doi.org/10.5281/zenodo.19564367) <br> [![OSF](https://img.shields.io/badge/OSF-10.17605%2FOSF.IO%2FT3WMY-0B0D11?style=flat-square&logo=osf&logoColor=D6A54A)](https://doi.org/10.17605/OSF.IO/T3WMY) <br> [![OSF](https://img.shields.io/badge/OSF-10.17605%2FOSF.IO%2FP68BC-161B22?style=flat-square&logo=osf&logoColor=38B7A6)](https://doi.org/10.17605/OSF.IO/P68BC) <br> [![Figshare](https://img.shields.io/badge/Figshare-32098846-0B0D11?style=flat-square&logo=figshare&logoColor=38B7A6)](https://doi.org/10.6084/m9.figshare.32098846) <br> [![Figshare](https://img.shields.io/badge/Figshare-33029609-161B22?style=flat-square&logo=figshare&logoColor=D6A54A)](https://doi.org/10.6084/m9.figshare.33029609) <br> [![alphaXiv](https://img.shields.io/badge/alphaXiv-Research_Corpus-0B0D11?style=flat-square&logoColor=D6A54A)](https://alphaxiv.org) | [![Portal TAMV](https://img.shields.io/badge/Portal-TAMV_Online_Network-0B0D11?style=flat-square&logo=vercel&logoColor=38B7A6)](https://desarrollo-tamv-online-network.vercel.app) <br> [![AI Lounge](https://img.shields.io/badge/AI_Lounge-TAMV_Profile-161B22?style=flat-square&logoColor=D6A54A)](https://lounge.ai/@tamvonline) <br> [![AI Lounge Invite](https://img.shields.io/badge/AI_Lounge-Invite_TAMVONLINE-0B0D11?style=flat-square&logoColor=38B7A6)](https://lounge.ai/join/TAMVONLINE) <br> [![Red Hat](https://img.shields.io/badge/Red_Hat-Developer_Sandbox_Reference-0B0D11?style=flat-square&logo=redhat&logoColor=EE0000)](https://developers.redhat.com) <br> [![Skills.sh](https://img.shields.io/badge/TAMV_Creator_Intelligence-41_skills_declared-161B22?style=flat-square&logoColor=38B7A6)](https://skills.sh) <br> [![Licensing](https://img.shields.io/badge/Licensing-Apache_2.0_%7C_CC_BY_4.0_%7C_scoped_data-0B0D11?style=flat-square&logoColor=D6A54A)](./LICENSES.md) |
+
+> **Límite de estado y afiliación.** Los perfiles, DOI, enlaces de catálogo, insignias y referencias de plataformas facilitan la consulta; no constituyen por sí solos revisión por pares, certificación, acreditación, respaldo institucional, alianza comercial ni prueba de despliegue activo. Los DOI y registros que se enumeran abajo son referencias declaradas por el proyecto y sus metadatos deben comprobarse en sus páginas de destino antes de atribuirles un alcance específico. La disponibilidad del portal se debe verificar por separado. La integración no implica respaldo oficial de Frontiers, OpenAIRE, CERN, Red Hat, AI Lounge, Vercel, Supabase ni alphaXiv.
 
 ---
 
-## Estado operativo de la comunidad (corte 2026-12-09)
+## Resumen institucional y arquitectura
 
-El foro comunitario cuenta en el código con lectura pública, búsqueda y filtros, publicación autenticada, respuestas, reacciones, adjuntos, reportes, moderación y políticas compartidas. Las rutas se encuentran bajo `app/api/forum/`; las reglas y límites canónicos están en `lib/forum/policy.ts`; las reglas de permisos están en `lib/forum/permissions.ts`; y el esquema se evoluciona mediante las migraciones de `migrations/`.
+**TAMV Online Network** es una iniciativa tecnológica independiente nacida en Real del Monte (Mineral del Monte), Hidalgo, México. Conecta software, investigación, ciencia abierta, gobernanza de IA y memoria territorial. La arquitectura de siete federaciones (F1–F7) se presenta aquí como un **modelo de referencia documentado**; no equivale a demostrar que existen siete redes federadas independientes desplegadas en producción.
 
-**No confundir implementación con producción:** el estado de la base de datos, la aplicación de todas las migraciones, la configuración de variables de entorno, las pruebas de navegador y el estado del despliegue deben comprobarse en el entorno de destino. No se afirma que las migraciones estén aplicadas en producción ni que el flujo de punta a punta haya sido verificado en esta revisión.
+- **Gobernanza Isabella / LATAMV.** El repositorio incorpora compuertas de autorización, políticas *fail-closed*, validación de afirmaciones y límites entre capacidad, autoridad, ejecución, evidencia y producción. La existencia de esos componentes no certifica el sistema completo ni reemplaza una auditoría externa.
+- **Integridad y trazabilidad (MSR / BookPI).** El código documenta canonicalización, huellas criptográficas, firmas Ed25519, árboles de Merkle y recibos verificables. Los checkpoints descritos son locales; no se afirma que el proyecto sea una blockchain, que tenga consenso distribuido ni que todos los registros dispongan de anclaje temporal externo.
+- **Economía de creadores.** El modelo documentado contempla una participación del 75 % para el creador sobre el neto definido por la política y el resto para la plataforma. Es un modelo normativo del proyecto, no una prueba de pagos, liquidaciones o checkout productivo activos.
+- **Infraestructura e interoperabilidad.** La base incluye la aplicación web, herramientas de gobernanza y una integración MCP de alphaXiv en el servicio Isabella. Vercel, Supabase/PostGIS, OpenShift y otras plataformas son referencias de infraestructura o integración: su mención no implica que todas estén activas en producción ni que exista una alianza o aval de sus proveedores.
+- **Licenciamiento por alcance.** El software original se ofrece bajo Apache-2.0 cuando proceda; la documentación narrativa original, bajo CC BY 4.0; ODbL-1.0 solo para datasets identificados y autorizados de forma explícita; y la licencia privada TAMV sigue siendo un borrador para activos concretos. Los avisos por archivo y los derechos de terceros prevalecen. Véase [LICENSES.md](LICENSES.md) y el [índice de licencias](LICENSES/README.md).
 
-### Modelo de participación y seguridad
+### Registro consolidado de identificadores y publicaciones
 
-- La lectura del foro es pública; publicar, responder y reaccionar requiere sesión válida.
-- Las categorías, los límites de longitud, los tipos y tamaños de adjuntos y las razones de reporte se centralizan en `lib/forum/policy.ts`.
-- Las rutas del servidor validan el origen de las escrituras, la sesión, el cuerpo de la solicitud, los límites por hora y el estado visible del contenido.
-- Las funciones de moderación requieren roles autorizados y justificación; las decisiones se registran en el esquema de auditoría.
-- Los adjuntos admitidos son PNG, JPEG, WebP, PDF, texto plano y Markdown, sujetos a los límites declarados por la política.
-- Se incorporó una bandeja privada de notificaciones para nuevas respuestas a conversaciones propias: migración `0026_forum_notifications.sql`, API autenticada `GET/PATCH /api/forum/notifications` e interfaz en el encabezado del foro. La escritura de la notificación se realiza en la misma transacción que la respuesta. Las notificaciones por resolución de reportes y otras acciones de moderación siguen pendientes; tampoco se debe afirmar que existen propuestas internas persistentes, exportación completa de actividad o eliminación integral de datos comunitarios sin rutas y pruebas correspondientes.
+| Plataforma / registro | Identificador o enlace persistente | Qué permite consultar / límite de interpretación |
+| :--- | :--- | :--- |
+| **ORCID** | [0009-0008-5050-1539](https://orcid.org/0009-0008-5050-1539) | Perfil público de autor e identificador de investigador; no equivale a título académico ni a revisión por pares. |
+| **ISNI** | [0000000531699229](https://isni.org/isni/0000000531699229) | Registro numérico enlazado; la correspondencia y los metadatos vigentes deben comprobarse en ISNI. |
+| **Etiqueta de ecosistema declarada** | <code>TAMVONLINE-ECOSISTEM-LATAM</code> | Cadena descriptiva del proyecto; aquí no se presenta como identificador numérico ISNI registrado. |
+| **Zenodo** | [10.5281/zenodo.19411506](https://doi.org/10.5281/zenodo.19411506) · [10.5281/zenodo.23034325](https://doi.org/10.5281/zenodo.23034325) | Registros citados por el proyecto. Verificar título, autores, fecha, versión, licencia y contenido en la página de cada DOI. |
+| **Zenodo / DOI citado junto a OpenAIRE** | [10.5281/zenodo.19564367](https://doi.org/10.5281/zenodo.19564367) | Referencia bibliográfica declarada; no se interpreta como certificación de OpenAIRE. |
+| **OSF** | [10.17605/OSF.IO/T3WMY](https://doi.org/10.17605/OSF.IO/T3WMY) · [10.17605/OSF.IO/P68BC](https://doi.org/10.17605/OSF.IO/P68BC) | Registros indicados por el proyecto; revisar visibilidad, metadatos y estado de cada registro. |
+| **Figshare** | [10.6084/m9.figshare.32098846](https://doi.org/10.6084/m9.figshare.32098846) · [10.6084/m9.figshare.33029609](https://doi.org/10.6084/m9.figshare.33029609) | Referencias a artefactos o publicaciones; confirmar el contenido en el registro de origen. |
+| **Frontiers / Loop** | [Loop ID 3117809](https://loop.frontiersin.org/people/3117809) | Enlace a perfil de Loop, no afirmación de afiliación laboral, aval editorial ni aceptación de un manuscrito. |
+| **alphaXiv** | [alphaxiv.org](https://alphaxiv.org) | Plataforma externa de investigación; la integración MCP y sus permisos se describen en [Servidor MCP alphaXiv](#servidor-mcp-de-investigación-alphaxiv). |
+| **AI Lounge** | [Perfil TAMV](https://lounge.ai/@tamvonline) · [enlace de invitación declarado](https://lounge.ai/join/TAMVONLINE) | Perfil y enlace de comunidad; no se declara embajada oficial ni aval de la plataforma. |
+| **Red Hat / OpenShift** | [Developer Sandbox](https://developers.redhat.com) | Enlace a recursos del proveedor; no demuestra que TAMV tenga un clúster desplegado, crédito aprobado o alianza formal. |
+| **Portal TAMV** | [URL de portal indicada](https://desarrollo-tamv-online-network.vercel.app) | Dirección de referencia; estado HTTP, despliegue por SHA y variables de entorno deben verificarse en el momento de uso. |
+
+<div align="center">
+<sub>Proyecto independiente impulsado desde Real del Monte, Hidalgo, México · Investigación, tecnología y memoria viva · Orgullosamente Latinoamericanos</sub>
+</div>
+
+---
+
+## Estado operativo de la comunidad (corte 2026-12-10)
+
+El foro TAMV (`/foro`, reglas en `/foro/reglas`) está implementado y se probó de extremo a extremo contra un servidor y una base PostgreSQL **locales** (`pnpm smoke:forum`). Detalle completo en [docs/community/foro-tamv.md](docs/community/foro-tamv.md).
+
+| Área | Qué ofrece |
+|---|---|
+| Publicar | Conversación, pregunta, proyecto, publicación citable, anuncio y evento; cuatro categorías; hasta cinco etiquetas; encuestas; adjuntos. |
+| Participar | Respuestas con cita, respuesta aceptada, reacciones, voto, asistencia a eventos, guardar, seguir y notificaciones internas. |
+| Ciencia abierta | Licencia declarada, historial de versiones, huella SHA-256 y cita en texto, BibTeX o CSL-JSON. No se acuñan DOI. |
+| Moderación | Reportes con cola privada, ocultar, restaurar, cerrar, fijar, silencio temporal y registro de acciones. |
+| Datos propios | Edición y eliminación de lo propio y exportación en JSON. |
+
+**No confundir implementación con producción:** falta aplicar las migraciones (incluida `0031_forum_community_features.sql`) y comprobar variables, despliegue y navegadores en el entorno de destino.
+
+La incorporación de miembros e investigación (`community_applications`, migración `0030`) es un flujo aparte del foro, con decisión humana; no equivale a verificación académica.
+
+### Modelo de participación y permisos
+
+| Nivel | Cómo se obtiene | Puede |
+|---|---|---|
+| Visitante | Sin cuenta | Leer, buscar, ver historial y exportar citas. |
+| Cuenta nueva | Registro | Publicar, responder, reaccionar, reportar y editar lo propio; 5 enlaces por mensaje. |
+| Miembro | 1 día y 3 publicaciones visibles | Además, publicaciones citables y eventos; 20 enlaces. |
+| Confianza | 14 días, 15 publicaciones, 10 reacciones y sin moderación en 30 días | Doble ritmo; 50 enlaces. |
+| Moderación | Rol `admin`, `editor` o `reviewer` | Anuncios y moderación; silenciar requiere `admin` o `editor`. |
+
+Las rutas del servidor validan origen, sesión, cuerpo, límites por hora, sanciones y visibilidad. Las reglas y límites viven en `lib/forum/policy.ts` y la matriz en `lib/forum/trust.ts`.
 
 ### Accesibilidad de audio
 
@@ -154,21 +210,31 @@ El **ledger híbrido de evidencia TTS** es un piloto local separado de MSR v2 y 
 
 ### 4.9 IA local y acotada
 
-`lib/isabella/` implementa cinco módulos deterministas, sin LLM externo y sin red:
+`lib/isabella/` implementa módulos deterministas, sin LLM externo y sin red:
 
 | Módulo | Función |
 |---|---|
-| **ORION** | Recuperación sobre corpus versionado, con citas y vacíos declarados. |
+| **ORION** | Recuperación sobre corpus versionado, con sección citada y vacíos declarados. |
 | **SOPHIA** | Síntesis extractiva que separa hechos, interpretaciones y especulación. |
 | **ARGUS** | Simulación heurística de impacto; no predicción. |
 | **MNEMOS** | Memoria canónica con hash; efímera en proceso. |
 | **LUMEN** | Gobernanza fail-closed sobre datos, riesgo y consentimiento. |
+| **Razón de Estado Digital** | Dictamen previo de una operación (impacto, riesgo, seguridad, política) con huellas encadenadas; nunca ejecuta. |
+| **Nanolize** | Análisis estático de reducciones de código; la verificación de conducta se corre por línea de órdenes. |
 
-El corpus es reproducible (12 documentos versionados) y se valida con `npm run isabella:corpus:check`. La guía generativa de la web es un componente separado, con herramientas de solo lectura y dependencia de configuración de modelo y credenciales.
+El corpus pasó de 12 a **24 documentos versionados**: se sumaron el registro de capacidades, la arquitectura heptafederada, Nanolize, el foro, la gobernanza comunitaria y la arquitectura de Isabella. Se regenera con `pnpm isabella:corpus` y se valida con `pnpm isabella:corpus:check`.
+
+El [registro de capacidades](data/isabella/capabilities.json) contrasta veinte capacidades propuestas con el código: **3 implementadas, 13 parciales y 4 no implementadas**. Kubernetes, Kafka, criptografía poscuántica y malla de servicios son objetivo, no estado ([detalle](docs/isabella/heptafederacion.md)).
+
+```bash
+pnpm nanolize examples/nanolize/forum-offset   # ejecuta código: sólo sobre archivos revisados
+```
+
+La guía generativa de la web es un componente separado, con herramientas de solo lectura y dependencia de configuración de modelo y credenciales. Más sobre [Nanolize](docs/isabella/nanolize.md).
 
 ### 4.10 API pública y federación
 
-Un contrato OpenAPI documenta 31 rutas: salud, investigación, HCU, exportaciones, ecosistema, procedencia, evidencia, estándar, logros, observabilidad, TAMV Pass, foro, catálogo público de celdas y grafo público de conocimiento. El contrato todavía no cubre las reacciones del foro ni el motor de evolución. El catálogo de ecosistema distingue `catalogued`, `contracted`, `adapter_implemented`, `contract_tested` y `verified`.
+Un contrato OpenAPI documenta 38 rutas: salud, investigación, HCU, exportaciones, ecosistema, procedencia, evidencia, estándar, logros, observabilidad, TAMV Pass, foro, catálogo público de celdas y grafo público de conocimiento. El contrato no cubre todas las rutas, entre ellas las de escritura y el motor de evolución. El catálogo de ecosistema distingue `catalogued`, `contracted`, `adapter_implemented`, `contract_tested` y `verified`.
 
 Un endpoint documentado no es un endpoint desplegado. La federación se activa sólo con URL HTTPS verificada y contratos explícitos.
 
@@ -207,44 +273,35 @@ Las cifras de horas de desarrollo que aparecen en publicaciones del autor son **
 
 ## 6. Qué está implementado y es reproducible
 
-Conteos recalculados sobre el árbol de trabajo del 2026-12-08 (no sobre un commit publicado):
+Conteos recalculados el 2026-12-10 sobre la rama `claude/foro-tamv-comunidad-nanolize`, ya integrada con `main` (`1932221`):
 
 | Artefacto | Cantidad |
 |---|---:|
-| Páginas (`app/**/page.tsx`) | 70 |
-| Route Handlers (`app/**/route.ts`) | 117 |
-| Archivos TypeScript de dominio (`lib/`) | 200 |
-| Componentes (`components/**/*.tsx`) | 124 |
-| Migraciones SQL versionadas | 27 archivos (25 secuencias; dos colisiones históricas documentadas) |
-| Archivos de prueba | 162 |
-| Documentos Markdown versionados | 177 |
-| Rutas en OpenAPI | 31 |
-| Documentos del corpus Isabella | 12 |
-| Scripts npm | 45 |
-| Registros BibTeX de soberanía digital | 364 |
+| Páginas (`app/**/page.tsx`) | 75 |
+| Route Handlers (`app/**/route.ts`) | 141 |
+| Archivos TypeScript de dominio (`lib/`) | 232 |
+| Componentes (`components/**/*.tsx`) | 132 |
+| Migraciones SQL versionadas | 33 |
+| Archivos de prueba | 185 |
+| Rutas en OpenAPI | 38 |
+| Documentos del corpus Isabella | 24 |
+| Scripts npm | 54 |
 
-### Verificación funcional local — 2026-12-08
+### Verificación funcional local — 2026-12-10
 
 | Comprobación | Resultado |
 |---|---|
-| `npm test` | 1077 pruebas, 1077 aprobadas, 0 fallos |
-| `npm run typecheck` | Sin errores |
-| `npm run build` | Build de producción correcto; evidencia SHA-512 escrita |
-| `npm run env:check` | 99 variables documentadas, 95 leídas, 0 sin documentar, 0 sin uso |
-| `npm run isabella:corpus:check` | Corpus de 12 documentos actualizado |
-| `npm run docs:encyclopedia:check` | 12 pruebas aprobadas |
-| `npm run security:secrets` | Sin credenciales de alta confianza en archivos rastreados |
-| `npm run presentation:check` | Informe ejecutivo sincronizado |
-| `npm run knowledge:validate` | Registro de fuentes y ledger de cobertura válidos |
-| `npm run msr:v2:vectors:check` | Vectores MSR v2 conformes |
-| `npm run audit:gaps -- --strict` | 0 hallazgos altos; 2 avisos de colisiones históricas documentadas |
+| `pnpm test` | 1228 pruebas, 1228 aprobadas |
+| `pnpm typecheck` | Sin errores |
+| `pnpm build` | Correcto, sustituyendo temporalmente las fuentes de Google (sin acceso de red en el entorno de prueba) |
+| `pnpm db:bootstrap` | Base vacía creada: línea base y 33 migraciones |
+| `pnpm smoke:forum` | 17 escenarios correctos, 0 fallidos |
+| `pnpm env:check` | 102 documentadas, 0 sin documentar, 0 sin uso |
+| `pnpm security:secrets` | Sin credenciales de alta confianza |
+| `pnpm isabella:corpus:check` | 24 documentos actualizados |
+| `pnpm audit:gaps -- --strict` | 0 hallazgos altos; 2 avisos de colisiones históricas |
 
-Además, dos verificaciones con PostgreSQL 18.7 desechable en `127.0.0.1:55432` (nunca contra producción):
-
-- **Autenticación de extremo a extremo:** 15/15 comprobaciones. Alta con correo/contraseña, cookie de sesión, lectura de sesión, consentimiento de política persistido, rechazo de consentimiento anónimo (401) y de origen cruzado (403), cierre de sesión, nuevo inicio de sesión, rechazo de contraseña incorrecta (401) y de alta duplicada (422). Las filas de `user`, `session` y `account_policy_consents` se confirmaron directamente en la base.
-- **Migraciones desde una base nueva:** 27/27 migraciones aplicadas con el migrador oficial, plan con digest y verificación posterior; 74 tablas; segunda planificación con 0 pendientes; `db-preflight --strict` y `--expect-0008` sin hallazgos. La receta y su límite están en [`docs/database/migrations.md`](docs/database/migrations.md).
-
-Estos resultados son **locales**. No equivalen a CI remoto verde ni a producción verificada. La CI sigue bloqueada por facturación y la base de producción no es accesible desde este entorno.
+Estos resultados son **locales**. No equivalen a CI remoto verde ni a producción verificada.
 
 ### Comandos base
 
@@ -259,12 +316,14 @@ pnpm build
 Comandos de dominio:
 
 ```bash
+pnpm db:bootstrap          # SOLO base vacía: línea base + migraciones
 pnpm db:preflight          # lectura, sin aplicar cambios
 pnpm db:migrate:plan       # plan de migraciones
 pnpm deploy:verify         # comprobación HTTP en vivo
 pnpm deploy:verify:check   # valida la evidencia versionada sin red
 pnpm readiness:scorecard   # regenera el marcador
 pnpm isabella:corpus:check
+pnpm smoke:forum           # SOLO servidor y base locales
 pnpm msr:v2:vectors:check
 pnpm security:secrets
 pnpm audit:gaps -- --strict
@@ -303,9 +362,9 @@ La evidencia se refiere a `b062e18`; no cubre los cambios documentales posterior
 | Kubernetes | No hay manifiestos. El objetivo de despliegue es Vercel (`vercel.json` con servicios `app`, `isabella`, `latam-aegis-x` y `latido-g`). Existen `docker-compose.yml`, `Dockerfile` y Dockerfiles auxiliares. | No aplica al despliegue actual. | Si se exige Kubernetes: clúster, manifiestos, ingress, secrets, probes, HPA y pipeline. Hoy no hay clúster ni credenciales. |
 | Feature flags | `evo_flags` para el motor de evolución; el resto se controla por entorno (`TAMV_RATE_LIMIT_ENABLED`, `EVOLUTION_*`). | Flags en base de datos y variables de entorno; sin proveedor externo. | Catálogo único, auditoría de cambios y despliegue gradual si se adopta un proveedor. |
 | Webhooks | Stripe (`/api/webhooks/stripe`), GitHub (`/api/v1/collaboration/webhooks/github`) y motor de evolución (`/api/evolution-engine/webhook`), con verificación de firma y ledger idempotente. | Implementados y cubiertos por pruebas locales. No hay endpoints registrados ni secretos de producción observados. | Registrar endpoints, secretos, reintentos, alertas y evidencia de entregas reales. |
-| Base de datos | Drizzle ORM sobre PostgreSQL; 27 migraciones con plan/apply por digest, bloqueo consultivo y preflight. | 27/27 aplicadas en una base nueva desechable; producción no verificada. | Bootstrap de línea base versionado (hoy depende de generar el esquema Drizzle con `drizzle-kit`, que no es dependencia del repo), `DATABASE_URL` de producción y backup restaurable. |
-| APIs | 117 Route Handlers; OpenAPI documenta 31 rutas GET. | Contrato versionado; no todas las rutas están documentadas ni desplegadas. | Documentar reacciones de foro, evolución y rutas internas; publicar una base URL verificada. |
-| Scripts | 45 scripts npm: pruebas, compuertas, migraciones, evidencia, presentación, conocimiento y verificación de despliegue. | Ejecutables en local; la CI no corre por el bloqueo de facturación. | Ejecución en CI y publicación de resultados por commit. |
+| Base de datos | Drizzle ORM sobre PostgreSQL; 33 migraciones con plan/apply por digest; `db:bootstrap` para bases vacías. | Verificado en una base local nueva; producción no verificada. | `DATABASE_URL` de producción, aplicación de migraciones y backup restaurable. |
+| APIs | 141 Route Handlers; OpenAPI documenta 38 rutas. | Contrato versionado; no todas las rutas están documentadas ni desplegadas. | Documentar las rutas restantes y publicar una base URL verificada. |
+| Scripts | 54 scripts npm: pruebas, compuertas, migraciones, evidencia, presentación, conocimiento y verificación de despliegue. | Ejecutables en local; la CI no corre por el bloqueo de facturación. | Ejecución en CI y publicación de resultados por commit. |
 
 Ninguna de estas filas se convierte en "listo" por existir el archivo: la columna de estado separa lo implementado de lo operativo.
 
@@ -317,7 +376,7 @@ Ninguna de estas filas se convierte en "listo" por existir el archivo: la column
 |---|---|---|
 | CI verde sobre el SHA candidato | **Bloqueado** | GitHub Actions no inicia trabajos: «The job was not started because your account is locked due to a billing issue». No se puede afirmar CI verde. |
 | Migraciones aplicadas en producción | **No verificadas** | Falta acceso a la base de producción, plan fresco con digest revisado y backup restaurable. No aplicar por inferencia. |
-| Bootstrap de una base nueva | **Verificado sólo en local** | La receta probada depende de generar el esquema Drizzle con `drizzle-kit`, que no está fijado como dependencia del repositorio. Falta un bootstrap versionado y revisado. |
+| Bootstrap de una base nueva | **Verificado en local** | `database/base-schema.sql` y `pnpm db:bootstrap`. Falta ensayarlo en staging. |
 | Readiness 200 | **No verificado en el commit actual** | La última evidencia corresponde a `b062e18`. |
 | Restauración de backup | **Desconocido** | Simulacro con fechas, tamaños y conteos. |
 | Alertas en producción | **Desconocido** | Alerta de prueba recibida por una persona de guardia. |
@@ -392,7 +451,10 @@ TAMV no afirma que la industria ya haya adoptado su modelo. Afirma que el reposi
 | `tamv-msr/tts/` | Ledger híbrido de evidencia TTS: referencia local en Python, sin consenso ni texto en claro. |
 | `lib/tts-ledger/` | Port TypeScript byte-compatible y API interna verify-only. |
 | `public/` | OpenAPI, bibliografía, evidencia de build y activos públicos. |
-| `data/` | Corpus Isabella, semillas HCU, memoria operativa y bibliografía. |
+| `data/` | Corpus y capacidades de Isabella, semillas HCU, memoria operativa y bibliografía. |
+| `lib/forum/` | Reglas, permisos y funciones del foro. |
+| `lib/nanolize/` | Arnés de verificación de reducciones de código. |
+| `database/` | Línea base SQL para bases vacías. |
 
 ### Stack declarado
 
@@ -409,6 +471,7 @@ Las versiones exactas se leen de `package.json` y del lockfile; esta lista no im
 ## 12. Documentación canónica
 
 - [Índice de documentación](docs/README.md).
+- [Runbook de diagnóstico nativo de GitHub Actions](docs/operations/github-actions-troubleshooting.md) y workflow [TAMV Actions Doctor](.github/workflows/actions-doctor.yml). La acción compuesta de toolchain está en [.github/actions/setup-tamv-toolchain](.github/actions/setup-tamv-toolchain/action.yml).
 - [Manual de integridad editorial](docs/governance/manual-integridad-editorial.md).
 - [Referencia técnica detallada](docs/overview/technical-reference.md).
 - [Estado integral del repositorio — corte 2026-12-03](docs/audits/repository-state-2026-12-03.md).
@@ -432,10 +495,11 @@ Las versiones exactas se leen de `package.json` y del lockfile; esta lista no im
 | Dimensión | Estado |
 |---|---|
 | Aplicación y documentación | Implementadas |
-| Suite local | 1077/1077 (2026-12-08) |
+| Suite local | 1228/1228 (2026-12-10) |
+| Foro de extremo a extremo | 17/17 en PostgreSQL local (2026-12-10) |
 | Typecheck y build local | Correctos |
 | Autenticación de extremo a extremo | 15/15 en PostgreSQL desechable (2026-12-08) |
-| Migraciones en base nueva | 27/27 y preflight estricto sin hallazgos (2026-12-08) |
+| Migraciones en base nueva | 33/33 con `db:bootstrap` (2026-12-10) |
 | Despliegue observado | `b062e18`, 11/11 comprobaciones HTTP |
 | Readiness | 503 en la última observación; base de datos no configurada |
 | CI remoto | Bloqueado por facturación de GitHub |
@@ -505,3 +569,162 @@ pnpm knowledge:ingest -- --dry-run
 The metadata collector uses the checked-in source allowlist, checks each site's `robots.txt`, limits response sizes and timeouts, keeps requests sequential, and writes item-level metadata with an observed-response SHA-256 fingerprint. Its default mode does **not** retain page bodies. Full-content retention requires an explicit flag and a source whose license state and capture mode have been approved.
 
 The policy explicitly rejects the claim that every byte on the public internet has been archived. Instead, it requires measurable coverage, item-level provenance, SHA-256 hashes, rights review, conflict tracking and explicit reporting of inaccessible or unreviewed sources.
+---
+
+## 16. TAMV PAT — Puente de Anclas TAMV
+
+**TAMV PAT** es el subsistema de alineación y lectura multimodal gobernada del repositorio. Su objetivo es permitir que una representación de una modalidad —por ejemplo imagen, audio, grafo o señal— pueda proyectarse hacia un espacio textual mediante un mapa reproducible y después recuperar hipótesis textuales sin confundir similitud matemática con verificación factual.
+
+### Qué hace
+
+1. **Ancla:** codificador congelado cuya definición registra nombre, revisión, hash de pesos, dimensión y la invariante saw_text = false.
+2. **Corpus:** textos con procedencia, licencia, referencia de derechos y hash por elemento.
+3. **Embedding:** representación vectorial almacenada cifrada y serializada como float32 little-endian.
+4. **Mapa:** ridge regression o rotación ortogonal de Procrustes/Higham, serializada como float64 little-endian.
+5. **Retrieval:** similitud coseno y ranking determinista.
+6. **Lector:** recuperación de hipótesis y, opcionalmente, síntesis mediante el gateway gobernado de Isabella.
+7. **Evidencia:** hash de artefactos, ledger append-only PAT y trazabilidad con la canonicalización MSR.
+
+### Qué ya está cableado en esta rama
+
+| Capa | Estado |
+|---|---|
+| Matemática NumPy-conforme | Implementada |
+| AES-256-GCM de artefactos | Implementada |
+| PostgreSQL 0027 | Implementada |
+| Política jurisdiccional 0028 | Implementada |
+| Better Auth | Conectada |
+| LATAMV signed governance gate | Conectada |
+| Isabella model gateway | Conectado para síntesis opcional |
+| ClaimGuard | Conectado |
+| Auditoría durable | Conectada |
+| OpenAPI | Versionado |
+| Importador de artefactos | Ejecutable |
+| DSR / derechos del titular | API y persistencia implementadas |
+| Router PAT | Implementado |
+
+### Rutas reales
+
+```text
+GET  /api/v1/pat/maps
+POST /api/v1/pat/read
+GET  /api/v1/pat/privacy/requests
+POST /api/v1/pat/privacy/requests
+PATCH /api/v1/pat/privacy/requests
+```
+
+Las rutas requieren Better Auth y, para PAT maps/read, el policy gate firmado de Isabella. Sin política vigente, el comportamiento es fail-closed.
+
+### Persistencia y cifrado
+
+La migración 0027_pat_anchor_bridge.sql almacena matrices, embeddings y texto en forma cifrada. La migración 0028_pat_compliance.sql añade políticas por jurisdicción, solicitudes de derechos y eventos de tratamiento.
+
+La configuración server-only es:
+
+```env
+PAT_STORAGE_ENCRYPTION_KEY=
+TAMV_PRIMARY_JURISDICTION=
+```
+
+La clave debe tener exactamente 32 bytes y almacenarse sólo en el gestor de secretos del entorno. No debe aparecer bajo NEXT_PUBLIC_*.
+
+### Operación
+
+```bash
+pnpm pat:check
+pnpm pat:test
+pnpm pat:import ./bundle.json
+pnpm db:migrate:plan
+pnpm typecheck
+pnpm build
+```
+
+El importador exige hashes coherentes y rightsRef por texto. Los estados contract_tested y verified requieren evidencia de evaluación; el software no los otorga por inferencia.
+
+### Modelo epistémico
+
+PAT puede devolver una hipótesis con score y procedencia. No afirma:
+
+- que el score sea probabilidad;
+- que el texto recuperado sea verdadero;
+- que la modalidad haya sido observada por un humano;
+- que una firma de integridad equivalga a identidad;
+- que el sistema esté certificado o compliant por tener una política.
+
+### Licenciamiento y atribución
+
+El código original se rige por la licencia de software del repositorio. La atribución metodológica a Balestriero y LeCun se conserva en NOTICE.md; los activos de terceros conservan sus licencias.
+
+### Marco global de privacidad y uso
+
+La matriz técnica está en docs/legal/PAT-GLOBAL-COMPLIANCE-MATRIX.md. El principio es: el software implementa controles; la legalidad depende de la jurisdicción, entidad, finalidad, datos, contratos y operación real.
+
+### Dossier técnico
+
+La documentación de implementación está en docs/PAT-production-v1.md, el contrato OpenAPI en docs/api/openapi-pat-v1.yaml y la atribución/licenciamiento específico en NOTICE.md.
+
+> **Estado de release:** esta sección describe la rama feat/pat-production-v1. La implementación queda versionada en Git; su promoción a producción exige ejecutar y registrar pnpm pat:test, pnpm typecheck, pnpm build, migraciones en staging y pruebas end-to-end contra PostgreSQL real. La existencia del código no sustituye esa evidencia.
+
+## 17. Leyes, estándares y obligaciones globales
+
+TAMV trata la privacidad, seguridad, propiedad intelectual y transparencia de IA como controles dependientes del contexto. El repositorio no promete cumplimiento universal automático.
+
+La matriz PAT toma como referencias técnicas el GDPR de la UE, el EU AI Act cuando sea aplicable, la LFPDPPP de México, la LGPD de Brasil, CCPA/CPRA en California, PIPEDA en Canadá, UK GDPR/Data Protection Act 2018 en Reino Unido y revised FADP en Suiza. Para cada nuevo país deben añadirse jurisdicción, finalidad, base jurídica, retención, derechos, transferencias y avisos correspondientes.
+
+El principio operativo es más estricto que el mínimo documental: **cuando el sistema no conoce la jurisdicción o la base jurídica configurada, debe bloquear el tratamiento que requiera ese dato**.
+
+## 18. Evidencia y auditoría de esta evolución
+
+La evolución PAT se documenta mediante:
+
+- commits Git versionados;
+- migraciones numeradas;
+- vectores reproducibles;
+- pruebas Node;
+- OpenAPI 3.1;
+- auditoría hash-chain persistente;
+- política jurisdiccional;
+- procedimientos de importación;
+- NOTICE.md;
+- dossier técnico.
+
+No se declara CI verde, despliegue PAT en producción ni aplicación de las migraciones 0027/0028 en producción hasta contar con evidencia del entorno correspondiente.
+
+
+## Servidor MCP de investigación alphaXiv
+
+TAMV integra un puente de Model Context Protocol (MCP) en el servicio Isabella para conectar clientes autorizados con el corpus de investigación de alphaXiv. La página de producto y el diagrama de arquitectura están disponibles en [`/mcp`](app/mcp/page.tsx), y la guía operativa detallada está en [`docs/mcp/alphaxiv-mcp-bridge.md`](docs/mcp/alphaxiv-mcp-bridge.md).
+
+- **Endpoint alphaXiv:** `https://api.alphaxiv.org/mcp/v1`.
+- **Entrada TAMV:** `POST /api/mcp`; requiere el `MCP_SERVER_TOKEN` existente y autenticación Bearer antes de ejecutar herramientas.
+- **Secreto upstream:** `ALPHAXIV_MCP_API_KEY`, solo en el gestor de secretos/runtime de Isabella. No usar `NEXT_PUBLIC_`, no añadirlo al código del navegador ni guardarlo en Git.
+- **Catálogo dinámico:** los nombres de herramientas alphaXiv se exponen con el prefijo `alphaxiv__` para separarlos de las herramientas nativas de Isabella.
+- **Protocolo:** la entrada TAMV admite MCP moderno `2026-07-28` (stateless `server/discover` y `_meta`) y el modo heredado `2025-11-25`/revisiones anteriores. La conexión saliente con alphaXiv usa `2025-11-25`, que es la revisión que el proveedor anuncia.
+- **Transporte:** HTTP POST con JSON-RPC 2.0; el cliente alphaXiv hace `initialize`/`notifications/initialized` por intercambio independiente, acepta JSON y Server-Sent Events (SSE), y no persiste ni reenvía `Mcp-Session-Id`. Limita el tiempo de espera y el tamaño de respuesta.
+- **Familias de herramientas:** feeds y descubrimiento de artículos, lectura de papers y PDF, exploración de repositorios, descubrimiento de investigadores, biblioteca/notas y otras herramientas que la cuenta upstream permita.
+- **Escrituras upstream:** seguir investigadores, alterar carpetas/metadatos y publicar documentos quedan ocultos y bloqueados por defecto. Solo se habilitan mediante `ALPHAXIV_MCP_ALLOW_MUTATIONS=true`, tras revisar la cuenta alphaXiv y limitar los clientes MCP entrantes.
+- **Datos personales y cuota:** feeds personalizados, biblioteca/notas y listas de seguimiento requieren `ALPHAXIV_MCP_ALLOW_PRIVATE_LIBRARY=true`. `discover_papers` queda deshabilitado hasta `ALPHAXIV_MCP_ALLOW_MODEL_DISCOVERY=true` porque consume cuota del asistente.
+
+**Límite de evidencia:** el código y la documentación no prueban por sí solos que las credenciales estén configuradas, que el endpoint público esté desplegado o que exista una conexión alphaXiv funcional en producción. Esta integración utiliza una clave API de servidor; no afirma implementar el flujo interactivo OAuth 2.1.
+
+
+---
+
+## Acciones personalizadas y gobernanza de ejecución
+
+El repositorio incluye una acción local reutilizable para evaluar capacidades antes de permitir que un flujo continúe. Está diseñada siguiendo tres principios útiles para operaciones de agentes y automatización: capacidades explícitas, aprobación humana para acciones sensibles y recibos de auditoría.
+
+- Acción: [TAMV Governance Gate](.github/actions/tamv-governance-gate/README.md)
+- Implementación: [.github/actions/tamv-governance-gate/index.js](.github/actions/tamv-governance-gate/index.js)
+- Contrato de entradas y salidas: [.github/actions/tamv-governance-gate/action.yml](.github/actions/tamv-governance-gate/action.yml)
+- Pruebas unitarias: [.github/actions/tamv-governance-gate/test/index.test.js](.github/actions/tamv-governance-gate/test/index.test.js)
+- Flujo de pruebas multiplataforma: [.github/workflows/tamv-governance-gate-test.yml](.github/workflows/tamv-governance-gate-test.yml)
+
+La acción aplica denegación por defecto, no ejecuta comandos ni despliega por sí misma, y genera un recibo JSON con resumen SHA-256. El resumen permite detectar cambios respecto del digest registrado, pero no equivale a una firma digital ni a un registro inmutable. La aprobación debe proceder de un entorno protegido de GitHub; un input proporcionado por un pull request no es una fuente de autorización confiable.
+
+La acción es una implementación propia de TAMV inspirada en patrones generales de gobernanza presentes en proyectos como [EDDI](https://github.com/labsai/EDDI). No incorpora ni copia su código fuente. Antes de publicarla para consumo externo, sus pruebas multiplataforma deben completarse y la distribución debe fijarse a un SHA completo de una versión revisada.
+
+
+## Ejecución autónoma de pruebas y evidencia local
+
+TAMV incorpora un runner nativo alternativo para ejecutar verificaciones cuando GitHub Actions no asigna runners o no entrega logs útiles. Consulte [la guía del runner nativo](docs/ci/TAMV-NATIVE-TEST-RUNNER.md) y ejecute `node tools/tamv-native-runner.mjs quick` tras instalar las dependencias bloqueadas. Genera logs, códigos de salida, informes y hashes SHA-256 en `.tamv/evidence/`. La evidencia local no se presenta como un check de GitHub ni como certificación de producción. El workflow self-hosted es manual y exige registrar una máquina confiable; nunca ejecuta código de PR no confiable.

@@ -5,6 +5,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { assessOperation, federationMap } from "../lib/isabella/federation.ts";
 import { analyzeCandidate, freezeSpec, judge, verdictMatches, viewFor } from "../lib/nanolize/harness.ts";
 import { searchCorpus } from "../lib/isabella/orion.ts";
+import { handleIsabellaRequest } from "../lib/isabella/api.ts";
 import { createDefaultRegistry } from "../lib/skills/index.ts";
 import { buildCorpus } from "../scripts/build-isabella-corpus.mjs";
 import { nanolize } from "../scripts/nanolize.mjs";
@@ -94,4 +95,23 @@ test("el corpus ampliado responde con la sección pertinente", () => {
   assert.ok(first("quién puede silenciar en el foro").some((item) => item.source.includes("foro")));
   assert.ok(first("criptografía poscuántica Kyber Dilithium").some((item) => item.source.includes("capabilities") || item.source.includes("heptafederacion")));
   assert.ok(first("veredicto de Nanolize").some((item) => item.source === "docs/isabella/nanolize.md" && item.section));
+});
+
+test("las rutas nuevas de ISA-API exigen token y responden", async () => {
+  const env = { TAMV_INTERNAL_API_TOKEN: "t".repeat(40) };
+  const call = (method, path, body, token = env.TAMV_INTERNAL_API_TOKEN) =>
+    handleIsabellaRequest(
+      new Request(`http://localhost/api/v1/isabella/${path}`, {
+        method,
+        headers: { authorization: `Bearer ${token}`, "content-type": "application/json" },
+        body: body ? JSON.stringify(body) : undefined,
+      }),
+      path.split("/"),
+      { env },
+    );
+  assert.equal((await call("GET", "federation/map", undefined, "otro")).status, 401);
+  assert.equal((await (await call("GET", "federation/map")).json()).data.summary.total, 20);
+  assert.equal((await (await call("POST", "federation/assess", operation)).json()).data.verdict, "permit");
+  assert.equal((await call("POST", "nanolize/analyze", { baselineSource: "", candidateSource: "" })).status, 422);
+  assert.equal((await call("POST", "nanolize/analyze", { baselineSource, candidateSource })).status, 200);
 });

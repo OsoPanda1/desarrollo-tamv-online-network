@@ -6,6 +6,7 @@ import { TamvSectionMedia } from "@/components/tamv-section-media"
 import { LanguageSwitch } from "@/components/shared/language-switch"
 import { PageIntro } from "@/components/shared/page-intro"
 import { resolveLocale } from "@/lib/i18n"
+import { getServerSession } from "@/lib/auth-helpers"
 import { listRecentVisibleTopics, type RecentForumTopic } from "@/lib/forum/read"
 
 type SearchParams = Promise<{ lang?: string }>
@@ -26,6 +27,7 @@ const paths = [
 export default async function CommunityPage({ searchParams }: { searchParams: SearchParams }) {
   const locale = resolveLocale((await searchParams).lang)
   const english = locale === "en"
+  const session = await getServerSession()
   // Live forum activity. null means the database is unavailable; the page still renders.
   let recentTopics: RecentForumTopic[] | null = null
   try {
@@ -41,6 +43,29 @@ export default async function CommunityPage({ searchParams }: { searchParams: Se
           <div><p className="eyebrow">{english ? "START HERE" : "COMIENZA AQUÍ"}</p><h2>{english ? "Turn interest into a concrete contribution." : "Convierte tu interés en una contribución concreta."}</h2><p>{english ? "Find a repository, choose a tractable task and document what changed. Community participation is distinct from institutional research review." : "Encuentra un repositorio, elige una tarea abordable y documenta qué cambió. La participación comunitaria es distinta de la revisión institucional de investigación."}</p></div>
           <div className="community-dev-actions"><Link href="/ecosistema">{english ? "Browse projects" : "Explorar proyectos"} <ArrowUpRight aria-hidden="true" /></Link><Link href="/comunidad/proponer">{english ? "Submit a project" : "Publicar una propuesta"} <ArrowUpRight aria-hidden="true" /></Link><Link href="/foro">{english ? "Join the forum" : "Entrar al foro"} <ArrowUpRight aria-hidden="true" /></Link></div>
         </div>
+        <section className="community-dev-resource" aria-labelledby="community-join-title">
+          <div>
+            <p className="eyebrow">{english ? "PARTICIPATE" : "PARTICIPA"}</p>
+            <h2 id="community-join-title">{english ? "One account, one traceable path." : "Una cuenta, una ruta trazable."}</h2>
+            {session?.user
+              ? <p>{english ? "You are signed in. Follow your community application, keep your research profile current and open a conversation in the forum." : "Tu sesión está activa. Sigue tu solicitud de incorporación, mantén actualizado tu perfil de investigación y abre una conversación en el foro."}</p>
+              : <p>{english ? "Create an account to apply for community participation, keep a research profile and post in the forum. An account is not the same as an accepted membership, and every application is reviewed by a person." : "Crea una cuenta para solicitar incorporación comunitaria, mantener un perfil de investigación y publicar en el foro. Tener cuenta no equivale a una membresía aceptada; cada solicitud la revisa una persona."}</p>}
+          </div>
+          <div className="community-dev-resource-links">
+            {session?.user
+              ? <>
+                <Link href="/portal/membresia">{english ? "My community application" : "Mi solicitud de comunidad"} <ArrowUpRight aria-hidden="true" /></Link>
+                <Link href="/portal/perfil">{english ? "My research profile" : "Mi perfil de investigación"} <ArrowUpRight aria-hidden="true" /></Link>
+                <Link href="/portal/propuestas">{english ? "My proposals" : "Mis propuestas"} <ArrowUpRight aria-hidden="true" /></Link>
+                <Link href="/foro">{english ? "Open the forum" : "Abrir el foro"} <ArrowUpRight aria-hidden="true" /></Link>
+              </>
+              : <>
+                <Link href="/sign-up?next=%2Fforo">{english ? "Create an account" : "Crear una cuenta"} <ArrowUpRight aria-hidden="true" /></Link>
+                <Link href="/sign-in?next=%2Fforo">{english ? "Sign in" : "Iniciar sesión"} <ArrowUpRight aria-hidden="true" /></Link>
+                <Link href="/foro">{english ? "Read the forum first" : "Leer el foro primero"} <ArrowUpRight aria-hidden="true" /></Link>
+              </>}
+          </div>
+        </section>
         <div className="community-dev-paths">
           {paths.map((item) => { const Icon = item.icon; return <article className="community-dev-path" key={item.number}><div className="community-dev-path-top"><span>{item.number}</span><Icon aria-hidden="true" /></div><h2>{english ? item.titleEn : item.titleEs}</h2><p>{english ? item.bodyEn : item.bodyEs}</p><Link href={item.href}>{english ? item.actionEn : item.actionEs} <ArrowRight aria-hidden="true" /></Link></article> })}
         </div>

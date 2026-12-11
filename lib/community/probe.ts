@@ -46,7 +46,7 @@ const RUNTIME_PROBES: Record<string, string> = {
 const DATABASE_PROBE_TIMEOUT_MS = 1_200;
 
 function existsAll(references: readonly string[]): boolean {
-  return references.length > 0 && references.every((reference) => existsSync(join(process.cwd(), reference)));
+  return references.length > 0 && references.every((reference) => existsSync(join(/*turbopackIgnore: true*/ process.cwd(), reference)));
 }
 
 async function forumRuntimeObservation(): Promise<SignalObservation> {
