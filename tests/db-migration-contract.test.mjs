@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { auditRepositoryGaps } from "../scripts/audit-repository-gaps.mjs";
-import { createMigrationPlan, DOCUMENTED_LEGACY_COLLISIONS, loadMigrationFiles } from "../scripts/db-migration-contract.mjs";
+import { classifyMigrationBaseline, createMigrationPlan, DOCUMENTED_LEGACY_COLLISIONS, loadMigrationFiles } from "../scripts/db-migration-contract.mjs";
 
 const identity = {
   database: "tamv_test",
@@ -116,6 +116,34 @@ test("inconsistent tracking state and non-public schema are rejected", () => {
   );
 });
 
+test("only an empty public schema with the immutable bootstrap file may bootstrap", () => {
+  assert.equal(classifyMigrationBaseline({
+    trackingTableExists: false,
+    publicTableCount: 0,
+    migrationNames: ["0000_familiar_speedball.sql", "0001_integrity_indexes.sql"],
+  }), "bootstrap");
+  assert.equal(classifyMigrationBaseline({
+    trackingTableExists: true,
+    publicTableCount: 0,
+    migrationNames: ["0000_familiar_speedball.sql"],
+  }), "tracked");
+  assert.equal(classifyMigrationBaseline({
+    trackingTableExists: false,
+    publicTableCount: 1,
+    migrationNames: ["0000_familiar_speedball.sql"],
+  }), "untracked-existing-schema");
+  assert.equal(classifyMigrationBaseline({
+    trackingTableExists: false,
+    publicTableCount: 0,
+    migrationNames: ["0001_integrity_indexes.sql"],
+  }), "empty-without-baseline");
+  assert.throws(() => classifyMigrationBaseline({
+    trackingTableExists: false,
+    publicTableCount: -1,
+    migrationNames: [],
+  }), /Public table count is invalid/u);
+});
+
 test("invalid migration filenames, duplicate files, and malformed hashes are rejected", () => {
   assert.throws(
     () => createMigrationPlan({
@@ -158,6 +186,14 @@ test("duplicate numeric migration sequence numbers are rejected even when filena
     }),
     /Duplicate migration sequence number: 0009/,
   );
+});
+
+test("bootstrap migration precedes additive migrations and contains no destructive schema drops", async () => {
+  const directory = fileURLToPath(new URL("../migrations/", import.meta.url));
+  const files = await loadMigrationFiles(directory);
+  assert.equal(files[0].name, "0000_familiar_speedball.sql");
+  assert.match(files[0].sql, /CREATE TABLE "user"/u);
+  assert.doesNotMatch(files[0].sql, /\b(?:DROP TABLE|DROP SCHEMA|DROP DATABASE|TRUNCATE)\b/iu);
 });
 
 test("checked-in migration directory permits only the documented immutable legacy collisions", async () => {

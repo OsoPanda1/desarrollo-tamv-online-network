@@ -32,6 +32,15 @@ test("HCU immersive control invokes browser fullscreen and keeps an expanded fal
   assert.match(styles, /\.hcu-3d-shell\.is-immersive \.hcu-3d-stage/);
 });
 
+test("HCU motion respects reduced-motion preferences and provides user-triggered narration", () => {
+  assert.match(canvas, /matchMedia\("\(prefers-reduced-motion: reduce\)"\)/);
+  assert.match(canvas, /setMotion\(!preference\.matches\)/);
+  assert.match(canvas, /SpeechSynthesisUtterance/);
+  assert.match(canvas, /aria-pressed=\{speaking\}/);
+  assert.match(canvas, /disabled=\{!speechAvailable\}/);
+  assert.match(canvas, /window\.speechSynthesis\.cancel\(\)/);
+});
+
 test("HCU scenario actions route selected public and federation atoms into the simulator", () => {
   assert.match(experience, /onUseAtom=\{\(atomId\) => useAtomInScenario\(atomId, "public-graph-v1"\)\}/);
   assert.match(experience, /onUseAtom=\{\(atomId\) => useAtomInScenario\(atomId, "federations-v1"\)\}/);

@@ -1,4 +1,5 @@
 import { pool } from "@/lib/db";
+import { isStrongSecret } from "@/lib/evolution-engine/auth";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -17,9 +18,9 @@ export async function GET() {
     checks.database = "error";
   }
   checks.github_read_token = process.env.GITHUB_TOKEN_READ ? "ok" : "missing";
-  checks.webhook_secret = process.env.GITHUB_WEBHOOK_SECRET ? "ok" : "missing";
-  checks.admin_key = process.env.EVOLUTION_ADMIN_KEY ? "ok" : "missing";
-  checks.cron_secret = process.env.CRON_SECRET ? "ok" : "missing";
+  checks.webhook_secret = isStrongSecret(process.env.GITHUB_WEBHOOK_SECRET) ? "ok" : "missing_or_weak";
+  checks.admin_key = isStrongSecret(process.env.EVOLUTION_ADMIN_KEY) ? "ok" : "missing_or_weak";
+  checks.cron_secret = isStrongSecret(process.env.CRON_SECRET) ? "ok" : "missing_or_weak";
   const ok = Object.values(checks).every((v) => v === "ok");
   return Response.json({ ok, checks }, { status: ok ? 200 : 503, headers: { "cache-control": "no-store" } });
 }

@@ -34,6 +34,15 @@ export function isDocumentedLegacyCollision(sequence, names) {
   );
 }
 
+export function classifyMigrationBaseline({ trackingTableExists, publicTableCount, migrationNames }) {
+  if (typeof trackingTableExists !== "boolean") throw new Error("Migration tracker state is required.");
+  if (!Number.isInteger(publicTableCount) || publicTableCount < 0) throw new Error("Public table count is invalid.");
+  if (!Array.isArray(migrationNames)) throw new Error("Migration filenames are required.");
+  if (trackingTableExists) return "tracked";
+  if (publicTableCount > 0) return "untracked-existing-schema";
+  return migrationNames[0] === "0000_familiar_speedball.sql" ? "bootstrap" : "empty-without-baseline";
+}
+
 export async function loadMigrationFiles(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
   const names = entries

@@ -264,3 +264,10 @@ test("ORCID: el callback no usa el código ni el verificador en la redirección"
   assert.doesNotMatch(callback, /searchParams\.set\("state"/)
   assert.doesNotMatch(callback, /searchParams\.set\("code_verifier"/)
 })
+
+test("ORCID: callback redirects use configured site origins, never the request Host", () => {
+  const callback = read("app/api/v1/orcid/oauth/callback/route.ts")
+  assert.match(callback, /getSiteOrigin\(\)/)
+  assert.match(callback, /OFFICIAL_SITE_ORIGIN/)
+  assert.doesNotMatch(callback, /new URL\(request\.url\)\.origin/)
+})

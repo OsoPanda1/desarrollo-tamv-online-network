@@ -42,7 +42,7 @@ export function IntegrationHub({ integrations }: { integrations: IntegrationReco
         </div>
       </header>
       <section className="integration-summary" aria-label="Resumen del registro de integraciones">
-        <article><span className="integration-summary-label">Credenciales detectadas</span><strong>{configured}</strong><small>Presencia de configuración, no prueba de conectividad</small></article>
+        <article><span className="integration-summary-label">Configuración detectada</span><strong>{configured}</strong><small>Variables requeridas presentes; no prueba una respuesta del proveedor</small></article>
         <article><span className="integration-summary-label">Consultas públicas disponibles</span><strong>{available}</strong><small>Lectura de metadatos sin acceso de escritura</small></article>
         <article className={attention ? "has-attention" : ""}><span className="integration-summary-label">Pendientes o parciales</span><strong>{attention}</strong><small>Requieren configuración, pruebas o integración adicional</small></article>
       </section>

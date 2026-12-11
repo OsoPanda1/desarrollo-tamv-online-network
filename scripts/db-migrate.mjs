@@ -2,7 +2,7 @@ import { spawnSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import pg from "pg";
-import { createMigrationPlan, loadMigrationFiles } from "./db-migration-contract.mjs";
+import { classifyMigrationBaseline, createMigrationPlan, loadMigrationFiles } from "./db-migration-contract.mjs";
 
 const { Pool } = pg;
 const root = path.dirname(fileURLToPath(import.meta.url));
@@ -125,32 +125,32 @@ async function main() {
       throw new Error("The supplied plan digest does not match the current database target, migration files, or applied state. Re-plan and review before applying.");
     }
 
-    if (!trackingTableExists) {
-      const existingApplicationSchema = await client.query(
-        "SELECT to_regclass('public.' || chr(34) || 'user' || chr(34)) IS NOT NULL AS exists"
-      );
-      if (existingApplicationSchema.rows[0]?.exists === true) {
-        throw new Error("Application tables exist but public.tamv_schema_migrations is absent. Refusing to replay historical migrations; perform an approved baseline reconciliation first.");
-      }
-    }
-
-    // Strict read-only consistency checks must pass before the first schema write.
-    const preflight = spawnSync(process.execPath, [path.join(root, "db-preflight.mjs"), "--strict"], {
-      env: process.env,
-      stdio: "inherit",
-      timeout: 120_000,
+    const publicTables = await client.query(
+      "SELECT count(*)::int AS count FROM information_schema.tables " +
+      "WHERE table_schema = 'public' AND table_type = 'BASE TABLE' " +
+      "AND table_name <> 'tamv_schema_migrations'"
+    );
+    const baselineMode = classifyMigrationBaseline({
+      trackingTableExists,
+      publicTableCount: Number(publicTables.rows[0]?.count ?? 0),
+      migrationNames: plan.migrations.map(({ name }) => name),
     });
-    if (preflight.error || preflight.status !== 0) {
-      throw new Error("Migration blocked: strict database preflight did not pass. No migration was applied.");
+    if (baselineMode === "untracked-existing-schema") {
+      throw new Error("Application tables exist but public.tamv_schema_migrations is absent. Refusing to replay historical migrations; perform an approved baseline reconciliation first.");
+    }
+    if (baselineMode === "empty-without-baseline") {
+      throw new Error("The public schema is empty and no 0000_familiar_speedball.sql bootstrap migration is present. No migration was applied.");
     }
 
-    if (!trackingTableExists) {
-      await client.query(
-        "CREATE TABLE public.tamv_schema_migrations (" +
-        "name text PRIMARY KEY, " +
-        "sha256 text NOT NULL CHECK (sha256 ~ '^[0-9a-f]{64}$'), " +
-        "applied_at timestamptz NOT NULL DEFAULT now())"
-      );
+    if (baselineMode !== "bootstrap") {
+      const preflight = spawnSync(process.execPath, [path.join(root, "db-preflight.mjs"), "--strict"], {
+        env: process.env,
+        stdio: "inherit",
+        timeout: 120_000,
+      });
+      if (preflight.error || preflight.status !== 0) {
+        throw new Error("Migration blocked: strict database preflight did not pass. No migration was applied.");
+      }
     }
 
     if (plan.pending.length === 0) {
@@ -162,6 +162,14 @@ async function main() {
       console.log("Applying: " + migration.name);
       await client.query("BEGIN");
       try {
+        if (baselineMode === "bootstrap" && migration.name === "0000_familiar_speedball.sql") {
+          await client.query(
+            "CREATE TABLE public.tamv_schema_migrations (" +
+            "name text PRIMARY KEY, " +
+            "sha256 text NOT NULL CHECK (sha256 ~ '^[0-9a-f]{64}$'), " +
+            "applied_at timestamptz NOT NULL DEFAULT now())"
+          );
+        }
         await client.query(migration.sql);
         await client.query(
           "INSERT INTO public.tamv_schema_migrations (name, sha256) VALUES ($1, $2)",
@@ -193,6 +201,16 @@ async function main() {
     });
     if (verifiedPlan.pending.length > 0) {
       throw new Error("Post-apply verification found migrations still pending.");
+    }
+    if (baselineMode === "bootstrap") {
+      const bootstrapPreflight = spawnSync(process.execPath, [path.join(root, "db-preflight.mjs"), "--strict"], {
+        env: process.env,
+        stdio: "inherit",
+        timeout: 120_000,
+      });
+      if (bootstrapPreflight.error || bootstrapPreflight.status !== 0) {
+        throw new Error("Bootstrap migrations were recorded, but strict post-apply preflight failed. Preserve the schema and migration ledger; reconcile with a new forward migration.");
+      }
     }
     console.log("Migration verification passed for " + verifiedPlan.alreadyApplied.length + " migration(s).");
   } catch (error) {

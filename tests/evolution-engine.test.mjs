@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
 import test from "node:test";
-import { verifyBearer, verifyGitHubSignature } from "../lib/evolution-engine/auth.ts";
+import { isStrongSecret, verifyBearer, verifyGitHubSignature } from "../lib/evolution-engine/auth.ts";
+import { validatePushScan } from "../lib/evolution-engine/webhook.ts";
 import { runCycle } from "../lib/evolution-engine/cycle.ts";
 import { extractSignals, gatesOf, scoreSignals } from "../lib/evolution-engine/signals.ts";
 import { MIN_ABSOLUTE_SCORE, candidatesForSlot, planSelection, slotScore } from "../lib/evolution-engine/select.ts";
@@ -101,6 +102,46 @@ test("per-cycle cap keeps the highest gains and skips the rest", () => {
   const decisions = planSelection(slots, map, 1);
   assert.equal(decisions.filter((d) => d.action === "absorb").length, 1);
   assert.ok(decisions.some((d) => d.reason === "Límite de absorciones por ciclo"));
+});
+
+test("strong secrets require at least 32 characters", () => {
+  assert.equal(isStrongSecret(undefined), false);
+  assert.equal(isStrongSecret("x".repeat(31)), false);
+  assert.equal(isStrongSecret("x".repeat(32)), true);
+});
+
+test("webhook scans reject non-object and malformed payloads", () => {
+  assert.deepEqual(validatePushScan(null, "OsoPanda1", "master"), { kind: "invalid" });
+  assert.deepEqual(validatePushScan([], "OsoPanda1", "master"), { kind: "invalid" });
+  assert.deepEqual(validatePushScan({ repository: null }, "OsoPanda1", "master"), { kind: "invalid" });
+});
+
+test("webhook scans require a consistent repository identity and default-branch SHA", () => {
+  const payload = {
+    ref: "refs/heads/main",
+    after: "a".repeat(40),
+    repository: {
+      name: "library",
+      full_name: "OsoPanda1/library",
+      default_branch: "main",
+      owner: { login: "OsoPanda1" },
+    },
+  };
+  assert.deepEqual(validatePushScan(payload, "OsoPanda1", "master"), {
+    kind: "scan", repo: "library", sha: "a".repeat(40),
+  });
+  assert.deepEqual(validatePushScan({ ...payload, repository: { ...payload.repository, owner: { login: "elsewhere" } } }, "OsoPanda1", "master"), {
+    kind: "ignored", reason: "foreign owner",
+  });
+  assert.deepEqual(validatePushScan({ ...payload, ref: "refs/heads/feature" }, "OsoPanda1", "master"), {
+    kind: "ignored", reason: "non-default branch",
+  });
+  assert.deepEqual(validatePushScan({ ...payload, repository: { ...payload.repository, name: "../admin" } }, "OsoPanda1", "master"), {
+    kind: "invalid",
+  });
+  assert.deepEqual(validatePushScan({ ...payload, after: "0".repeat(40) }, "OsoPanda1", "master"), {
+    kind: "ignored", reason: "branch deleted",
+  });
 });
 
 test("GitHub signature verification uses HMAC and rejects tampering", () => {

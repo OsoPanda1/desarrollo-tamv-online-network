@@ -66,6 +66,47 @@ function titleOf(text, fallback) {
   return match ? match[1].trim() : fallback;
 }
 
+function sectionSlug(value) {
+  return value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/gu, "")
+    .replace(/[^a-z0-9]+/giu, "-")
+    .replace(/^-|-$/gu, "")
+    .toLowerCase() || "seccion";
+}
+
+export function splitDocumentSections(text, fallbackTitle) {
+  const normalized = text.replace(/\r\n/gu, "\n");
+  const headings = [...normalized.matchAll(/^(#{1,4})\s+(.+)\s*$/gmu)];
+  if (headings.length === 0) {
+    return [{ title: titleOf(normalized, fallbackTitle), text: normalized.trim(), level: 0, slug: "documento" }];
+  }
+
+  const sections = [];
+  const preamble = normalized.slice(0, headings[0].index).trim();
+  if (preamble.length >= 80) {
+    sections.push({ title: fallbackTitle, text: preamble, level: 0, slug: "introduccion" });
+  }
+
+  const occurrences = new Map();
+  headings.forEach((heading, index) => {
+    const title = heading[2].trim();
+    const start = heading.index;
+    const end = index + 1 < headings.length ? headings[index + 1].index : normalized.length;
+    const sectionText = normalized.slice(start, end).trim();
+    const baseSlug = sectionSlug(title);
+    const occurrence = (occurrences.get(baseSlug) ?? 0) + 1;
+    occurrences.set(baseSlug, occurrence);
+    sections.push({
+      title,
+      text: sectionText,
+      level: heading[1].length,
+      slug: occurrence === 1 ? baseSlug : `${baseSlug}-${occurrence}`,
+    });
+  });
+  return sections;
+}
+
 export function buildCorpus(projectRoot = root) {
   const documents = [];
   for (const source of SOURCES) {
@@ -86,7 +127,7 @@ export function buildCorpus(projectRoot = root) {
     });
   }
   documents.sort((left, right) => left.id.localeCompare(right.id));
-  return { schemaVersion: 1, semantics: "Índice local de documentos versionados; no es evidencia de producción.", documents };
+  return { schemaVersion: 1, semantics: "Índice reproducible de secciones de documentos versionados; sus hashes verifican el texto local, no son evidencia de producción.", documents };
 }
 
 function main() {
