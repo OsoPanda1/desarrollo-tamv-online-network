@@ -3399,7 +3399,33 @@ body:has(.tamv-origins-page) .isabella-launcher > svg {
 }
 .hcu-graph .hcu-3d-shell.is-immersive .hcu-3d-stage { min-height: 620px; }
 .hcu-graph .hcu-3d-control-deck { gap: 14px; }
-.hcu-graph .hcu-3d-caveat {
+.hcu-3d-record-index {
+  border-top: 1px solid rgba(119, 203, 207, .16);
+  background: linear-gradient(135deg, #081b29, #0b2635);
+  color: #d9e9ed;
+}
+.hcu-3d-record-index summary {
+  padding: 15px clamp(14px, 2.5vw, 26px);
+  color: #b4e5e1;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.hcu-3d-record-index summary:hover { color: #fff; }
+.hcu-3d-record-index summary:focus-visible,
+.hcu-3d-record-index button:focus-visible { outline: 3px solid #69d5c9; outline-offset: 3px; }
+.hcu-3d-record-index-content { padding: 0 clamp(14px, 2.5vw, 26px) 22px; }
+.hcu-3d-record-index-content > p { margin: 0 0 16px; color: #a8c0ca; font-size: 11px; line-height: 1.6; }
+.hcu-3d-record-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr)); gap: 12px; }
+.hcu-3d-record-group { min-width: 0; padding: 14px; border: 1px solid rgba(145, 199, 208, .16); background: rgba(255, 255, 255, .035); }
+.hcu-3d-record-group h4 { margin: 0 0 9px; color: #f1fbfc; font-size: 12px; }
+.hcu-3d-record-group ul { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.hcu-3d-record-group li { min-width: 0; }
+.hcu-3d-record-group button { width: 100%; padding: 7px 9px; border: 1px solid transparent; background: transparent; color: #b9cdd4; font-size: 11px; line-height: 1.45; text-align: left; overflow-wrap: anywhere; cursor: pointer; }
+.hcu-3d-record-group button:hover,
+.hcu-3d-record-group button[aria-pressed="true"] { border-color: rgba(105, 213, 201, .4); background: rgba(105, 213, 201, .1); color: #fff; }
+.hcu-3d-relation-index { grid-column: 1 / -1; }
+.hcu-3d-caveat {
   border-top: 1px solid rgba(119, 203, 207, .13);
   font-size: 11px;
 }

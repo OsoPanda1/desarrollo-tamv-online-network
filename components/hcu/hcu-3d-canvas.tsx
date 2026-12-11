@@ -169,6 +169,7 @@ export function Hcu3DCanvas({
   selection,
   locale = "es",
   onSelect,
+  onNavigateRecord,
 }: {
   graph: Graph
   visibleAtomIds: string[]
@@ -177,6 +178,7 @@ export function Hcu3DCanvas({
   selection: Hcu3DSelection
   locale?: Locale
   onSelect: (selection: Hcu3DSelection) => void
+  onNavigateRecord: (selection: Exclude<Hcu3DSelection, null>) => void
 }) {
   const english = locale === "en"
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -1012,6 +1014,39 @@ export function Hcu3DCanvas({
         <button type="button" className={immersive ? "is-active" : ""} aria-pressed={immersive} onClick={toggleImmersive}>{immersive ? (english ? "Exit immersive" : "Salir de inmersión") : (english ? "Immersive view" : "Vista inmersiva")}</button>
       </div>
     </div>
+    <details className="hcu-3d-record-index">
+      <summary>{english ? `Browse records without the canvas · ${graph.domains.length} domains · ${graph.atoms.length} atoms · ${graph.edges.length} relationships` : `Explorar registros sin usar el lienzo · ${graph.domains.length} dominios · ${graph.atoms.length} átomos · ${graph.edges.length} relaciones`}</summary>
+      <div className="hcu-3d-record-index-content">
+        <p>{english ? "Choose a record to focus it in the 3D field. This index exposes the same records to keyboard and assistive-technology users." : "Elige un registro para enfocarlo en el campo 3D. Este índice ofrece los mismos registros a quienes navegan con teclado o tecnologías de asistencia."}</p>
+        <div className="hcu-3d-record-groups">
+          {graph.domains.map((domain) => {
+            const domainName = localized(domain.nameEs, domain.nameEn, locale)
+            const domainAtoms = graph.atoms.filter((atom) => atom.domainId === domain.id)
+            return <section className="hcu-3d-record-group" key={domain.id} aria-labelledby={`hcu-record-domain-${domain.id}`}>
+              <h4 id={`hcu-record-domain-${domain.id}`}>{domainName}</h4>
+              <ul>
+                <li><button type="button" aria-pressed={selection?.kind === "domain" && selection.id === domain.id} onClick={() => onNavigateRecord({ kind: "domain", id: domain.id })}>{english ? "Focus domain" : "Enfocar dominio"}: {domainName}</button></li>
+                {domainAtoms.map((atom) => <li key={atom.id}><button type="button" aria-pressed={selection?.kind === "atom" && selection.id === atom.id} onClick={() => onNavigateRecord({ kind: "atom", id: atom.id })}>{localized(atom.nameEs, atom.nameEn, locale)}{atom.isQuarantined ? ` · ${english ? "quarantined" : "en cuarentena"}` : atom.isProvisional ? ` · ${english ? "provisional" : "provisional"}` : ""}</button></li>)}
+              </ul>
+            </section>
+          })}
+        </div>
+        {graph.edges.length > 0 && <section className="hcu-3d-record-group hcu-3d-relation-index" aria-labelledby="hcu-record-relations-title">
+          <h4 id="hcu-record-relations-title">{english ? "Declared relationships" : "Relaciones declaradas"}</h4>
+          <ul>{graph.edges.map((edge) => {
+            const source = edge.sourceAtomIds.map((id) => {
+              const atom = graph.atoms.find((item) => item.id === id)
+              return atom ? localized(atom.nameEs, atom.nameEn, locale) : id
+            }).join(" + ")
+            const target = edge.targetAtomIds.map((id) => {
+              const atom = graph.atoms.find((item) => item.id === id)
+              return atom ? localized(atom.nameEs, atom.nameEn, locale) : id
+            }).join(" + ")
+            return <li key={edge.id}><button type="button" aria-pressed={selection?.kind === "edge" && selection.id === edge.id} onClick={() => onNavigateRecord({ kind: "edge", id: edge.id })}>{source} {edge.sign > 0 ? "→" : "⊣"} {target} · {edge.evidenceStatus.toLowerCase().includes("hypoth") ? english ? "Hypothesis" : "Hipótesis" : edge.evidenceStatus}</button></li>
+          })}</ul>
+        </section>}
+      </div>
+    </details>
     <p className="hcu-3d-caveat">{english ? "Geometry, node size and animation are presentation encodings of declared records. They do not indicate physical distance, causal strength, independent verification or predicted outcomes." : "La geometría, el tamaño de los nodos y la animación son codificaciones visuales de registros declarados. No expresan distancia física, fuerza causal, verificación independiente ni resultados previstos."}</p>
   </div>
 }
