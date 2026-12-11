@@ -1,9 +1,10 @@
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { pool } from "@/lib/db";
 import { getRequestSession } from "@/lib/auth-helpers";
 import { apiError, apiJson, isSameOriginRequest, readOptionalJsonBody, RequestBodyError } from "@/lib/http";
 import { FORUM_LIMITS } from "@/lib/forum/policy";
 import { parseReactionInput, toggleForumReaction } from "@/lib/forum/reactions";
+import { getMemberStanding, writeDenial } from "@/lib/forum/standing";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -35,11 +36,22 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
   try {
     await client.query("BEGIN");
     await client.query('SELECT id FROM public."user" WHERE id=$1 FOR UPDATE', [session.user.id]);
+    const denial = writeDenial(await getMemberStanding(session.user.id, client), "");
+    if (denial) {
+      await client.query("ROLLBACK");
+      return apiError(denial, 403);
+    }
+    // Se cuenta cada pulsación (poner y quitar), no solo las filas que sobreviven.
+    const bucket = createHash("sha256").update(`forum-reaction:${session.user.id}`).digest("hex");
     const recent = await client.query(
-      "SELECT count(*)::int AS total FROM public.forum_reactions WHERE user_id=$1 AND created_at >= now() - interval '1 hour'",
-      [session.user.id],
+      `INSERT INTO public.tamv_rate_limit_counters (bucket, window_start_ms, hits)
+       VALUES ($1, (floor(extract(epoch FROM now()) / 3600) * 3600000)::bigint, 1)
+       ON CONFLICT (bucket, window_start_ms)
+       DO UPDATE SET hits = public.tamv_rate_limit_counters.hits + 1, updated_at = now()
+       RETURNING hits`,
+      [bucket],
     );
-    if (Number(recent.rows[0]?.total ?? 0) >= FORUM_LIMITS.reactionsPerHour) {
+    if (Number(recent.rows[0]?.hits ?? 0) > FORUM_LIMITS.reactionsPerHour) {
       await client.query("ROLLBACK");
       return apiError("Alcanzaste el límite de reacciones por hora.", 429);
     }

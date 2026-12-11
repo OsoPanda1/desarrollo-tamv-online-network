@@ -49,7 +49,6 @@ export interface AnubisPolicyDecision {
 const POLICY_VERSION = "anubis-defensive-policy/1.0.0" as const;
 const KNOWN_ACTIONS = new Set<string>(ANUBIS_DEFENSIVE_ACTIONS);
 const NON_EXECUTABLE_IMPACTS = new Set<AnubisImpact>(["P0_observe", "P1_recommend"]);
-const HIGH_IMPACT = new Set<AnubisImpact>(["P3_high_impact"]);
 const MAX_JUSTIFICATION_LENGTH = 2000;
 
 function isNonEmpty(value: unknown): value is string {

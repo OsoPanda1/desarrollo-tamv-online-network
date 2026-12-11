@@ -1,4 +1,3 @@
-import { randomUUID } from "node:crypto";
 import { pool } from "@/lib/db";
 import { getRequestSession } from "@/lib/auth-helpers";
 import { apiError, apiJson, isSameOriginRequest, readJsonBody, RequestBodyError } from "@/lib/http";

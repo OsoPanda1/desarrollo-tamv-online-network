@@ -16,7 +16,13 @@ export async function GET(_request: Request, context: { params: Promise<{ id: st
   const { id } = await context.params;
   if (!UUID_PATTERN.test(id)) return apiError("Archivo no encontrado.", 404);
 
-  const file = await getPublicAttachment(id);
+  let file: Awaited<ReturnType<typeof getPublicAttachment>>;
+  try {
+    file = await getPublicAttachment(id);
+  } catch (error) {
+    console.error("Community forum attachment read failed", error instanceof Error ? error.message : "unknown error");
+    return apiError("El archivo no está disponible temporalmente.", 503);
+  }
   if (!file) return apiError("Archivo no encontrado.", 404);
 
   return new Response(new Uint8Array(file.content), {

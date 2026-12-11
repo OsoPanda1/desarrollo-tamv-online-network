@@ -2,6 +2,7 @@ import "server-only"
 
 import { randomUUID } from "node:crypto"
 import { pool } from "@/lib/db"
+import { notifyForumMember } from "@/lib/forum/notify"
 import { isForumModeratorRole } from "@/lib/forum/permissions"
 import { FORUM_LIMITS, isForumReportReason } from "@/lib/forum/policy"
 
@@ -208,6 +209,24 @@ export async function resolveForumReport(
           note,
         ],
       )
+      const author = await client.query(`SELECT user_id AS "userId" FROM ${table} WHERE id = $1`, [targetId])
+      const reporters = await client.query(
+        `SELECT reporter_user_id AS "userId" FROM public.forum_reports WHERE target_type = $1 AND target_id = $2 AND status = 'open'`,
+        [targetType, targetId],
+      )
+      const replyId = targetType === "reply" ? targetId : null
+      if (author.rows[0]) {
+        await notifyForumMember(client, {
+          recipientId: author.rows[0].userId, actorId: actor.id, type: "moderation", topicId, replyId,
+          title: "Moderación ocultó un mensaje tuyo", body: `Motivo: ${note}`,
+        })
+      }
+      for (const reporter of reporters.rows) {
+        await notifyForumMember(client, {
+          recipientId: reporter.userId, actorId: actor.id, type: "report_resolved", topicId, replyId,
+          title: "Tu reporte fue atendido", body: "Moderación revisó el contenido que reportaste y lo ocultó.",
+        })
+      }
       await client.query(
         `UPDATE public.forum_reports
             SET status = 'actioned', resolved_by = $1, resolved_at = now(), resolution_note = $2
@@ -224,6 +243,13 @@ export async function resolveForumReport(
         WHERE id = $3`,
       [actor.id, note.length > 0 ? note : null, reportId],
     )
+    const dismissed = await client.query(`SELECT reporter_user_id AS "userId" FROM public.forum_reports WHERE id = $1`, [reportId])
+    if (dismissed.rows[0]) {
+      await notifyForumMember(client, {
+        recipientId: dismissed.rows[0].userId, actorId: actor.id, type: "report_resolved", topicId,
+        title: "Tu reporte fue revisado", body: "Moderación revisó el contenido y decidió mantenerlo visible.",
+      })
+    }
     await client.query("COMMIT")
     return { ok: true, status: "dismissed" }
   } catch (error) {

@@ -17,7 +17,7 @@ export async function authorizePatRequest(request: Request, governancePath: read
   principalId: userId, tenantId: process.env.TAMV_TENANT_ID?.trim() || "tamv", mfaVerified: false,
  });
  if (decision === null) return { ok: false, response: patError(503, "PAT_GOVERNANCE_CAPABILITY_NOT_MAPPED") };
- if (!decision.ok || !decision.allowed) return { ok: false, response: patError(decision.status, decision.code, decision.reason) };
+ if (!decision.ok) return { ok: false, response: patError(decision.status, decision.code, decision.reason) };
  return { ok: true, actor: { id: userId, role, governanceRevision: decision.revision } };
 }
 export type JsonBodyResult = { ok: true; value: unknown } | { ok: false; response: Response };

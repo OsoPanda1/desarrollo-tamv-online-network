@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { pool } from "@/lib/db";
 import { requireModeratorRequest } from "@/lib/auth-helpers";
+import { notifyForumMember } from "@/lib/forum/notify";
 import { apiError, apiJson, isSameOriginRequest, readJsonBody, RequestBodyError } from "@/lib/http";
 
 export const dynamic = "force-dynamic";
@@ -128,6 +129,17 @@ export async function POST(request: Request) {
         changedLock ? current.status ?? null : null,
         changedLock ? nextLockStatus ?? null : null,
       ]);
+    const author = await client.query(
+      entityType === "topic" ? "SELECT user_id FROM public.forum_topics WHERE id=$1" : "SELECT user_id FROM public.forum_replies WHERE id=$1",
+      [entityId],
+    );
+    if (author.rows[0]) {
+      await notifyForumMember(client, {
+        recipientId: author.rows[0].user_id, actorId: moderator.user.id, type: "moderation",
+        topicId: current.topic_id, replyId: entityType === "reply" ? entityId : null,
+        title: "Decisión de moderación sobre tu publicación", body: `Motivo: ${reason}`,
+      });
+    }
     await client.query("COMMIT");
     return apiJson({ ok: true, entityType, entityId, state: nextState, action });
   } catch (error) {
