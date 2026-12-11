@@ -195,11 +195,19 @@ async function main() {
     assert.ok(data.replies.length >= 2);
     expect(await call(null, "GET", "/api/forum/me/export"), 401);
   });
+  await check("Isabella responde con fuentes y enlaza temas del foro", async () => {
+    const topic = expect(await call(null, "GET", `/api/forum/topics/${topicId}`), 200);
+    const title = (topic.topic ?? topic).title;
+    const reply = expect(await call(author, "POST", "/api/isabella/ask", { question: `reglas del foro ${title}`.slice(0, 500) }), 200);
+    assert.equal(reply.data.mode, "local_extractive");
+    assert.ok(reply.data.relatedTopics.some((item) => item.id === topicId));
+  });
   await check("eliminar lo propio retira de la vista pública", async () => {
     expect(await call(helper, "DELETE", `/api/forum/topics/${topicId}`, {}), 403);
     expect(await call(author, "DELETE", `/api/forum/topics/${topicId}`, {}), 200);
     expect(await call(null, "GET", `/api/forum/topics/${topicId}`), 404);
     expect(await call(null, "GET", `/api/forum/topics/${topicId}/citation`), 404);
+    expect(await call(mod, "POST", "/api/forum/moderation", { entityType: "topic", entityId: topicId, visibility: "visible", reason: "Intento de restaurar lo retirado." }), 409);
   });
   await check("páginas del foro responden", async () => {
     for (const path of ["/foro", "/foro/reglas", "/comunidad", "/api/v1/community/status", "/api/v1/community/modules"]) {

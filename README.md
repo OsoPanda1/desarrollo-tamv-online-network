@@ -51,7 +51,105 @@
 
 ---
 
-## Estado operativo de la comunidad (corte 2026-12-10)
+## Estado real: qué funciona y qué no
+
+**En una línea:** la plataforma, el foro e Isabella funcionan en un servidor local con PostgreSQL; **producción no está lista**.
+
+| Medida | Valor | Qué significa |
+|---|---:|---|
+| Preparación para producción verificada | **65 %** | Controles presentes y conectados en el repositorio ([marcador](docs/production/readiness-scorecard.md)). |
+| Techo condicional | **80 %** | Si lo declarado se confirma ejecutándolo. |
+| Funciones construidas | ver tabla | Conteo de funciones, no de producción. |
+
+**Producción observada el 2026-12-11** (`https://desarrollo-tamv-online-network.vercel.app`, versión anterior a estos cambios): `/api/health` respondió `ok` y `/isabella` cargó; `/foro` y `/api/health/ready` respondieron con error del servidor. La causa no se pudo comprobar desde fuera.
+
+<!-- functional-status:start -->
+Revisado el 2026-12-11. **35 funciones**: 25 construidas (**71 %**), de ellas 8 comprobadas en un servidor local (**23 %** del total). Es un conteo de funciones sin ponderar por tamaño ni importancia, y ninguna cifra mide lo que está funcionando en producción.
+
+| Estado | Funciones | % |
+|---|---:|---:|
+| Comprobada en un servidor local | 8 | 23 % |
+| Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | 10 | 29 % |
+| Implementada, requiere configurar un servicio externo | 7 | 20 % |
+| Parcial | 2 | 6 % |
+| No implementada | 8 | 23 % |
+
+| Área | Función | Estado | Evidencia |
+|---|---|---|---|
+| Comunidad | Foro: publicar, responder, reaccionar, encuestas, eventos, citas | Comprobada en un servidor local | `pnpm smoke:forum` |
+| Comunidad | Foro: niveles de confianza, reportes, moderación y silencios | Comprobada en un servidor local | `pnpm smoke:forum` |
+| Comunidad | Exportación de los datos propios del foro | Comprobada en un servidor local | `pnpm smoke:forum` |
+| Comunidad | Solicitud de incorporación de miembros con decisión humana | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `tests/` |
+| Cuentas | Registro, inicio de sesión y sesión por rol | Comprobada en un servidor local | `pnpm smoke:forum` |
+| Cuentas | Recuperación de contraseña y verificación de correo | No implementada | `lib/auth.ts` |
+| Cuentas | Eliminación de la cuenta por la propia persona | No implementada | `app/api/account` |
+| Isabella | Preguntas y respuestas locales con fuentes | Comprobada en un servidor local | `tests/isabella-answer.test.mjs, pnpm smoke:forum` |
+| Isabella | Búsqueda léxica en el corpus | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `tests/isabella-public-search.test.mjs` |
+| Isabella | Evaluación gobernada de operaciones (Razón de Estado Digital) | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `tests/isabella-federation-nanolize.test.mjs` |
+| Isabella | Nanolize: verificar reducciones de código | Comprobada en un servidor local | `pnpm nanolize examples/nanolize/forum-offset` |
+| Isabella | Chat generativo con modelo externo | Implementada, requiere configurar un servicio externo | `app/api/isabella/chat` |
+| Isabella | Guía generativa de la web | Implementada, requiere configurar un servicio externo | `app/api/assistant` |
+| Isabella | Modelo de lenguaje propio entrenado | No implementada | `data/isabella/capabilities.json` |
+| Investigación | Propuestas, revisión editorial, apelación y publicaciones | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `tests/` |
+| Investigación | Perfiles de investigación y catálogo de proyectos | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `tests/` |
+| Investigación | Enciclopedia y base de conocimiento | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `tests/encyclopedia-*.test.mjs` |
+| Investigación | Vinculación ORCID | Implementada, requiere configurar un servicio externo | `app/api/v1/orcid` |
+| Investigación | Puente MCP con alphaXiv | Implementada, requiere configurar un servicio externo | `services/isabella` |
+| Investigación | Emisión de DOI | No implementada | `docs/community/foro-tamv.md` |
+| Evidencia | Recibos verificables MSR v2 y vectores | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `pnpm msr:v2:vectors:check` |
+| Evidencia | TAMV PAT (anclas multimodales) | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `tests/` |
+| Evidencia | Anclaje externo con sello de tiempo | No implementada | `docs/` |
+| Plataforma | Páginas públicas, incluso sin base de datos | Comprobada en un servidor local | `pnpm smoke:pages` |
+| Plataforma | Creación de una base nueva y migraciones | Comprobada en un servidor local | `pnpm db:bootstrap` |
+| Plataforma | Logros e insignias | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `tests/` |
+| Plataforma | Mapa territorial HCU | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `tests/` |
+| Plataforma | Colaboración gobernada sobre GitHub | Implementada, requiere configurar un servicio externo | `app/api/v1/collaboration` |
+| Plataforma | TAMV Pass (identidad firmada) | Implementada, requiere configurar un servicio externo | `app/api/tamv-pass` |
+| Plataforma | Membresías y cobro con Stripe (desactivado) | Implementada, requiere configurar un servicio externo | `app/api/billing` |
+| Plataforma | Social Relay | Parcial | `app/api/social-relay` |
+| Plataforma | Motor de evolución | Parcial | `lib/evolution-engine` |
+| Plataforma | Correo y notificaciones push | No implementada | `docs/community/foro-tamv.md` |
+| Infraestructura | Criptografía poscuántica | No implementada | `docs/isabella/heptafederacion.md` |
+| Infraestructura | Federación distribuida, consenso, Kafka y Kubernetes | No implementada | `docs/isabella/heptafederacion.md` |
+<!-- functional-status:end -->
+
+Se edita en `data/production/functional-status.json` y se regenera con `pnpm status:functions`.
+
+### Isabella en dos minutos
+
+Abre `/isabella` y pregunta, o llama a la API local (mismo origen):
+
+```bash
+curl -X POST http://localhost:3000/api/isabella/ask \
+  -H 'Origin: http://localhost:3000' -H 'Content-Type: application/json' \
+  -d '{"question":"¿Quién puede silenciar en el foro?"}'
+```
+
+Responde con frases literales de la documentación, numera sus fuentes, declara los términos que no encuentra y se niega si no hay evidencia. No es un modelo generativo: no razona sobre lo que no está escrito, entiende sobre todo español y puede elegir un extracto poco relevante. No requiere cuenta, no guarda la conversación y funciona aunque falle la base de datos.
+
+### Puesta en producción: pasos pendientes
+
+1. Configurar en el entorno `DATABASE_URL`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `APP_URL` y `TAMV_RATE_LIMIT_SALT` (los dos secretos, de 32 caracteres o más).
+2. Hacer copia de la base y aplicar migraciones: `pnpm db:preflight`, `pnpm db:migrate:plan`, `pnpm db:migrate:apply --plan-digest …` (base vacía: `pnpm db:bootstrap`).
+3. Desplegar y exigir `200` en `/api/health/ready`; después `pnpm deploy:verify`.
+4. Asignar el primer rol de moderación y recorrer el foro en el entorno real.
+5. Antes de abrir al público: recuperación de contraseña, borrado de cuenta, copias restaurables, alertas y revisión legal.
+
+### Deuda técnica conocida
+
+| Deuda | Por qué sigue |
+|---|---|
+| Sin recuperación de contraseña ni verificación de correo | Falta elegir proveedor de correo. |
+| No hay borrado de cuenta; las bitácoras impiden borrar usuarios con actividad auditada | Requiere decidir la política de anonimización. |
+| La búsqueda léxica de `/isabella` deja de responder sin base de datos (las preguntas no) | Su límite de tasa es estricto por diseño. |
+| Dos pares de migraciones comparten número (0016, 0017) | Renombrarlas rompería bases ya migradas. |
+| OpenAPI no cubre todas las rutas | Documentación incremental. |
+| CI remoto bloqueado | Facturación de GitHub, según la documentación del repositorio. |
+| `services/isabella` es un segundo proyecto con dependencias propias | Unificarlo es una migración aparte. |
+
+---
+
+## Estado operativo de la comunidad (corte 2026-12-11)
 
 El foro TAMV (`/foro`, reglas en `/foro/reglas`) está implementado y se probó de extremo a extremo contra un servidor y una base PostgreSQL **locales** (`pnpm smoke:forum`). Detalle completo en [docs/community/foro-tamv.md](docs/community/foro-tamv.md).
 
@@ -210,7 +308,7 @@ El **ledger híbrido de evidencia TTS** es un piloto local separado de MSR v2 y 
 
 ### 4.9 IA local y acotada
 
-`lib/isabella/` implementa módulos deterministas, sin LLM externo y sin red:
+`lib/isabella/` implementa módulos deterministas, sin LLM externo y sin red. `answer.ts` los hace conversables: recupera secciones, cita frases y se niega sin evidencia (`/api/isabella/ask`).
 
 | Módulo | Función |
 |---|---|
@@ -222,7 +320,7 @@ El **ledger híbrido de evidencia TTS** es un piloto local separado de MSR v2 y 
 | **Razón de Estado Digital** | Dictamen previo de una operación (impacto, riesgo, seguridad, política) con huellas encadenadas; nunca ejecuta. |
 | **Nanolize** | Análisis estático de reducciones de código; la verificación de conducta se corre por línea de órdenes. |
 
-El corpus pasó de 12 a **24 documentos versionados**: se sumaron el registro de capacidades, la arquitectura heptafederada, Nanolize, el foro, la gobernanza comunitaria y la arquitectura de Isabella. Se regenera con `pnpm isabella:corpus` y se valida con `pnpm isabella:corpus:check`.
+El corpus pasó de 12 a **25 documentos versionados**: se sumaron el registro de capacidades, la arquitectura heptafederada, Nanolize, el foro, la gobernanza comunitaria y la arquitectura de Isabella. Se regenera con `pnpm isabella:corpus` y se valida con `pnpm isabella:corpus:check`.
 
 El [registro de capacidades](data/isabella/capabilities.json) contrasta veinte capacidades propuestas con el código: **3 implementadas, 13 parciales y 4 no implementadas**. Kubernetes, Kafka, criptografía poscuántica y malla de servicios son objetivo, no estado ([detalle](docs/isabella/heptafederacion.md)).
 
@@ -273,60 +371,39 @@ Las cifras de horas de desarrollo que aparecen en publicaciones del autor son **
 
 ## 6. Qué está implementado y es reproducible
 
-Conteos recalculados el 2026-12-10 sobre la rama `claude/foro-tamv-comunidad-nanolize`, ya integrada con `main` (`1932221`):
+El detalle por función está en [Estado real](#estado-real-qué-funciona-y-qué-no). Conteos del 2026-12-11: 75 páginas, 142 Route Handlers, 236 archivos TypeScript en `lib/`, 134 componentes, 33 migraciones, 187 archivos de prueba, 39 rutas en OpenAPI, 25 documentos en el corpus de Isabella y 56 scripts npm.
 
-| Artefacto | Cantidad |
-|---|---:|
-| Páginas (`app/**/page.tsx`) | 75 |
-| Route Handlers (`app/**/route.ts`) | 141 |
-| Archivos TypeScript de dominio (`lib/`) | 232 |
-| Componentes (`components/**/*.tsx`) | 132 |
-| Migraciones SQL versionadas | 33 |
-| Archivos de prueba | 185 |
-| Rutas en OpenAPI | 38 |
-| Documentos del corpus Isabella | 24 |
-| Scripts npm | 54 |
-
-### Verificación funcional local — 2026-12-10
+### Verificación local — 2026-12-11
 
 | Comprobación | Resultado |
 |---|---|
-| `pnpm test` | 1228 pruebas, 1228 aprobadas |
-| `pnpm typecheck` | Sin errores |
-| `pnpm build` | Correcto, sustituyendo temporalmente las fuentes de Google (sin acceso de red en el entorno de prueba) |
+| `pnpm test` | 1237 pruebas, 1237 aprobadas |
+| `pnpm typecheck` y `pnpm build` | Correctos, sin acceso a Google Fonts |
 | `pnpm db:bootstrap` | Base vacía creada: línea base y 33 migraciones |
-| `pnpm smoke:forum` | 17 escenarios correctos, 0 fallidos |
-| `pnpm env:check` | 102 documentadas, 0 sin documentar, 0 sin uso |
-| `pnpm security:secrets` | Sin credenciales de alta confianza |
-| `pnpm isabella:corpus:check` | 24 documentos actualizados |
-| `pnpm audit:gaps -- --strict` | 0 hallazgos altos; 2 avisos de colisiones históricas |
+| `pnpm smoke:forum` | 18 escenarios correctos, 0 fallidos |
+| `pnpm smoke:pages` | 65/65 páginas sin parámetros, con y sin base de datos |
+| `pnpm env:check` y `pnpm security:secrets` | Sin variables sin documentar ni credenciales detectadas |
+| `pnpm audit` (raíz y `services/isabella`) | Sin vulnerabilidades conocidas |
+| `services/isabella` | Typecheck correcto y 2951 pruebas aprobadas |
+| `pnpm audit:gaps -- --strict` | 0 hallazgos altos; 2 avisos de numeración histórica |
 
 Estos resultados son **locales**. No equivalen a CI remoto verde ni a producción verificada.
 
-### Comandos base
+### Comandos
 
 ```bash
 pnpm install --frozen-lockfile
-pnpm env:check
-pnpm test
-pnpm typecheck
-pnpm build
-```
-
-Comandos de dominio:
-
-```bash
+pnpm typecheck && pnpm test && pnpm build
 pnpm db:bootstrap          # SOLO base vacía: línea base + migraciones
 pnpm db:preflight          # lectura, sin aplicar cambios
-pnpm db:migrate:plan       # plan de migraciones
-pnpm deploy:verify         # comprobación HTTP en vivo
-pnpm deploy:verify:check   # valida la evidencia versionada sin red
-pnpm readiness:scorecard   # regenera el marcador
-pnpm isabella:corpus:check
+pnpm db:migrate:plan
 pnpm smoke:forum           # SOLO servidor y base locales
-pnpm msr:v2:vectors:check
-pnpm security:secrets
-pnpm audit:gaps -- --strict
+pnpm smoke:pages           # ninguna página con error de servidor
+pnpm isabella:corpus       # regenera el corpus de Isabella
+pnpm status:functions      # regenera la tabla de funciones
+pnpm readiness:scorecard
+pnpm deploy:verify
+pnpm security:secrets && pnpm env:check && pnpm audit
 ```
 
 ---
@@ -352,7 +429,7 @@ Comprobado:
 
 Lo desplegado y observado es una **superficie HTTP pública**. No se observó base de datos conectada, readiness 200, escritura, autenticación real, pagos, ORCID, foro o social relay contra PostgreSQL.
 
-La evidencia se refiere a `b062e18`; no cubre los cambios documentales posteriores ni debe extrapolarse a ellos. El árbol de trabajo actual (HEAD local `d2f0c91` más los cambios de esta revisión) **no está desplegado**.
+La evidencia se refiere a `b062e18` y no cubre cambios posteriores. La observación del 2026-12-11 (arriba) muestra `/foro` con error. Los cambios de la rama `claude/foro-tamv-comunidad-nanolize` **no están desplegados**.
 
 ### 7.1 Infraestructura e integraciones: qué existe y qué falta
 
@@ -363,8 +440,8 @@ La evidencia se refiere a `b062e18`; no cubre los cambios documentales posterior
 | Feature flags | `evo_flags` para el motor de evolución; el resto se controla por entorno (`TAMV_RATE_LIMIT_ENABLED`, `EVOLUTION_*`). | Flags en base de datos y variables de entorno; sin proveedor externo. | Catálogo único, auditoría de cambios y despliegue gradual si se adopta un proveedor. |
 | Webhooks | Stripe (`/api/webhooks/stripe`), GitHub (`/api/v1/collaboration/webhooks/github`) y motor de evolución (`/api/evolution-engine/webhook`), con verificación de firma y ledger idempotente. | Implementados y cubiertos por pruebas locales. No hay endpoints registrados ni secretos de producción observados. | Registrar endpoints, secretos, reintentos, alertas y evidencia de entregas reales. |
 | Base de datos | Drizzle ORM sobre PostgreSQL; 33 migraciones con plan/apply por digest; `db:bootstrap` para bases vacías. | Verificado en una base local nueva; producción no verificada. | `DATABASE_URL` de producción, aplicación de migraciones y backup restaurable. |
-| APIs | 141 Route Handlers; OpenAPI documenta 38 rutas. | Contrato versionado; no todas las rutas están documentadas ni desplegadas. | Documentar las rutas restantes y publicar una base URL verificada. |
-| Scripts | 54 scripts npm: pruebas, compuertas, migraciones, evidencia, presentación, conocimiento y verificación de despliegue. | Ejecutables en local; la CI no corre por el bloqueo de facturación. | Ejecución en CI y publicación de resultados por commit. |
+| APIs | 142 Route Handlers; OpenAPI documenta 39 rutas. | Contrato versionado; no todas las rutas están documentadas ni desplegadas. | Documentar las rutas restantes y publicar una base URL verificada. |
+| Scripts | 56 scripts npm: pruebas, compuertas, migraciones, evidencia, presentación, conocimiento y verificación de despliegue. | Ejecutables en local; la CI no corre por el bloqueo de facturación. | Ejecución en CI y publicación de resultados por commit. |
 
 Ninguna de estas filas se convierte en "listo" por existir el archivo: la columna de estado separa lo implementado de lo operativo.
 
@@ -492,27 +569,7 @@ Las versiones exactas se leen de `package.json` y del lockfile; esta lista no im
 
 ## 13. Estado del release
 
-| Dimensión | Estado |
-|---|---|
-| Aplicación y documentación | Implementadas |
-| Suite local | 1228/1228 (2026-12-10) |
-| Foro de extremo a extremo | 17/17 en PostgreSQL local (2026-12-10) |
-| Typecheck y build local | Correctos |
-| Autenticación de extremo a extremo | 15/15 en PostgreSQL desechable (2026-12-08) |
-| Migraciones en base nueva | 33/33 con `db:bootstrap` (2026-12-10) |
-| Despliegue observado | `b062e18`, 11/11 comprobaciones HTTP |
-| Readiness | 503 en la última observación; base de datos no configurada |
-| CI remoto | Bloqueado por facturación de GitHub |
-| Migraciones aplicadas en producción | No verificadas |
-| Cobros | Desactivados |
-| ORCID | Sin retorno real |
-| Auditoría externa | Ausente |
-| PQC | No implementada |
-| Consenso distribuido | No implementado |
-| Anclaje externo | No implementado (diseño en el manual) |
-| Marcador | 65 % verificado / 80 % techo / 72,5 % heurístico |
-
-**Conclusión:** el proyecto es ambicioso en su visión y riguroso en sus límites. Lo que funciona hoy es una base institucional, documental y de gobernanza reproducible, y un módulo criptográfico de recibos verificables. Lo que falta exige infraestructura viva, CI, staging, respaldos, alertas, proveedores externos y aprobaciones. Ese es el trabajo pendiente.
+No hay release de producción. El estado vigente está en [Estado real](#estado-real-qué-funciona-y-qué-no) y en el [marcador](docs/production/readiness-scorecard.md); los bloqueos externos, en la sección 8. Cobros desactivados, ORCID sin retorno real, sin auditoría externa, sin PQC ni consenso distribuido.
 
 ---
 

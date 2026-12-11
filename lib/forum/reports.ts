@@ -5,12 +5,11 @@ import { pool } from "@/lib/db"
 import { notifyForumMember } from "@/lib/forum/notify"
 import { isForumModeratorRole } from "@/lib/forum/permissions"
 import { FORUM_LIMITS, isForumReportReason } from "@/lib/forum/policy"
+import { UUID_PATTERN } from "../validation/uuid.ts"
 
 export type ForumReportError = { ok: false; status: 400 | 401 | 403 | 404 | 409 | 429 | 503; error: string }
 
 type Actor = { id: string; role: string }
-
-const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
 
 function asRecord(value: unknown): Record<string, unknown> | null {
   return value && typeof value === "object" && !Array.isArray(value) ? (value as Record<string, unknown>) : null
