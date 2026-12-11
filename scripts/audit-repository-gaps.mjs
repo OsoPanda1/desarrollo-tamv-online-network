@@ -198,8 +198,8 @@ const assetPattern = /["'`](\/[^"'`\s]+\.(?:svg|png|jpg|jpeg|webp|gif|ico|json|b
   }
   const sequence = [...sequenceOwners.keys()].map(Number).sort((a, b) => a - b);
   for (let index = 0; index < sequence.length; index += 1) {
-    if (sequence[index] !== index + 1) {
-      add("high", "migration-sequence-gap", `migration sequence is missing ${String(index + 1).padStart(4, "0")} before ${String(sequence[index]).padStart(4, "0")}`);
+    if (sequence[index] !== index) {
+      add("high", "migration-sequence-gap", `migration sequence is missing ${String(index).padStart(4, "0")} before ${String(sequence[index]).padStart(4, "0")}`);
       break;
     }
   }

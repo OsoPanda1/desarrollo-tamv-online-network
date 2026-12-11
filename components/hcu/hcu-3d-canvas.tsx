@@ -191,8 +191,11 @@ export function Hcu3DCanvas({
   const [playing, setPlaying] = useState(false)
   const [immersive, setImmersive] = useState(false)
   const [showLabels, setShowLabels] = useState(false)
+  const [speechAvailable, setSpeechAvailable] = useState(false)
+  const [speaking, setSpeaking] = useState(false)
   const [layers, setLayers] = useState({ orbits: true, flows: true, density: true, risk: false, evidence: true })
   const playingRef = useRef(false)
+  const speechRef = useRef<SpeechSynthesisUtterance | null>(null)
   const layersRef = useRef(layers)
   const showLabelsRef = useRef(showLabels)
   const cameraRef = useRef<CameraState>({ ...INITIAL_CAMERA })
@@ -202,6 +205,20 @@ export function Hcu3DCanvas({
   playingRef.current = playing
   layersRef.current = layers
   showLabelsRef.current = showLabels
+
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const syncMotionPreference = () => setMotion(!preference.matches)
+    syncMotionPreference()
+    preference.addEventListener("change", syncMotionPreference)
+    return () => preference.removeEventListener("change", syncMotionPreference)
+  }, [])
+
+  useEffect(() => {
+    if (!window.speechSynthesis || typeof window.SpeechSynthesisUtterance !== "function") return
+    setSpeechAvailable(true)
+    return () => window.speechSynthesis.cancel()
+  }, [])
 
   useEffect(() => {
     const selected = selection
@@ -881,6 +898,40 @@ export function Hcu3DCanvas({
     setPlaying(next)
     requestRenderRef.current?.()
   }
+  function toggleNarration() {
+    if (!speechAvailable) return
+    if (speaking) {
+      window.speechSynthesis.cancel()
+      speechRef.current = null
+      setSpeaking(false)
+      return
+    }
+
+    const current = propsRef.current
+    const selected = current.selection
+    let narration = current.locale === "en"
+      ? `H C U knowledge field. ${current.graph.domains.length} domains, ${current.graph.atoms.length} atoms, and ${current.graph.edges.length} declared relationships.`
+      : `Campo de conocimiento H C U. ${current.graph.domains.length} dominios, ${current.graph.atoms.length} átomos y ${current.graph.edges.length} relaciones declaradas.`
+
+    if (selected?.kind === "domain") {
+      const domain = current.graph.domains.find((item) => item.id === selected.id)
+      if (domain) narration = `${localized(domain.nameEs, domain.nameEn, current.locale)}. ${localized(domain.descriptionEs, domain.descriptionEn, current.locale)}`
+    } else if (selected?.kind === "atom") {
+      const atom = current.graph.atoms.find((item) => item.id === selected.id)
+      if (atom) narration = `${localized(atom.nameEs, atom.nameEn, current.locale)}. ${localized(atom.descriptionEs, atom.descriptionEn, current.locale)}${atom.isProvisional ? (current.locale === "en" ? " Provisional record." : " Registro provisional.") : ""}${atom.isQuarantined ? (current.locale === "en" ? " Quarantined." : " En cuarentena.") : ""}`
+    } else if (selected?.kind === "edge") {
+      const edge = current.graph.edges.find((item) => item.id === selected.id)
+      if (edge) narration = `${edge.sourceTitle ?? (current.locale === "en" ? "Declared relationship" : "Relación declarada")}. ${edge.evidenceStatus}. ${edge.sourceUrl ? (current.locale === "en" ? "Source link declared." : "Incluye una fuente declarada.") : (current.locale === "en" ? "No source URL declared." : "Sin URL de fuente declarada.")}`
+    }
+
+    const utterance = new SpeechSynthesisUtterance(narration)
+    utterance.lang = current.locale === "en" ? "en-US" : "es-MX"
+    utterance.onend = () => setSpeaking(false)
+    utterance.onerror = () => setSpeaking(false)
+    speechRef.current = utterance
+    setSpeaking(true)
+    window.speechSynthesis.speak(utterance)
+  }
   function zoomBy(factor: number) {
     const camera = cameraRef.current
     camera.targetZoom = clamp(camera.targetZoom * factor, 0.5, 2.5)
@@ -953,6 +1004,7 @@ export function Hcu3DCanvas({
       </div>
       <div className="hcu-3d-camera-controls" role="group" aria-label={english ? "Camera controls" : "Controles de cámara"}>
         <button type="button" aria-pressed={playing} onClick={() => setMotion(!playing)}>{playing ? (english ? "Pause field" : "Pausar campo") : (english ? "Resume motion" : "Reanudar movimiento")}</button>
+        <button type="button" aria-pressed={speaking} disabled={!speechAvailable} onClick={toggleNarration} title={!speechAvailable ? (english ? "Speech synthesis is not available in this browser" : "Este navegador no ofrece síntesis de voz") : undefined}>{speaking ? (english ? "Stop narration" : "Detener narración") : (english ? "Listen to description" : "Escuchar descripción")}</button>
         <button type="button" aria-pressed={showLabels} onClick={() => { setShowLabels((value) => !value); requestRenderRef.current?.() }}>{showLabels ? (english ? "Hide labels" : "Ocultar etiquetas") : (english ? "Show labels" : "Mostrar etiquetas")}</button>
         <button type="button" onClick={() => zoomBy(0.88)} aria-label={english ? "Zoom out" : "Alejar"}>−</button>
         <button type="button" onClick={() => zoomBy(1.14)} aria-label={english ? "Zoom in" : "Acercar"}>＋</button>
