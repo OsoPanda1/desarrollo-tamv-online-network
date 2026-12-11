@@ -16,7 +16,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 export const CORPUS_PATH = "data/isabella/corpus.json";
-const MAX_CHARS = 24_000;
+const MAX_CHARS = 48_000;
 
 const SOURCES = [
   { path: "README.md", tags: ["institucional", "vision", "estado"] },
@@ -31,7 +31,34 @@ const SOURCES = [
   { path: "docs/governance/agent-governance-notebook.md", tags: ["gobernanza", "agentes"] },
   { path: "docs/governance/operational-unification.md", tags: ["operacion", "incidentes"] },
   { path: "docs/presentation/tamv-executive-brief.md", tags: ["presentacion", "consejo"] },
+  { path: "data/isabella/capabilities.json", tags: ["isabella", "capacidades", "heptafederacion", "estado"], render: renderCapabilities },
+  { path: "docs/isabella/heptafederacion.md", tags: ["isabella", "heptafederacion", "arquitectura"] },
+  { path: "docs/isabella/nanolize.md", tags: ["isabella", "nanolize", "codigo", "verificacion"] },
+  { path: "docs/community/foro-tamv.md", tags: ["foro", "comunidad", "reglas", "permisos"] },
+  { path: "docs/community/governance-charter.md", tags: ["comunidad", "gobernanza"] },
+  { path: "docs/community/research-integrity.md", tags: ["comunidad", "investigacion", "integridad"] },
+  { path: "docs/architecture/community-forum-moderation.md", tags: ["foro", "moderacion"] },
+  { path: "docs/architecture/isabella-unified-model.md", tags: ["isabella", "arquitectura"] },
+  { path: "docs/architecture/isabella-governance-core.md", tags: ["isabella", "gobernanza"] },
+  { path: "docs/architecture/federation-reconciliation.md", tags: ["federacion", "arquitectura"] },
+  { path: "docs/architecture/federation-contract.md", tags: ["federacion", "contrato"] },
+  { path: "GOVERNANCE.md", tags: ["gobernanza"] },
 ];
+
+/** El registro de capacidades se indexa como texto: una sola fuente, sin copia que se desactualice. */
+function renderCapabilities(raw) {
+  const registry = JSON.parse(raw);
+  const label = { implemented: "implementada", partial: "parcial", not_implemented: "no implementada" };
+  const sections = registry.federations.map((federation) => {
+    const items = registry.capabilities
+      .filter((item) => item.federation === federation.id)
+      .map((item) => `### ${item.name} (${label[item.status]})\nQué existe: ${item.exists}\nQué falta: ${item.gap}\nEvidencia: ${item.evidence.join(", ")}`);
+    return `## Federación ${federation.id} ${federation.name}\n\n${items.join("\n\n")}`;
+  });
+  const total = (status) => registry.capabilities.filter((item) => item.status === status).length;
+  return `# Capacidades de Isabella y su estado real\n\nRevisión ${registry.reviewedAt}. ${registry.semantics}\n\n`
+    + `De ${registry.capabilities.length} capacidades: ${total("implemented")} implementadas, ${total("partial")} parciales y ${total("not_implemented")} no implementadas.\n\n${sections.join("\n\n")}\n`;
+}
 
 function titleOf(text, fallback) {
   const match = /^#\s+(.+)$/mu.exec(text);
@@ -43,7 +70,8 @@ export function buildCorpus(projectRoot = root) {
   for (const source of SOURCES) {
     const absolute = join(projectRoot, source.path);
     if (!existsSync(absolute)) continue;
-    const text = readFileSync(absolute, "utf8").replace(/\r\n/gu, "\n").slice(0, MAX_CHARS);
+    const raw = readFileSync(absolute, "utf8").replace(/\r\n/gu, "\n");
+    const text = (source.render ? source.render(raw) : raw).slice(0, MAX_CHARS);
     const hash = createHash("sha256").update(text, "utf8").digest("hex");
     const slug = source.path.replace(/[^a-z0-9]+/giu, "-").replace(/^-|-$/gu, "").toLowerCase();
     documents.push({

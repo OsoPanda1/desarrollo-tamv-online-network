@@ -51,20 +51,33 @@
 
 ---
 
-## Estado operativo de la comunidad (corte 2026-12-09)
+## Estado operativo de la comunidad (corte 2026-12-10)
 
-El foro comunitario cuenta en el código con lectura pública, búsqueda y filtros, publicación autenticada, respuestas, reacciones, adjuntos, reportes, moderación y políticas compartidas. Las rutas se encuentran bajo `app/api/forum/`; las reglas y límites canónicos están en `lib/forum/policy.ts`; las reglas de permisos están en `lib/forum/permissions.ts`; y el esquema se evoluciona mediante las migraciones de `migrations/`.
+El foro TAMV (`/foro`, reglas en `/foro/reglas`) está implementado y se probó de extremo a extremo contra un servidor y una base PostgreSQL **locales** (`pnpm smoke:forum`). Detalle completo en [docs/community/foro-tamv.md](docs/community/foro-tamv.md).
 
-**No confundir implementación con producción:** el estado de la base de datos, la aplicación de todas las migraciones, la configuración de variables de entorno, las pruebas de navegador y el estado del despliegue deben comprobarse en el entorno de destino. No se afirma que las migraciones estén aplicadas en producción ni que el flujo de punta a punta haya sido verificado en esta revisión.
+| Área | Qué ofrece |
+|---|---|
+| Publicar | Conversación, pregunta, proyecto, publicación citable, anuncio y evento; cuatro categorías; hasta cinco etiquetas; encuestas; adjuntos. |
+| Participar | Respuestas con cita, respuesta aceptada, reacciones, voto, asistencia a eventos, guardar, seguir y notificaciones internas. |
+| Ciencia abierta | Licencia declarada, historial de versiones, huella SHA-256 y cita en texto, BibTeX o CSL-JSON. No se acuñan DOI. |
+| Moderación | Reportes con cola privada, ocultar, restaurar, cerrar, fijar, silencio temporal y registro de acciones. |
+| Datos propios | Edición y eliminación de lo propio y exportación en JSON. |
 
-### Modelo de participación y seguridad
+**No confundir implementación con producción:** falta aplicar las migraciones (incluida `0031_forum_community_features.sql`) y comprobar variables, despliegue y navegadores en el entorno de destino.
 
-- La lectura del foro es pública; publicar, responder y reaccionar requiere sesión válida.
-- Las categorías, los límites de longitud, los tipos y tamaños de adjuntos y las razones de reporte se centralizan en `lib/forum/policy.ts`.
-- Las rutas del servidor validan el origen de las escrituras, la sesión, el cuerpo de la solicitud, los límites por hora y el estado visible del contenido.
-- Las funciones de moderación requieren roles autorizados y justificación; las decisiones se registran en el esquema de auditoría.
-- Los adjuntos admitidos son PNG, JPEG, WebP, PDF, texto plano y Markdown, sujetos a los límites declarados por la política.
-- Se incorporó una bandeja privada de notificaciones para nuevas respuestas a conversaciones propias: migración `0026_forum_notifications.sql`, API autenticada `GET/PATCH /api/forum/notifications` e interfaz en el encabezado del foro. La escritura de la notificación se realiza en la misma transacción que la respuesta. Las notificaciones por resolución de reportes y otras acciones de moderación siguen pendientes; tampoco se debe afirmar que existen propuestas internas persistentes, exportación completa de actividad o eliminación integral de datos comunitarios sin rutas y pruebas correspondientes.
+La incorporación de miembros e investigación (`community_applications`, migración `0030`) es un flujo aparte del foro, con decisión humana; no equivale a verificación académica.
+
+### Modelo de participación y permisos
+
+| Nivel | Cómo se obtiene | Puede |
+|---|---|---|
+| Visitante | Sin cuenta | Leer, buscar, ver historial y exportar citas. |
+| Cuenta nueva | Registro | Publicar, responder, reaccionar, reportar y editar lo propio; 5 enlaces por mensaje. |
+| Miembro | 1 día y 3 publicaciones visibles | Además, publicaciones citables y eventos; 20 enlaces. |
+| Confianza | 14 días, 15 publicaciones, 10 reacciones y sin moderación en 30 días | Doble ritmo; 50 enlaces. |
+| Moderación | Rol `admin`, `editor` o `reviewer` | Anuncios y moderación; silenciar requiere `admin` o `editor`. |
+
+Las rutas del servidor validan origen, sesión, cuerpo, límites por hora, sanciones y visibilidad. Las reglas y límites viven en `lib/forum/policy.ts` y la matriz en `lib/forum/trust.ts`.
 
 ### Accesibilidad de audio
 
@@ -197,21 +210,31 @@ El **ledger híbrido de evidencia TTS** es un piloto local separado de MSR v2 y 
 
 ### 4.9 IA local y acotada
 
-`lib/isabella/` implementa cinco módulos deterministas, sin LLM externo y sin red:
+`lib/isabella/` implementa módulos deterministas, sin LLM externo y sin red:
 
 | Módulo | Función |
 |---|---|
-| **ORION** | Recuperación sobre corpus versionado, con citas y vacíos declarados. |
+| **ORION** | Recuperación sobre corpus versionado, con sección citada y vacíos declarados. |
 | **SOPHIA** | Síntesis extractiva que separa hechos, interpretaciones y especulación. |
 | **ARGUS** | Simulación heurística de impacto; no predicción. |
 | **MNEMOS** | Memoria canónica con hash; efímera en proceso. |
 | **LUMEN** | Gobernanza fail-closed sobre datos, riesgo y consentimiento. |
+| **Razón de Estado Digital** | Dictamen previo de una operación (impacto, riesgo, seguridad, política) con huellas encadenadas; nunca ejecuta. |
+| **Nanolize** | Análisis estático de reducciones de código; la verificación de conducta se corre por línea de órdenes. |
 
-El corpus es reproducible (12 documentos versionados) y se valida con `npm run isabella:corpus:check`. La guía generativa de la web es un componente separado, con herramientas de solo lectura y dependencia de configuración de modelo y credenciales.
+El corpus pasó de 12 a **24 documentos versionados**: se sumaron el registro de capacidades, la arquitectura heptafederada, Nanolize, el foro, la gobernanza comunitaria y la arquitectura de Isabella. Se regenera con `pnpm isabella:corpus` y se valida con `pnpm isabella:corpus:check`.
+
+El [registro de capacidades](data/isabella/capabilities.json) contrasta veinte capacidades propuestas con el código: **3 implementadas, 13 parciales y 4 no implementadas**. Kubernetes, Kafka, criptografía poscuántica y malla de servicios son objetivo, no estado ([detalle](docs/isabella/heptafederacion.md)).
+
+```bash
+pnpm nanolize examples/nanolize/forum-offset   # ejecuta código: sólo sobre archivos revisados
+```
+
+La guía generativa de la web es un componente separado, con herramientas de solo lectura y dependencia de configuración de modelo y credenciales. Más sobre [Nanolize](docs/isabella/nanolize.md).
 
 ### 4.10 API pública y federación
 
-Un contrato OpenAPI documenta 31 rutas: salud, investigación, HCU, exportaciones, ecosistema, procedencia, evidencia, estándar, logros, observabilidad, TAMV Pass, foro, catálogo público de celdas y grafo público de conocimiento. El contrato todavía no cubre las reacciones del foro ni el motor de evolución. El catálogo de ecosistema distingue `catalogued`, `contracted`, `adapter_implemented`, `contract_tested` y `verified`.
+Un contrato OpenAPI documenta 38 rutas: salud, investigación, HCU, exportaciones, ecosistema, procedencia, evidencia, estándar, logros, observabilidad, TAMV Pass, foro, catálogo público de celdas y grafo público de conocimiento. El contrato no cubre todas las rutas, entre ellas las de escritura y el motor de evolución. El catálogo de ecosistema distingue `catalogued`, `contracted`, `adapter_implemented`, `contract_tested` y `verified`.
 
 Un endpoint documentado no es un endpoint desplegado. La federación se activa sólo con URL HTTPS verificada y contratos explícitos.
 
@@ -250,44 +273,35 @@ Las cifras de horas de desarrollo que aparecen en publicaciones del autor son **
 
 ## 6. Qué está implementado y es reproducible
 
-Conteos recalculados sobre el árbol de trabajo del 2026-12-08 (no sobre un commit publicado):
+Conteos recalculados el 2026-12-10 sobre la rama `claude/foro-tamv-comunidad-nanolize`, ya integrada con `main` (`1932221`):
 
 | Artefacto | Cantidad |
 |---|---:|
-| Páginas (`app/**/page.tsx`) | 70 |
-| Route Handlers (`app/**/route.ts`) | 117 |
-| Archivos TypeScript de dominio (`lib/`) | 200 |
-| Componentes (`components/**/*.tsx`) | 124 |
-| Migraciones SQL versionadas | 27 archivos (25 secuencias; dos colisiones históricas documentadas) |
-| Archivos de prueba | 162 |
-| Documentos Markdown versionados | 177 |
-| Rutas en OpenAPI | 31 |
-| Documentos del corpus Isabella | 12 |
-| Scripts npm | 45 |
-| Registros BibTeX de soberanía digital | 364 |
+| Páginas (`app/**/page.tsx`) | 75 |
+| Route Handlers (`app/**/route.ts`) | 141 |
+| Archivos TypeScript de dominio (`lib/`) | 232 |
+| Componentes (`components/**/*.tsx`) | 132 |
+| Migraciones SQL versionadas | 33 |
+| Archivos de prueba | 185 |
+| Rutas en OpenAPI | 38 |
+| Documentos del corpus Isabella | 24 |
+| Scripts npm | 54 |
 
-### Verificación funcional local — 2026-12-08
+### Verificación funcional local — 2026-12-10
 
 | Comprobación | Resultado |
 |---|---|
-| `npm test` | 1077 pruebas, 1077 aprobadas, 0 fallos |
-| `npm run typecheck` | Sin errores |
-| `npm run build` | Build de producción correcto; evidencia SHA-512 escrita |
-| `npm run env:check` | 99 variables documentadas, 95 leídas, 0 sin documentar, 0 sin uso |
-| `npm run isabella:corpus:check` | Corpus de 12 documentos actualizado |
-| `npm run docs:encyclopedia:check` | 12 pruebas aprobadas |
-| `npm run security:secrets` | Sin credenciales de alta confianza en archivos rastreados |
-| `npm run presentation:check` | Informe ejecutivo sincronizado |
-| `npm run knowledge:validate` | Registro de fuentes y ledger de cobertura válidos |
-| `npm run msr:v2:vectors:check` | Vectores MSR v2 conformes |
-| `npm run audit:gaps -- --strict` | 0 hallazgos altos; 2 avisos de colisiones históricas documentadas |
+| `pnpm test` | 1228 pruebas, 1228 aprobadas |
+| `pnpm typecheck` | Sin errores |
+| `pnpm build` | Correcto, sustituyendo temporalmente las fuentes de Google (sin acceso de red en el entorno de prueba) |
+| `pnpm db:bootstrap` | Base vacía creada: línea base y 33 migraciones |
+| `pnpm smoke:forum` | 17 escenarios correctos, 0 fallidos |
+| `pnpm env:check` | 102 documentadas, 0 sin documentar, 0 sin uso |
+| `pnpm security:secrets` | Sin credenciales de alta confianza |
+| `pnpm isabella:corpus:check` | 24 documentos actualizados |
+| `pnpm audit:gaps -- --strict` | 0 hallazgos altos; 2 avisos de colisiones históricas |
 
-Además, dos verificaciones con PostgreSQL 18.7 desechable en `127.0.0.1:55432` (nunca contra producción):
-
-- **Autenticación de extremo a extremo:** 15/15 comprobaciones. Alta con correo/contraseña, cookie de sesión, lectura de sesión, consentimiento de política persistido, rechazo de consentimiento anónimo (401) y de origen cruzado (403), cierre de sesión, nuevo inicio de sesión, rechazo de contraseña incorrecta (401) y de alta duplicada (422). Las filas de `user`, `session` y `account_policy_consents` se confirmaron directamente en la base.
-- **Migraciones desde una base nueva:** 27/27 migraciones aplicadas con el migrador oficial, plan con digest y verificación posterior; 74 tablas; segunda planificación con 0 pendientes; `db-preflight --strict` y `--expect-0008` sin hallazgos. La receta y su límite están en [`docs/database/migrations.md`](docs/database/migrations.md).
-
-Estos resultados son **locales**. No equivalen a CI remoto verde ni a producción verificada. La CI sigue bloqueada por facturación y la base de producción no es accesible desde este entorno.
+Estos resultados son **locales**. No equivalen a CI remoto verde ni a producción verificada.
 
 ### Comandos base
 
@@ -302,12 +316,14 @@ pnpm build
 Comandos de dominio:
 
 ```bash
+pnpm db:bootstrap          # SOLO base vacía: línea base + migraciones
 pnpm db:preflight          # lectura, sin aplicar cambios
 pnpm db:migrate:plan       # plan de migraciones
 pnpm deploy:verify         # comprobación HTTP en vivo
 pnpm deploy:verify:check   # valida la evidencia versionada sin red
 pnpm readiness:scorecard   # regenera el marcador
 pnpm isabella:corpus:check
+pnpm smoke:forum           # SOLO servidor y base locales
 pnpm msr:v2:vectors:check
 pnpm security:secrets
 pnpm audit:gaps -- --strict
@@ -346,9 +362,9 @@ La evidencia se refiere a `b062e18`; no cubre los cambios documentales posterior
 | Kubernetes | No hay manifiestos. El objetivo de despliegue es Vercel (`vercel.json` con servicios `app`, `isabella`, `latam-aegis-x` y `latido-g`). Existen `docker-compose.yml`, `Dockerfile` y Dockerfiles auxiliares. | No aplica al despliegue actual. | Si se exige Kubernetes: clúster, manifiestos, ingress, secrets, probes, HPA y pipeline. Hoy no hay clúster ni credenciales. |
 | Feature flags | `evo_flags` para el motor de evolución; el resto se controla por entorno (`TAMV_RATE_LIMIT_ENABLED`, `EVOLUTION_*`). | Flags en base de datos y variables de entorno; sin proveedor externo. | Catálogo único, auditoría de cambios y despliegue gradual si se adopta un proveedor. |
 | Webhooks | Stripe (`/api/webhooks/stripe`), GitHub (`/api/v1/collaboration/webhooks/github`) y motor de evolución (`/api/evolution-engine/webhook`), con verificación de firma y ledger idempotente. | Implementados y cubiertos por pruebas locales. No hay endpoints registrados ni secretos de producción observados. | Registrar endpoints, secretos, reintentos, alertas y evidencia de entregas reales. |
-| Base de datos | Drizzle ORM sobre PostgreSQL; 27 migraciones con plan/apply por digest, bloqueo consultivo y preflight. | 27/27 aplicadas en una base nueva desechable; producción no verificada. | Bootstrap de línea base versionado (hoy depende de generar el esquema Drizzle con `drizzle-kit`, que no es dependencia del repo), `DATABASE_URL` de producción y backup restaurable. |
-| APIs | 117 Route Handlers; OpenAPI documenta 31 rutas GET. | Contrato versionado; no todas las rutas están documentadas ni desplegadas. | Documentar reacciones de foro, evolución y rutas internas; publicar una base URL verificada. |
-| Scripts | 45 scripts npm: pruebas, compuertas, migraciones, evidencia, presentación, conocimiento y verificación de despliegue. | Ejecutables en local; la CI no corre por el bloqueo de facturación. | Ejecución en CI y publicación de resultados por commit. |
+| Base de datos | Drizzle ORM sobre PostgreSQL; 33 migraciones con plan/apply por digest; `db:bootstrap` para bases vacías. | Verificado en una base local nueva; producción no verificada. | `DATABASE_URL` de producción, aplicación de migraciones y backup restaurable. |
+| APIs | 141 Route Handlers; OpenAPI documenta 38 rutas. | Contrato versionado; no todas las rutas están documentadas ni desplegadas. | Documentar las rutas restantes y publicar una base URL verificada. |
+| Scripts | 54 scripts npm: pruebas, compuertas, migraciones, evidencia, presentación, conocimiento y verificación de despliegue. | Ejecutables en local; la CI no corre por el bloqueo de facturación. | Ejecución en CI y publicación de resultados por commit. |
 
 Ninguna de estas filas se convierte en "listo" por existir el archivo: la columna de estado separa lo implementado de lo operativo.
 
@@ -360,7 +376,7 @@ Ninguna de estas filas se convierte en "listo" por existir el archivo: la column
 |---|---|---|
 | CI verde sobre el SHA candidato | **Bloqueado** | GitHub Actions no inicia trabajos: «The job was not started because your account is locked due to a billing issue». No se puede afirmar CI verde. |
 | Migraciones aplicadas en producción | **No verificadas** | Falta acceso a la base de producción, plan fresco con digest revisado y backup restaurable. No aplicar por inferencia. |
-| Bootstrap de una base nueva | **Verificado sólo en local** | La receta probada depende de generar el esquema Drizzle con `drizzle-kit`, que no está fijado como dependencia del repositorio. Falta un bootstrap versionado y revisado. |
+| Bootstrap de una base nueva | **Verificado en local** | `database/base-schema.sql` y `pnpm db:bootstrap`. Falta ensayarlo en staging. |
 | Readiness 200 | **No verificado en el commit actual** | La última evidencia corresponde a `b062e18`. |
 | Restauración de backup | **Desconocido** | Simulacro con fechas, tamaños y conteos. |
 | Alertas en producción | **Desconocido** | Alerta de prueba recibida por una persona de guardia. |
@@ -435,7 +451,10 @@ TAMV no afirma que la industria ya haya adoptado su modelo. Afirma que el reposi
 | `tamv-msr/tts/` | Ledger híbrido de evidencia TTS: referencia local en Python, sin consenso ni texto en claro. |
 | `lib/tts-ledger/` | Port TypeScript byte-compatible y API interna verify-only. |
 | `public/` | OpenAPI, bibliografía, evidencia de build y activos públicos. |
-| `data/` | Corpus Isabella, semillas HCU, memoria operativa y bibliografía. |
+| `data/` | Corpus y capacidades de Isabella, semillas HCU, memoria operativa y bibliografía. |
+| `lib/forum/` | Reglas, permisos y funciones del foro. |
+| `lib/nanolize/` | Arnés de verificación de reducciones de código. |
+| `database/` | Línea base SQL para bases vacías. |
 
 ### Stack declarado
 
@@ -476,10 +495,11 @@ Las versiones exactas se leen de `package.json` y del lockfile; esta lista no im
 | Dimensión | Estado |
 |---|---|
 | Aplicación y documentación | Implementadas |
-| Suite local | 1077/1077 (2026-12-08) |
+| Suite local | 1228/1228 (2026-12-10) |
+| Foro de extremo a extremo | 17/17 en PostgreSQL local (2026-12-10) |
 | Typecheck y build local | Correctos |
 | Autenticación de extremo a extremo | 15/15 en PostgreSQL desechable (2026-12-08) |
-| Migraciones en base nueva | 27/27 y preflight estricto sin hallazgos (2026-12-08) |
+| Migraciones en base nueva | 33/33 con `db:bootstrap` (2026-12-10) |
 | Despliegue observado | `b062e18`, 11/11 comprobaciones HTTP |
 | Readiness | 503 en la última observación; base de datos no configurada |
 | CI remoto | Bloqueado por facturación de GitHub |
