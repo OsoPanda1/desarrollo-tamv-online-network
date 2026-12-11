@@ -34,6 +34,7 @@ const SOURCES = [
   { path: "data/isabella/capabilities.json", tags: ["isabella", "capacidades", "heptafederacion", "estado"], render: renderCapabilities },
   { path: "docs/isabella/heptafederacion.md", tags: ["isabella", "heptafederacion", "arquitectura"] },
   { path: "docs/isabella/nanolize.md", tags: ["isabella", "nanolize", "codigo", "verificacion"] },
+  { path: "docs/community/preguntas-frecuentes.md", tags: ["preguntas", "tamv", "isabella", "ayuda"] },
   { path: "docs/community/foro-tamv.md", tags: ["foro", "comunidad", "reglas", "permisos"] },
   { path: "docs/community/governance-charter.md", tags: ["comunidad", "gobernanza"] },
   { path: "docs/community/research-integrity.md", tags: ["comunidad", "investigacion", "integridad"] },

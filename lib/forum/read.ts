@@ -2,6 +2,7 @@ import "server-only"
 
 import { pool } from "@/lib/db"
 import { FORUM_CATEGORY_IDS } from "@/lib/forum/policy"
+import { UUID_PATTERN } from "../validation/uuid.ts"
 
 export const FORUM_CATEGORIES = FORUM_CATEGORY_IDS
 export type ForumCategory = (typeof FORUM_CATEGORIES)[number]
@@ -45,8 +46,6 @@ export type PublicForumTopic = Omit<ForumTopic, "userId">
 export const PUBLIC_PROFILE_ID_SQL = `(SELECT rp.id FROM public.researcher_profiles rp
      WHERE rp.user_id = t.user_id AND rp.is_public = true
      ORDER BY rp.updated_at DESC LIMIT 1)`
-
-const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
 
 function isoString(value: unknown): string {
   if (value instanceof Date) return value.toISOString()

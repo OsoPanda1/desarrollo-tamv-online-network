@@ -5,11 +5,10 @@ import { apiError, apiJson, isSameOriginRequest, readOptionalJsonBody, RequestBo
 import { FORUM_LIMITS } from "@/lib/forum/policy";
 import { parseReactionInput, toggleForumReaction } from "@/lib/forum/reactions";
 import { getMemberStanding, writeDenial } from "@/lib/forum/standing";
+import { UUID_PATTERN } from "@/lib/validation/uuid";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
-
-const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 /**
  * Toggles the signed-in user's "me gusta" on a visible topic, or on one of its

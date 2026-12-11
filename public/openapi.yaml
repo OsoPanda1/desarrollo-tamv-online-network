@@ -767,6 +767,39 @@ paths:
           description: Missing, malformed or invalid token.
         "503":
           description: TAMV Pass or its offline JWKS is not configured.
+  /api/isabella/ask:
+    post:
+      operationId: askIsabella
+      tags: [Research]
+      summary: Ask Isabella a question answered with quoted sources
+      description: Local extractive answer over the versioned corpus. Same-origin, rate limited, no session, no external model; conversations are not stored.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [question]
+              properties:
+                question: { type: string, minLength: 2, maxLength: 500 }
+                previous_question: { type: string, maxLength: 500 }
+      responses:
+        "200":
+          description: Answer, numbered sources, coverage and declared gaps.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "403":
+          description: Cross-origin request.
+        "422":
+          description: Invalid question.
+        "429":
+          description: Rate limit exceeded.
+        "503":
+          description: Local corpus unavailable.
   /api/health:
     get:
       operationId: getApplicationHealth

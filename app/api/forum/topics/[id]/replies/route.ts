@@ -6,11 +6,10 @@ import { FORUM_LIMITS } from "@/lib/forum/policy";
 import { notifyForumMember } from "@/lib/forum/notify";
 import { getMemberStanding, writeDenial } from "@/lib/forum/standing";
 import { insertPendingAttachments, listReplyAttachments, parsePendingAttachments } from "@/lib/forum/attachments";
+import { UUID_PATTERN } from "@/lib/validation/uuid";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
-const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-
 function parseOffset(value: string | null): number {
   const offset = Number(value ?? 0);
   return Number.isSafeInteger(offset) && offset >= 0 ? Math.min(offset, 100_000) : 0;

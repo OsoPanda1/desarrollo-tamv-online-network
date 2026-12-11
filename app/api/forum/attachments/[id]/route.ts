@@ -1,10 +1,9 @@
 import { getPublicAttachment } from "@/lib/forum/attachments";
 import { apiError } from "@/lib/http";
+import { UUID_PATTERN } from "@/lib/validation/uuid";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
-
-const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 /** Builds a Content-Disposition header that is safe for any filename (RFC 5987). */
 function attachmentDisposition(filename: string): string {
