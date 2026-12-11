@@ -18,6 +18,8 @@ test("the evolution webhook fails closed, bounds the body and handles bad JSON",
   assert.match(source, /readRawBody\(request, MAX_WEBHOOK_BYTES\)/);
   assert.match(source, /GITHUB_WEBHOOK_SECRET/);
   assert.match(source, /secret\.length < 32/);
+  assert.match(source, /validatePushScan\(payload/);
+  assert.match(source, /GITHUB_OWNER/);
   assert.match(source, /, 503\)/);
   assert.match(source, /, 413\)/);
   assert.match(source, /try \{\s*payload = JSON\.parse/);

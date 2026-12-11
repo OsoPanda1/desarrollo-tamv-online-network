@@ -8,6 +8,11 @@ test("integration registry distinguishes missing, partial and complete server co
   const empty = buildIntegrationRegistry({});
   assert.equal(empty.find((item) => item.id === "github-collaboration")?.state, "pending");
   assert.equal(empty.find((item) => item.id === "orcid-oauth")?.state, "pending");
+  assert.equal(empty.find((item) => item.id === "neon")?.state, "pending");
+  assert.equal(empty.find((item) => item.id === "supabase")?.state, "pending");
+  assert.equal(empty.find((item) => item.id === "stripe")?.state, "pending");
+  assert.equal(empty.find((item) => item.id === "ai-gateway")?.state, "pending");
+  assert.equal(empty.find((item) => item.id === "prisma")?.state, "pending");
   const partial = buildIntegrationRegistry({ GITHUB_WEBHOOK_SECRET: "server-secret" });
   assert.equal(partial.find((item) => item.id === "github-collaboration")?.state, "partial");
   const configured = buildIntegrationRegistry({
@@ -18,6 +23,35 @@ test("integration registry distinguishes missing, partial and complete server co
   });
   assert.equal(configured.find((item) => item.id === "github-collaboration")?.state, "configured");
   assert.equal(configured.find((item) => item.id === "orcid-oauth")?.state, "configured");
+});
+
+test("integration registry reports core platform adapters without exposing credentials", () => {
+  const registry = buildIntegrationRegistry({
+    DATABASE_URL: "postgres://db.example.invalid/private",
+    SUPABASE_URL: "https://project.example.invalid",
+    SUPABASE_JWT_SECRET: "supabase-secret",
+    STRIPE_SECRET_KEY: "sk_test_private",
+    STRIPE_WEBHOOK_SECRET: "whsec_private",
+    TAMV_BILLING_MODE: "test",
+    VERCEL_OIDC_TOKEN: "oidc-private",
+  });
+  const byId = Object.fromEntries(registry.map((item) => [item.id, item]));
+
+  assert.equal(byId.neon.state, "configured");
+  assert.equal(byId.supabase.state, "partial");
+  assert.equal(byId.stripe.state, "configured");
+  assert.equal(byId["ai-gateway"].state, "configured");
+  assert.equal(byId.prisma.state, "pending");
+  const serialized = JSON.stringify(registry);
+  for (const secret of ["postgres://", "supabase-secret", "sk_test_private", "whsec_private", "oidc-private"]) {
+    assert.equal(serialized.includes(secret), false);
+  }
+});
+
+test("Stripe remains partial when a key exists but webhook or explicit billing mode is missing", () => {
+  const stripe = buildIntegrationRegistry({ STRIPE_SECRET_KEY: "sk_test_private" }).find((item) => item.id === "stripe");
+  assert.equal(stripe?.state, "partial");
+  assert.match(stripe?.stateLabel ?? "", /deshabilitado/i);
 });
 
 test("public metadata search is not described as provider write or webhook access", () => {

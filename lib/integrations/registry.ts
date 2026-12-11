@@ -15,6 +15,16 @@ export function buildIntegrationRegistry(env: Environment): IntegrationRecord[] 
   const orcidKeys = ["ORCID_CLIENT_ID", "ORCID_CLIENT_SECRET", "ORCID_REDIRECT_URI", "ORCID_TOKEN_ENCRYPTION_KEY"]
   const orcidReady = allPresent(env, orcidKeys)
   const orcidPartial = orcidKeys.some((key) => present(env, key))
+  const neonReady = present(env, "DATABASE_URL")
+  const supabaseReady = allPresent(env, ["SUPABASE_URL", "SUPABASE_JWT_SECRET"])
+  const supabasePartial = present(env, "SUPABASE_URL") || present(env, "SUPABASE_JWT_SECRET")
+  const stripeMode = env.TAMV_BILLING_MODE?.trim().toLowerCase() || "disabled"
+  const stripeReady = allPresent(env, ["STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET"])
+    && (stripeMode === "test" || stripeMode === "live")
+  const stripePartial = present(env, "STRIPE_SECRET_KEY") || present(env, "STRIPE_WEBHOOK_SECRET")
+    || stripeMode !== "disabled"
+  const gatewayReady = present(env, "VERCEL_OIDC_TOKEN")
+    || allPresent(env, ["NEON_AI_GATEWAY_BASE_URL", "NEON_AI_GATEWAY_TOKEN"])
   return [
     {
       id: "github-collaboration", name: "GitHub · colaboración gobernada", category: "Webhook firmado · contribuciones",
@@ -23,6 +33,46 @@ export function buildIntegrationRegistry(env: Environment): IntegrationRecord[] 
       summary: "El receptor valida HMAC-SHA-256, limita el tamaño de la carga, deduplica entregas y restringe repositorios de staging.",
       detail: "La presencia de variables no demuestra que el webhook esté instalado en GitHub ni que el flujo haya superado una prueba de extremo a extremo.",
       href: "/portal/colaboracion", actionLabel: "Abrir colaboración",
+    },
+    {
+      id: "neon", name: "Neon · PostgreSQL", category: "Base de datos · autoridad TAMV",
+      state: neonReady ? "configured" : "pending",
+      stateLabel: neonReady ? "DATABASE_URL presente; salud se verifica aparte" : "DATABASE_URL no configurada",
+      summary: "La app web usa PostgreSQL mediante un pool pg compartido con Drizzle y Better Auth.",
+      detail: "La presencia de la URL no prueba conexión, migraciones aplicadas ni preparación de producción. Prisma no es el ORM de la app web.",
+      href: "/portal/integraciones", actionLabel: "Revisar estado",
+    },
+    {
+      id: "supabase", name: "Supabase · adaptador Isabella", category: "Base de datos · uso acotado",
+      state: supabasePartial ? "partial" : "pending",
+      stateLabel: supabaseReady ? "Variables presentes; no es la autoridad principal" : supabasePartial ? "Configuración incompleta" : "Sin configuración detectada",
+      summary: "El servicio Isabella conserva adaptadores opcionales; la app TAMV principal usa Neon/PostgreSQL.",
+      detail: "La fábrica de persistencia de Isabella solo permite PostgreSQL/Neon como autoridad en producción. Esta tarjeta no afirma que haya una conexión Supabase activa.",
+      href: "/portal/integraciones", actionLabel: "Revisar alcance",
+    },
+    {
+      id: "stripe", name: "Stripe · membresías", category: "Pagos · suscripciones",
+      state: stripeReady ? "configured" : stripePartial ? "partial" : "pending",
+      stateLabel: stripeReady ? "Variables presentes; reglas de activación aún aplican" : stripeMode === "disabled" && stripePartial ? "Clave presente; checkout deshabilitado por defecto" : stripePartial ? "Configuración incompleta" : "Pendiente de configuración",
+      summary: "El proyecto incluye checkout individual, portal de facturación y webhooks firmados e idempotentes.",
+      detail: "Los cobros no se activan por tener una clave. Se requieren STRIPE_WEBHOOK_SECRET, modo explícito y aprobaciones del servidor; los cobros live siguen bloqueados sin sus aprobaciones.",
+      href: "/membresias/condiciones", actionLabel: "Consultar condiciones",
+    },
+    {
+      id: "ai-gateway", name: "Vercel AI Gateway", category: "Inferencia · modelos externos",
+      state: gatewayReady ? "configured" : "pending",
+      stateLabel: gatewayReady ? "Autenticación de runtime detectada; llamada no probada" : "Runtime Gateway no detectado",
+      summary: "La web y el servicio Isabella usan el AI SDK Gateway con modelos configurables.",
+      detail: "La credencial de runtime nunca se muestra. Este estado no confirma una respuesta de modelo ni disponibilidad del proveedor en tiempo real.",
+      href: "/isabella", actionLabel: "Explorar Isabella",
+    },
+    {
+      id: "prisma", name: "Prisma · Isabella accounting", category: "ORM · adaptador separado",
+      state: "pending",
+      stateLabel: "Schema y cliente generado no disponibles en este checkout",
+      summary: "Prisma es un ORM, no un conector de base de datos ni una integración de Vercel.",
+      detail: "La app principal usa Drizzle. Un adaptador contable de Isabella referencia un cliente generado, pero no se encontró schema .prisma, cliente generado ni dependencia Prisma declarada; no se considera operativo.",
+      href: "/desarrolladores", actionLabel: "Revisar arquitectura",
     },
     {
       id: "orcid-oauth", name: "ORCID", category: "OAuth · identidad investigadora",

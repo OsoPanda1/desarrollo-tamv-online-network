@@ -21,6 +21,19 @@ The authenticated route /portal/integraciones exposes a conservative registry of
 | Figshare | Public metadata search through the research search path | Authenticated write access, article uploads, or webhook delivery |
 | Social Relay | Canonical publication records and an authenticated editorial center | Automated posting to each social network, OAuth scopes, or successful platform-side publication |
 | GitHub Discussions / open-source forums | GitHub pull-request collaboration workflow exists separately | Discussions events, Discourse integration, cross-forum moderation, or universal forum support |
+| Neon / PostgreSQL | The main TAMV app uses a shared `pg` pool and Drizzle over `DATABASE_URL` | Live connectivity, applied migrations, or production readiness from environment-variable presence alone |
+| Supabase | Optional Isabella adapters exist; environment variables are present in this project | The main web app does not use Supabase as its primary database; the production Isabella repository factory permits PostgreSQL/Neon, not Supabase |
+| Stripe | The checkout, webhook, idempotency, and entitlement code exists | Live or test checkout is not active unless the mode and webhook configuration pass server-side gates |
+| Vercel AI Gateway | The website and Isabella service use the AI SDK Gateway adapter | A live model request or successful provider response from this audit |
+| Prisma | An Isabella accounting adapter imports a generated Prisma client | A checked-in Prisma schema/client, a declared Prisma package in the service manifest, or an operational Prisma connection |
+
+## Platform connection snapshot — 2026-12-11
+
+The v0 integration inventory reported **Neon, Supabase, Stripe, and Vercel AI Gateway connected**. The Vercel Connect inventory returned **zero configured connectors**. These are separate surfaces: Marketplace integration status does not prove the app's provider workflow is live, and a GitHub repository connection is not an app-level GitHub API token.
+
+The workspace environment contained `DATABASE_URL`, Supabase variable names, Stripe key variable names, and Vercel/Neon AI Gateway variable names. It did **not** contain the Better Auth secret, ORCID client/encryption variables, `STRIPE_WEBHOOK_SECRET`, or `TAMV_BILLING_MODE`. Therefore the app's sign-in flow cannot be considered deployment-ready, ORCID OAuth is not configured, and Stripe checkout remains disabled by its default server policy. Secret values are intentionally not recorded here.
+
+Prisma is an ORM, not a Vercel Marketplace connector. The Next.js application uses Drizzle; the separate Isabella service contains a Prisma adapter but this checkout has no `.prisma` schema or generated client and its package manifest does not declare Prisma. It is not reported as connected or operational.
 
 ## Required activation sequence
 
@@ -36,4 +49,4 @@ The HCU CSS layer increases contrast for quarantined nodes, model assumptions, s
 
 ## Validation boundary
 
-This change adds a server-rendered registry and visual styling. It does not apply database migrations, create external provider applications, install webhooks, issue social posts, upload datasets, change ORCID records, or deploy to production.
+The registry is a status report, not a live health monitor. It checks only whether expected variable names have non-empty values and whether code paths exist; it does not transmit credentials to providers. This change does not apply database migrations, create external provider applications, install webhooks, issue social posts, upload datasets, change ORCID records, or deploy to production.
