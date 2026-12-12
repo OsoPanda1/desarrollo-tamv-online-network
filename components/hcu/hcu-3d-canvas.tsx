@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react"
 import type { Locale } from "@/lib/i18n"
+import { getHcuSecurityLevel, HCU_SECURITY_LEVELS } from "@/lib/hcu/security-state"
 
 type Domain = {
   id: string
@@ -200,6 +201,7 @@ export function Hcu3DCanvas({
   const speechRef = useRef<SpeechSynthesisUtterance | null>(null)
   const layersRef = useRef(layers)
   const showLabelsRef = useRef(showLabels)
+  const immersiveRef = useRef(immersive)
   const cameraRef = useRef<CameraState>({ ...INITIAL_CAMERA })
   const focusDomainRef = useRef("")
   const requestRenderRef = useRef<(() => void) | null>(null)
@@ -207,6 +209,7 @@ export function Hcu3DCanvas({
   playingRef.current = playing
   layersRef.current = layers
   showLabelsRef.current = showLabels
+  immersiveRef.current = immersive
 
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)")
@@ -426,7 +429,8 @@ export function Hcu3DCanvas({
         const domainNode = currentLayout.byId.get(node.domainId)
         if (!domainNode) return
         if (playingRef.current) node.phase = (node.phase + 0.0085) % (Math.PI * 2)
-        const angle = node.angle + tick * 0.0015 * node.wobble
+        const orbitalSpeed = immersiveRef.current ? 0.0045 : 0.0015
+        const angle = node.angle + tick * orbitalSpeed * node.wobble
         const regionScale = focusDomain ? (node.domainId === focusDomain ? 1.43 : 0.83) : 1
         const radius = node.orbit * regionScale + (playingRef.current ? Math.sin(node.phase * 0.78) * 4.5 : 0)
         node.x = domainNode.x + Math.cos(angle) * radius
@@ -519,7 +523,7 @@ export function Hcu3DCanvas({
             })
             ctx.globalCompositeOperation = "lighter"
             for (let carrier = 0; carrier < carriers; carrier += 1) {
-              const head = (tick * 0.0028 + index * 0.173 + carrier / carriers) % 1
+              const head = (tick * (immersiveRef.current ? 0.006 : 0.0028) + index * 0.173 + carrier / carriers) % 1
               for (let trail = 0; trail < 6; trail += 1) {
                 const t = head - trail * 0.018
                 if (t < 0) break
@@ -547,6 +551,48 @@ export function Hcu3DCanvas({
         })
       }
 
+      const coreX = width / 2
+      const coreY = height / 2
+      const coreRadius = 45 * Math.max(0.75, Math.min(width / 1000, height / 600)) * camera.zoom
+      const membraneRadius = coreRadius + 17
+      const focusedAtom = currentSelection?.kind === "atom" ? atomById.get(currentSelection.id) : undefined
+      const focusedNode = focusedAtom ? screenNodes.find((node) => node.id === focusedAtom.id) : undefined
+      if (focusedAtom && focusedNode) {
+        const state = getHcuSecurityLevel(focusedAtom)
+        const stateColor = HCU_SECURITY_LEVELS[state].color
+        const held = focusedAtom.isProvisional || focusedAtom.isQuarantined || focusedAtom.riskY >= HIGH_RISK
+        const dx = coreX - focusedNode.sx
+        const dy = coreY - focusedNode.sy
+        const distance = Math.max(1, Math.hypot(dx, dy))
+        const boundary = { x: coreX - dx / distance * membraneRadius, y: coreY - dy / distance * membraneRadius }
+        const tangent = { x: -dy / distance, y: dx / distance }
+        const bend = held ? 22 : 0
+        const control = { x: (focusedNode.sx + boundary.x) / 2 + tangent.x * bend, y: (focusedNode.sy + boundary.y) / 2 + tangent.y * bend }
+        ctx.save()
+        ctx.strokeStyle = rgba(stateColor, 0.62)
+        ctx.lineWidth = held ? 1.5 : 1
+        ctx.setLineDash(held ? [5, 5] : [2, 8])
+        ctx.beginPath(); ctx.moveTo(focusedNode.sx, focusedNode.sy); ctx.quadraticCurveTo(control.x, control.y, boundary.x, boundary.y); ctx.stroke()
+        ctx.setLineDash([])
+        if (playingRef.current) {
+          const progress = (tick * (immersiveRef.current ? 0.009 : 0.004) + focusedNode.phase) % 1
+          const u = held ? Math.min(progress, 0.84) : progress
+          const px = (1 - u) * (1 - u) * focusedNode.sx + 2 * (1 - u) * u * control.x + u * u * boundary.x
+          const py = (1 - u) * (1 - u) * focusedNode.sy + 2 * (1 - u) * u * control.y + u * u * boundary.y
+          ctx.globalCompositeOperation = "lighter"
+          for (let trail = 4; trail >= 0; trail -= 1) {
+            const trailU = Math.max(0, u - trail * 0.025)
+            const tx = (1 - trailU) * (1 - trailU) * focusedNode.sx + 2 * (1 - trailU) * trailU * control.x + trailU * trailU * boundary.x
+            const ty = (1 - trailU) * (1 - trailU) * focusedNode.sy + 2 * (1 - trailU) * trailU * control.y + trailU * trailU * boundary.y
+            ctx.fillStyle = rgba(stateColor, 0.68 * (1 - trail / 5))
+            ctx.beginPath(); ctx.arc(tx, ty, 3.2 - trail * 0.35, 0, Math.PI * 2); ctx.fill()
+          }
+          ctx.fillStyle = "rgba(244,255,255,.94)"
+          ctx.beginPath(); ctx.arc(px, py, 2.2, 0, Math.PI * 2); ctx.fill()
+        }
+        ctx.restore()
+      }
+
       const selectionKey = currentSelection ? currentSelection.kind + ":" + currentSelection.id : ""
       if (selectionKey !== lastSelectionKey) {
         lastSelectionKey = selectionKey
@@ -566,7 +612,7 @@ export function Hcu3DCanvas({
         const fog = node.kind === "atom" ? Math.max(0.42, Math.min(1, 0.55 + 0.45 * node.perspective)) : 1
         const alpha = baseAlpha * fog
         const radius = node.screenRadius
-        const color = node.kind === "domain" ? node.color : (node.atom?.riskY ?? 0) >= HIGH_RISK ? "#ff9ab2" : node.atom?.isQuarantined ? "#efce7b" : node.color
+        const color = node.kind === "domain" ? node.color : HCU_SECURITY_LEVELS[getHcuSecurityLevel(node.atom!)].color
         ctx.save()
         ctx.globalAlpha = alpha
         const glowRadius = radius * (isSelected ? 5.6 : isHovered ? 4.8 : 3.9)
@@ -622,7 +668,7 @@ export function Hcu3DCanvas({
           ctx.setLineDash([])
         }
 
-        const showText = node.kind === "domain" || showLabelsRef.current || isSelected || isHovered || camera.zoom > 1.28 && node.kind === "atom"
+        const showText = node.kind === "domain" && Boolean(focusDomain) && focusDomain === node.id || showLabelsRef.current || isSelected || isHovered || camera.zoom > 1.28 && node.kind === "atom"
         if (showText) {
           const text = node.kind === "domain"
             ? localized(node.domain?.nameEs ?? node.id, node.domain?.nameEn ?? node.id, current.locale)
@@ -672,27 +718,35 @@ export function Hcu3DCanvas({
         ctx.restore()
       }
 
-      const coreX = width / 2
-      const coreY = height / 2
-      const coreRadius = 45 * Math.max(0.75, Math.min(width / 1000, height / 600)) * camera.zoom
       const coreGlow = ctx.createRadialGradient(coreX, coreY, 1, coreX, coreY, coreRadius * 2.2)
       coreGlow.addColorStop(0, "rgba(67,151,179,.12)")
       coreGlow.addColorStop(1, "rgba(4,10,18,0)")
       ctx.fillStyle = coreGlow
       ctx.beginPath(); ctx.arc(coreX, coreY, coreRadius * 2.2, 0, Math.PI * 2); ctx.fill()
-      ctx.strokeStyle = "rgba(126,205,217,.26)"
+      const shieldPulse = playingRef.current ? 0.5 + 0.5 * Math.sin(tick * (immersiveRef.current ? 0.055 : 0.028)) : 0.25
+      ctx.strokeStyle = "rgba(111,224,211," + (0.38 + shieldPulse * 0.28) + ")"
+      ctx.lineWidth = 1.2 + shieldPulse * 0.6
+      ctx.setLineDash([immersiveRef.current ? 12 : 8, 5])
+      ctx.lineDashOffset = playingRef.current ? -tick * (immersiveRef.current ? 0.8 : 0.35) : 0
+      ctx.beginPath(); ctx.arc(coreX, coreY, membraneRadius, 0, Math.PI * 2); ctx.stroke()
+      ctx.setLineDash([])
+      ctx.lineDashOffset = 0
+      ctx.strokeStyle = "rgba(126,205,217,.34)"
       ctx.lineWidth = 1
       ctx.setLineDash([2, 7])
       ctx.beginPath(); ctx.arc(coreX, coreY, coreRadius, 0, Math.PI * 2); ctx.stroke()
       ctx.setLineDash([])
       ctx.fillStyle = "#eefbff"
-      ctx.font = '500 21px "IBM Plex Sans", Inter, system-ui, sans-serif'
+      ctx.font = '600 11px "IBM Plex Sans", Inter, system-ui, sans-serif'
       ctx.textAlign = "center"
       ctx.textBaseline = "middle"
-      ctx.fillText("HCU", coreX, coreY - 4)
-      ctx.fillStyle = "rgba(164,210,223,.72)"
+      ctx.fillText(current.locale === "en" ? "USER" : "USUARIO", coreX, coreY - 3)
+      ctx.fillStyle = "rgba(164,210,223,.8)"
       ctx.font = '600 7px "IBM Plex Mono", ui-monospace, monospace'
-      ctx.fillText(current.locale === "en" ? "KNOWLEDGE COMMONS" : "UNIVERSO DE CONOCIMIENTO", coreX, coreY + 14)
+      ctx.fillText(current.locale === "en" ? "SOVEREIGN CORE" : "NÚCLEO SOBERANO", coreX, coreY + 11)
+      ctx.fillStyle = "rgba(138,222,212,.88)"
+      ctx.font = '600 6px "IBM Plex Mono", ui-monospace, monospace'
+      ctx.fillText("ISABELLA · GATE", coreX, coreY + membraneRadius + 12)
 
       const selected = currentSelection
       const activeLabel = selected
