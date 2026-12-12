@@ -4475,6 +4475,20 @@ body:has(.tamv-origins-page) .isabella-launcher > svg {
 .tamv-principles__eyebrow { margin: 0 0 .8rem; color: var(--pearl-teal-strong, #0a574e); font-size: .72rem; font-weight: 800; letter-spacing: .16em; }
 .tamv-principles__intro h2 { max-width: 18ch; margin: 0 0 .8rem; font-size: clamp(2rem, 4.2vw, 3.6rem); font-weight: 750; letter-spacing: -.045em; line-height: 1.08; text-wrap: balance; }
 .tamv-principles__intro > p:last-child { max-width: 68ch; margin: 0; color: var(--pearl-muted, #5e6c78); font-size: 1.05rem; line-height: 1.75; }
+.tamv-principles__manifesto-link { display: inline-flex; align-items: center; gap: .4rem; margin-top: 1rem; color: var(--pearl-teal-strong, #0a574e); font-size: .92rem; font-weight: 750; text-underline-offset: 4px; }
+.tamv-principles__manifesto-link svg { width: 1rem; height: 1rem; }
+.tamv-principles__map { margin: 2rem 0; padding: clamp(1rem, 3vw, 2rem); border: 1px solid var(--pearl-line, #d8e1df); border-radius: 1rem; background: #fff; }
+.tamv-principles__map figcaption { display: flex; flex-direction: column; gap: .55rem; margin-bottom: 1.25rem; }
+.tamv-principles__map figcaption strong { color: var(--pearl-ink, #172b3d); font-size: clamp(1.1rem, 2vw, 1.45rem); line-height: 1.4; }
+.tamv-principles__map-flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; margin: 0; padding: 0; list-style: none; }
+.tamv-principles__map-flow li { position: relative; display: flex; flex-direction: column; gap: .5rem; min-width: 0; padding: 1rem; border: 1px solid var(--pearl-line, #d8e1df); border-radius: .7rem; background: var(--pearl-soft, #f1f6f5); }
+.tamv-principles__map-flow li:not(:last-child)::after { position: absolute; top: 50%; right: -.72rem; z-index: 1; width: .7rem; height: 2px; background: var(--pearl-teal, #0c6a5f); content: ""; }
+.tamv-principles__map-flow li > span { color: var(--pearl-teal-strong, #0a574e); font-size: .68rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.tamv-principles__map-flow strong { color: var(--pearl-ink, #172b3d); line-height: 1.35; }
+.tamv-principles__map-flow small { color: var(--pearl-muted, #5e6c78); font-size: .82rem; line-height: 1.5; }
+.tamv-principles__mermaid { margin-top: 1rem; border-top: 1px solid var(--pearl-line, #d8e1df); padding-top: .75rem; }
+.tamv-principles__mermaid summary { width: fit-content; color: var(--pearl-teal-strong, #0a574e); cursor: pointer; font-size: .9rem; font-weight: 700; }
+.tamv-principles__mermaid pre { max-width: 100%; overflow-x: auto; margin: .75rem 0 0; padding: 1rem; border-radius: .6rem; background: var(--pearl-soft, #f1f6f5); color: var(--pearl-ink, #172b3d); font-size: .8rem; line-height: 1.6; }
 .tamv-principles__table-wrap { overflow-x: auto; border: 1px solid var(--pearl-line, #d8e1df); border-radius: 1rem; background: #fff; }
 .tamv-principles__table { width: 100%; min-width: 900px; border-collapse: collapse; }
 .tamv-principles__table th,.tamv-principles__table td { padding: 1.15rem; border-bottom: 1px solid var(--pearl-line, #d8e1df); text-align: left; vertical-align: top; }
@@ -4493,4 +4507,9 @@ body:has(.tamv-origins-page) .isabella-launcher > svg {
   .tamv-principles__footer { flex-direction: column; }
   .tamv-principles__table { min-width: 720px; }
   .tamv-principles__table th,.tamv-principles__table td { padding: .9rem; }
+  .tamv-principles__map-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tamv-principles__map-flow li::after { display: none; }
+}
+@media (max-width: 460px) {
+  .tamv-principles__map-flow { grid-template-columns: minmax(0, 1fr); }
 }
