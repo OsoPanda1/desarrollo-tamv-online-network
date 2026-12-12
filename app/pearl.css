@@ -4463,3 +4463,34 @@ body:has(.tamv-origins-page) .isabella-launcher > svg {
 @media (max-width: 900px) {
   .tamv-briefing-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Principles bridge: make the reason behind implementation inspectable. */
+.tamv-principles {
+  padding: clamp(3rem, 7vw, 6rem) 0;
+  color: var(--pearl-ink, #172b3d);
+  background: var(--pearl-soft, #f1f6f5);
+  border-block: 1px solid var(--pearl-line, #d8e1df);
+}
+.tamv-principles__intro { max-width: 54rem; margin-bottom: 2rem; }
+.tamv-principles__eyebrow { margin: 0 0 .8rem; color: var(--pearl-teal-strong, #0a574e); font-size: .72rem; font-weight: 800; letter-spacing: .16em; }
+.tamv-principles__intro h2 { max-width: 18ch; margin: 0 0 .8rem; font-size: clamp(2rem, 4.2vw, 3.6rem); font-weight: 750; letter-spacing: -.045em; line-height: 1.08; text-wrap: balance; }
+.tamv-principles__intro > p:last-child { max-width: 68ch; margin: 0; color: var(--pearl-muted, #5e6c78); font-size: 1.05rem; line-height: 1.75; }
+.tamv-principles__table-wrap { overflow-x: auto; border: 1px solid var(--pearl-line, #d8e1df); border-radius: 1rem; background: #fff; }
+.tamv-principles__table { width: 100%; min-width: 900px; border-collapse: collapse; }
+.tamv-principles__table th,.tamv-principles__table td { padding: 1.15rem; border-bottom: 1px solid var(--pearl-line, #d8e1df); text-align: left; vertical-align: top; }
+.tamv-principles__table thead th { color: var(--pearl-muted, #5e6c78); background: #f8fbfa; font-size: .68rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.tamv-principles__table tbody tr:last-child th,.tamv-principles__table tbody tr:last-child td { border-bottom: 0; }
+.tamv-principles__table tbody th { width: 19%; color: var(--pearl-ink, #172b3d); font-size: 1.05rem; line-height: 1.45; }
+.tamv-principles__table td { width: 27%; color: var(--pearl-muted, #5e6c78); font-size: .9rem; line-height: 1.7; }
+.tamv-principles__marker { display: block; width: 1.8rem; height: 2px; margin: 0 0 .8rem; background: var(--pearl-teal, #0c6a5f); }
+.tamv-principles__footer { display: flex; align-items: flex-start; justify-content: space-between; gap: 1.5rem; margin-top: 1.4rem; }
+.tamv-principles__footer > p { max-width: 42rem; margin: 0; color: var(--pearl-ink, #172b3d); font-weight: 650; line-height: 1.65; }
+.tamv-principles__footer > div { display: flex; flex-wrap: wrap; gap: .7rem 1.2rem; }
+.tamv-principles__footer a { display: inline-flex; align-items: center; gap: .35rem; color: var(--pearl-teal-strong, #0a574e); font-size: .88rem; font-weight: 750; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.tamv-principles__footer svg { width: .95rem; height: .95rem; flex: 0 0 auto; }
+.tamv-principles__table-wrap:focus-visible { outline: 3px solid var(--pearl-teal, #0c6a5f); outline-offset: 4px; }
+@media (max-width: 760px) {
+  .tamv-principles__footer { flex-direction: column; }
+  .tamv-principles__table { min-width: 720px; }
+  .tamv-principles__table th,.tamv-principles__table td { padding: .9rem; }
+}
