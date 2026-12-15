@@ -1,9 +1,8 @@
--- Línea base del esquema: SOLO las tablas que ninguna migración de migrations/ crea
--- (autenticación Better Auth y dominios de investigación/HCU declarados en
--- lib/db/schema.ts). Se aplica únicamente sobre una base VACÍA mediante
--- `pnpm db:bootstrap`; no forma parte del libro de migraciones y no debe
--- ejecutarse contra una base existente.
--- Generado con drizzle-kit 0.31.11 (export) a partir de lib/db/schema.ts.
+-- Snapshot histórico exportado desde lib/db/schema.ts con drizzle-kit 0.31.11.
+-- NO se aplica en `pnpm db:bootstrap`: sus 21 tablas ya están en
+-- migrations/0000_familiar_speedball.sql. Aplicarlo antes de las migraciones
+-- duplica tablas y bloquea el bootstrap. El libro de migrations/ es la fuente
+-- única para inicializar una base vacía.
 
 CREATE TABLE "account" (
 	"id" text PRIMARY KEY NOT NULL,

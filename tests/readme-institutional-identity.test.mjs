@@ -12,7 +12,7 @@ test("README carries the institutional identity header and references a reposito
   assert.equal(existsSync(resolve(process.cwd(), "public/tamv-official.jpg")), true)
 })
 
-test("README keeps the three-column public identity and repository badge registry", () => {
+test("README keeps a concise identity registry and links to the maintained repository records", () => {
   assert.match(readme, /Identidad científica y persistencia/)
   assert.match(readme, /Repositorios e indexación abierta/)
   assert.match(readme, /Ecosistema, herramientas y licencias/)

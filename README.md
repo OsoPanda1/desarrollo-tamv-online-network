@@ -121,6 +121,60 @@ Revisado el 2026-12-11. **35 funciones**: 25 construidas (**71 %**), de ellas 8 
 
 ## Estado técnico y límites
 
+### Estado funcional por capacidad
+
+<!-- functional-status:start -->
+Revisado el 2026-12-11. **35 funciones**: 25 construidas (**71 %**), de ellas 8 comprobadas en un servidor local (**23 %** del total). Es un conteo de funciones sin ponderar por tamaño ni importancia, y ninguna cifra mide lo que está funcionando en producción.
+
+| Estado | Funciones | % |
+|---|---:|---:|
+| Comprobada en un servidor local | 8 | 23 % |
+| Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | 10 | 29 % |
+| Implementada, requiere configurar un servicio externo | 7 | 20 % |
+| Parcial | 2 | 6 % |
+| No implementada | 8 | 23 % |
+
+| Área | Función | Estado | Evidencia |
+|---|---|---|---|
+| Comunidad | Foro: publicar, responder, reaccionar, encuestas, eventos, citas | Comprobada en un servidor local | `pnpm smoke:forum` |
+| Comunidad | Foro: niveles de confianza, reportes, moderación y silencios | Comprobada en un servidor local | `pnpm smoke:forum` |
+| Comunidad | Exportación de los datos propios del foro | Comprobada en un servidor local | `pnpm smoke:forum` |
+| Comunidad | Solicitud de incorporación de miembros con decisión humana | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `tests/` |
+| Cuentas | Registro, inicio de sesión y sesión por rol | Comprobada en un servidor local | `pnpm smoke:forum` |
+| Cuentas | Recuperación de contraseña y verificación de correo | No implementada | `lib/auth.ts` |
+| Cuentas | Eliminación de la cuenta por la propia persona | No implementada | `app/api/account` |
+| Isabella | Preguntas y respuestas locales con fuentes | Comprobada en un servidor local | `tests/isabella-answer.test.mjs, pnpm smoke:forum` |
+| Isabella | Búsqueda léxica en el corpus | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `tests/isabella-public-search.test.mjs` |
+| Isabella | Evaluación gobernada de operaciones (Razón de Estado Digital) | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `tests/isabella-federation-nanolize.test.mjs` |
+| Isabella | Nanolize: verificar reducciones de código | Comprobada en un servidor local | `pnpm nanolize examples/nanolize/forum-offset` |
+| Isabella | Chat generativo con modelo externo | Implementada, requiere configurar un servicio externo | `app/api/isabella/chat` |
+| Isabella | Guía generativa de la web | Implementada, requiere configurar un servicio externo | `app/api/assistant` |
+| Isabella | Modelo de lenguaje propio entrenado | No implementada | `data/isabella/capabilities.json` |
+| Investigación | Propuestas, revisión editorial, apelación y publicaciones | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `tests/` |
+| Investigación | Perfiles de investigación y catálogo de proyectos | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `tests/` |
+| Investigación | Enciclopedia y base de conocimiento | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `tests/encyclopedia-*.test.mjs` |
+| Investigación | Vinculación ORCID | Implementada, requiere configurar un servicio externo | `app/api/v1/orcid` |
+| Investigación | Puente MCP con alphaXiv | Implementada, requiere configurar un servicio externo | `services/isabella` |
+| Investigación | Emisión de DOI | No implementada | `docs/community/foro-tamv.md` |
+| Evidencia | Recibos verificables MSR v2 y vectores | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `pnpm msr:v2:vectors:check` |
+| Evidencia | TAMV PAT (anclas multimodales) | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `tests/` |
+| Evidencia | Anclaje externo con sello de tiempo | No implementada | `docs/` |
+| Plataforma | Páginas públicas, incluso sin base de datos | Comprobada en un servidor local | `pnpm smoke:pages` |
+| Plataforma | Creación de una base nueva y migraciones | Comprobada en un servidor local | `pnpm db:bootstrap` |
+| Plataforma | Logros e insignias | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `tests/` |
+| Plataforma | Mapa territorial HCU | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `tests/` |
+| Plataforma | Colaboración gobernada sobre GitHub | Implementada, requiere configurar un servicio externo | `app/api/v1/collaboration` |
+| Plataforma | TAMV Pass (identidad firmada) | Implementada, requiere configurar un servicio externo | `app/api/tamv-pass` |
+| Plataforma | Membresías y cobro con Stripe (desactivado) | Implementada, requiere configurar un servicio externo | `app/api/billing` |
+| Plataforma | Social Relay | Parcial | `app/api/social-relay` |
+| Plataforma | Motor de evolución | Parcial | `lib/evolution-engine` |
+| Plataforma | Correo y notificaciones push | No implementada | `docs/community/foro-tamv.md` |
+| Infraestructura | Criptografía poscuántica | No implementada | `docs/isabella/heptafederacion.md` |
+| Infraestructura | Federación distribuida, consenso, Kafka y Kubernetes | No implementada | `docs/isabella/heptafederacion.md` |
+<!-- functional-status:end -->
+
+**Vigencia del registro siguiente:** es una auditoría histórica del SHA que identifica; no representa el estado actual del checkout ni del despliegue. Para decidir un release, consulta los checks del SHA exacto que se publicará.
+
 **Corte de referencia:** rama `main`, commit `f35f3f6320aa797a3f0de55c2ee513b5db7d64e2` (13 de diciembre de 2026; incorpora la unificación HCU). Los checks consultados para este SHA muestran fallos en CI, CodeQL, escaneo de secretos, SBOM/licencias y estado de Vercel. Por tanto, este corte **no se declara aprobado para producción**. La revisión detallada de MSR inspeccionó también el commit inmediatamente anterior `030d4c593737c47c7a5201809c75c228c4be96f8`; los mismos grupos de checks aparecían fallidos. Consulta los checks del SHA que pretendas liberar y vuelve a ejecutar los controles.
 
 ### MSR y BookPI
@@ -154,6 +208,31 @@ Usamos estas distinciones en todo el proyecto:
 6. **Verificado externamente:** existe evidencia de un tercero independiente.
 
 No se debe ascender una capacidad de nivel solo porque exista una ruta, migración, prueba de contrato o documento. Los informes fechados son snapshots históricos, no evidencia automática del estado actual.
+
+### Avance real de esta iteración — 2026-12-13
+
+Este registro describe solo el trabajo y las comprobaciones de esta rama; no es un porcentaje de producción ni sustituye el inventario histórico anterior.
+
+| Frente | Avance observado | Evidencia y límite |
+|---|---|---|
+| Isabella Cero v3 | Implementado como evaluación local de TypeScript AST (`typescript-ast@5.9.3`), DIKW declarado, explicación XAI y clasificación DIGITAL / PAI integrada / PAI distribuida. | `lib/isabella/cero-v3-evaluator.ts`, `app/api/isabella/cero-v3/evaluate/route.ts` y mesa bilingüe en `app/isabella`. El alias usa la API AST estable de TypeScript 5.9; el compilador raíz sigue en TypeScript 7. La salida permanece `REVIEW` o `DENY`, `ALLOW=0`; nunca concede autoridad, ejecuta, persiste ni acciona hardware. |
+| Tiempo de contención | TIME UP local en hallazgos bloqueantes. | No envía correo ni webhook; no se conectó un canal externo. |
+| Revisión estática | 10 pruebas específicas de Cero v3 y 4 del resolver de DB: **14/14 aprobadas** en la ejecución del 2026-12-13. | `tests/isabella-cero-v3.test.mjs`, `tests/database-url.test.mjs`; cubren bloqueo de `eval`, mutación económica, egress, audio sintético, PAI sin interlock, entradas inválidas y determinismo del digest. |
+| TypeScript del checkout raíz | `pnpm exec tsc --noEmit`: **0 errores** en la ejecución del 2026-12-13. | No se declara build de producción ni certificación. El lint no se ejecutó: ESLint no está instalado en el paquete raíz. |
+| PostgreSQL / autenticación | El resolver ahora prioriza `DATABASE_URL` y usa `POSTGRES_URL`, `POSTGRES_PRISMA_URL` y `POSTGRES_URL_NON_POOLING` como alternativas. | `DATABASE_URL` no estaba presente. Supabase reporta `ACTIVE_HEALTHY` y `SELECT 1` vía MCP funciona; la conexión Node del preview sigue fallando con `SELF_SIGNED_CERT_IN_CHAIN`, y `GET /api/auth/get-session` sigue en HTTP 500. No se desactivó la validación TLS ni se afirma que el login esté reparado. |
+| MSR-F | Se reutilizó el diario WAL C ya presente en `edge/msr-f/`, sin duplicar los archivos adjuntos. | Sus pruebas y el límite anti-rollback ya están en el repositorio; el adaptador Zephyr sigue requiriendo SDK/placa para validación de hardware. |
+| SQL adjunto 0029 | **No aplicado**. | El propio archivo lo declara no verificado; no se ejecutó DDL ni se cambió el esquema remoto. |
+| Riesgo cuántico | Tratado solo como preparación defensiva y estado PQC honesto. | No se implementan recuperación de claves ni procedimientos de ataque. El runtime sigue declarando PQC no disponible / solo algoritmos clásicos. |
+| ProgramGen | Se adoptó su disciplina de construcción y aceptación verificable para la revisión estática. | No se creó un pipeline de generación de corpus, entrenamiento ni ejecución autónoma de agentes. |
+
+**Comprobación amplia:** `pnpm test` ejecutó la suite del repositorio y dejó 4 fallos en expectativas antiguas de la portada (`tests/home-media-visibility.test.mjs`, `tests/navigation.test.mjs` y dos casos de `tests/tamv-living-atlas-home.test.mjs`). No corresponden al evaluador Cero v3; permanecen pendientes de reconciliar con la portada actual. `pnpm env:check` y `pnpm presentation:check` pasan.
+
+**Madurez de esta entrega:** código `draft`; pruebas unitarias locales aprobadas; integración PostgreSQL desde el proceso web y autenticación **pendientes por la cadena TLS**; producción y revisión humana **no verificadas**.
+
+### Inventario funcional
+
+<!-- functional-status:start -->
+<!-- functional-status:end -->
 
 ## Inicio rápido
 
@@ -224,6 +303,7 @@ Revisa el plan, el digest, la base de destino, el respaldo y el procedimiento de
 ## Documentación canónica
 
 - [Índice general de documentación](docs/README.md)
+- [Índice canónico de la enciclopedia de conocimiento](docs/encyclopedia/README.md)
 - [Referencia técnica detallada](docs/overview/technical-reference.md)
 - [Registro priorizado de deuda técnica](docs/architecture/technical-debt-register.md)
 - [OpenAPI de búsqueda léxica de Isabella](docs/api/openapi-isabella-search-v1.yaml)

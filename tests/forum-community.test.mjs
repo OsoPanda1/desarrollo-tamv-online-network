@@ -56,11 +56,20 @@ test("la migración 0031 es aditiva", () => {
   assert.doesNotMatch(sql, /\bDROP\s+(TABLE|COLUMN)\b|\bTRUNCATE\b|\bDELETE\s+FROM\b/i);
 });
 
-test("el arranque de base nueva rechaza bases con datos", () => {
+test("el arranque de base nueva rechaza bases con datos y evita duplicar la migración inicial", () => {
   const script = read("scripts/db-bootstrap.mjs");
+  const baseSchema = read("database/base-schema.sql");
+  const initialMigration = read("migrations/0000_familiar_speedball.sql");
   assert.match(script, /information_schema|pg_tables|to_regclass/);
   assert.match(script, /BEGIN/);
   assert.match(script, /ROLLBACK/);
+  assert.doesNotMatch(script, /readFile|baseSql|client\.query\(base/i);
+  assert.match(baseSchema, /NO se aplica en `pnpm db:bootstrap`/);
+
+  const tables = (sql) => [...sql.matchAll(/CREATE TABLE "([^"]+)"/g)].map((match) => match[1]);
+  const baselineTables = new Set(tables(initialMigration));
+  const duplicateTables = tables(baseSchema).filter((table) => baselineTables.has(table));
+  assert.equal(duplicateTables.length, 21);
 });
 
 test("la prueba de extremo a extremo sólo admite hosts locales", () => {

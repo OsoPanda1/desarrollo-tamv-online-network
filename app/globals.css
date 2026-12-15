@@ -942,9 +942,11 @@ svg { flex-shrink: 0; }
 .content-card-heading > span { color: #77838b; font: 8px var(--mono); }
 .profile-editor, .proposal-editor { display: grid; grid-template-columns: minmax(190px, .6fr) minmax(0, 1.4fr); align-items: start; gap: clamp(25px, 5vw, 65px); }
 .profile-editor-main { display: grid; min-width: 0; gap: 26px; }
-.orcid-connection-panel { display: grid; gap: 10px; border-top: 1px solid #e8e3da; padding-top: 24px; }
-.orcid-connection-panel h3 { margin: 0; color: var(--navy); font: 22px/1.1 var(--serif); }
-.orcid-connection-panel .button { justify-self: start; }
+  .orcid-connection-panel, .zenodo-connection-panel { display: grid; gap: 10px; border-top: 1px solid #e8e3da; padding-top: 24px; }
+  .zenodo-connection-panel { grid-column: 1 / -1; }
+  .orcid-connection-panel h3, .zenodo-connection-panel h2 { margin: 0; color: var(--navy); font: 22px/1.1 var(--serif); }
+  .orcid-connection-panel .button, .zenodo-connection-panel .button { justify-self: start; }
+
 .profile-editor > div > p:last-child, .proposal-editor > div > p:last-child { max-width: 290px; }
 .portal-form { display: flex; flex-direction: column; gap: 15px; width: 100%; }
 .portal-field { display: flex; min-width: 0; flex-direction: column; gap: 6px; color: #364d5d; font-size: 10px; font-weight: 700; }
@@ -3244,7 +3246,13 @@ body:has(.sovereign-hero) summary:focus-visible { outline: 3px solid var(--tamv-
 
 body:has(.sovereign-hero) .hero-section,
 body:has(.sovereign-hero) .facts-section { display: none !important; }
-body:has(.sovereign-hero) main#contenido > :not(.sovereign-hero):not(.sovereign-workspace):not(.tamv-hero-banner):not(.home-extras-disclosure):not([data-tamv-mind-map="governance"]):not([data-media-area="home"]):not(.tamv-briefing):not(.tamv-principles):not(.tamv-mcp-spotlight):not(.tamv-vertical-selector):not(.hcu-launch-section):not(.tamv-sandbox):not([aria-labelledby="tamv-visual-systems-title"]) { display: none !important; }
+body:has(.sovereign-hero) main#contenido > :not(.tamv-onboarding):not(.tamv-deep-dive):not(.sovereign-hero):not(.sovereign-workspace):not(.tamv-hero-banner):not(.home-extras-disclosure):not([data-tamv-mind-map="governance"]):not([data-media-area="home"]):not(.tamv-briefing):not(.tamv-principles):not(.tamv-mcp-spotlight):not(.tamv-vertical-selector):not(.hcu-launch-section):not(.tamv-sandbox):not([aria-labelledby="tamv-visual-systems-title"]) { display: none !important; }
+.tamv-deep-dive { background: var(--paper); color: var(--ink); }
+.tamv-deep-dive > summary { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 68px; padding: 18px max(72px, calc((100% - 1160px) / 2));
+ background: var(--navy); color: var(--white); font-size: 14px; font-weight: 700; line-height: 1.5; cursor: pointer; list-style: none; }
+.tamv-deep-dive > summary::-webkit-details-marker { display: none; }
+.tamv-deep-dive > summary::after { content: "+"; color: var(--copper); font-size: 24px; font-weight: 400; }
+.tamv-deep-dive[open] > summary::after { content: "−"; }
 body:has(.sovereign-hero) .section,
 body:has(.sovereign-hero) .facts-section,
 body:has(.sovereign-hero) .institutional-section,

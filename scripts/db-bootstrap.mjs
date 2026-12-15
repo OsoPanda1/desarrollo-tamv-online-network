@@ -1,7 +1,7 @@
-// Crea una base NUEVA completa: línea base + todas las migraciones, y registra cada
-// migración en public.tamv_schema_migrations para que `db:migrate` continúe desde ahí.
-// Falla cerrado si el esquema public ya contiene tablas: nunca toca una base existente.
-import { readFile } from "node:fs/promises";
+// Crea una base NUEVA completa aplicando la migración inicial y todas las posteriores,
+// y registra cada una en public.tamv_schema_migrations para que `db:migrate` continúe.
+// Falla cerrado si public ya contiene tablas. No aplica base-schema.sql: sus 21 tablas
+// ya están en 0000_familiar_speedball.sql y hacerlo duplicaría el esquema.
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import pg from "pg";
@@ -15,7 +15,6 @@ if (!process.env.DATABASE_URL) {
 }
 
 const migrations = await loadMigrationFiles(path.join(root, "migrations"));
-const baseSql = await readFile(path.join(root, "database", "base-schema.sql"), "utf8");
 const client = new pg.Client({ connectionString: process.env.DATABASE_URL, connectionTimeoutMillis: 10_000 });
 await client.connect();
 
@@ -29,7 +28,6 @@ try {
   if (existing.rows[0].total > 0) {
     throw new Error("La base no está vacía. Usa `pnpm db:migrate` (plan) y `db:migrate:apply` para bases existentes.");
   }
-  await client.query(baseSql);
   await client.query(
     "CREATE TABLE public.tamv_schema_migrations (name text PRIMARY KEY, " +
     "sha256 text NOT NULL CHECK (sha256 ~ '^[0-9a-f]{64}$'), applied_at timestamptz NOT NULL DEFAULT now())",
@@ -42,7 +40,7 @@ try {
     ]);
   }
   await client.query("COMMIT");
-  console.log(`Base nueva creada: línea base + ${migrations.length} migraciones.`);
+  console.log(`Base nueva creada: ${migrations.length} migraciones aplicadas.`);
 } catch (error) {
   await client.query("ROLLBACK").catch(() => undefined);
   console.error("Bootstrap cancelado; la transacción se revirtió.");
