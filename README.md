@@ -31,13 +31,14 @@ La expresión **F1–F7** identifica un modelo federativo documentado; no demues
 |---|---|
 | Entender el código y la arquitectura completa | [Referencia técnica detallada](docs/overview/technical-reference.md) |
 | Encontrar la documentación canónica | [Índice de documentación](docs/README.md) |
+| Explorar la enciclopedia nativa | [Enciclopedia de conocimiento](docs/encyclopedia/README.md) |
 | Instalar, ejecutar y validar localmente | [Inicio rápido](#inicio-rápido) |
 | Revisar MSR, recibos y evidencia criptográfica | [MSR: estado y límites](#msr-y-bookpi) · [Arquitectura MSR v2](docs/architecture/msr-v2.md) |
 | Revisar el estado federado MSR-F | [Informe de evidencia MSR-F v2](docs/architecture/msr-f-v2-estado-2026-12-12.md) |
 | Consultar API transaccional MSR | [Contrato de API transaccional](docs/architecture/msr-v2-transactional-api.md) |
 | Revisar Isabella y gobernanza | [Arquitectura Isabella](docs/architecture/isabella-governance-core.md) · [Runtime de ML nativo](docs/architecture/isabella-native-ml-runtime.md) |
-| Revisar HCU | [Observatorio HCU](app/hcu/) · [Referencia técnica](docs/overview/technical-reference.md#hcu-y-visualización-territorial) · [Límites de fuentes](docs/architecture/hcu-observatory-v2.md) |
-| Consultar la enciclopedia de conocimiento | [Índice canónico](docs/encyclopedia/README.md) |
+| Revisar la compuerta SVP y la auditoría estática | [SVP gate y auditoría AST](docs/architecture/isabella-svp-static-audit.md) |
+| Revisar HCU | [Observatorio HCU](app/hcu/) · [Referencia técnica](docs/overview/technical-reference.md#hcu-y-visualización-territorial) |
 | Consultar migraciones y su aplicación segura | [Contrato de migraciones](docs/database/migrations.md) |
 | Revisar preparación para producción | [Marcador de preparación](docs/production/readiness-scorecard.md) · [Seguridad y release](docs/security/release-readiness.md) |
 | Revisar licencias y atribución | [Licencias por alcance](LICENSES.md) · [Índice de licencias](LICENSES/README.md) |
@@ -49,10 +50,74 @@ La expresión **F1–F7** identifica un modelo federativo documentado; no demues
 - **Datos y persistencia:** PostgreSQL, Drizzle ORM y migraciones versionadas. La presencia de esquemas no significa que estén aplicados a una base remota.
 - **Identidad y acceso:** Better Auth, autorización por sesión y controles de API. Cada flujo debe validarse por ruta y entorno.
 - **Isabella / LATAMV:** respuestas locales basadas en fuentes, gobernanza, controles de afirmaciones y superficies de integración con servicios opcionales.
+- **Isabella / SVP (real, local):** `lib/isabella/svp-gate.ts` y `lib/isabella/static-audit.ts` implementan la compuerta `ALLOW = IDENTITY × AUTHORITY × POLICY × EVIDENCE × SAFETY` y auditoría AST sin ejecutar código candidato (reglas: `eval/Function/exec` dinámico, audio FFT simulado con `Math.random()`, bloqueo económico). CLI: `pnpm isabella:static-audit`; endpoint: `POST /api/isabella/svp/audit` (same-origin, rate-limit, body cap). No verifica identidad externa ni sustituye auditoría humana/externa.
 - **MSR / BookPI:** recibos verificables, firma Ed25519, canonicalización, árboles Merkle, checkpoints y componentes de gobernanza con distintos niveles de madurez.
-- **HCU:** exploración de conocimiento y relaciones declaradas. Las visualizaciones descriptivas no constituyen evidencia causal ni predicción validada. La referencia técnica documenta que `WEBINSTITUCIONAL-TAMVONLINE/.../graph.js` es una fuente separada y no se sincroniza automáticamente con la aplicación.
+- **HCU:** exploración de conocimiento y relaciones declaradas. Las visualizaciones descriptivas no constituyen evidencia causal ni predicción validada. Incluye además endpoints compute-only de gobernanza/especificación HCU (sin DB ni efectos externos): GET /api/v1/hcu/spec, POST /api/v1/hcu/lint, POST /api/v1/hcu/replay (same-origin, rate-limit, body cap). Implementan una especificación propuesta L01-L14, linter determinista de afirmaciones y replay de estados/evidencia-antes-del-efecto; no certifican cumplimiento ni runtime desplegado.
 - **Servicios auxiliares:** piloto de nodo MSR, ledger TTS, diario de borde, scripts de mantenimiento, comprobaciones de seguridad y utilidades de evidencia.
 - **Documentación y pruebas:** contratos, vectores, pruebas unitarias/de estructura, procedimientos operativos y auditorías fechadas.
+
+
+## Avance real para producción y despliegue
+
+**Porcentaje real (evidencia local, no certificación):**
+
+- **Código/funciones construidas:** 71 % (25/35 funciones con implementación en repo; conteo sin ponderar por tamaño/importancia). Fuente: bloque `functional-status`.
+- **Comprobación local (servidor local/pruebas de recorrido):** 23 % (8/35). No equivale a producción.
+- **Preparación declarada de release (conteo mixto):** 65 % verificado + 15 % declarado + 20 % desconocido. Fuente: `docs/production/readiness-scorecard.md` / `npm run progress:report`.
+- **Despliegue/producción confirmado desde este entorno:** 0 % verificable. No hay evidencia en este repo/entorno de despliegue activo verificado; el corte previo documentado en README registró checks CI/Vercel/seguridad en fallo o sin confirmación para el SHA citado; no hay `DATABASE_URL`/acceso operador para validar migraciones ni aplicación real.
+
+**Lectura práctica:** hay base de código y pruebas locales sustanciales (typecheck/tests/presentation/build ejecutables localmente), pero el proyecto **no se declara listo para producción** hasta pasar CI/seguridad en el SHA candidato, verificar despliegue real, variables/servicios externos y migraciones con backup/plan aprobados.
+## Estado funcional declarado
+
+<!-- functional-status:start -->
+Revisado el 2026-12-11. **35 funciones**: 25 construidas (**71 %**), de ellas 8 comprobadas en un servidor local (**23 %** del total). Es un conteo de funciones sin ponderar por tamaño ni importancia, y ninguna cifra mide lo que está funcionando en producción.
+
+| Estado | Funciones | % |
+|---|---:|---:|
+| Comprobada en un servidor local | 8 | 23 % |
+| Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | 10 | 29 % |
+| Implementada, requiere configurar un servicio externo | 7 | 20 % |
+| Parcial | 2 | 6 % |
+| No implementada | 8 | 23 % |
+
+| Área | Función | Estado | Evidencia |
+|---|---|---|---|
+| Comunidad | Foro: publicar, responder, reaccionar, encuestas, eventos, citas | Comprobada en un servidor local | `pnpm smoke:forum` |
+| Comunidad | Foro: niveles de confianza, reportes, moderación y silencios | Comprobada en un servidor local | `pnpm smoke:forum` |
+| Comunidad | Exportación de los datos propios del foro | Comprobada en un servidor local | `pnpm smoke:forum` |
+| Comunidad | Solicitud de incorporación de miembros con decisión humana | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `tests/` |
+| Cuentas | Registro, inicio de sesión y sesión por rol | Comprobada en un servidor local | `pnpm smoke:forum` |
+| Cuentas | Recuperación de contraseña y verificación de correo | No implementada | `lib/auth.ts` |
+| Cuentas | Eliminación de la cuenta por la propia persona | No implementada | `app/api/account` |
+| Isabella | Preguntas y respuestas locales con fuentes | Comprobada en un servidor local | `tests/isabella-answer.test.mjs, pnpm smoke:forum` |
+| Isabella | Búsqueda léxica en el corpus | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `tests/isabella-public-search.test.mjs` |
+| Isabella | Evaluación gobernada de operaciones (Razón de Estado Digital) | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `tests/isabella-federation-nanolize.test.mjs` |
+| Isabella | Nanolize: verificar reducciones de código | Comprobada en un servidor local | `pnpm nanolize examples/nanolize/forum-offset` |
+| Isabella | Chat generativo con modelo externo | Implementada, requiere configurar un servicio externo | `app/api/isabella/chat` |
+| Isabella | Guía generativa de la web | Implementada, requiere configurar un servicio externo | `app/api/assistant` |
+| Isabella | Modelo de lenguaje propio entrenado | No implementada | `data/isabella/capabilities.json` |
+| Investigación | Propuestas, revisión editorial, apelación y publicaciones | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `tests/` |
+| Investigación | Perfiles de investigación y catálogo de proyectos | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `tests/` |
+| Investigación | Enciclopedia y base de conocimiento | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `tests/encyclopedia-*.test.mjs` |
+| Investigación | Vinculación ORCID | Implementada, requiere configurar un servicio externo | `app/api/v1/orcid` |
+| Investigación | Puente MCP con alphaXiv | Implementada, requiere configurar un servicio externo | `services/isabella` |
+| Investigación | Emisión de DOI | No implementada | `docs/community/foro-tamv.md` |
+| Evidencia | Recibos verificables MSR v2 y vectores | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `pnpm msr:v2:vectors:check` |
+| Evidencia | TAMV PAT (anclas multimodales) | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `tests/` |
+| Evidencia | Anclaje externo con sello de tiempo | No implementada | `docs/` |
+| Plataforma | Páginas públicas, incluso sin base de datos | Comprobada en un servidor local | `pnpm smoke:pages` |
+| Plataforma | Creación de una base nueva y migraciones | Comprobada en un servidor local | `pnpm db:bootstrap` |
+| Plataforma | Logros e insignias | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `tests/` |
+| Plataforma | Mapa territorial HCU | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `tests/` |
+| Plataforma | Colaboración gobernada sobre GitHub | Implementada, requiere configurar un servicio externo | `app/api/v1/collaboration` |
+| Plataforma | TAMV Pass (identidad firmada) | Implementada, requiere configurar un servicio externo | `app/api/tamv-pass` |
+| Plataforma | Membresías y cobro con Stripe (desactivado) | Implementada, requiere configurar un servicio externo | `app/api/billing` |
+| Plataforma | Social Relay | Parcial | `app/api/social-relay` |
+| Plataforma | Motor de evolución | Parcial | `lib/evolution-engine` |
+| Plataforma | Correo y notificaciones push | No implementada | `docs/community/foro-tamv.md` |
+| Infraestructura | Criptografía poscuántica | No implementada | `docs/isabella/heptafederacion.md` |
+| Infraestructura | Federación distribuida, consenso, Kafka y Kubernetes | No implementada | `docs/isabella/heptafederacion.md` |
+<!-- functional-status:end -->
 
 ## Estado técnico y límites
 
@@ -258,11 +323,26 @@ Revisa el plan, el digest, la base de destino, el respaldo y el procedimiento de
 
 ## Licencias, uso y contribución
 
-El software original se ofrece bajo Apache-2.0 (consulta [LICENSE](LICENSE)); la documentación propia usa CC BY 4.0 (consulta [LICENSE-DOCS](LICENSE-DOCS)). ODbL-1.0 solo aplica a datasets identificados expresamente, y los activos de terceros conservan sus avisos y condiciones. Revisa [LICENSES.md](LICENSES.md), [LICENSES/README.md](LICENSES/README.md) y los avisos de cada archivo antes de reutilizar o redistribuir contenido. Esta política por tipo de activo no concede licencias sobre materiales de terceros ni implica derechos sobre datos no identificados.
+El código fuente original se publica bajo Apache-2.0 en LICENSE (licencia del código original). La documentación propia se publica bajo CC BY 4.0 en `LICENSE-DOCS` cuando aplica; otros activos mantienen licencias por alcance según `LICENSES.md`. Este licenciamiento híbrido se declara por alcance y no implica cesión automática de derechos sobre activos marcados como restringidos.
 
-Los perfiles, DOI y referencias de indexación no se interpretan como certificación de OpenAIRE ni como aval institucional. La referencia al Servidor MCP de investigación alphaXiv describe una superficie técnica documentada; por sí sola no acredita credenciales, conexión activa ni despliegue.
+El código fuente original se publica bajo Apache-2.0 en `LICENSE` (licencia del código original). La documentación propia se publica bajo CC BY 4.0 en `LICENSE-DOCS` cuando aplica; otros activos mantienen licencias por alcance según `LICENSES.md`.
+
+El repositorio contiene distintos tipos de activos. No asumas que todo tiene una única licencia: el software, la documentación, los datos y los activos de terceros pueden tener condiciones diferentes. Revisa [LICENSE](LICENSE), [LICENSES.md](LICENSES.md), [LICENSES/README.md](LICENSES/README.md) y los avisos de cada archivo antes de reutilizar o redistribuir contenido.
 
 Las contribuciones deben seguir [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) y [GOVERNANCE.md](GOVERNANCE.md). Para vulnerabilidades, sigue [SECURITY.md](SECURITY.md) y evita publicar secretos, datos personales o detalles explotables antes de coordinar su corrección.
+
+## Comandos de inventario y auditoría local
+
+- `pnpm isabella:static-audit -- --path <archivo|dir>`: auditoría AST/SVP local sin ejecutar código
+- `pnpm routes:inventory`: inventario de Route Handlers vs contratos `docs/api`
+- `pnpm progress:report`: conteo verificable de superficies implementadas
+- `pnpm corpus:inventory -- --root <ruta>`: inventario de metadatos de corpus externo (sin leer contenido)
+
+## Superficies públicas y apoyo institucional
+
+- **Apoyar** (`/apoyar`): página de apoyo institucional (institutional support). No procesa pagos ni colecta datos financieros; solo puede redirigir a un destino HTTPS explícitamente permitido cuando `TAMV_DONATION_URL` está configurado.
+- **Membresías y pagos** (`/planes`): superficies de planes/membresía. La disponibilidad real de cobros depende de configuración y proveedor externos.
+- **Observatorio HCU / HCU y visualización territorial** (`/hcu`): exploración visual del grafo HCU público/perfil federativo documentado. El corpus institucional `WEBINSTITUCIONAL-TAMVONLINE/web/assets/mapa/graph.js` es una fuente documental distinta y no se sincroniza automáticamente con PostgreSQL.
 
 ## Principio de publicación
 
