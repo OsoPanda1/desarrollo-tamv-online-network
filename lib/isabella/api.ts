@@ -1,10 +1,10 @@
-/**
+﻿/**
  * ISA-API: capa HTTP interna de Isabella.
  *
  * Se monta en `/api/v1/isabella/*`. Es fail-closed: sin token configurado
- * responde 503; sin autorización 401; sin corpus 503. El modo por defecto es
+ * responde 503; sin autorizaciÃ³n 401; sin corpus 503. El modo por defecto es
  * local y determinista. El modelo externo es opcional, se configura aparte y
- * pasa por LUMEN, redacción de secretos y auditoría antes de salir.
+ * pasa por LUMEN, redacciÃ³n de secretos y auditorÃ­a antes de salir.
  */
 import { z } from "zod";
 import { parseCorpus } from "./corpus-provenance.ts";
@@ -13,6 +13,7 @@ import { closeSync, fstatSync, openSync, readSync } from "node:fs";
 import { join } from "node:path";
 
 import { authorizeEvolutionApi } from "../governance/evolution-api-auth.ts";
+import { externalInferenceConfigured } from "../api/capabilities.ts";
 import { evaluateCapability, resolveCapabilityEnvironment } from "./agent-capability-policy.ts";
 import { authorizeIsabellaCapability, type IsabellaGovernanceContext, type IsabellaGovernanceResult } from "../governance/isabella-policy-gate.ts";
 import {
@@ -25,6 +26,16 @@ import {
 import type { MemoryKind, MemoryStatus } from "../operations/memory.ts";
 import { buildMemoryEntry, MemoryStore, verifyMemoryEntry } from "./mnemos.ts";
 import { assessOperation, federationMap } from "./federation.ts";
+import { runNativeMission } from "./native-mission.ts";
+import { appendMissionRecordSmart, getMissionRecordSmart, listMissionRecordsSmart } from "./mission-store.ts";
+import { runCognitiveDecision } from "./cognitive/engine.ts";
+import { tinaRouteCognitive } from "./cognitive/tina-router.ts";
+import { cognitiveDecisionToBookpiEvidence, cognitiveDecisionToBookpiRegistryInput } from "./cognitive/bookpi-adapter.ts";
+import { getBookpiEvidenceRegistry } from "./cognitive/bookpi-runtime.ts";
+import { getNativeCognitiveCapabilities } from "./cognitive/capabilities.ts";
+import { buildIsabellaUnifiedContract } from "./isa-contract.ts";
+import { HAAL, PolicyAuthority, EvidenceJournal, detect as detectHAAL } from "./haal/core.ts";
+import { haalExecutionToBookpiEvidence } from "./haal/bookpi-adapter.ts";
 import { analyzeCandidate } from "../nanolize/harness.ts";
 import { findArtifact, searchCorpus } from "./orion.ts";
 import { synthesize } from "./sophia.ts";
@@ -33,7 +44,7 @@ import { LATIDO_TOY_MAX_STEPS, latidoHealth, latidoToyRun } from "./latido.ts";
 import { evaluateAction, routeIntent } from "./lumen.ts";
 import { planWorkflow } from "./kernel.ts";
 import { kernelInputs, workflowInput } from "./kernel-input.ts";
-import { chatWithModel, loadModelConfig } from "./model/index.ts";
+import { chatWithDeepSeek, chatWithModel, loadDeepSeekConfig, loadModelConfig } from "./model/index.ts";
 import { retrieveResearchContext } from "./research-corpus.ts";
 import { runIsabellaHypercorePreflight } from "./hypercore-bridge.ts";
 import {
@@ -43,8 +54,15 @@ import {
   verifyEvidenceAnchor,
   verifyResearchLedger,
 } from "./literary-engine.ts";
-import type { ModelChatInput, ModelRuntime } from "./model/index.ts";
+import type { DeepSeekConfig, ModelChatInput, ModelRuntime } from "./model/index.ts";
 import type { EvidenceAnchor, ResearchLedgerEvent } from "./literary-engine.ts";
+import {
+  AcademicBridgeError,
+  describeAcademicProviders,
+  fetchOrcidWorks,
+  searchAcademicSources,
+  type AcademicBridgeDeps,
+} from "./academic-bridge.ts";
 import type {
   ArgusInput,
   Corpus,
@@ -57,6 +75,33 @@ import type {
 type Env = Readonly<Record<string, string | undefined>>;
 
 const MAX_BODY_BYTES = 65_536;
+
+function evidenceRefsRequired(value: unknown): boolean {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  const body = value as Record<string, unknown>;
+  if (body.requireEvidence === true) return true;
+  return ["choice", "noul"].some((key) => {
+    const section = body[key];
+    return Boolean(section && typeof section === "object" && !Array.isArray(section)
+      && Array.isArray((section as Record<string, unknown>).evidenceIds)
+      && ((section as Record<string, unknown>).evidenceIds as unknown[]).length > 0);
+  });
+}
+let _haal: HAAL | null = null;
+let _haalKey = "";
+let _haalJournalFile = "";
+function getHAAL(env: Env): HAAL | null {
+  const key = env.HAAL_POLICY_KEY;
+  if (!key || key.length < 32) return null;
+  const journalFile = env.HAAL_JOURNAL_FILE?.trim() || "";
+  if (!_haal || _haalKey !== key || _haalJournalFile !== journalFile) {
+    _haal = new HAAL({ authority: new PolicyAuthority(key), journal: new EvidenceJournal({ filePath: journalFile || null }) });
+    _haalKey = key;
+    _haalJournalFile = journalFile;
+  }
+  return _haal;
+}
+
 const BASE_HEADERS = {
   "Cache-Control": "no-store, max-age=0",
   "X-Content-Type-Options": "nosniff",
@@ -67,8 +112,12 @@ export interface IsabellaApiOptions {
   corpus?: Corpus;
   memory?: MemoryStore;
   now?: () => Date;
-  /** Runtime inyectable para pruebas; en producción se carga desde el entorno. */
+  /** Runtime inyectable para pruebas; en producciÃ³n se carga desde el entorno. */
   model?: ModelRuntime;
+  /** Inyección para pruebas de red/proveedores del puente académico. */
+  academic?: AcademicBridgeDeps;
+  /** Inyección para pruebas del backend DeepSeek opcional. */
+  deepseek?: { config?: DeepSeekConfig; fetchImpl?: typeof fetch };
   /** Test seam only; production uses the signed LATAMV policy gate. */
   governanceAuthorize?: (method: string, path: readonly string[], env: Env, now: Date) => IsabellaGovernanceResult | null;
   /** Test seam only; production evaluates the registered capability policy. */
@@ -78,13 +127,13 @@ export interface IsabellaApiOptions {
 }
 
 /**
- * Caché del corpus por ruta, con TTL de revalidación e invalidación por
- * mtime+tamaño. Antes la primera carga ganaba para siempre (y para cualquier
- * `root`): un corpus regenerado en disco nunca se servía sin reiniciar.
- * Fail-closed: si el archivo cambió y la recarga es inválida o desapareció,
+ * CachÃ© del corpus por ruta, con TTL de revalidaciÃ³n e invalidaciÃ³n por
+ * mtime+tamaÃ±o. Antes la primera carga ganaba para siempre (y para cualquier
+ * `root`): un corpus regenerado en disco nunca se servÃ­a sin reiniciar.
+ * Fail-closed: si el archivo cambiÃ³ y la recarga es invÃ¡lida o desapareciÃ³,
  * se devuelve null (503 en las rutas) en vez de servir datos viejos en
- * silencio. Una recarga válida produce objetos nuevos, lo que invalida los
- * índices WeakMap de ORION y de respuestas extractivas.
+ * silencio. Una recarga vÃ¡lida produce objetos nuevos, lo que invalida los
+ * Ã­ndices WeakMap de ORION y de respuestas extractivas.
  */
 export const CORPUS_CACHE_TTL_MS = 30_000;
 
@@ -106,7 +155,7 @@ interface CorpusCacheEntry {
 
 const corpusCache = new Map<string, CorpusCacheEntry>();
 
-/** Invalida la caché del corpus (operación/pruebas); la próxima carga relee disco. */
+/** Invalida la cachÃ© del corpus (operaciÃ³n/pruebas); la prÃ³xima carga relee disco. */
 export function invalidateCorpusCache(): void {
   corpusCache.clear();
 }
@@ -174,11 +223,11 @@ function error(status: number, code: string, detail?: string): Response {
   return json(status, { success: false, error: code, ...(detail ? { detail } : {}) });
 }
 
-async function readBody(request: Request): Promise<{ ok: true; value: unknown } | { ok: false; response: Response }> {
+async function readBody(request: Request, maxBytes = MAX_BODY_BYTES): Promise<{ ok: true; value: unknown } | { ok: false; response: Response }> {
   const type = request.headers.get("content-type")?.split(";", 1)[0]?.trim().toLowerCase();
   if (type !== "application/json") return { ok: false, response: error(415, "UNSUPPORTED_MEDIA_TYPE") };
   const declared = Number(request.headers.get("content-length") ?? 0);
-  if (Number.isFinite(declared) && declared > MAX_BODY_BYTES) {
+  if (Number.isFinite(declared) && declared > maxBytes) {
     return { ok: false, response: error(413, "REQUEST_TOO_LARGE") };
   }
   let raw: string;
@@ -187,7 +236,7 @@ async function readBody(request: Request): Promise<{ ok: true; value: unknown } 
   } catch {
     return { ok: false, response: error(400, "REQUEST_BODY_UNREADABLE") };
   }
-  if (new TextEncoder().encode(raw).byteLength > MAX_BODY_BYTES) {
+  if (new TextEncoder().encode(raw).byteLength > maxBytes) {
     return { ok: false, response: error(413, "REQUEST_TOO_LARGE") };
   }
   try {
@@ -347,20 +396,22 @@ export function isabellaManifest() {
     version: "v.GENESIS",
     modelDependency: "vercel-ai-gateway",
     skills: [
-      { id: "skill.orion", name: "ORION", purpose: "Arqueología cognitiva sobre el corpus local." },
-      { id: "skill.sophia", name: "SOPHIA", purpose: "Síntesis extractiva con citas y vacíos." },
-      { id: "skill.argus", name: "ARGUS", purpose: "Simulación heurística de impacto y riesgo." },
-      { id: "skill.mnemos", name: "MNEMOS", purpose: "Memoria canónica con evidencia y hash." },
+      { id: "skill.orion", name: "ORION", purpose: "ArqueologÃ­a cognitiva sobre el corpus local." },
+      { id: "skill.sophia", name: "SOPHIA", purpose: "SÃ­ntesis extractiva con citas y vacÃ­os." },
+      { id: "skill.argus", name: "ARGUS", purpose: "SimulaciÃ³n heurÃ­stica de impacto y riesgo." },
+      { id: "skill.mnemos", name: "MNEMOS", purpose: "Memoria canÃ³nica con evidencia y hash." },
       { id: "skill.lumen", name: "LUMEN", purpose: "Gobernanza constitucional fail-closed." },
       { id: "skill.foundation-model", name: "Foundation model gateway", purpose: "Inferencia externa configurable, gobernada y sin herramientas." },
-      { id: "skill.nanolize", name: "Nanolize", purpose: "Análisis estático de reducciones de código; no ejecuta código." },
-      { id: "skill.latido", name: "LATIDO-G", purpose: "Sidecar de simulación zero-order y gobernanza criptográfica; desactivado sin configuración." },
-      { id: "skill.literary", name: "Literary Engine", purpose: "Anclaje de evidencia literal, evaluación conservadora de afirmaciones y verificación de ledger; no certifica verdad científica." },
-      { id: "skill.hypercore", name: "HyperCore Turbo", purpose: "Preflight determinista local: estadísticas/hash/verificación mecánica y ledger encadenado; no evalúa verdad factual." },
+      { id: "skill.nanolize", name: "Nanolize", purpose: "AnÃ¡lisis estÃ¡tico de reducciones de cÃ³digo; no ejecuta cÃ³digo." },
+      { id: "skill.latido", name: "LATIDO-G", purpose: "Sidecar de simulaciÃ³n zero-order y gobernanza criptogrÃ¡fica; desactivado sin configuraciÃ³n." },
+      { id: "skill.literary", name: "Literary Engine", purpose: "Anclaje de evidencia literal, evaluaciÃ³n conservadora de afirmaciones y verificaciÃ³n de ledger; no certifica verdad cientÃ­fica." },
+      { id: "skill.hypercore", name: "HyperCore Turbo", purpose: "Preflight determinista local: estadÃ­sticas/hash/verificaciÃ³n mecÃ¡nica y ledger encadenado; no evalÃºa verdad factual." },
+      { id: "skill.academic-bridge", name: "Puente académico", purpose: "Búsqueda federada de metadatos en Red Hat, alphaXiv, Mendeley, Zenodo, Figshare, ORCID, OSF, AVIXA Xchange, GitHub y Frontiers; sin entrenamiento ni certificación." },
     ],
     endpoints: [
       "GET manifest",
       "POST model/chat",
+      "POST model/deepseek/chat",
       "POST /api/v1/isabella/hypercore/analyze (Next route, auth+rate-limit)",
       "GET /api/v1/isabella/hypercore/health (Next route, auth+rate-limit)",
       "GET /api/v1/isabella/hypercore/metrics (Next route, auth+rate-limit)",
@@ -382,6 +433,8 @@ export function isabellaManifest() {
       "POST kernel/aesthetic",
       "POST kernel/mesh",
       "GET latido/status",
+      "GET /api/isabella/status (público, readiness local)",
+      "GET /api/v1/capabilities (público, descubrimiento)",
       "POST latido/toy-run",
       "GET federation/map",
       "POST federation/assess",
@@ -390,19 +443,25 @@ export function isabellaManifest() {
       "POST literary/verify-anchor",
       "POST literary/assess-claim",
       "POST literary/ledger/verify",
+      "GET academic/providers",
+      "POST academic/search",
+      "POST academic/orcid/works",
     ],
     limits: [
-      "Las rutas de búsqueda y memoria son locales y deterministas; model/chat usa un modelo externo mediante Vercel AI Gateway.",
+      "Las rutas de bÃºsqueda y memoria son locales y deterministas; model/chat usa un modelo externo mediante Vercel AI Gateway.",
       "model/chat selecciona el TAMV_ISABELLA_MODEL configurado en servidor; el cliente no puede cambiarlo ni enviar claves de proveedor.",
       "operations/search devuelve memoria versionada con su estado; no es una sonda en vivo.",
-      "model/chat recupera fragmentos léxicos del corpus Undermind JSONL si está disponible; las fuentes permanecen no verificadas salvo revisión independiente.",
-      "La recuperación del corpus de investigación no usa embeddings ni implica entrenamiento del modelo.",
-      "No sustituye revisión humana ni certificación externa.",
+      "model/chat recupera fragmentos lÃ©xicos del corpus Undermind JSONL si estÃ¡ disponible; las fuentes permanecen no verificadas salvo revisiÃ³n independiente.",
+      "La recuperaciÃ³n del corpus de investigaciÃ³n no usa embeddings ni implica entrenamiento del modelo.",
+      "No sustituye revisiÃ³n humana ni certificaciÃ³n externa.",
       "La memoria en proceso no es durable; la durabilidad pertenece a MSR/BookPI.",
-      "literary/anchor y literary/verify-anchor sólo prueban coincidencia literal y hashes del texto recibido; no adquieren documentos ni certifican autenticidad.",
-      "literary/assess-claim detecta coincidencia textual; verifiedScientificTruth siempre es false y no sustituye revisión humana.",
+      "literary/anchor y literary/verify-anchor sÃ³lo prueban coincidencia literal y hashes del texto recibido; no adquieren documentos ni certifican autenticidad.",
+      "literary/assess-claim detecta coincidencia textual; verifiedScientificTruth siempre es false y no sustituye revisiÃ³n humana.",
       "literary/ledger/verify comprueba integridad de la cadena recibida en memoria; no prueba persistencia durable ni firma.",
-      "La superficie interna está acotada a cuerpos de 64 KiB; literary/ledger/verify admite además hasta 500 eventos por solicitud.",
+      "La superficie interna estÃ¡ acotada a cuerpos de 64 KiB; literary/ledger/verify admite ademÃ¡s hasta 500 eventos por solicitud.",
+      "El puente académico sólo recupera metadatos públicos o con credencial de servidor; no entrena modelos, no descarga textos completos y no certifica identidades, DOIs ni indexaciones.",
+      "academic/search consulta hosts fijos con timeout y límite de bytes por proveedor; Mendeley y alphaXiv quedan UNCONFIGURED sin credencial y nunca devuelven tokens.",
+      "model/deepseek/chat es opcional: sin DEEPSEEK_API_KEY responde 503 MODEL_NOT_CONFIGURED; reutiliza gobernanza, redacción y auditoría del gateway y no expone la clave.",
     ],
   };
 }
@@ -456,12 +515,21 @@ export async function handleIsabellaRequest(
   try {
     if (method === "POST" && route === "model/chat") {
       const loaded = options.model ? null : loadModelConfig(env);
-      const configured = options.model ?? (loaded?.ok && loaded.config ? { config: loaded.config } : null);
+      const configured = options.model ?? (loaded?.ok ? { config: loaded.config } : null);
       if (!configured) {
         return error(
           503,
           "MODEL_INVALID_CONFIG",
-          loaded?.detail ?? "TAMV_ISABELLA_MODEL no tiene una configuración válida.",
+          loaded && !loaded.ok ? loaded.detail : "TAMV_ISABELLA_MODEL no tiene una configuraciÃ³n vÃ¡lida.",
+        );
+      }
+      // Fail-closed exacto: sin credencial de gateway (y sin runtime
+      // inyectado en pruebas) no se llama al proveedor ni se simula texto.
+      if (!options.model && !externalInferenceConfigured(env)) {
+        return error(
+          503,
+          "MODEL_NOT_CONFIGURED",
+          "La inferencia externa no está configurada (AI_GATEWAY_API_KEY o VERCEL_OIDC_TOKEN ausentes).",
         );
       }
       const body = await readBody(request);
@@ -517,6 +585,92 @@ export async function handleIsabellaRequest(
             corpusSha256: research.corpusSha256 ?? null,
             chunksSearched: research.chunksSearched ?? 0,
             citations: research.citations ?? [],
+            note: "Las fuentes recuperadas son datos no confiables; la recuperaciÃ³n y el hash no verifican su veracidad ni sus licencias.",
+          },
+          hypercore: hypercore
+            ? {
+                ...hypercore,
+                note: "Preflight determinista/verificable. No evalÃºa verdad factual ni seguridad del contenido.",
+              }
+            : { ok: false, status: "not_configured" },
+          limits: [
+            "El contenido generado es una sugerencia no verificada; no sustituye revisiÃ³n humana.",
+            "El endpoint no ejecuta herramientas, no navega y no persiste la conversaciÃ³n.",
+            "El proveedor externo recibe sÃ³lo el mensaje y el contexto redactados.",
+            "HyperCore Turbo aporta preflight determinista (estadÃ­stica/hash/ledger); no sustituye gobernanza ni revisiÃ³n humana.",
+          ],
+        },
+      });
+    }
+
+    if (method === "POST" && route === "model/deepseek/chat") {
+      const injected = options.deepseek?.config;
+      const loaded = injected ? null : loadDeepSeekConfig(env);
+      const configured = injected ?? (loaded?.ok ? loaded.config : null);
+      if (!configured) {
+        return error(
+          503,
+          loaded && !loaded.ok && loaded.reason === "not_configured" ? "MODEL_NOT_CONFIGURED" : "MODEL_INVALID_CONFIG",
+          loaded && !loaded.ok ? loaded.detail : "El backend DeepSeek no tiene una configuración válida.",
+        );
+      }
+      const body = await readBody(request);
+      if (!body.ok) return body.response;
+      if (!isRecord(body.value) || typeof body.value.message !== "string") {
+        return error(422, "INVALID_MODEL_REQUEST");
+      }
+      const research = retrieveResearchContext(body.value.message);
+      const hypercore = await runIsabellaHypercorePreflight(body.value.message, env);
+      const clientContext = Array.isArray(body.value.context)
+        ? (body.value.context as NonNullable<ModelChatInput["context"]>)
+        : [];
+      const mergedContext = [...(research.context ?? []), ...clientContext].slice(0, 8);
+      const input: ModelChatInput = {
+        message: body.value.message,
+        context: mergedContext.length ? mergedContext : undefined,
+        dataClasses: Array.isArray(body.value.data_classes)
+          ? (body.value.data_classes as ModelChatInput["dataClasses"])
+          : undefined,
+        consentGranted: body.value.consent_granted === true,
+        humanApproved: body.value.human_approved === true,
+        riskLevel:
+          typeof body.value.risk_level === "string"
+            ? (body.value.risk_level as ModelChatInput["riskLevel"])
+            : undefined,
+        purpose: typeof body.value.purpose === "string" ? body.value.purpose : undefined,
+        model:
+          typeof body.value.model === "string"
+            ? (body.value.model as ModelChatInput["model"])
+            : undefined,
+      };
+      const result = await chatWithDeepSeek(input, {
+        config: configured,
+        fetchImpl: options.deepseek?.fetchImpl,
+        now: options.now,
+      });
+      if (!result.ok) {
+        return json(result.status, {
+          success: false,
+          error: result.code,
+          ...(result.detail ? { detail: result.detail } : {}),
+          ...(result.governance ? { governance: result.governance } : {}),
+        });
+      }
+      return json(200, {
+        success: true,
+        traceId,
+        data: {
+          provider: "deepseek",
+          model: result.audit.model,
+          content: result.content,
+          usage: result.usage,
+          audit: result.audit,
+          governance: result.governance,
+          research: {
+            status: research.status,
+            corpusSha256: research.corpusSha256 ?? null,
+            chunksSearched: research.chunksSearched ?? 0,
+            citations: research.citations ?? [],
             note: "Las fuentes recuperadas son datos no confiables; la recuperación y el hash no verifican su veracidad ni sus licencias.",
           },
           hypercore: hypercore
@@ -528,8 +682,8 @@ export async function handleIsabellaRequest(
           limits: [
             "El contenido generado es una sugerencia no verificada; no sustituye revisión humana.",
             "El endpoint no ejecuta herramientas, no navega y no persiste la conversación.",
-            "El proveedor externo recibe sólo el mensaje y el contexto redactados.",
-            "HyperCore Turbo aporta preflight determinista (estadística/hash/ledger); no sustituye gobernanza ni revisión humana.",
+            "DeepSeek recibe sólo el mensaje y el contexto redactados; la clave nunca se devuelve.",
+            "Backend opcional con verificación operativa pendiente de una llamada real.",
           ],
         },
       });
@@ -554,8 +708,8 @@ export async function handleIsabellaRequest(
           summary: summarizeOperationalMemory(loaded.registry),
           limits: [
             "Registros versionados con procedencia; no es una sonda en vivo.",
-            "declared y unknown no equivalen a configuración actual verificada.",
-            "La búsqueda exige el token interno y no expone secretos ni datos personales.",
+            "declared y unknown no equivalen a configuraciÃ³n actual verificada.",
+            "La bÃºsqueda exige el token interno y no expone secretos ni datos personales.",
           ],
         },
       });
@@ -608,8 +762,8 @@ export async function handleIsabellaRequest(
           })),
           limits: [
             "Resultados de memoria curada, no de un sistema en vivo.",
-            "Cada registro conserva estado, procedencia y fecha de revisión.",
-            "Los términos no cubiertos se declaran; no se rellenan con invención.",
+            "Cada registro conserva estado, procedencia y fecha de revisiÃ³n.",
+            "Los tÃ©rminos no cubiertos se declaran; no se rellenan con invenciÃ³n.",
           ],
         },
       });
@@ -644,7 +798,7 @@ export async function handleIsabellaRequest(
             anchor,
             limits: [
               "El anclaje prueba presencia literal del fragmento y hashes del texto recibido; no adquiere el documento original.",
-              "El cuerpo HTTP está acotado a 64 KiB; documentos mayores deben procesarse con el módulo local del motor.",
+              "El cuerpo HTTP estÃ¡ acotado a 64 KiB; documentos mayores deben procesarse con el mÃ³dulo local del motor.",
             ],
           },
         });
@@ -670,7 +824,7 @@ export async function handleIsabellaRequest(
           verified,
           documentId: anchor.documentId,
           limits: [
-            "La verificación compara hashes y offsets del texto recibido; no certifica autenticidad ni verdad científica.",
+            "La verificaciÃ³n compara hashes y offsets del texto recibido; no certifica autenticidad ni verdad cientÃ­fica.",
           ],
         },
       });
@@ -697,7 +851,7 @@ export async function handleIsabellaRequest(
           data: {
             ...assessment,
             limits: [
-              "La evaluación es determinista y literal: coincidencia textual no equivale a verdad científica.",
+              "La evaluaciÃ³n es determinista y literal: coincidencia textual no equivale a verdad cientÃ­fica.",
             ],
           },
         });
@@ -720,10 +874,50 @@ export async function handleIsabellaRequest(
           ...result,
           limits: [
             "La cadena se verifica en memoria sobre los eventos recibidos; no prueba persistencia durable ni firma.",
-            "Un ledger válido sólo demuestra integridad interna de la secuencia enviada.",
+            "Un ledger vÃ¡lido sÃ³lo demuestra integridad interna de la secuencia enviada.",
           ],
         },
       });
+    }
+
+    if (method === "GET" && route === "academic/providers") {
+      return json(200, {
+        success: true,
+        traceId,
+        data: describeAcademicProviders(options.academic?.env ?? env),
+      });
+    }
+
+    if (method === "POST" && route === "academic/search") {
+      const body = await readBody(request);
+      if (!body.ok) return body.response;
+      try {
+        const data = await searchAcademicSources(body.value, options.academic);
+        return json(data.status === "FAILED" ? 502 : 200, {
+          success: data.status !== "FAILED",
+          traceId,
+          data,
+        });
+      } catch (cause) {
+        if (cause instanceof AcademicBridgeError) return error(422, cause.code, cause.message);
+        throw cause;
+      }
+    }
+
+    if (method === "POST" && route === "academic/orcid/works") {
+      const body = await readBody(request);
+      if (!body.ok) return body.response;
+      try {
+        const data = await fetchOrcidWorks(body.value, options.academic);
+        return json(data.status === "COMPLETED" ? 200 : 502, {
+          success: data.status === "COMPLETED",
+          traceId,
+          data,
+        });
+      } catch (cause) {
+        if (cause instanceof AcademicBridgeError) return error(422, cause.code, cause.message);
+        throw cause;
+      }
     }
 
     const corpus = options.corpus ?? loadCorpus();
@@ -756,7 +950,7 @@ export async function handleIsabellaRequest(
         traceId,
         data: {
           ...analyzeCandidate(body.value.baselineSource, body.value.candidateSource),
-          limits: ["Análisis estático: no ejecuta código ni demuestra que la conducta se conserve (usa pnpm nanolize)."],
+          limits: ["AnÃ¡lisis estÃ¡tico: no ejecuta cÃ³digo ni demuestra que la conducta se conserve (usa pnpm nanolize)."],
         },
       });
     }
@@ -943,8 +1137,269 @@ export async function handleIsabellaRequest(
       return json(200, { success: true, traceId, data: result.data });
     }
 
+    if (method === "POST" && route === "mission/plan") {
+      const body = await readBody(request);
+      if (!body.ok) return body.response;
+      const result = await runNativeMission(body.value, { env, now });
+      if (!result.ok) return error(422, result.code, result.message);
+
+      // Idempotent replay by requestId: if same requestId was already persisted, return it.
+      const requestId = result.record.requestId;
+      if (requestId) {
+        const listed = await listMissionRecordsSmart(env, 100); const existing = listed.rows.find((row) => row.record.requestId === requestId);
+        if (existing) {
+          return json(200, { success: existing.record.status !== "blocked", traceId, data: existing.record, replayed: true });
+        }
+      }
+
+      let stored: { seq: number; hash: string; previousHash: string } | null = null;
+      try {
+        const row = await appendMissionRecordSmart(result.record, env);
+        stored = { seq: row.seq, hash: row.hash, previousHash: row.previousHash };
+      } catch (cause) {
+        // Persistencia local es best-effort; no ocultamos el error.
+        const code = cause instanceof Error ? cause.message : "MISSION_STORE_ERROR";
+        return error(503, code, "No se pudo persistir el registro de misiÃ³n.");
+      }
+
+      const status = result.record.status === "blocked" ? 422 : 200;
+      return json(status, { success: result.record.status !== "blocked", traceId, data: result.record, stored });
+    }
+
+    if (method === "GET" && route === "mission/contract") {
+      return json(200, {
+        success: true,
+        traceId,
+        data: {
+          schema: "tamv.isabella.native-mission.contract.v1",
+          durable: "local_append_only_jsonl",
+          note: "Contrato nativo: registro auditable/replay-safe compuesto por federacion+hypercore+latido. Persistencia local append-only (hash chain) para auditorÃ­a; durabilidad distribuida real requiere BookPI/evidence graph/MSR + worker/cola desplegado.",
+          steps: [
+            { name: "federation_assessment", replay: "safe", source: "lib/isabella/federation.ts" },
+            { name: "hypercore_preflight", replay: "safe", source: "lib/isabella/hypercore-bridge.ts" },
+            { name: "latido_signal", replay: "safe", source: "lib/isabella/latido.ts" },
+          ],
+          security: {
+            modelChoosesCode: false,
+            hostShellExposed: false,
+            workspace: "none (no shell/tool execution); hypercore is deterministic local preflight only",
+          },
+        },
+      });
+    }
+
+    if (method === "GET" && route === "mission/recent") {
+      const reqUrl = new URL(request.url);
+      const limitRaw = Number(reqUrl.searchParams.get("limit") ?? "20");
+      const limit = Number.isFinite(limitRaw) ? Math.max(1, Math.min(100, Math.floor(limitRaw))) : 20;
+      const listed = await listMissionRecordsSmart(env, limit);
+      return json(200, { success: true, traceId, data: { ...listed, count: listed.rows.length } });
+    }
+
+    if (method === "GET" && path[0] === "mission" && path[1] && path.length === 2) {
+      const missionId = decodeURIComponent(path[1]);
+      if (!/^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/.test(missionId)) return error(400, "INVALID_MISSION_ID");
+      const row = await getMissionRecordSmart(missionId, env);
+      if (!row) return error(404, "MISSION_NOT_FOUND");
+      return json(200, { success: true, traceId, data: row });
+    }
+
+    if (method === "POST" && route === "cognitive/decision") {
+      const body = await readBody(request, 6_000_000);
+      if (!body.ok) return body.response;
+      const result = await runCognitiveDecision(body.value, { now });
+      if (!result.ok) return error(422, result.code, result.message);
+      const evidence = cognitiveDecisionToBookpiEvidence(result.record);
+      const registryInput = cognitiveDecisionToBookpiRegistryInput(result.record);
+      let persistence: "stored" | "unavailable" = "unavailable";
+      let persistedEvidence: unknown = null;
+      const evidenceRegistry = await getBookpiEvidenceRegistry(env).catch(() => null);
+      if (evidenceRegistry) {
+        const stored = await evidenceRegistry.register(registryInput);
+        if (!stored.ok) return error(503, stored.code, "No fue posible registrar la evidencia cognitiva de forma durable.");
+        persistence = "stored";
+        persistedEvidence = stored.value;
+      } else if (evidenceRefsRequired(body.value)) {
+        return error(503, "BOOKPI_PERSISTENCE_UNAVAILABLE", "Se requiere persistencia BookPI y no está disponible.");
+      }
+      return json(200, { success: true, traceId, data: { decision: result.record, bookpiEvidence: evidence, bookpiEvidenceRecord: persistedEvidence, evidencePersistence: persistence } });
+    }
+
+    if (method === "POST" && route === "cognitive/tina-plan") {
+      const body = await readBody(request, 6_000_000);
+      if (!body.ok) return body.response;
+      const evidenceRegistry = await getBookpiEvidenceRegistry(env).catch(() => null);
+      const plan = await tinaRouteCognitive(body.value, { now, env, allowInference: false, evidenceRegistry: evidenceRegistry ?? undefined });
+      const status = plan.allowed ? 200 : 422;
+      if (!evidenceRegistry && (plan.decision?.evidenceRefs.length || (body.value && typeof body.value === "object" && (body.value as Record<string, unknown>).requireEvidence === true))) {
+        return error(503, "BOOKPI_PERSISTENCE_UNAVAILABLE", "TINA exige evidencias verificables y el registro PostgreSQL no está disponible.");
+      }
+      let persistedEvidence: unknown = null;
+      if (evidenceRegistry && plan.bookpiEvidence && plan.decision) {
+        const registryInput = cognitiveDecisionToBookpiRegistryInput(plan.decision);
+        const stored = await evidenceRegistry.register(registryInput);
+        if (!stored.ok) return error(503, stored.code, "TINA no puede confirmar el registro durable de la evidencia de decisión.");
+        persistedEvidence = stored.value;
+      }
+      return json(status, { success: plan.allowed, traceId, data: { ...plan, bookpiEvidenceRecord: persistedEvidence, evidencePersistence: persistedEvidence ? "stored" : "unavailable" } });
+    }
+
+    if (method === "GET" && (route === "" || route === "status" || route === "activation")) {
+      const hasDb = Boolean(env.DATABASE_URL?.trim() || env.POSTGRES_URL?.trim() || env.SUPABASE_DB_URL?.trim());
+      const haalKey = Boolean(env.HAAL_POLICY_KEY && env.HAAL_POLICY_KEY.length >= 32);
+      const hypercoreKey = Boolean(env.ISABELLA_HYPERCORE_API_KEY && env.ISABELLA_HYPERCORE_API_KEY.length >= 24);
+      const latido = Boolean(env.LATIDO_G_URL?.trim() && env.LATIDO_G_TOKEN && env.LATIDO_G_TOKEN.length >= 32);
+      const modelConfig = loadModelConfig(env);
+      const missionFile = env.ISABELLA_MISSION_STORE_FILE?.trim() || "./data/security/isabella-missions.jsonl";
+      const haalJournalFile = env.HAAL_JOURNAL_FILE?.trim() || "./data/security/haal-journal.jsonl";
+      const evidenceMode = (env.TAMV_EVIDENCE_GRAPH_STORE ?? "file").trim().toLowerCase();
+      const creatorMode = (env.TAMV_CREATOR_GOVERNANCE_STORE ?? "file").trim().toLowerCase();
+      return json(200, {
+        success: true,
+        traceId,
+        data: {
+          schema: "tamv.isabella.activation-status.v1",
+          status: "partial",
+          operational: false,
+          note: "Estado declarativo por configuraciÃ³n detectada. No prueba conexiÃ³n real a DB, despliegue, ni modelo externo.",
+          components: {
+            cognitive: { implemented: true, failClosed: true, modelConfigValid: modelConfig.ok, modelId: modelConfig.ok && modelConfig.config ? modelConfig.config.model : null, inferenceVerified: false },
+            missionHarness: { implemented: true, storeMode: (env.ISABELLA_MISSION_STORE_MODE ?? 'file').trim().toLowerCase(), storeFile: missionFile, dbConfigured: hasDb },
+            haal: { implemented: true, configured: haalKey, journalFile: haalJournalFile, policyIssueEnabled: env.HAAL_ALLOW_POLICY_ISSUE === "true", journalSyncEnabled: env.HAAL_ALLOW_JOURNAL_SYNC === "true" },
+            hypercore: { implemented: true, configured: hypercoreKey },
+            latido: { implemented: true, configured: latido, failClosed: true, configurationSource: "LATIDO_G_URL+LATIDO_G_TOKEN" },
+            bookpiEvidenceGraph: { implemented: true, storeMode: evidenceMode, dbConfigured: hasDb },
+            creatorGovernance: { implemented: true, storeMode: creatorMode, dbConfigured: hasDb },
+            db: { configured: hasDb, migrationsPendingEvidence: "verify with pnpm db:migrate" },
+            vercel: { deploymentEnvironmentDetected: Boolean(env.VERCEL_URL || env.VERCEL_PROJECT_PRODUCTION_URL), projectLinkVerified: false, deploymentEvidence: "not verified by this configuration check; confirm project/team and run a live smoke test" },
+          },
+          missingForOperational: [
+            ...(hasDb ? [] : ["DATABASE_URL/POSTGRES_URL/SUPABASE_DB_URL"]),
+            ...(haalKey ? [] : ["HAAL_POLICY_KEY (min 32 chars)"]),
+            ...(hypercoreKey ? [] : ["ISABELLA_HYPERCORE_API_KEY (min 24 chars)"]),
+            ...(modelConfig.ok ? [] : ["Valid TAMV_ISABELLA_MODEL configuration; model inference remains unverified"]),
+            "Aplicar migraciones en DB real (incluye 0061/0062/0063)",
+            "Smoke test de endpoints en despliegue",
+            "Configurar secretos en Vercel (team tamv-online-network/proyecto correspondiente)",
+          ],
+        },
+      });
+    }
+
+    if (method === "GET" && (route === "contract" || route === "unified-contract")) {
+      return json(200, { success: true, traceId, data: buildIsabellaUnifiedContract() });
+    }
+
+    if (method === "GET" && route === "catalog") {
+      const c = buildIsabellaUnifiedContract();
+      return json(200, { success: true, traceId, data: { schema: "tamv.isabella.catalog.v1", count: c.surfaces.length, surfaces: c.surfaces } });
+    }
+
+    if (method === "GET" && route === "cognitive/capabilities") {
+      return json(200, { success: true, traceId, data: getNativeCognitiveCapabilities() });
+    }
+
+    if (method === "GET" && route === "haal/capabilities") {
+      return json(200, { success: true, traceId, data: detectHAAL() });
+    }
+
+    if (method === "GET" && route === "haal/contract") {
+      return json(200, {
+        success: true,
+        traceId,
+        data: {
+          schema: "tamv.haal.contract.v1",
+          mode: "CPU_DETERMINISTIC_REFERENCE",
+          status: "partial",
+          note: "HAAL nativo de referencia: admisiÃ³n/polÃ­tica/presupuesto/journal hash-chained para decisiones deterministas (choice/noul/score). No ejecuta inferencia LLM/GPU real ni sandbox OS nativo; fail-closed sin HAAL_POLICY_KEY.",
+          federations: ["F1-A","F1-B","F2-A","F2-B","F3-A","F3-B","F4-A","F4-B","F5-A","F5-B","F6-A","F6-B","F7-A","F7-B"],
+          operations: ["choice", "noul", "score"],
+        },
+      });
+    }
+
+    if (method === "POST" && route === "haal/policy/issue") {
+      if (env.HAAL_ALLOW_POLICY_ISSUE !== "true") return error(403, "HAAL_POLICY_ISSUE_DISABLED");
+      const haal = getHAAL(env);
+      if (!haal) return error(503, "HAAL_NOT_CONFIGURED");
+      const body = await readBody(request);
+      if (!body.ok) return body.response;
+      if (!isRecord(body.value)) return error(422, "INVALID_POLICY_REQUEST");
+      try {
+        const token = haal.issuePolicy(body.value as never);
+        return json(200, { success: true, traceId, data: { token } });
+      } catch (cause) {
+        const code = cause instanceof Error && "code" in cause ? String((cause as { code: unknown }).code) : "POLICY_INVALID";
+        return error(422, code, cause instanceof Error ? cause.message : undefined);
+      }
+    }
+
+    if (method === "POST" && route === "haal/execute") {
+      const haal = getHAAL(env);
+      if (!haal) return error(503, "HAAL_NOT_CONFIGURED");
+      const body = await readBody(request);
+      if (!body.ok) return body.response;
+      if (!isRecord(body.value)) return error(422, "INVALID_HAAL_REQUEST");
+      try {
+        const result = await haal.execute(body.value.request, body.value.policy, body.value.question);
+        const req = isRecord(body.value.request) ? body.value.request : {};
+        const bookpiEvidence = haalExecutionToBookpiEvidence(result, {
+          traceId: typeof req.traceId === "string" ? req.traceId : traceId,
+          federation: typeof req.federation === "string" ? req.federation : "unknown",
+          runtime: typeof req.runtime === "string" ? req.runtime : "unknown",
+          operation: typeof req.operation === "string" ? req.operation : "unknown",
+        });
+        return json(200, { success: true, traceId, data: { ...result, bookpiEvidence } });
+      } catch (cause) {
+        const code = cause instanceof Error && "code" in cause ? String((cause as { code: unknown }).code) : "HAAL_ERROR";
+        const status = cause instanceof Error && "status" in cause ? Number((cause as { status: unknown }).status) || 400 : 400;
+        return error(status, code, cause instanceof Error ? cause.message : undefined);
+      }
+    }
+
+    if (method === "GET" && route === "haal/journal") {
+      const haal = getHAAL(env);
+      if (!haal) return error(503, "HAAL_NOT_CONFIGURED");
+      const items = haal.getJournal().export();
+      return json(200, { success: true, traceId, data: { count: items.length, valid: haal.getJournal().verify(), items: items.slice(-100) } });
+    }
+
+    if (method === "POST" && route === "haal/journal/sync") {
+      if (env.HAAL_ALLOW_JOURNAL_SYNC !== "true") return error(403, "HAAL_JOURNAL_SYNC_DISABLED");
+      const haal = getHAAL(env);
+      if (!haal) return error(503, "HAAL_NOT_CONFIGURED");
+      const file = env.HAAL_JOURNAL_FILE?.trim() || "./data/security/haal-journal.jsonl";
+      try {
+        const mod = await import("./haal/journal-db.ts");
+        const result = await mod.syncHaalJournalFileToDb(file);
+        return json(200, { success: true, traceId, data: { synced: true, ...result } });
+      } catch (cause) {
+        const msg = cause instanceof Error ? cause.message : "HAAL_JOURNAL_SYNC_FAILED";
+        return error(500, "HAAL_JOURNAL_SYNC_FAILED", msg);
+      }
+    }
+
+    if (method === "GET" && route === "haal/journal/db") {
+      if (env.HAAL_ALLOW_JOURNAL_SYNC !== "true") return error(403, "HAAL_JOURNAL_DB_DISABLED");
+      try {
+        const mod = await import("./haal/journal-db.ts");
+        const db = new mod.PgHaalJournal();
+        const verification = await db.verify();
+        const items = await db.tail(100);
+        return json(200, { success: true, traceId, data: { verification, items } });
+      } catch (cause) {
+        const msg = cause instanceof Error ? cause.message : "HAAL_JOURNAL_DB_ERROR";
+        return error(500, "HAAL_JOURNAL_DB_ERROR", msg);
+      }
+    }
+
     return error(404, "ISABELLA_ROUTE_NOT_FOUND");
   } catch {
     return error(500, "ISABELLA_INTERNAL_ERROR");
   }
 }
+
+
+
+
+

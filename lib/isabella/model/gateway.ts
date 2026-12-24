@@ -11,6 +11,7 @@ import { canonicalJson, sha256Hex } from "../mnemos.ts";
 import { evaluateAction } from "../lumen.ts";
 import { redactSecrets, scanForSecrets } from "../../skills/output-gate.ts";
 import type { DataClass, RiskLevel } from "../types.ts";
+import { isSupportedLanguage, type SupportedLanguage } from "../languages.ts";
 import { isGatewayModelId } from "./config.ts";
 import type {
   ModelAudit,
@@ -22,11 +23,13 @@ import type {
   ModelGenerationResponse,
   ModelGenerator,
   ModelGovernance,
+  ModelProvider,
   ModelUsage,
   RedactionSummary,
 } from "./types.ts";
 
-const SYSTEM_PROMPT_VERSION = "isabella-foundation-model-v2";
+const SYSTEM_PROMPT_VERSION = "isabella-foundation-model-v3";
+const LANGUAGE_INSTRUCTION_PATTERN = "Responde en español, con precisión y sin inflar madurez.";
 const MAX_MESSAGE_CHARS = 8_000;
 const MAX_PURPOSE_CHARS = 160;
 const MAX_CONTEXT_ITEMS = 8;
@@ -180,11 +183,31 @@ function parseRisk(value: unknown): RiskLevel | null {
   return value as RiskLevel;
 }
 
-function parseModel(value: unknown, configuredModel: string): string | null {
+function buildSystemPrompt(responseLanguage?: SupportedLanguage): string {
+  if (!responseLanguage) return SYSTEM_PROMPT;
+  return SYSTEM_PROMPT.replace(
+    LANGUAGE_INSTRUCTION_PATTERN,
+    `Responde obligatoriamente en el idioma "${responseLanguage}" (etiqueta BCP 47), aunque la consulta esté escrita en otro idioma, con precisión y sin inflar madurez.`,
+  );
+}
+
+function parseResponseLanguage(value: unknown): SupportedLanguage | undefined | null {
+  if (value === undefined) return undefined;
+  return isSupportedLanguage(value) ? value : null;
+}
+
+function parseModel(
+  value: unknown,
+  configuredModel: string,
+  provider: ModelProvider,
+  allowedModels: readonly string[] | undefined,
+): string | null {
   if (value === undefined) return configuredModel;
   if (typeof value !== "string") return null;
   const requested = value.trim();
-  return isGatewayModelId(requested) && requested === configuredModel ? requested : null;
+  if (requested !== configuredModel) return null;
+  if (provider === "deepseek") return allowedModels?.includes(requested) ? requested : null;
+  return isGatewayModelId(requested) ? requested : null;
 }
 
 function governanceOf(result: ReturnType<typeof evaluateAction>): ModelGovernance {
@@ -300,6 +323,10 @@ async function invokeModel(
     if (timedOut) return { ok: false, status: 504, code: "MODEL_TIMEOUT" };
     if (externalSignal?.aborted) return { ok: false, status: 499, code: "MODEL_UPSTREAM_ERROR" };
     const status = statusCodeFromError(error);
+    const upstreamCode = error !== null && typeof error === "object" && "code" in error && typeof (error as { code?: unknown }).code === "string"
+      ? (error as { code: string }).code
+      : undefined;
+    if (upstreamCode === "MODEL_INVALID_RESPONSE") return { ok: false, status: 502, code: "MODEL_INVALID_RESPONSE" };
     if (status === 401 || status === 403) return { ok: false, status: 502, code: "MODEL_AUTH_FAILED" };
     if (status === 429) return { ok: false, status: 429, code: "MODEL_RATE_LIMITED" };
     if (status === 408 || status === 504) return { ok: false, status: 504, code: "MODEL_TIMEOUT" };
@@ -314,12 +341,17 @@ export interface ChatGatewayOptions {
   config: ModelConfig;
   generate?: ModelGenerator;
   now?: () => Date;
+  /** Proveedor auditado; por defecto, Vercel AI Gateway. */
+  provider?: ModelProvider;
+  /** Lista de modelos permitidos cuando el proveedor no usa IDs provider/model. */
+  allowedModels?: readonly string[];
 }
 
 export async function chatWithModel(
   input: ModelChatInput,
   options: ChatGatewayOptions,
 ): Promise<ModelChatResult> {
+  const provider: ModelProvider = options.provider ?? "vercel-ai-gateway";
   const now = options.now ?? (() => new Date());
   const message = typeof input.message === "string" ? input.message.trim() : "";
   if (message.length < 2 || message.length > MAX_MESSAGE_CHARS) {
@@ -358,9 +390,13 @@ export async function chatWithModel(
   if (!riskLevel) {
     return { ok: false, status: 422, code: "INVALID_MODEL_REQUEST", detail: "risk_level no es válido." };
   }
-  const model = parseModel(input.model, options.config.model);
+  const model = parseModel(input.model, options.config.model, provider, options.allowedModels);
   if (!model) {
     return { ok: false, status: 422, code: "INVALID_MODEL_REQUEST", detail: "model no es válido." };
+  }
+  const responseLanguage = parseResponseLanguage(input.responseLanguage);
+  if (responseLanguage === null) {
+    return { ok: false, status: 422, code: "INVALID_MODEL_REQUEST", detail: "response_language no es válido." };
   }
   if (input.signal?.aborted) {
     return { ok: false, status: 499, code: "MODEL_UPSTREAM_ERROR", detail: "La solicitud se canceló antes de contactar al proveedor." };
@@ -373,7 +409,7 @@ export async function chatWithModel(
       {
         skillId: "skill.foundation-model",
         action: "inference",
-        target: "vercel-ai-gateway",
+        target: provider,
         dataClasses,
         reversible: true,
         humanApproved,
@@ -472,19 +508,20 @@ export async function chatWithModel(
   }
 
   const messages: Array<{ role: "system" | "user"; content: string }> = [
-    { role: "system", content: SYSTEM_PROMPT },
+    { role: "system", content: buildSystemPrompt(responseLanguage) },
     { role: "user", content: buildUserContent(sanitizedMessage.text, sanitizedContext, purpose) },
   ];
 
   const timestamp = now().toISOString();
   const requestDigest = `sha256:${sha256Hex(
     canonicalJson({
-      provider: "vercel-ai-gateway",
+      provider,
       system: SYSTEM_PROMPT_VERSION,
       model,
       reasoning: options.config.reasoning,
       max_output_tokens: options.config.maxOutputTokens,
       purpose,
+      ...(responseLanguage ? { response_language: responseLanguage } : {}),
       messages,
       data_classes: dataClasses,
       human_approved: humanApproved,
@@ -495,7 +532,7 @@ export async function chatWithModel(
 
   const estimatedPromptTokens = Math.ceil(messages.reduce((total, item) => total + item.content.length, 0) / 4);
   const usageInput = {
-    provider: "vercel-ai-gateway",
+    provider,
     model,
     promptTokens: estimatedPromptTokens,
     completionTokens: options.config.maxOutputTokens,
@@ -556,7 +593,7 @@ export async function chatWithModel(
       await billing.completeAiUsage(
         reservation.reservationId,
         {
-          provider: "vercel-ai-gateway",
+          provider,
           model,
           promptTokens: result.ok ? result.usage.prompt_tokens : estimatedPromptTokens,
           completionTokens: result.ok ? result.usage.completion_tokens : 0,
@@ -610,7 +647,7 @@ export async function chatWithModel(
 
   const responseDigest = `sha256:${sha256Hex(
     canonicalJson({
-      provider: "vercel-ai-gateway",
+      provider,
       model,
       request_digest: requestDigest,
       content: safeContent,
@@ -620,11 +657,12 @@ export async function chatWithModel(
   )}`;
 
   const audit: ModelAudit = {
-    provider: "vercel-ai-gateway",
+    provider,
     model,
     reasoning: options.config.reasoning,
     max_tokens: options.config.maxOutputTokens,
     purpose,
+    ...(responseLanguage ? { response_language: responseLanguage } : {}),
     request_digest: requestDigest,
     response_digest: responseDigest,
     input_chars: message.length,

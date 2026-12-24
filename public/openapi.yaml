@@ -867,6 +867,353 @@ paths:
           description: Rate limit exceeded.
         "503":
           description: Local corpus unavailable.
+  /api/v1/isabella/mission/contract:
+    get:
+      operationId: getIsabellaMissionContract
+      tags: [Isabella]
+      summary: Native mission harness contract
+      description: Declares the TAMV-native mission contract (federation + hypercore + LATIDO signal), replay policy and security limits. No execution.
+      responses:
+        "200":
+          description: Mission contract.
+  /api/v1/isabella/mission/plan:
+    post:
+      operationId: planIsabellaNativeMission
+      tags: [Isabella]
+      summary: Plan/evaluate a native Isabella mission
+      description: Runs deterministic reason-of-state (federation), optional HyperCore preflight and optional LATIDO health signal. Persists an append-only local hash-chained record; idempotent by requestId. No external side effects beyond local store.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      responses:
+        "200":
+          description: Mission planned/review_required.
+        "422":
+          description: Mission blocked or invalid.
+        "503":
+          description: Local mission store unavailable.
+  /api/v1/isabella/mission/recent:
+    get:
+      operationId: listRecentIsabellaMissions
+      tags: [Isabella]
+      summary: List recent native mission records
+      parameters:
+        - in: query
+          name: limit
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+      responses:
+        "200":
+          description: Recent mission rows and integrity status.
+  /api/v1/isabella/status:
+    get:
+      operationId: getIsabellaActivationStatus
+      tags: [Isabella]
+      summary: Isabella activation/status report
+      description: Declarative status of Isabella components (configured/missing). Does not prove live DB/model/deploy health.
+      responses:
+        "200":
+          description: Activation/status report.
+  /api/v1/isabella/cognitive/capabilities:
+    get:
+      operationId: getIsabellaCognitiveCapabilities
+      tags: [Isabella]
+      summary: Native cognitive capabilities contract
+      description: Declares deterministic/provider cognitive capabilities, fail-closed status, and that model output never authorizes actions.
+      responses:
+        "200":
+          description: Capability manifest.
+  /api/v1/isabella/cognitive/decision:
+    post:
+      operationId: runIsabellaCognitiveDecision
+      tags: [Isabella]
+      summary: Run deterministic cognitive decision (fail-closed)
+      description: Validates request/images and evaluates choice/noul/score deterministically. No model inference by default; model output is never authorization. Returns BookPI evidence adapter payload.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      responses:
+        "200":
+          description: Decision record (non-authorizing) + BookPI evidence.
+        "422":
+          description: Invalid request or invalid image.
+  /api/v1/isabella/cognitive/tina-plan:
+    post:
+      operationId: planIsabellaTinaCognitive
+      tags: [Isabella]
+      summary: TINA-gated cognitive plan
+      description: Runs mission/federation gate first, then deterministic cognitive decision. Fail-closed; no model inference by default; no action authorization.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      responses:
+        "200":
+          description: Plan allowed (decision ready, non-authorizing).
+        "422":
+          description: Blocked/invalid/decision errors.
+  /api/v1/isabella/haal/contract:
+    get:
+      operationId: getIsabellaHaalContract
+      tags: [Isabella]
+      summary: HAAL native contract
+      description: Declares HAAL reference control-plane (CPU deterministic, policy/admission/journal/budget). Not OS sandbox/GPU inference.
+      responses:
+        "200":
+          description: HAAL contract.
+  /api/v1/isabella/haal/capabilities:
+    get:
+      operationId: getIsabellaHaalCapabilities
+      tags: [Isabella]
+      summary: HAAL detected capabilities
+      responses:
+        "200":
+          description: Local node capabilities.
+  /api/v1/isabella/haal/execute:
+    post:
+      operationId: executeIsabellaHaal
+      tags: [Isabella]
+      summary: Execute HAAL deterministic decision (fail-closed)
+      description: Requires valid HAAL policy token and configured HAAL_POLICY_KEY. Executes deterministic choice/noul/score with budget/admission/journal.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      responses:
+        "200":
+          description: Completed or replayed decision.
+        "403":
+          description: Policy denied.
+        "429":
+          description: Backpressure.
+        "503":
+          description: HAAL not configured/backend unavailable.
+  /api/v1/isabella/haal/journal:
+    get:
+      operationId: getIsabellaHaalJournal
+      tags: [Isabella]
+      summary: HAAL journal status
+      responses:
+        "200":
+          description: Journal count/verification and recent entries.
+        "503":
+          description: HAAL not configured.
+  /api/v1/isabella/haal/journal/sync:
+    post:
+      operationId: syncIsabellaHaalJournalToDb
+      tags: [Isabella]
+      summary: Sync HAAL file journal to Postgres (guarded)
+      description: Requires HAAL_ALLOW_JOURNAL_SYNC=true and configured HAAL/DB. Imports local JSONL journal entries into public.haal_journal_entries.
+      responses:
+        "200":
+          description: Sync result.
+        "403":
+          description: Sync disabled.
+  /api/v1/isabella/haal/journal/db:
+    get:
+      operationId: getIsabellaHaalJournalDb
+      tags: [Isabella]
+      summary: HAAL DB journal status (guarded)
+      description: Requires HAAL_ALLOW_JOURNAL_SYNC=true and configured DB.
+      responses:
+        "200":
+          description: DB journal verification and recent entries.
+        "403":
+          description: Disabled.
+  /api/isabella/search:
+    post:
+      operationId: searchIsabellaCorpus
+      tags: [Research]
+      summary: Search the local Isabella corpus with cited excerpts
+      description: >-
+        Deterministic lexical retrieval over the versioned local corpus.
+        Same-origin and rate limited (30/min); no session, database or
+        external model. Uncovered terms are declared as gaps, never filled.
+        Errors use the common envelope (success, error, code, message,
+        requestId) and every response carries X-Request-Id and Server-Timing.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [query]
+              properties:
+                query: { type: string, minLength: 2, maxLength: 200 }
+                limit: { type: integer, minimum: 1, maximum: 8, default: 5 }
+      responses:
+        "200":
+          description: Cited excerpts, searched document count and declared gaps.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [success, requestId, data]
+                properties:
+                  success: { type: boolean, const: true }
+                  requestId: { type: string }
+                  data:
+                    type: object
+                    required: [query, searched_documents, artifacts, gaps, limits]
+                    properties:
+                      query: { type: string }
+                      searched_documents: { type: integer, minimum: 0 }
+                      artifacts:
+                        type: array
+                        items:
+                          type: object
+                          required: [id, title, summary, source, score, verified]
+                          properties:
+                            id: { type: string }
+                            title: { type: string }
+                            summary: { type: string }
+                            section: { type: [string, "null"] }
+                            source: { type: string }
+                            score: { type: number }
+                            verified: { type: boolean }
+                      gaps:
+                        type: array
+                        items:
+                          type: object
+                          required: [kind, detail, terms]
+                          properties:
+                            kind: { type: string }
+                            detail: { type: string }
+                            terms: { type: array, items: { type: string } }
+                      limits: { type: array, items: { type: string } }
+        "400":
+          $ref: "#/components/responses/ApiError"
+        "403":
+          $ref: "#/components/responses/ApiError"
+        "413":
+          $ref: "#/components/responses/ApiError"
+        "415":
+          $ref: "#/components/responses/ApiError"
+        "422":
+          $ref: "#/components/responses/ApiError"
+        "429":
+          description: Rate limit exceeded (30 requests per minute).
+        "503":
+          description: Local corpus unavailable or shared rate limiter unavailable (fail-closed).
+  /api/isabella/status:
+    get:
+      operationId: getIsabellaStatus
+      tags: [Observability]
+      summary: Isabella local readiness and measured in-process latency
+      description: >-
+        Reports corpus availability and document count, local ask/search
+        availability, external inference and ML configuration by presence
+        only (never values), CROWN sixth-factor approval state
+        (V=VALIDITY, not_approved) and latency measured in-process for a
+        real corpus search and extractive answer. It does not certify
+        production deployment. 503 only when the local corpus is missing;
+        external inference without credentials is declared not_configured.
+      responses:
+        "200":
+          description: Isabella local modes ready.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [success, requestId, data]
+                properties:
+                  success: { type: boolean, const: true }
+                  requestId: { type: string }
+                  data:
+                    type: object
+                    required: [status, corpus, externalInference, crown, latencyMs]
+                    properties:
+                      status: { type: string, enum: [ready, not_ready] }
+                      corpus:
+                        type: object
+                        required: [state, documents]
+                        properties:
+                          state: { type: string, enum: [available, unavailable] }
+                          documents: { type: [integer, "null"], minimum: 0 }
+                      externalInference: { type: string, enum: [configured, not_configured] }
+                      crown:
+                        type: object
+                        required: [version, sixthFactor, sixthFactorApproval]
+                        properties:
+                          version: { type: string }
+                          sixthFactor: { type: string, const: "V=VALIDITY" }
+                          sixthFactorApproval: { type: string, const: not_approved }
+                      latencyMs:
+                        type: object
+                        required: [corpusLoad, search, ask]
+                        properties:
+                          corpusLoad: { type: number, minimum: 0 }
+                          search: { type: [number, "null"], minimum: 0 }
+                          ask: { type: [number, "null"], minimum: 0 }
+        "429":
+          description: Rate limit exceeded (60 requests per minute).
+        "503":
+          description: Local corpus unavailable, or shared rate limiter unavailable (fail-closed).
+  /api/v1/capabilities:
+    get:
+      operationId: getApiCapabilities
+      tags: [Observability]
+      summary: Discover implemented API surfaces and configuration state
+      description: >-
+        Truthful discovery for METAVERSO TAMV (heptafederated model, 7
+        federations; UTAMV as academy and open-science network without
+        RVOE): implemented surfaces with access class, rate limits and
+        fail-closed behaviour, error-envelope contract, and Isabella
+        configuration by presence only. Private routes are declared by
+        class, not published as callable public operations, and no
+        deployment or production availability is certified.
+      responses:
+        "200":
+          description: Capability discovery document.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [success, requestId, data]
+                properties:
+                  success: { type: boolean, const: true }
+                  requestId: { type: string }
+                  data:
+                    type: object
+                    required: [contractVersion, ecosystem, federationModel, surfaces]
+                    properties:
+                      contractVersion: { type: string }
+                      ecosystem: { type: string, const: "METAVERSO TAMV" }
+                      federationModel:
+                        type: object
+                        required: [kind, federations]
+                        properties:
+                          kind: { type: string, const: heptafederado }
+                          federations: { type: integer, const: 7 }
+                      surfaces:
+                        type: array
+                        items:
+                          type: object
+                          required: [id, method, path, access, failClosed]
+                          properties:
+                            id: { type: string }
+                            method: { type: string, enum: [GET, POST] }
+                            path: { type: string }
+                            access: { type: string, enum: [public, same-origin, session, bearer, internal-bearer] }
+                            failClosed: { type: string }
+        "429":
+          description: Rate limit exceeded (120 requests per minute).
+        "503":
+          description: Shared rate limiter unavailable (fail-closed).
   /api/health:
     get:
       operationId: getApplicationHealth
@@ -1270,6 +1617,96 @@ paths:
                 additionalProperties: true
         "503":
           description: The snapshot did not pass its internal validation.
+
+
+
+  /api/v1/isabella/isrk/status:
+    get:
+      operationId: getIsabellaIsrkStatus
+      tags: [Isabella]
+      summary: Estado ISRK local (Etapa 1)
+      responses:
+        "200":
+          description: Estado del runtime ISRK
+
+
+  /api/v1/isabella/isrk/issue:
+    post:
+      operationId: postIsabellaIsrkIssue
+      tags: [Isabella]
+      summary: Emitir SCL firmada (solo dev, gated)
+      description: Requiere ISRK_ALLOW_DEV_ISSUE=true y secreto configurado.
+      responses:
+        "200":
+          description: Lease firmada
+        "404":
+          description: No habilitado
+  /api/v1/isabella/isrk/evaluate:
+    post:
+      operationId: postIsabellaIsrkEvaluate
+      tags: [Isabella]
+      summary: Evaluar SCL/capacidad localmente (fail-closed)
+      responses:
+        "200":
+          description: Decisión ALLOW/DENY
+        "503":
+          description: Auditoría no disponible
+  /api/v1/isabella/ihdr/contract:
+    get:
+      operationId: getIsabellaIhdrContract
+      tags: [Isabella]
+      summary: Contrato IHDR/SSAC (arquitectura 7F x 2R)
+      description: Arquitectura de referencia propuesta (no validación SSAC demostrada).
+      responses:
+        "200":
+          description: Contrato IHDR
+  /api/v1/trki/contract:
+    get:
+      operationId: getTrkiContract
+      tags: [TRKI]
+      summary: Contrato de consolidación TRKI (24 subsistemas, F1-F7)
+      description: Especificación/mapeo honesto TRKI+HyperCore para TAMV. No implica implementación completa.
+      responses:
+        "200":
+          description: Contrato TRKI
+  /api/v1/observability/insights:
+    get:
+      operationId: getObservabilityInsights
+      tags: [Observability]
+      summary: TAMV native observability insights
+      description: Native TAMV insights combining custom metrics with governance/integrity signals (mission ledger, HAAL journal, DB config). No secrets.
+      responses:
+        "200":
+          description: Insights snapshot
+  /api/v1/observability/metrics:
+    get:
+      operationId: getObservabilityCustomMetrics
+      tags: [Observability]
+      summary: TAMV native custom metrics snapshot
+      responses:
+        "200":
+          description: Metric counters/series/recent points
+    post:
+      operationId: postObservabilityCustomMetric
+      tags: [Observability]
+      summary: Emit a TAMV custom metric
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, value]
+              properties:
+                name: { type: string, maxLength: 64 }
+                value: { type: number }
+                attrs: { type: object, additionalProperties: true }
+      responses:
+        "200":
+          description: Accepted
+        "422":
+          description: Invalid metric
+
   /api/v1/community/status:
     get:
       operationId: getCommunityStatus
@@ -1341,6 +1778,40 @@ paths:
           description: Public rate limit exceeded.
         "503":
           description: The registry failed its evidence rules, so nothing is published.
+  /api/v1/community/nexus:
+    get:
+      operationId: getCommunityNexus
+      tags: [Community]
+      summary: Dreamspace Nexus fusion registry for the TAMV community
+      description: >-
+        Modules, seven federations and spaces adapted from
+        OsoPanda1/metaversotamv4 with declared partial/declared state and
+        explicit pending items. It does not prove deployment, multiuser
+        presence, payments or certification. The source social wall is
+        replaced by the persistent TAMV forum.
+      parameters:
+        - name: categoria
+          in: query
+          schema: { type: string, maxLength: 40 }
+        - name: q
+          in: query
+          schema: { type: string, maxLength: 120 }
+      responses:
+        "200":
+          description: Nexus fusion registry with provenance and limitations.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [success, data]
+                properties:
+                  success: { type: boolean, const: true }
+                  data: { type: object }
+        "429":
+          description: Public rate limit exceeded.
+        "503":
+          description: The registry failed its honesty invariants, so nothing is published.
   /api/v1/community/members:
     get:
       operationId: getCommunityMembers
@@ -1378,6 +1849,15 @@ paths:
           description: The directory is unavailable because its table could not be read.
 components:
   responses:
+    ApiError:
+      description: Common error envelope; error keeps the human message and code is the stable machine code.
+      headers:
+        X-Request-Id:
+          schema: { type: string }
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
     CatalogUnavailable:
       description: A database-backed public catalog could not be read or exceeded its operational record limit.
       content:
@@ -1785,8 +2265,20 @@ components:
       type: object
       required: [error]
       properties:
+        success: { type: boolean, const: false }
         error:
           type: string
+          description: Human-readable message (historical field, kept as string).
+        code:
+          type: string
+          description: Stable machine-readable error code.
+        message:
+          type: string
+        requestId:
+          type: string
+        retryAfterSeconds:
+          type: integer
+          minimum: 0
       additionalProperties: true
     BilingualText:
       type: object
@@ -2297,3 +2789,4 @@ components:
         report:
           $ref: "#/components/schemas/StandardReport"
         note: { type: string }
+

@@ -174,6 +174,17 @@
       ]
     },
     {
+      "path": "docs/architecture/isabella-public-ask.md",
+      "sha256": "bbeda2c815843544b5f78c9be4c0a3d6569e557e7cc8b93957ddf96a96b1a555",
+      "byteLength": 4973,
+      "tags": [
+        "isabella",
+        "consulta-publica",
+        "idiomas",
+        "api"
+      ]
+    },
+    {
       "path": "docs/architecture/isabella-svp-static-audit.md",
       "sha256": "5e52064f31c94ecbbb71e23dcd47f20d023dca1c0f38eef1344a4e31ef19c6de",
       "byteLength": 4219,
@@ -750,7 +761,7 @@
     },
     {
       "path": "docs/overview/technical-reference.md",
-      "sha256": "134de2f529a897fe502c81db0d6284eb9618961f9e9559fb36367e53e743849d",
+      "sha256": "5d48cc14ce9f5eb26e1556418842ed17f833fb308e50236ad2fa7600cfbe0c8d",
       "byteLength": 41045,
       "tags": [
         "referencia-tecnica",
@@ -760,7 +771,7 @@
     },
     {
       "path": "docs/presentation/tamv-executive-brief.md",
-      "sha256": "140723cb2808a9df8616bd5b899980153edfb2b330a1d622cd60c40b470e8858",
+      "sha256": "e7322e210eca6b724b1cabcc1e3f528ffb9e4c687cfbeee0eaa9ec3aa643c621",
       "byteLength": 1891,
       "tags": [
         "presentacion",
@@ -1324,8 +1335,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "59cb91389a439cc369a76a05e25f12ddb72adcd3e893ae0a04f48bfc40eb7c75",
-      "byteLength": 24672,
+      "sha256": "5022d52abf4ab45f1ab29dfd93e1f45b258636f98a9790469c849d714bd41865",
+      "byteLength": 37822,
       "tags": [
         "institucional",
         "vision",
@@ -4477,6 +4488,86 @@
         "privacidad"
       ],
       "sha256": "fda4b247d21c370048d70f7174131b6acd82e692da6ec78498f2b9ca73f8a307",
+      "verified": true
+    },
+    {
+      "id": "doc:docs-architecture-isabella-public-ask-md:consulta-publica-multilingue-de-isabella-post-api-public-ask",
+      "title": "Consulta pública multilingüe de Isabella (`POST /api/public/ask`)",
+      "documentTitle": "Consulta pública multilingüe de Isabella (`POST /api/public/ask`)",
+      "path": "docs/architecture/isabella-public-ask.md",
+      "sectionLevel": 1,
+      "text": "# Consulta pública multilingüe de Isabella (`POST /api/public/ask`)\n\nEstado de esta nota: contrato y límites de la fusión mínima de la consulta pública\nmultilingüe (12 idiomas) sobre la infraestructura existente de Isabella/TAMV.\n\n- **Implementado en el repositorio:** validación determinista, endpoint, campo de\n  idioma en el gateway gobernado y componente mínimo en `/isabella`.\n- **Probado localmente:** pruebas unitarias y de contrato con `generate` inyectado\n  y solicitudes sintéticas; no se invocó un proveedor externo real.\n- **No verificado (`UNVERIFIED`):** despliegue, disponibilidad pública, rate limit\n  contra PostgreSQL real (requiere `DATABASE_URL`/`TEST_DATABASE_URL`), calidad\n  lingüística efectiva de cada proveedor y cumplimiento legal o certificación.",
+      "tags": [
+        "isabella",
+        "consulta-publica",
+        "idiomas",
+        "api"
+      ],
+      "sha256": "101f05467cb1e038bd810edc99e6af5e6cfc0acad8a677662c9d3a896e14b5b7",
+      "verified": true
+    },
+    {
+      "id": "doc:docs-architecture-isabella-public-ask-md:limites-y-notas-de-seguridad",
+      "title": "Límites y notas de seguridad",
+      "documentTitle": "Consulta pública multilingüe de Isabella (`POST /api/public/ask`)",
+      "path": "docs/architecture/isabella-public-ask.md",
+      "sectionLevel": 2,
+      "text": "## Límites y notas de seguridad\n\n- El endpoint no requiere sesión, pero sí mismo origen y el limitador\n  compartido. Si el almacén del limitador no está disponible, falla cerrado\n  (503) antes de llegar al proveedor.\n- El proveedor recibe la pregunta (redactada por las salvaguardas existentes del\n  gateway) y la instrucción de idioma. La respuesta se sanea en el gateway antes\n  de devolverse.\n- El idioma es una instrucción obligatoria hacia el modelo, no una garantía\n  verificada de salida; no se ejecutó una evaluación multilingüe con proveedor\n  real en esta fase.\n- `scanForSecrets` en el navegador es una ayuda de UX y puede omitirse por un\n  cliente directo; el gateway mantiene sus propios bloqueos de secretos.\n- No se afirma certificación, producción, SSAC ni cumplimiento legal. Los\n  contratos deterministas de la Librería Maestra y el catálogo visual documental\n  quedan separados de esta consulta pública.",
+      "tags": [
+        "isabella",
+        "consulta-publica",
+        "idiomas",
+        "api"
+      ],
+      "sha256": "4151d465c6d25c86fb3ae746760f39f1895a0e018b03edb9e8c033455b294601",
+      "verified": true
+    },
+    {
+      "id": "doc:docs-architecture-isabella-public-ask-md:pruebas-relacionadas",
+      "title": "Pruebas relacionadas",
+      "documentTitle": "Consulta pública multilingüe de Isabella (`POST /api/public/ask`)",
+      "path": "docs/architecture/isabella-public-ask.md",
+      "sectionLevel": 2,
+      "text": "## Pruebas relacionadas\n\n- `tests/isabella-public-ask.test.mjs`: validación de 12 idiomas, límites,\n  `readJsonBody` (8 KiB UTF-8, content-type, JSON, bytes inválidos), idioma\n  obligatorio y auditoría, contrato de la ruta, respuestas de error sin invocar\n  al modelo y contrato mínimo de la UI.\n- `tests/public-rate-limit-routes.test.mjs`: incluye la política 10/min de\n  `public-ask` junto al resto de rutas públicas.\n- `tests/isabella-model.test.mjs` y `tests/isabella-deepseek.test.mjs`:\n  comportamiento previo del gateway y DeepSeek; siguen pasando sin cambios.",
+      "tags": [
+        "isabella",
+        "consulta-publica",
+        "idiomas",
+        "api"
+      ],
+      "sha256": "1aa46cf32a51c5a620e7f1914ec71869139cf4691a506c4c04efd41108880c4a",
+      "verified": true
+    },
+    {
+      "id": "doc:docs-architecture-isabella-public-ask-md:que-se-descarto-del-clon",
+      "title": "Qué se descartó del clon",
+      "documentTitle": "Consulta pública multilingüe de Isabella (`POST /api/public/ask`)",
+      "path": "docs/architecture/isabella-public-ask.md",
+      "sectionLevel": 2,
+      "text": "## Qué se descartó del clon\n\n- Rate limit Upstash y despliegue TanStack Start/Vite: TAMV reutiliza su\n  limitador compartido con PostgreSQL.\n- Supabase, Lovable, OpenAI directo (`OPENAI_API_KEY`) y variables\n  `ISABELLA_PUBLIC_MODEL`/`LOVABLE_API_KEY`: el endpoint usa la configuración\n  existente `TAMV_ISABELLA_MODEL` de Vercel AI Gateway.\n- Landing duplicada, `content/isabella.md`, widget de Google Translate e\n  historial conversacional.\n- Streaming SSE del original: el gateway gobernado de TAMV es no-streaming; la\n  respuesta llega como texto único y el cliente la lee con `response.text()`.",
+      "tags": [
+        "isabella",
+        "consulta-publica",
+        "idiomas",
+        "api"
+      ],
+      "sha256": "affe648e9949126570a8b4a57ac8f30ab7d561096df9cb4b2e2550e2dec76be8",
+      "verified": true
+    },
+    {
+      "id": "doc:docs-architecture-isabella-public-ask-md:que-se-porto",
+      "title": "Qué se portó",
+      "documentTitle": "Consulta pública multilingüe de Isabella (`POST /api/public/ask`)",
+      "path": "docs/architecture/isabella-public-ask.md",
+      "sectionLevel": 2,
+      "text": "## Qué se portó\n\n1. `lib/isabella/languages.ts`: allowlist exacta de 12 idiomas\n   (`es, en, pt, fr, de, it, zh-CN, ja, ko, hi, ar, ru`) y etiquetas nativas.\n2. `lib/isabella/public-ask.ts`: límites (pregunta 1–600 caracteres tras recortar,\n   cuerpo 8 192 bytes UTF-8, idioma por defecto `es`), política compartida de\n   rate limit (`scope: \"public-ask\"`, 10 solicitudes por 60 s) y validador del\n   payload. Propiedades adicionales no se interpretan.\n3. `lib/isabella/model/{types,gateway}.ts`: campo opcional `responseLanguage`\n   validado contra la allowlist y transmitido al gateway como\n   `response_language`; el system prompt exige responder en ese idioma y se\n   versiona como `isabella-foundation-model-v3`. La auditoría sólo incluye\n   `response_language` cuando se solicitó. Sin el campo, el comportamiento y el\n   prompt en español permanecen iguales.\n4. `app/api/public/ask/route.ts`: orden de puertas\n   - `isSameOriginRequest(request)` (403 si falla);\n   - `enforcePublicRateLimit(request, PUBLIC_ASK_RATE_LIMIT)` compartido y\n     fail-closed (429/503); se ejecuta antes de leer el cuerpo;\n   - `readJsonBody(request, 8_192)` con mapeo de `RequestBodyError` a\n     415/413/400;\n   - `validatePublicAskPayload` (400/413);\n   - `loadModelConfig(process.env)` (503 si la configuración no es válida);\n   - `chatWithModel` con `dataClasses: [\"public\"]`, sin consentimiento ni\n     aprobación humana, `riskLevel: \"medium\"`, `purpose: \"public_ask\"` e\n     `responseLanguage` del payload.\n   - Respuesta `text/plain; charset=utf-8` con `Cache-Control: no-store,\n     no-transform` y `X-Content-Type-Options: nosniff`; errores acotados sin\n     detalles del proveedor.\n5. `components/isabella/isabella-public-ask.tsx`: formulario mínimo de un turno\n   integrado en `/isabella`, con selector de los 12 idiomas, aviso de\n   procesamiento externo (Vercel AI Gateway), advertencia de no enviar secretos\n   ni datos personales sensibles, `scanForSecrets` en cliente y lectura de texto\n   plano. No guarda historial ni usa almacenamiento local.",
+      "tags": [
+        "isabella",
+        "consulta-publica",
+        "idiomas",
+        "api"
+      ],
+      "sha256": "381ba22166973ea4bb359db0f86a9fb48f602ae4afdf6545c76bfb03d61d8949",
       "verified": true
     },
     {
@@ -17964,13 +18055,13 @@
       "documentTitle": "TAMV Online Network — referencia técnica detallada",
       "path": "docs/overview/technical-reference.md",
       "sectionLevel": 2,
-      "text": "## Arquitectura y stack\n\n| Capa | Implementación actual |\n|---|---|\n| Framework | Next.js 16.4.6, App Router y Turbopack |\n| UI | React y React DOM 19.3.1 |\n| Lenguaje | TypeScript 7.0.2 |\n| Paquetes | pnpm 12.16.1 y `pnpm-lock.yaml` |\n| Persistencia | PostgreSQL con `pg` y Drizzle ORM |\n| Autenticación | Better Auth, email/password y sesiones |\n| Validación | Zod y validación de límites en el servidor |\n| IA | AI SDK 7 y `@ai-sdk/react` |\n| Criptografía | `jose`, `node:crypto` y utilidades propias de evidencia |\n| API | Route Handlers de Next.js y contrato OpenAPI |\n| Pruebas | `node:test` con TypeScript directo y `pytest` en el arnés Python |\n| Observabilidad web | Vercel Analytics y Speed Insights, sólo en producción |\n| Estilos | CSS por superficie, PostCSS y Tailwind 4 |\n\nLos conteos de páginas, rutas, pruebas y migraciones deben generarse desde el commit auditado; no se mantienen aquí como cifras permanentes. La cifra histórica de 668 pruebas aprobadas corresponde a una ejecución local anterior y no demuestra que la suite actual pase. Las migraciones `0013_msr_v2_transactional.sql` y `0015_msr_gasless_checkpoints.sql` requieren revisión del plan y pruebas contra PostgreSQL de staging antes de cualquier promoción.",
+      "text": "## Arquitectura y stack\n\n| Capa | Implementación actual |\n|---|---|\n| Framework | Next.js 16.5.2, App Router y Turbopack |\n| UI | React y React DOM 19.3.1 |\n| Lenguaje | TypeScript 7.0.2 |\n| Paquetes | pnpm 12.16.1 y `pnpm-lock.yaml` |\n| Persistencia | PostgreSQL con `pg` y Drizzle ORM |\n| Autenticación | Better Auth, email/password y sesiones |\n| Validación | Zod y validación de límites en el servidor |\n| IA | AI SDK 7 y `@ai-sdk/react` |\n| Criptografía | `jose`, `node:crypto` y utilidades propias de evidencia |\n| API | Route Handlers de Next.js y contrato OpenAPI |\n| Pruebas | `node:test` con TypeScript directo y `pytest` en el arnés Python |\n| Observabilidad web | Vercel Analytics y Speed Insights, sólo en producción |\n| Estilos | CSS por superficie, PostCSS y Tailwind 4 |\n\nLos conteos de páginas, rutas, pruebas y migraciones deben generarse desde el commit auditado; no se mantienen aquí como cifras permanentes. La cifra histórica de 668 pruebas aprobadas corresponde a una ejecución local anterior y no demuestra que la suite actual pase. Las migraciones `0013_msr_v2_transactional.sql` y `0015_msr_gasless_checkpoints.sql` requieren revisión del plan y pruebas contra PostgreSQL de staging antes de cualquier promoción.",
       "tags": [
         "referencia-tecnica",
         "arquitectura",
         "sistemas"
       ],
-      "sha256": "e48fd3d431654dc87bc61b5a9d1fbeca6702e1212656eebf72f47630558a6728",
+      "sha256": "9138b75efea7a42b5df9701216f85d7edd7342b749c90a85fd2cba7c462a748d",
       "verified": true
     },
     {
@@ -18369,13 +18460,13 @@
       "documentTitle": "TAMV Online Network — referencia técnica detallada",
       "path": "docs/overview/technical-reference.md",
       "sectionLevel": 3,
-      "text": "### Requisitos\n\n- Node.js compatible con Next.js 16.4.6 y el lockfile.\n- pnpm 12.16.1.\n- PostgreSQL de desarrollo para rutas que requieren persistencia.\n- Python ≥ 3.10 sólo para `govcard_unified/`.",
+      "text": "### Requisitos\n\n- Node.js compatible con Next.js 16.5.2 y el lockfile.\n- pnpm 12.16.1.\n- PostgreSQL de desarrollo para rutas que requieren persistencia.\n- Python ≥ 3.10 sólo para `govcard_unified/`.",
       "tags": [
         "referencia-tecnica",
         "arquitectura",
         "sistemas"
       ],
-      "sha256": "480ba581634ba54dbe8b9d947857f962fdede1bf6d51a9c015ce0c64e327647c",
+      "sha256": "eea92a1c212d6160fe6c2fd4ca26f694ca5d9d1249c48d14cf83c6bf4214eb05",
       "verified": true
     },
     {
@@ -18593,12 +18684,12 @@
       "documentTitle": "TAMV Online Network — informe ejecutivo verificable",
       "path": "docs/presentation/tamv-executive-brief.md",
       "sectionLevel": 2,
-      "text": "## Evidencia 2\n\n- 288 archivos de prueba automatizados en el repositorio.\n- Versión declarada del paquete: 1.0.0, con Node 24.x.\n- El resultado remoto de GitHub Actions del commit candidato se mantiene pendiente de verificación en el proveedor.\n\nFuentes: tests/, package.json, docs/production/readiness-scorecard.md",
+      "text": "## Evidencia 2\n\n- 322 archivos de prueba automatizados en el repositorio.\n- Versión declarada del paquete: 1.0.0, con Node 24.x.\n- El resultado remoto de GitHub Actions del commit candidato se mantiene pendiente de verificación en el proveedor.\n\nFuentes: tests/, package.json, docs/production/readiness-scorecard.md",
       "tags": [
         "presentacion",
         "consejo"
       ],
-      "sha256": "9bf20e20825d797edb209147ca765d9e6ea4283e9bd2af16dbb377d8f94aba7e",
+      "sha256": "0e14641ff8d7955600f0d52bdecf642147b4e69dbd71bf659d5f153c6e0e40da",
       "verified": true
     },
     {
@@ -28634,6 +28725,66 @@
       "verified": true
     },
     {
+      "id": "doc:readme-md:actualizacion-total-2026-12-22-evidencia-local-repo",
+      "title": "Actualización total (2026-12-22, evidencia local / repo)",
+      "documentTitle": "Configura valores locales. No commits con secretos.",
+      "path": "README.md",
+      "sectionLevel": 3,
+      "text": "### Actualización total (2026-12-22, evidencia local / repo)\n\n- **Isabella (integrada en código):** `GET /api/v1/isabella/status` (activación declarativa), HAAL (`/api/v1/isabella/haal/*`, policy/admission/journal/budget/replay), mission store `file|db` (`ISABELLA_MISSION_STORE_MODE`) + migración `0064_isabella_mission_store.sql`, sync journal HAAL a DB (guarded), contrato unificado ISA (`/api/v1/isabella/contract|catalog`).\n- **Observabilidad nativa TAMV:** `GET/POST /api/v1/observability/metrics` + `GET /api/v1/observability/insights` (integridad misión/HAAL/DB; complementa Vercel Observability, no la sustituye).\n- **TRKI (contrato de consolidación):** `lib/trki/contract.ts` + `GET /api/v1/trki/contract` (24 subsistemas, F1–F7, mapeo honesto) + doc `docs/architecture/TRKI-HYPERCORE-FUSION-2026-12-22.md`.\n- **IHDR/SSAC (arquitectura de referencia):** `lib/isabella/ihdr-contract.ts` + `GET /api/v1/isabella/ihdr/contract` + doc `docs/architecture/ISABELLA-IHDR-SSAC-2026-12-22.md` (especificado; no SSAC demostrado).\n- **Ingesta documental (staging):** `scripts/ingest-ris-manifest.mjs`, `data/ingest/export-3-4.*`, `docs/ingest/INGESTA-RIS-EXPORT-3-4-2026-12-22.md` (normalizado/dedup/redacción sensibles; no indexado a RAG productivo).\n- **ISRK/SSAC (base ejecutable + evidencia local):** `lib/isabella/isrk.ts` + APIs `status/evaluate/issue`, selftest y evidencias `evidence/isrk/phase1d..phase4-ssac-simulation-matrix.json` (PASS local/simulación; **SSAC real 1/14 no demostrado**).\n- **Evidencia local:** `tsc --noEmit` OK (estado de trabajo). Deploy Vercel previo completado para SHA `2ec7d557` (log compartido); hay commits posteriores en `main`.\n- **Pendiente para producción operativa (no reclamado):** aplicar migraciones 0061–0064 en DB real, configurar secretos/env en Vercel (team `tamv-online-network`), smoke test en URL desplegada, CI verde del SHA final, backup/restore, alertas/runbooks y verificación de reglas GitHub/Vercel.\n\n**Rúbrica de madurez operativa (100 puntos, ponderación fija):**\n\n| Dimensión | Peso máximo | Puntuación registrada | Evidencia / condición para puntuar |\n|---|---:|---:|---|\n| Código e integración | 30 | 26 | Implementación localizada en el repositorio; no implica recorrido completo de usuario. |\n| CI y pruebas del SHA candidato | 15 | 9 | Solo se puntúa evidencia de checks identificados; un check pendiente/cancelado no cuenta como aprobado. |\n| Seguridad y gobernanza activas | 15 | 8 | Controles presentes en código; configuración y operación externa requieren verificación independiente. |\n| Base de datos, migraciones y recuperación | 15 | 4 | Contratos y scripts presentes; faltan pruebas verificadas de migración y restauración en el entorno real. |\n| Despliegue, smoke test y rollback | 15 | 5 | Evidencia histórica de despliegue no sustituye una comprobación del SHA candidato actual. |\n| Observabilidad, cumplimiento y operación | 10 | 2 | Instrumentación parcial; faltan evidencias operativas completas y runbooks validados. |\n| **Total ponderado registrado** | **100** | **54/100** | Suma aritmética: 26 + 9 + 8 + 4 + 5 + 2 = 54. |\n\n**Interpretación:** 54/100 es una puntuación documental de preparación operativa, no un porcentaje de funciones terminadas, disponibilidad, seguridad garantizada ni aprobación para producción. Se conserva el desglose anterior para trazabilidad; debe recalcularse cuando se adjunte evidencia nueva del mismo SHA y entorno.\n\n**Porcentaje de integración de código:** el valor histórico de **81/100** queda retirado como indicador vigente porque no tenía un desglose reproducible por componente y evidencia. No se reemplaza por una cifra inventada: se publicará de nuevo cuando exista un inventario de módulos con criterios de aceptación, pruebas y estado por SHA.\n\n**Regla de actualización:** cada cifra debe incluir fecha de corte, commit SHA, entorno, comando o fuente de evidencia y resultado. Los estados *especificado*, *presente en código*, *integrado*, *probado localmente*, *probado end-to-end* y *verificado en producción* no son intercambiables.",
+      "tags": [
+        "institucional",
+        "vision",
+        "estado"
+      ],
+      "sha256": "6b7ffe2eaef77d41244f7a5093f4d9ec5097692d6770a70c3f3aaabdaaa957e3",
+      "verified": true
+    },
+    {
+      "id": "doc:readme-md:atlas-cognitivo-tamv",
+      "title": "Atlas Cognitivo TAMV",
+      "documentTitle": "Configura valores locales. No commits con secretos.",
+      "path": "README.md",
+      "sectionLevel": 2,
+      "text": "## Atlas Cognitivo TAMV\n\n**Ruta:** [`/atlas-cognitivo`](https://desarrollo-tamv-online-network.vercel.app/atlas-cognitivo) (la disponibilidad de la URL debe verificarse por separado). La interfaz React incorporada en la rama `feature/atlas-cognitivo-hcu-2026-12-23` presenta una visualización interactiva del grafo de conocimiento, filtros por dominio, búsqueda de nodos, selección de escenarios y horizonte temporal 2026–2050.\n\n- **Estado:** implementación en rama de trabajo y PR; no debe describirse como fusionada ni desplegada en producción hasta comprobar esos estados.\n- **Modelo:** los valores de impacto, riesgo, evidencia y propagación son hipótesis declaradas del modelo. No constituyen predicciones validadas ni evidencia empírica independiente.\n- **Alcance actual:** visualización de átomos y relaciones, exploración de escenarios, impulsos y cuarentena de nodos.\n- **Monte Carlo implementado en esta rama:** 128 réplicas con semilla determinista y percentiles P10/P50/P90; los pesos de arista varían ±20 % y ganancia/decadencia ±10 %. Es una banda de sensibilidad del modelo, no un intervalo de confianza empírico.\n- **Pendiente de portabilidad respecto del HTML fuente:** sello SHA3-512 y ledger encadenado verificable; validación/certificación de identidades y niveles de evidencia; persistencia de cambios.\n- **Seguridad de evidencia:** un ledger calculado únicamente en el navegador no sería inmutable ni prueba independiente. Cualquier sello final requerirá verificación reproducible y, para anclaje fuerte, custodia externa.\n- **Criterio de aceptación:** typecheck, lint, pruebas pertinentes y build verdes sobre el SHA candidato; revisión del diff; comprobación de accesibilidad y errores de consola; solo después se considera la fusión y el despliegue.",
+      "tags": [
+        "institucional",
+        "vision",
+        "estado"
+      ],
+      "sha256": "baf223f518ddafff7153270cd0b7e01a5c7abfaa4180bbc78b204a203fc50c02",
+      "verified": true
+    },
+    {
+      "id": "doc:readme-md:auditoria-de-deuda-tecnica-y-capacidades-incompletas",
+      "title": "Auditoría de deuda técnica y capacidades incompletas",
+      "documentTitle": "Configura valores locales. No commits con secretos.",
+      "path": "README.md",
+      "sectionLevel": 2,
+      "text": "## Auditoría de deuda técnica y capacidades incompletas\n\nEjecuta `pnpm audit:functional` para validar el esquema del inventario, detectar funciones duplicadas, niveles inválidos, referencias a rutas inexistentes y evidencias demasiado genéricas. Ejecuta también `pnpm audit:account-erasure` para inventariar las referencias de clave foránea hacia `user` y detectar bloqueos de borrado físico; `pnpm audit:account-erasure -- --json` genera el informe procesable y `pnpm audit:account-erasure -- --strict` falla mientras no exista una política de borrado compatible con las restricciones detectadas. Solo después de revisar y aprobar explícitamente la política puede pasarse `--retention-policy-verified`; aun así, el resultado máximo es `READY_FOR_MANUAL_VALIDATION`, no autorización automática para borrar cuentas. Este preflight no borra datos ni sustituye una consulta al catálogo de la base de datos de producción. Usa `pnpm audit:functional -- --json` para obtener un informe procesable y `pnpm audit:functional -- --strict` para fallar cuando existan referencias de evidencia rotas. Complementa el análisis con `pnpm audit:gaps`, `pnpm typecheck`, `pnpm test` y `pnpm build`.\n\nEl inventario vigente identifica como **no implementadas** capacidades como eliminación de cuenta por la persona usuaria, modelo de lenguaje propio entrenado, emisión de DOI, anclaje externo con sello de tiempo, notificaciones push, criptografía poscuántica y despliegue federado distribuido con consenso. Entre las capacidades **parciales** figuran Social Relay, el motor de evolución, Atlas Cognitivo y componentes MSR-F. BookPI ya cuenta en esta rama con adaptador PostgreSQL, registro de evidencias cableado en las rutas cognitivas de Isabella/TINA y respuesta explícita del estado de persistencia; sigue pendiente confirmar CI, aplicar/verificar la migración `0065_bookpi_evidence_registry.sql` en cada base objetivo y validar el comportamiento en producción. Por eso no se declara completado el circuito. Consulta el registro JSON para la lista exacta y su evidencia; estos elementos no deben describirse como terminados hasta que exista código integrado y pruebas verificables.\n\nLa auditoría estática identifica incoherencias y referencias rotas; no reemplaza pruebas de ejecución, revisión de seguridad, verificación de migraciones ni validación en producción.",
+      "tags": [
+        "institucional",
+        "vision",
+        "estado"
+      ],
+      "sha256": "b86916c3901f5450dcb28d31d1d4a14b0347d6f353b1c86b15b1ff210366704f",
+      "verified": true
+    },
+    {
+      "id": "doc:readme-md:avance-global-del-proyecto",
+      "title": "Avance global del proyecto",
+      "documentTitle": "Configura valores locales. No commits con secretos.",
+      "path": "README.md",
+      "sectionLevel": 2,
+      "text": "## Avance global del proyecto\n\n**Línea base global comunicada por TAMV: 77 %.** Este indicador pertenece a la rúbrica global del proyecto y no debe sustituirse por el porcentaje del inventario de funciones ni por el marcador de preparación para producción. Los tres indicadores tienen alcance y denominadores distintos; cualquier actualización del 77 % exige aplicar la misma rúbrica global y conservar evidencia comparable.",
+      "tags": [
+        "institucional",
+        "vision",
+        "estado"
+      ],
+      "sha256": "2ee9f63c7882f34d3263c6c44ef112de0130d2ca088f33aa245ce5e6a14ecdb5",
+      "verified": true
+    },
+    {
       "id": "doc:readme-md:base-de-datos-y-migraciones-flujo-canonico",
       "title": "Base de datos y migraciones (flujo canónico)",
       "documentTitle": "Configura valores locales. No commits con secretos.",
@@ -28646,6 +28797,21 @@
         "estado"
       ],
       "sha256": "b326755aa71bdef5233a0e4258288ce28020d1a5ad405a73b8267156a960f62e",
+      "verified": true
+    },
+    {
+      "id": "doc:readme-md:bookpi-estado-del-cableado-de-persistencia",
+      "title": "BookPI: estado del cableado de persistencia",
+      "documentTitle": "Configura valores locales. No commits con secretos.",
+      "path": "README.md",
+      "sectionLevel": 3,
+      "text": "### BookPI: estado del cableado de persistencia\n\n- `lib/isabella/cognitive/bookpi-runtime.ts` carga el registro de forma diferida y solo cuando existe una URL PostgreSQL configurada.\n- `POST cognitive/decision` registra la evidencia derivada de la decisión cuando la base está disponible; si la evidencia es obligatoria y el registro no está disponible, responde con error en lugar de simular persistencia.\n- `POST cognitive/tina-plan` inyecta el registro en TINA para verificar referencias y registra la evidencia de decisión generada.\n- Las respuestas distinguen `stored` de `unavailable`; ninguna de estas etiquetas sustituye la comprobación de que la migración esté aplicada y las pruebas hayan pasado.\n- La migración `0065_bookpi_evidence_registry.sql` implementa inserción append-only en PostgreSQL. No se ha aplicado desde esta interacción a ninguna base de datos.\n\n\n\n<!-- /coderabbit-ai-generated:v1 -->",
+      "tags": [
+        "institucional",
+        "vision",
+        "estado"
+      ],
+      "sha256": "da395d873a4924e55cf9acb22b2d8cfb51d4f0215341197dfddae50cbe511b2e",
       "verified": true
     },
     {
@@ -28699,13 +28865,13 @@
       "documentTitle": "Configura valores locales. No commits con secretos.",
       "path": "README.md",
       "sectionLevel": 2,
-      "text": "## Estado funcional según el registro versionado\n\n<!-- functional-status:start -->\nRevisado el 2026-12-18. **53 funciones**: 41 construidas (**77 %**), de ellas 8 comprobadas en un servidor local (**15 %** del total). Es un conteo de funciones sin ponderar por tamaño ni importancia, y ninguna cifra mide lo que está funcionando en producción.\n\n| Estado | Funciones | % |\n|---|---:|---:|\n| Comprobada en un servidor local | 8 | 15 % |\n| Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | 16 | 30 % |\n| Implementada, requiere configurar un servicio externo | 17 | 32 % |\n| Parcial | 5 | 9 % |\n| No implementada | 7 | 13 % |\n\n| Área | Función | Estado | Evidencia |\n|---|---|---|---|\n| Comunidad | Foro: publicar, responder, reaccionar, encuestas, eventos, citas | Comprobada en un servidor local | `pnpm smoke:forum` |\n| Comunidad | Foro: niveles de confianza, reportes, moderación y silencios | Comprobada en un servidor local | `pnpm smoke:forum` |\n| Comunidad | Exportación de los datos propios del foro | Comprobada en un servidor local | `pnpm smoke:forum` |\n| Comunidad | Solicitud de incorporación de miembros con decisión humana | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `tests/` |\n| Cuentas | Registro, inicio de sesión y sesión por rol | Comprobada en un servidor local | `pnpm smoke:forum` |\n| Cuentas | Recuperación de contraseña y verificación de correo | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `tests/account-settings-recovery-contract.test.mjs; tests/auth-runtime-config.test.mjs; tests/auth-mail.test.mjs` |\n| Cuentas | Eliminación de la cuenta por la propia persona | No implementada | `app/api/account` |\n| Isabella | Preguntas y respuestas locales con fuentes | Comprobada en un servidor local | `tests/isabella-answer.test.mjs, pnpm smoke:forum` |\n| Isabella | Búsqueda léxica en el corpus | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `tests/isabella-public-search.test.mjs` |\n| Isabella | Evaluación gobernada de operaciones (Razón de Estado Digital) | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `tests/isabella-federation-nanolize.test.mjs` |\n| Isabella | Nanolize: verificar reducciones de código | Comprobada en un servidor local | `pnpm nanolize examples/nanolize/forum-offset` |\n| Isabella | Chat generativo con modelo externo | Implementada, requiere configurar un servicio externo | `app/api/isabella/chat` |\n| Isabella | Guía generativa de la web | Implementada, requiere configurar un servicio externo | `app/api/assistant` |\n| Isabella | Modelo de lenguaje propio entrenado | No implementada | `data/isabella/capabilities.json` |\n| Isabella ML | ML nativo: entrenamiento supervisado con consentimiento verificado | Implementada, requiere configurar un servicio externo | `app/api/v1/isabella/ml/train; tests/isabella-native-ml.test.mjs; tests/isabella-native-ml-api-contract.test.mjs` |\n| Isabella ML | ML nativo: aprobación humana y registro de artefactos | Implementada, requiere configurar un servicio externo | `app/api/v1/isabella/ml/models/[id]/approve; tests/isabella-native-ml.test.mjs` |\n| Isabella ML | MLOps: registro gobernado con AIBOM SPDX 3.0 firmado Ed25519 | Implementada, requiere configurar un servicio externo | `app/api/v1/isabella/ml/registry; lib/isabella/aibom-generator.ts; tests/isabella-aibom.test.mjs; tests/isabella-mlops-governance.test.mjs` |\n| Isabella ML | MLOps: promoción con quórum heptafederado F1–F7 | Implementada, requiere configurar un servicio externo | `app/api/v1/isabella/ml/models/[id]/promote; scripts/isabella-hepta-vote.mjs; tests/isabella-hepta-vote.test.mjs` |\n| Isabella ML | MLOps: detección de drift KS/PSI/MMD y cuarentena automática | Implementada, requiere configurar un servicio externo | `app/api/v1/isabella/ml/drift; lib/isabella/drift-detector.ts; tests/isabella-mlops-governance.test.mjs; tests/isabella-mlops-runtime.test.mjs` |\n| Isabella ML | MLOps: cola durable con leases, fencing y dead-letter | Implementada, requiere configurar un servicio externo | `app/api/v1/isabella/ml/jobs; lib/isabella/mlops-worker.ts; tests/isabella-ml-worker.test.mjs` |\n| Isabella ML | MLOps: inferencia gobernada con ecuación ALLOW y recibos encadenados | Implementada, requiere configurar un servicio externo | `app/api/v1/isabella/ml/predict; lib/isabella/policy-evaluator.ts; tests/isabella-mlops-runtime.test.mjs` |\n| Isabella ML | MLOps: worker durable de trabajos ML | Implementada, requiere configurar un servicio externo | `scripts/isabella-ml-worker.mjs; tests/isabella-ml-worker.test.mjs` |\n| Isabella ML | MLOps: compuerta SVP de ejecución y auditoría AST | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `lib/isabella/svp-execution-gate.ts; tests/isabella-svp-gate.test.mjs; tests/isabella-static-audit.test.mjs` |\n| Isabella ML | ILWP: marca de agua criptográfica de documentos y verificación | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `lib/isabella/watermark.ts; scripts/isabella-watermark.mjs; tests/isabella-mlops-runtime.test.mjs` |\n| Isabella ML | MSR v2: inferencia gobernada de Isabella | Implementada, requiere configurar un servicio externo | `app/api/v2/msr/isabella; tests/isabella-mlops-runtime.test.mjs` |\n| Isabella ML | MSR v2: verificación de documentos con marca de agua ILWP | Implementada, requiere configurar un servicio externo | `app/api/v2/msr/verify-document; tests/isabella-mlops-runtime.test.mjs` |\n| Investigación | Propuestas, revisión editorial, apelación y publicaciones | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `tests/` |\n| Investigación | Perfiles de investigación y catálogo de proyectos | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `tests/` |\n| Investigación | Enciclopedia y base de conocimiento | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `tests/encyclopedia-*.test.mjs` |\n| Investigación | Vinculación ORCID | Implementada, requiere configurar un servicio externo | `app/api/v1/orcid` |\n| Investigación | Puente MCP con alphaXiv | Implementada, requiere configurar un servicio externo | `services/isabella` |\n| Investigación | Emisión de DOI | No implementada | `docs/community/foro-tamv.md` |\n| Evidencia | Recibos verificables MSR v2 y vectores | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `pnpm msr:v2:vectors:check` |\n| Evidencia | TAMV PAT (anclas multimodales) | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `tests/` |\n| Evidencia | Anclaje externo con sello de tiempo | No implementada | `docs/` |\n| Plataforma | Páginas públicas, incluso sin base de datos | Comprobada en un servidor local | `pnpm smoke:pages` |\n| Plataforma | Creación de una base nueva y migraciones | Comprobada en un servidor local | `pnpm db:bootstrap` |\n| Plataforma | Logros e insignias | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `tests/` |\n| Plataforma | Mapa territorial HCU | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `tests/` |\n| Plataforma | Colaboración gobernada sobre GitHub | Implementada, requiere configurar un servicio externo | `app/api/v1/collaboration` |\n| Plataforma | TAMV Pass (identidad firmada) | Implementada, requiere configurar un servicio externo | `app/api/tamv-pass` |\n| Plataforma | Membresías y cobro con Stripe (desactivado) | Implementada, requiere configurar un servicio externo | `app/api/billing` |\n| Plataforma | Social Relay | Parcial | `app/api/social-relay` |\n| Plataforma | Motor de evolución | Parcial | `lib/evolution-engine` |\n| Plataforma | Correo y notificaciones push | No implementada | `docs/community/foro-tamv.md` |\n| Infraestructura | Criptografía poscuántica | No implementada | `docs/isabella/heptafederacion.md` |\n| Infraestructura | Federación distribuida, consenso, Kafka y Kubernetes | No implementada | `docs/isabella/heptafederacion.md` |\n| Evidencia | MSR-F: votos Ed25519, bloqueo de equívocos y certificados por quórum | Parcial | `lib/msr/v2/federation-runtime.ts; app/api/v2/msr/federation/votes; app/api/v2/msr/federation/certificates` |\n| Evidencia | MSR-F: anclaje HWM monotónico y rechazo N5 | Parcial | `migrations/0035_msr_v2_hwm_heads.sql; app/api/v2/msr/federation/watermarks` |\n| Infraestructura | Estado federativo persistido y consulta autenticada F1–F7 | Parcial | `app/api/v2/msr/federation/status; migrations/0032_msr_federated_quorum.sql` |\n| Conocimiento | Archivo documental consultable (índice, búsqueda, duplicados y candidatos canónicos) | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `app/archivo/page.tsx; app/api/public/document-archive; tests/document-archive.test.mjs` |\n| Conocimiento | Atlas vivo: clasificación de repositorios, relaciones y deuda canónica | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `lib/atlas/*; app/api/public/atlas-live; app/atlas; tests/live-atlas.test.mjs` |\n| Infraestructura | Instantánea del orquestador (configuración IA, evidencia federada, economía) | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `lib/operations/orchestrator-snapshot.ts; app/api/v1/observability/orchestrator; tests/orchestrator-snapshot.test.mjs` |\n<!-- functional-status:end -->\n\n<!-- /coderabbit-ai-generated:v1 -->",
+      "text": "## Estado funcional según el registro versionado\n\n<!-- functional-status:start -->\nCorte documental 2026-12-24. **57 funciones registradas**: 43 construidas según el inventario (**75 %**), de ellas 8 comprobadas en un servidor local (**14 %** del total). El conteo no está ponderado por tamaño ni importancia y no mide por sí solo el estado de producción.\n\n| Estado | Funciones | % del inventario |\n|---|---:|---:|\n| Comprobada en un servidor local | 8 | 14 % |\n| Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | 18 | 32 % |\n| Implementada, requiere configurar un servicio externo | 17 | 30 % |\n| Parcial | 7 | 12 % |\n| No implementada | 7 | 12 % |\n\n| Área | Función | Estado | Evidencia |\n|---|---|---|---|\n| Comunidad | Foro: publicar, responder, reaccionar, encuestas, eventos, citas | Comprobada en un servidor local | `pnpm smoke:forum` |\n| Comunidad | Foro: niveles de confianza, reportes, moderación y silencios | Comprobada en un servidor local | `pnpm smoke:forum` |\n| Comunidad | Exportación de los datos propios del foro | Comprobada en un servidor local | `pnpm smoke:forum` |\n| Comunidad | Solicitud de incorporación de miembros con decisión humana | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `tests/` |\n| Cuentas | Registro, inicio de sesión y sesión por rol | Comprobada en un servidor local | `pnpm smoke:forum` |\n| Cuentas | Recuperación de contraseña y verificación de correo | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `tests/account-settings-recovery-contract.test.mjs; tests/auth-runtime-config.test.mjs; tests/auth-mail.test.mjs` |\n| Cuentas | Eliminación de la cuenta por la propia persona | No implementada | `app/api/account` |\n| Isabella | Preguntas y respuestas locales con fuentes | Comprobada en un servidor local | `tests/isabella-answer.test.mjs, pnpm smoke:forum` |\n| Isabella | Búsqueda léxica en el corpus | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `tests/isabella-public-search.test.mjs` |\n| Isabella | Evaluación gobernada de operaciones (Razón de Estado Digital) | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `tests/isabella-federation-nanolize.test.mjs` |\n| Isabella | Nanolize: verificar reducciones de código | Comprobada en un servidor local | `pnpm nanolize examples/nanolize/forum-offset` |\n| Isabella | Chat generativo con modelo externo | Implementada, requiere configurar un servicio externo | `app/api/isabella/chat` |\n| Isabella | Guía generativa de la web | Implementada, requiere configurar un servicio externo | `app/api/assistant` |\n| Isabella | Modelo de lenguaje propio entrenado | No implementada | `data/isabella/capabilities.json` |\n| Isabella ML | ML nativo: entrenamiento supervisado con consentimiento verificado | Implementada, requiere configurar un servicio externo | `app/api/v1/isabella/ml/train; tests/isabella-native-ml.test.mjs; tests/isabella-native-ml-api-contract.test.mjs` |\n| Isabella ML | ML nativo: aprobación humana y registro de artefactos | Implementada, requiere configurar un servicio externo | `app/api/v1/isabella/ml/models/[id]/approve; tests/isabella-native-ml.test.mjs` |\n| Isabella ML | MLOps: registro gobernado con AIBOM SPDX 3.0 firmado Ed25519 | Implementada, requiere configurar un servicio externo | `app/api/v1/isabella/ml/registry; lib/isabella/aibom-generator.ts; tests/isabella-aibom.test.mjs; tests/isabella-mlops-governance.test.mjs` |\n| Isabella ML | MLOps: promoción con quórum heptafederado F1–F7 | Implementada, requiere configurar un servicio externo | `app/api/v1/isabella/ml/models/[id]/promote; scripts/isabella-hepta-vote.mjs; tests/isabella-hepta-vote.test.mjs` |\n| Isabella ML | MLOps: detección de drift KS/PSI/MMD y cuarentena automática | Implementada, requiere configurar un servicio externo | `app/api/v1/isabella/ml/drift; lib/isabella/drift-detector.ts; tests/isabella-mlops-governance.test.mjs; tests/isabella-mlops-runtime.test.mjs` |\n| Isabella ML | MLOps: cola durable con leases, fencing y dead-letter | Implementada, requiere configurar un servicio externo | `app/api/v1/isabella/ml/jobs; lib/isabella/mlops-worker.ts; tests/isabella-ml-worker.test.mjs` |\n| Isabella ML | MLOps: inferencia gobernada con ecuación ALLOW y recibos encadenados | Implementada, requiere configurar un servicio externo | `app/api/v1/isabella/ml/predict; lib/isabella/policy-evaluator.ts; tests/isabella-mlops-runtime.test.mjs` |\n| Isabella ML | MLOps: worker durable de trabajos ML | Implementada, requiere configurar un servicio externo | `scripts/isabella-ml-worker.mjs; tests/isabella-ml-worker.test.mjs` |\n| Isabella ML | MLOps: compuerta SVP de ejecución y auditoría AST | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `lib/isabella/svp-execution-gate.ts; tests/isabella-svp-gate.test.mjs; tests/isabella-static-audit.test.mjs` |\n| Isabella ML | ILWP: marca de agua criptográfica de documentos y verificación | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `lib/isabella/watermark.ts; scripts/isabella-watermark.mjs; tests/isabella-mlops-runtime.test.mjs` |\n| Isabella ML | MSR v2: inferencia gobernada de Isabella | Implementada, requiere configurar un servicio externo | `app/api/v2/msr/isabella; tests/isabella-mlops-runtime.test.mjs` |\n| Isabella ML | MSR v2: verificación de documentos con marca de agua ILWP | Implementada, requiere configurar un servicio externo | `app/api/v2/msr/verify-document; tests/isabella-mlops-runtime.test.mjs` |\n| Investigación | Propuestas, revisión editorial, apelación y publicaciones | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `tests/` |\n| Investigación | Perfiles de investigación y catálogo de proyectos | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `tests/` |\n| Investigación | Enciclopedia y base de conocimiento | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `tests/encyclopedia-*.test.mjs` |\n| Investigación | Vinculación ORCID | Implementada, requiere configurar un servicio externo | `app/api/v1/orcid` |\n| Investigación | Puente MCP con alphaXiv | Implementada, requiere configurar un servicio externo | `services/isabella` |\n| Investigación | Emisión de DOI | No implementada | `docs/community/foro-tamv.md` |\n| Evidencia | Recibos verificables MSR v2 y vectores | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `pnpm msr:v2:vectors:check` |\n| Evidencia | TAMV PAT (anclas multimodales) | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `tests/` |\n| Evidencia | Anclaje externo con sello de tiempo | No implementada | `docs/` |\n| Plataforma | Páginas públicas, incluso sin base de datos | Comprobada en un servidor local | `pnpm smoke:pages` |\n| Plataforma | Creación de una base nueva y migraciones | Comprobada en un servidor local | `pnpm db:bootstrap` |\n| Plataforma | Logros e insignias | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `tests/` |\n| Plataforma | Mapa territorial HCU | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `tests/` |\n| Plataforma | Colaboración gobernada sobre GitHub | Implementada, requiere configurar un servicio externo | `app/api/v1/collaboration` |\n| Plataforma | TAMV Pass (identidad firmada) | Implementada, requiere configurar un servicio externo | `app/api/tamv-pass` |\n| Plataforma | Membresías y cobro con Stripe (desactivado) | Implementada, requiere configurar un servicio externo | `app/api/billing` |\n| Plataforma | Social Relay | Parcial | `app/api/social-relay` |\n| Plataforma | Motor de evolución | Parcial | `lib/evolution-engine` |\n| Plataforma | Correo y notificaciones push | No implementada | `docs/community/foro-tamv.md` |\n| Infraestructura | Criptografía poscuántica | No implementada | `docs/isabella/heptafederacion.md` |\n| Infraestructura | Federación distribuida, consenso, Kafka y Kubernetes | No implementada | `docs/isabella/heptafederacion.md` |\n| Evidencia | MSR-F: votos Ed25519, bloqueo de equívocos y certificados por quórum | Parcial | `lib/msr/v2/federation-runtime.ts; app/api/v2/msr/federation/votes; app/api/v2/msr/federation/certificates` |\n| Evidencia | MSR-F: anclaje HWM monotónico y rechazo N5 | Parcial | `migrations/0035_msr_v2_hwm_heads.sql; app/api/v2/msr/federation/watermarks` |\n| Infraestructura | Estado federativo persistido y consulta autenticada F1–F7 | Parcial | `app/api/v2/msr/federation/status; migrations/0032_msr_federated_quorum.sql` |\n| Conocimiento | Archivo documental consultable (índice, búsqueda, duplicados y candidatos canónicos) | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `app/archivo/page.tsx; app/api/public/document-archive; tests/document-archive.test.mjs` |\n| Conocimiento | Atlas vivo: clasificación de repositorios, relaciones y deuda canónica | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `lib/atlas/*; app/api/public/atlas-live; app/atlas; tests/live-atlas.test.mjs` |\n| Infraestructura | Instantánea del orquestador (configuración IA, evidencia federada, economía) | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `lib/operations/orchestrator-snapshot.ts; app/api/v1/observability/orchestrator; tests/orchestrator-snapshot.test.mjs` |\n| Conocimiento | Atlas Cognitivo: hipergrafo interactivo y simulación de escenarios 2026–2050 | Parcial | `app/atlas-cognitivo/page.tsx; components/knowledge/atlas-cognitivo-client.tsx; PR #85` |\n| Evidencia | BookPI: registro de evidencias con digest SHA-256 y adaptador PostgreSQL append-only (runtime pendiente) | Parcial | `lib/isabella/cognitive/bookpi-evidence-registry.ts; lib/isabella/cognitive/bookpi-postgres-store.ts; migrations/0065_bookpi_evidence_registry.sql; tests/isabella-bookpi-tina-governance.test.mjs` |\n| Gobernanza | TINA: política determinista fail-closed, clasificación de acciones y traza hash | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `lib/isabella/cognitive/tina-policy.ts; lib/isabella/cognitive/tina-router.ts; tests/isabella-bookpi-tina-governance.test.mjs` |\n| Isabella | Motor cognitivo nativo: Choice/Noul/Score, proveedor GGUF local por CLI y hash de decisión verificable | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `lib/isabella/cognitive/engine.ts; lib/isabella/cognitive/llama-provider.ts; scripts/isabella-cognitive-decide.mjs; tests/isabella-cognitive-hardening.test.mjs` |\n<!-- functional-status:end -->",
       "tags": [
         "institucional",
         "vision",
         "estado"
       ],
-      "sha256": "fdf6a3858518d2f9a1c2e34778f1808a289cc0822fbd403382e5ee71786a79bd",
+      "sha256": "3549dc6411fc413cda775c96880a84ea64d4c8c98ebd0c2fc9aa3b53905efc5f",
       "verified": true
     },
     {
@@ -28714,13 +28880,13 @@
       "documentTitle": "Configura valores locales. No commits con secretos.",
       "path": "README.md",
       "sectionLevel": 2,
-      "text": "## Estado técnico y límites\n\n| Señal | Valor observado |\n|---|---|\n| Framework | Next.js 16 (App Router) + React 19 + TypeScript |\n| Runtime / gestor | Node.js 22 (`.nvmrc` / `engines`) · pnpm (`pnpm@12.16.1`) |\n| Superficie web | 91 páginas (`app/**/page.tsx`) |\n| Superficie API | 200 rutas (`app/**/route.ts`) bajo `app/api/` |\n| Base de datos | PostgreSQL (`pg`) + esquema Drizzle (`lib/db/schema*`) |\n| Migraciones SQL | 64 archivos en `migrations/` (con colisiones/gaps históricos documentados en contrato) |\n| Isabella | Política/capability gate, SVP, auditoría estática, AIBOM, drift, motor literario, BiblioGraph, MLOps (registro/evaluación/predicción/drift/jobs), heartbeat federado |\n| Gobernanza/evidencia | Contratos MSR/BookPI, ledger, verificaciones y utilidades en `lib/msr/`, `lib/governance/`, `scripts/` |\n| Seguridad observable | Workflows CI/security en `.github/workflows/` (CodeQL, secret scan, SBOM, migraciones). Dependabot alerts abiertas: 0 (consulta API). CodeQL: sujeto a reescaneo tras commits de hardening |\n\nNo se afirma despliegue productivo, migraciones aplicadas en producción, auditoría externa cerrada ni “cero deuda”.",
+      "text": "## Estado técnico y límites\n\n| Señal | Valor observado |\n|---|---|\n| Framework | Next.js 16 (App Router) + React 19 + TypeScript |\n| Runtime / gestor | Node.js 24.x (`package.json` `engines` y acción de CI) · pnpm (`pnpm@12.16.1`) |\n| Superficie web | 95 páginas (`app/**/page.tsx`) |\n| Superficie API | 220 rutas (`app/**/route.ts`) bajo `app/api/` |\n| Base de datos | PostgreSQL (`pg`) + esquema Drizzle (`lib/db/schema*`) |\n| Migraciones SQL | 69 archivos en `migrations/` (con colisiones/gaps históricos documentados en contrato) |\n| Isabella | Política/capability gate, SVP, auditoría estática, AIBOM, drift, motor literario, BiblioGraph, MLOps (registro/evaluación/predicción/drift/jobs), heartbeat federado |\n| Gobernanza/evidencia | Contratos MSR/BookPI, ledger, verificaciones y utilidades en `lib/msr/`, `lib/governance/`, `scripts/` |\n| Seguridad observable | Workflows CI/security en `.github/workflows/` (CodeQL, secret scan, SBOM, migraciones). Dependabot alerts abiertas: 0 (consulta API). CodeQL: sujeto a reescaneo tras commits de hardening |\n\nNo se afirma despliegue productivo, migraciones aplicadas en producción, auditoría externa cerrada ni “cero deuda”.",
       "tags": [
         "institucional",
         "vision",
         "estado"
       ],
-      "sha256": "50f5b131426839f9a7a5caec6d073fd22f92e056b72eaeb9de110dcb1806d58e",
+      "sha256": "7a5ed25897bd90d61d6b0c9d1a6ea56717a99e7194e96bcd0f7b578c39f0f1c7",
       "verified": true
     },
     {
@@ -28759,13 +28925,13 @@
       "documentTitle": "Configura valores locales. No commits con secretos.",
       "path": "README.md",
       "sectionLevel": 0,
-      "text": "<div align=\"center\">\n\n<img src=\"./public/tamv-official.jpg\" alt=\"Logotipo de TAMV Online Network\" width=\"240\" />\n\n<h1>TAMV ONLINE NETWORK</h1>\n\n<p><strong>Tecnología Avanzada Mexicana Versátil · Infraestructura Digital Soberana y Ciencia Abierta</strong></p>\n\n<p><code>Arquitectura de 7 Federaciones (F1-F7; modelo documentado)</code> · <code>Gobernanza Isabella con políticas fail-closed</code> · <code>Trazabilidad criptográfica MSR / BookPI</code></p>\n\n</div>\n\n| Identidad científica y persistencia | Repositorios e indexación abierta | Ecosistema, herramientas y licencias |\n| :--- | :--- | :--- |\n| [![ORCID](https://img.shields.io/badge/ORCID-0009--0008--5050--1539-0B0D11?style=flat-square&logo=orcid&logoColor=38B7A6)](https://orcid.org/0009-0008-5050-1539) <br> [![ISNI](https://img.shields.io/badge/ISNI-0000000531699229-0B0D11?style=flat-square&logoColor=D6A54A)](https://isni.org/isni/0000000531699229) <br> [![Frontiers Loop](https://img.shields.io/badge/Frontiers_Loop_ID-3117809-0B0D11?style=flat-square&logoColor=38B7A6)](https://loop.frontiersin.org/people/3117809) <br> [![DataCite](https://img.shields.io/badge/DataCite-DOI_Metadata_Registry-161B22?style=flat-square&logoColor=D6A54A)](https://datacite.org) | [![Zenodo](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.19411506-0B0D11?style=flat-square&logo=zenodo&logoColor=38B7A6)](https://doi.org/10.5281/zenodo.19411506) <br> [![Zenodo DOI](https://img.shields.io/badge/Zenodo_DOI-10.5281%2Fzenodo.23034325-161B22?style=flat-square&logo=zenodo&logoColor=D6A54A)](https://doi.org/10.5281/zenodo.23034325) <br> [![OpenAIRE link](https://img.shields.io/badge/DOI_referenciado-10.5281%2Fzenodo.19564367-161B22?style=flat-square&logoColor=38B7A6)](https://doi.org/10.5281/zenodo.19564367) <br> [![OSF](https://img.shields.io/badge/OSF-10.17605%2FOSF.IO%2FT3WMY-0B0D11?style=flat-square&logo=osf&logoColor=D6A54A)](https://doi.org/10.17605/OSF.IO/T3WMY) <br> [![OSF](https://img.shields.io/badge/OSF-10.17605%2FOSF.IO%2FP68BC-161B22?style=flat-square&logo=osf&logoColor=38B7A6)](https://doi.org/10.17605/OSF.IO/P68BC) <br> [![Figshare](https://img.shields.io/badge/Figshare-32098846-0B0D11?style=flat-square&logo=figshare&logoColor=38B7A6)](https://doi.org/10.6084/m9.figshare.32098846) <br> [![Figshare](https://img.shields.io/badge/Figshare-33029609-161B22?style=flat-square&logo=figshare&logoColor=D6A54A)](https://doi.org/10.6084/m9.figshare.33029609) <br> [![alphaXiv](https://img.shields.io/badge/alphaXiv-Research_Corpus-0B0D11?style=flat-square&logoColor=D6A54A)](https://alphaxiv.org) | [![Portal TAMV](https://img.shields.io/badge/Portal-TAMV_Online_Network-0B0D11?style=flat-square&logo=vercel&logoColor=38B7A6)](https://desarrollo-tamv-online-network.vercel.app) <br> [![AI Lounge](https://img.shields.io/badge/AI_Lounge-TAMV_Profile-161B22?style=flat-square&logoColor=D6A54A)](https://lounge.ai/@tamvonline) <br> [![AI Lounge Invite](https://img.shields.io/badge/AI_Lounge-Invite_TAMVONLINE-0B0D11?style=flat-square&logoColor=38B7A6)](https://lounge.ai/join/TAMVONLINE) <br> [![Red Hat](https://img.shields.io/badge/Red_Hat-Developer_Sandbox_Reference-0B0D11?style=flat-square&logo=redhat&logoColor=EE0000)](https://developers.redhat.com) <br> [![Skills.sh](https://img.shields.io/badge/TAMV_Creator_Intelligence-41_skills_declared-161B22?style=flat-square&logoColor=38B7A6)](https://skills.sh) <br> [![Licensing](https://img.shields.io/badge/Licensing-Apache_2.0_%7C_CC_BY_4.0_%7C_scoped_data-0B0D11?style=flat-square&logoColor=D6A54A)](./LICENSES.md) |\n\n> **Límite de estado y afiliación.** Los perfiles, DOI, enlaces de catálogo, insignias y referencias de plataformas facilitan la consulta; no constituyen por sí solos revisión por pares, certificación, acreditación, respaldo institucional, alianza comercial ni prueba de despliegue activo. Los DOI y registros que se enumeran son referencias declaradas por el proyecto y sus metadatos deben comprobarse en sus páginas de destino antes de atribuirles un alcance específico; no se interpretan como certificación de OpenAIRE ni de ningún indexador. La disponibilidad del portal se debe verificar por separado. La integración no implica respaldo oficial de Frontiers, OpenAIRE, CERN, Red Hat, AI Lounge, Vercel, Supabase ni alphaXiv.\n\n---",
+      "text": "<div align=\"center\">\n\n<img src=\"./public/tamv-official.jpg\" alt=\"Logotipo de TAMV Online Network\" width=\"240\" />\n\n<h1>TAMV ONLINE NETWORK</h1>\n\n<p><strong>Tecnología Avanzada Mexicana Versátil · Infraestructura Digital Soberana y Ciencia Abierta</strong></p>\n\n<p><code>Arquitectura de 7 Federaciones (F1-F7; modelo documentado)</code> · <code>Gobernanza Isabella con políticas fail-closed</code> · <code>Trazabilidad criptográfica MSR / BookPI</code></p>\n\n</div>\n\n| Identidad científica y persistencia | Repositorios e indexación abierta | Ecosistema, herramientas y licencias |\n| :--- | :--- | :--- |\n| [![ORCID](https://img.shields.io/badge/ORCID-0009--0008--5050--1539-0B0D11?style=flat-square&logo=orcid&logoColor=38B7A6)](https://orcid.org/0009-0008-5050-1539) <br> [![ISNI](https://img.shields.io/badge/ISNI-0000000531699229-0B0D11?style=flat-square&logoColor=D6A54A)](https://isni.org/isni/0000000531699229) <br> [![Frontiers Loop](https://img.shields.io/badge/Frontiers_Loop_ID-3117809-0B0D11?style=flat-square&logoColor=38B7A6)](https://loop.frontiersin.org/people/3117809) <br> [![DataCite](https://img.shields.io/badge/DataCite-DOI_Metadata_Registry-161B22?style=flat-square&logoColor=D6A54A)](https://datacite.org) | [![Zenodo](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.19411506-0B0D11?style=flat-square&logo=zenodo&logoColor=38B7A6)](https://doi.org/10.5281/zenodo.19411506) <br> [![Zenodo DOI](https://img.shields.io/badge/Zenodo_DOI-10.5281%2Fzenodo.23034325-161B22?style=flat-square&logo=zenodo&logoColor=D6A54A)](https://doi.org/10.5281/zenodo.23034325) <br> [![OpenAIRE link](https://img.shields.io/badge/DOI_referenciado-10.5281%2Fzenodo.19564367-161B22?style=flat-square&logoColor=38B7A6)](https://doi.org/10.5281/zenodo.19564367) <br> [![OSF](https://img.shields.io/badge/OSF-10.17605%2FOSF.IO%2FT3WMY-0B0D11?style=flat-square&logo=osf&logoColor=D6A54A)](https://doi.org/10.17605/OSF.IO/T3WMY) <br> [![OSF](https://img.shields.io/badge/OSF-10.17605%2FOSF.IO%2FP68BC-161B22?style=flat-square&logo=osf&logoColor=38B7A6)](https://doi.org/10.17605/OSF.IO/P68BC) <br> [![Figshare](https://img.shields.io/badge/Figshare-32098846-0B0D11?style=flat-square&logo=figshare&logoColor=38B7A6)](https://doi.org/10.6084/m9.figshare.32098846) <br> [![Figshare](https://img.shields.io/badge/Figshare-33029609-161B22?style=flat-square&logo=figshare&logoColor=D6A54A)](https://doi.org/10.6084/m9.figshare.33029609) <br> [![alphaXiv](https://img.shields.io/badge/alphaXiv-Research_Corpus-0B0D11?style=flat-square&logoColor=D6A54A)](https://alphaxiv.org) | [![Portal TAMV](https://img.shields.io/badge/Portal-TAMV_Online_Network-0B0D11?style=flat-square&logo=vercel&logoColor=38B7A6)](https://desarrollo-tamv-online-network.vercel.app) <br> [![AI Lounge](https://img.shields.io/badge/AI_Lounge-TAMV_Profile-161B22?style=flat-square&logoColor=D6A54A)](https://lounge.ai/@tamvonline) <br> [![AI Lounge Invite](https://img.shields.io/badge/AI_Lounge-Invite_TAMVONLINE-0B0D11?style=flat-square&logoColor=38B7A6)](https://lounge.ai/join/TAMVONLINE) <br> [![Red Hat](https://img.shields.io/badge/Red_Hat-Developer_Sandbox_Reference-0B0D11?style=flat-square&logo=redhat&logoColor=EE0000)](https://developers.redhat.com) <br> [![Skills.sh](https://img.shields.io/badge/TAMV_Creator_Intelligence-41_skills_declared-161B22?style=flat-square&logoColor=38B7A6)](https://skills.sh) <br> [![Licensing](https://img.shields.io/badge/Licensing-Apache_2.0_%7C_CC_BY_4.0_%7C_scoped_data-0B0D11?style=flat-square&logoColor=D6A54A)](./LICENSES.md) |\n\n**TAMV ONLINE NETWORK Tecnologia Avanzada Mexicana Versatil Orgullosamente Realmontenses**  \n*A huevo que somos Latinoamericanos*\n\n> **Límite de estado y afiliación.** Los perfiles, DOI, enlaces de catálogo, insignias y referencias de plataformas facilitan la consulta; no constituyen por sí solos revisión por pares, certificación, acreditación, respaldo institucional, alianza comercial ni prueba de despliegue activo. Los DOI y registros que se enumeran son referencias declaradas por el proyecto y sus metadatos deben comprobarse en sus páginas de destino antes de atribuirles un alcance específico; no se interpretan como certificación de OpenAIRE ni de ningún indexador. La disponibilidad del portal se debe verificar por separado. La integración no implica respaldo oficial de Frontiers, OpenAIRE, CERN, Red Hat, AI Lounge, Vercel, Supabase ni alphaXiv.\n\n---",
       "tags": [
         "institucional",
         "vision",
         "estado"
       ],
-      "sha256": "ce25cdcc81b833700b3db167a5c0606a3587932709f877f8706192cae1cdc266",
+      "sha256": "c83672a82a87c4deabcbd8e34d3f316dc17ab2ee73b7915139290213612a06f6",
       "verified": true
     },
     {
@@ -28774,13 +28940,13 @@
       "documentTitle": "Configura valores locales. No commits con secretos.",
       "path": "README.md",
       "sectionLevel": 2,
-      "text": "## Isabella (estado técnico honesto)\n\nIsabella está implementada como conjunto de módulos y rutas en este repositorio (no como sistema autónomo declarado operativo en producción por defecto).\n\n- **Control y gobernanza:** `policy-evaluator.ts`, `agent-capability-policy.ts`, `governance.ts`, `svp-gate.ts`, `svp-execution-gate.ts`, `static-audit.ts`.\n- **Runtime y conocimiento:** `api.ts`, `research-corpus.ts`, `literary-engine.ts`, `biblio-graph/`, `orion.ts`, `lumen.ts`, `mnemos.ts`, `latido.ts`.\n- **MLOps:** `mlops-store.ts`, `mlops-policy.ts`, `mlops-crypto.ts`, `mlops-metrics.ts`, `mlops-worker.ts`, `aibom-generator.ts`, `drift-detector.ts`.\n- **HyperCore Turbo (preflight determinista):** `lib/hypercore/` + `lib/isabella/hypercore-bridge.ts` + rutas `app/api/v1/isabella/hypercore/*` (analyze/health/metrics). Aporta caché/verificación mecánica y ledger encadenado antes de rutas más costosas; no evalúa verdad factual ni sustituye gobernanza.\n- **Ingesta de perfil/ecosistema (OsoPanda1):** `data/ecosystem/osopanda1-profile.json`, `docs/ecosystem/osopanda1-profile-ingest.md`, plantilla `docs/decisions/BPI-TEMPLATE.md` y sección visible en `/ecosistema`. Fuente: perfil público GitHub; etiquetas declaradas ≠ certificación/producción.\n- **API:** `app/api/isabella/` y `app/api/v1/isabella/` (chat, predict, train, evaluate, drift, registry, jobs, heartbeat, literary, hypercore, etc.).\n- **Persistencia:** migraciones Isabella/MLOps/runtime en `migrations/` (incluye `0055`, `0060` y relacionadas). Las colisiones/gaps históricos se manejan por contrato; no se fabrican migraciones faltantes.\n\nLímite: la presencia de código/rutas no equivale a modelo entrenado en producción, aprobación criptográfica externa ni operación productiva verificada.",
+      "text": "## Isabella (estado técnico honesto)\n\nIsabella está implementada como conjunto de módulos y rutas en este repositorio (no como sistema autónomo declarado operativo en producción por defecto).",
       "tags": [
         "institucional",
         "vision",
         "estado"
       ],
-      "sha256": "222a61dd8ca60a7571f4a92efb8fffd14cee364ea7a3b1caf3073aa347424e73",
+      "sha256": "b4084e0ff4dde8e12a65b2dedafada97972f13b923a0bf47808756a4804fb0cf",
       "verified": true
     },
     {
@@ -28811,6 +28977,21 @@
         "estado"
       ],
       "sha256": "f41d8e553ab866ae08123387192f170f986d66d8cc54c895753a6613213444b8",
+      "verified": true
+    },
+    {
+      "id": "doc:readme-md:motor-cognitivo-nativo-tina-y-bookpi",
+      "title": "Motor cognitivo nativo, TINA y BookPI",
+      "documentTitle": "Configura valores locales. No commits con secretos.",
+      "path": "README.md",
+      "sectionLevel": 3,
+      "text": "### Motor cognitivo nativo, TINA y BookPI\n\n- **Motor de decisión:** `lib/isabella/cognitive/engine.ts` valida Choice/Noul/Score, conserva el origen de las probabilidades y genera un hash canónico verificable del registro. El hash detecta cambios; no es una firma digital ni demuestra que el contenido de origen sea verdadero.\n- **Inferencia local:** `lib/isabella/cognitive/llama-provider.ts` y `pnpm isabella:decide` ofrecen un adaptador GGUF invocable desde CLI. No implica que la API web tenga un modelo conectado ni que haya visión multimodal.\n- **TINA:** `lib/isabella/cognitive/tina-router.ts` clasifica la acción solicitada antes de evaluar la política. Riesgo mínimo: `write/publish → high`; `transfer/delete/execute` y acciones desconocidas explícitas → `critical`. El cliente puede elevar el riesgo, nunca reducir el mínimo. El gate es fail-closed y nunca concede autorización de efectos secundarios.\n- **BookPI:** `lib/isabella/cognitive/bookpi-evidence-registry.ts` valida registros y digest SHA-256; `bookpi-postgres-store.ts` implementa el adaptador PostgreSQL y `migrations/0065_bookpi_evidence_registry.sql` define almacenamiento append-only frente a UPDATE/DELETE ordinarios. Los errores del adaptador devuelven `EVIDENCE_STORE_UNAVAILABLE` sin filtrar detalles de conexión.\n- **Límite de integración:** el adaptador PostgreSQL requiere aplicar la migración y conectarse al runtime. No se declara la persistencia operativa verificada, la protección contra un administrador de base de datos ni un ledger WORM.\n- **Pruebas focalizadas:** `tests/isabella-bookpi-tina-governance.test.mjs` y `tests/isabella-cognitive-hardening.test.mjs`. Ejecutar en entorno local/CI; la presencia de archivos de prueba no equivale a resultado PASS del SHA actual.\n- **Comandos de verificación:** `pnpm typecheck`; `node --experimental-strip-types --test tests/isabella-bookpi-tina-governance.test.mjs tests/isabella-cognitive-hardening.test.mjs`; `node scripts/functional-status.mjs --check`; `pnpm build`. Ejecutarlos contra el SHA candidato antes de afirmar que CI o producción están validados.\n\n- **Control y gobernanza:** `policy-evaluator.ts`, `agent-capability-policy.ts`, `governance.ts`, `svp-gate.ts`, `svp-execution-gate.ts`, `static-audit.ts`.\n- **Runtime y conocimiento:** `api.ts`, `research-corpus.ts`, `literary-engine.ts`, `biblio-graph/`, `orion.ts`, `lumen.ts`, `mnemos.ts`, `latido.ts`.\n- **MLOps:** `mlops-store.ts`, `mlops-policy.ts`, `mlops-crypto.ts`, `mlops-metrics.ts`, `mlops-worker.ts`, `aibom-generator.ts`, `drift-detector.ts`.\n- **HyperCore Turbo (preflight determinista):** `lib/hypercore/` + `lib/isabella/hypercore-bridge.ts` + rutas `app/api/v1/isabella/hypercore/*` (analyze/health/metrics). Aporta caché/verificación mecánica y ledger encadenado antes de rutas más costosas; no evalúa verdad factual ni sustituye gobernanza.\n- **Ingesta de perfil/ecosistema (OsoPanda1):** `data/ecosystem/osopanda1-profile.json`, `docs/ecosystem/osopanda1-profile-ingest.md`, plantilla `docs/decisions/BPI-TEMPLATE.md` y sección visible en `/ecosistema`. Fuente: perfil público GitHub; etiquetas declaradas ≠ certificación/producción.\n- **API:** `app/api/isabella/` y `app/api/v1/isabella/` (chat, predict, train, evaluate, drift, registry, jobs, heartbeat, literary, hypercore, etc.).\n- **Persistencia:** migraciones Isabella/MLOps/runtime en `migrations/` (incluye `0055`, `0060` y relacionadas). Las colisiones/gaps históricos se manejan por contrato; no se fabrican migraciones faltantes.\n\nLímite: la presencia de código/rutas no equivale a modelo entrenado en producción, aprobación criptográfica externa ni operación productiva verificada.",
+      "tags": [
+        "institucional",
+        "vision",
+        "estado"
+      ],
+      "sha256": "9f56e5bb31e34c9c138260453257d7758c7e2f1e7d52149bc30f2d321d2c2049",
       "verified": true
     },
     {
@@ -28879,13 +29060,13 @@
       "documentTitle": "Configura valores locales. No commits con secretos.",
       "path": "README.md",
       "sectionLevel": 3,
-      "text": "### Requisitos\n- Node.js 22.x\n- pnpm 12.x\n- PostgreSQL (solo para ejecutar rutas/funciones que usan DB)",
+      "text": "### Requisitos\n- Node.js 24.x (alineado con `package.json` y CI)\n- pnpm 12.16.1\n- PostgreSQL (solo para ejecutar rutas/funciones que usan DB)",
       "tags": [
         "institucional",
         "vision",
         "estado"
       ],
-      "sha256": "2a0c636f6200c412ad9610b47edbb752835f8dcfe9852980bc8962b66488f5b2",
+      "sha256": "d9889cd1878f6789d3360a112ef1660d4b6bb3f491c2fdf23e71a570cae693c6",
       "verified": true
     },
     {

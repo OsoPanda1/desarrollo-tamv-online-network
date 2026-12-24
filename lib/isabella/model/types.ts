@@ -1,6 +1,9 @@
 import type { DataClass, RiskLevel } from "../types.ts";
+import type { SupportedLanguage } from "../languages.ts";
 
 export type ModelReasoning = "off" | "minimal" | "low" | "medium" | "high" | "xhigh" | "max";
+
+export type ModelProvider = "vercel-ai-gateway" | "deepseek";
 
 export interface ModelConfig {
   model: string;
@@ -9,12 +12,9 @@ export interface ModelConfig {
   reasoning: ModelReasoning;
 }
 
-export interface ModelConfigResult {
-  ok: boolean;
-  config?: ModelConfig;
-  reason?: "invalid_config";
-  detail?: string;
-}
+export type ModelConfigResult =
+  | { ok: true; config: ModelConfig }
+  | { ok: false; reason: "invalid_config"; detail: string };
 
 export interface ModelContextItem {
   title: string;
@@ -31,6 +31,8 @@ export interface ModelChatInput {
   riskLevel?: RiskLevel;
   purpose?: string;
   model?: string;
+  /** Idioma obligatorio de respuesta (allowlist de 12 idiomas). */
+  responseLanguage?: SupportedLanguage;
   signal?: AbortSignal;
 }
 
@@ -67,11 +69,12 @@ export interface RedactionSummary {
 }
 
 export interface ModelAudit {
-  provider: "vercel-ai-gateway";
+  provider: ModelProvider;
   model: string;
   reasoning: ModelReasoning;
   max_tokens: number;
   purpose: string;
+  response_language?: SupportedLanguage;
   request_digest: string;
   response_digest: string;
   input_chars: number;

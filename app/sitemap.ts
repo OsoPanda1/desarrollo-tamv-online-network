@@ -19,6 +19,7 @@ const publicPaths = [
   "/comunidad",
   "/comunidad/estado",
   "/comunidad/modulos",
+  "/comunidad/nexus",
   "/formacion",
   "/hcu",
   "/fuentes",
@@ -63,6 +64,8 @@ const publicPaths = [
   "/apoyar",
   "/cuenta",
   "/unete",
+  "/co-creacion",
+  "/marketplace",
 ]
 
 export default function sitemap(): MetadataRoute.Sitemap {

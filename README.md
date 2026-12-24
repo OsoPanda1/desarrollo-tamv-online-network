@@ -14,6 +14,9 @@
 | :--- | :--- | :--- |
 | [![ORCID](https://img.shields.io/badge/ORCID-0009--0008--5050--1539-0B0D11?style=flat-square&logo=orcid&logoColor=38B7A6)](https://orcid.org/0009-0008-5050-1539) <br> [![ISNI](https://img.shields.io/badge/ISNI-0000000531699229-0B0D11?style=flat-square&logoColor=D6A54A)](https://isni.org/isni/0000000531699229) <br> [![Frontiers Loop](https://img.shields.io/badge/Frontiers_Loop_ID-3117809-0B0D11?style=flat-square&logoColor=38B7A6)](https://loop.frontiersin.org/people/3117809) <br> [![DataCite](https://img.shields.io/badge/DataCite-DOI_Metadata_Registry-161B22?style=flat-square&logoColor=D6A54A)](https://datacite.org) | [![Zenodo](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.19411506-0B0D11?style=flat-square&logo=zenodo&logoColor=38B7A6)](https://doi.org/10.5281/zenodo.19411506) <br> [![Zenodo DOI](https://img.shields.io/badge/Zenodo_DOI-10.5281%2Fzenodo.23034325-161B22?style=flat-square&logo=zenodo&logoColor=D6A54A)](https://doi.org/10.5281/zenodo.23034325) <br> [![OpenAIRE link](https://img.shields.io/badge/DOI_referenciado-10.5281%2Fzenodo.19564367-161B22?style=flat-square&logoColor=38B7A6)](https://doi.org/10.5281/zenodo.19564367) <br> [![OSF](https://img.shields.io/badge/OSF-10.17605%2FOSF.IO%2FT3WMY-0B0D11?style=flat-square&logo=osf&logoColor=D6A54A)](https://doi.org/10.17605/OSF.IO/T3WMY) <br> [![OSF](https://img.shields.io/badge/OSF-10.17605%2FOSF.IO%2FP68BC-161B22?style=flat-square&logo=osf&logoColor=38B7A6)](https://doi.org/10.17605/OSF.IO/P68BC) <br> [![Figshare](https://img.shields.io/badge/Figshare-32098846-0B0D11?style=flat-square&logo=figshare&logoColor=38B7A6)](https://doi.org/10.6084/m9.figshare.32098846) <br> [![Figshare](https://img.shields.io/badge/Figshare-33029609-161B22?style=flat-square&logo=figshare&logoColor=D6A54A)](https://doi.org/10.6084/m9.figshare.33029609) <br> [![alphaXiv](https://img.shields.io/badge/alphaXiv-Research_Corpus-0B0D11?style=flat-square&logoColor=D6A54A)](https://alphaxiv.org) | [![Portal TAMV](https://img.shields.io/badge/Portal-TAMV_Online_Network-0B0D11?style=flat-square&logo=vercel&logoColor=38B7A6)](https://desarrollo-tamv-online-network.vercel.app) <br> [![AI Lounge](https://img.shields.io/badge/AI_Lounge-TAMV_Profile-161B22?style=flat-square&logoColor=D6A54A)](https://lounge.ai/@tamvonline) <br> [![AI Lounge Invite](https://img.shields.io/badge/AI_Lounge-Invite_TAMVONLINE-0B0D11?style=flat-square&logoColor=38B7A6)](https://lounge.ai/join/TAMVONLINE) <br> [![Red Hat](https://img.shields.io/badge/Red_Hat-Developer_Sandbox_Reference-0B0D11?style=flat-square&logo=redhat&logoColor=EE0000)](https://developers.redhat.com) <br> [![Skills.sh](https://img.shields.io/badge/TAMV_Creator_Intelligence-41_skills_declared-161B22?style=flat-square&logoColor=38B7A6)](https://skills.sh) <br> [![Licensing](https://img.shields.io/badge/Licensing-Apache_2.0_%7C_CC_BY_4.0_%7C_scoped_data-0B0D11?style=flat-square&logoColor=D6A54A)](./LICENSES.md) |
 
+**TAMV ONLINE NETWORK Tecnologia Avanzada Mexicana Versatil Orgullosamente Realmontenses**  
+*A huevo que somos Latinoamericanos*
+
 > **Límite de estado y afiliación.** Los perfiles, DOI, enlaces de catálogo, insignias y referencias de plataformas facilitan la consulta; no constituyen por sí solos revisión por pares, certificación, acreditación, respaldo institucional, alianza comercial ni prueba de despliegue activo. Los DOI y registros que se enumeran son referencias declaradas por el proyecto y sus metadatos deben comprobarse en sus páginas de destino antes de atribuirles un alcance específico; no se interpretan como certificación de OpenAIRE ni de ningún indexador. La disponibilidad del portal se debe verificar por separado. La integración no implica respaldo oficial de Frontiers, OpenAIRE, CERN, Red Hat, AI Lounge, Vercel, Supabase ni alphaXiv.
 
 ---
@@ -45,18 +48,22 @@ Este README describe el estado del código en este repositorio. **Código presen
 
 El software original se ofrece bajo Apache-2.0. La documentación propia usa CC BY 4.0. Los materiales de terceros conservan sus avisos y condiciones.
 
+## Avance global del proyecto
+
+**Línea base global comunicada por TAMV: 77 %.** Este indicador pertenece a la rúbrica global del proyecto y no debe sustituirse por el porcentaje del inventario de funciones ni por el marcador de preparación para producción. Los tres indicadores tienen alcance y denominadores distintos; cualquier actualización del 77 % exige aplicar la misma rúbrica global y conservar evidencia comparable.
+
 ## Estado funcional según el registro versionado
 
 <!-- functional-status:start -->
-Revisado el 2026-12-18. **53 funciones**: 41 construidas (**77 %**), de ellas 8 comprobadas en un servidor local (**15 %** del total). Es un conteo de funciones sin ponderar por tamaño ni importancia, y ninguna cifra mide lo que está funcionando en producción.
+Corte documental 2026-12-24. **57 funciones registradas**: 43 construidas según el inventario (**75 %**), de ellas 8 comprobadas en un servidor local (**14 %** del total). El conteo no está ponderado por tamaño ni importancia y no mide por sí solo el estado de producción.
 
-| Estado | Funciones | % |
+| Estado | Funciones | % del inventario |
 |---|---:|---:|
-| Comprobada en un servidor local | 8 | 15 % |
-| Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | 16 | 30 % |
-| Implementada, requiere configurar un servicio externo | 17 | 32 % |
-| Parcial | 5 | 9 % |
-| No implementada | 7 | 13 % |
+| Comprobada en un servidor local | 8 | 14 % |
+| Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | 18 | 32 % |
+| Implementada, requiere configurar un servicio externo | 17 | 30 % |
+| Parcial | 7 | 12 % |
+| No implementada | 7 | 12 % |
 
 | Área | Función | Estado | Evidencia |
 |---|---|---|---|
@@ -113,24 +120,87 @@ Revisado el 2026-12-18. **53 funciones**: 41 construidas (**77 %**), de ellas 8 
 | Conocimiento | Archivo documental consultable (índice, búsqueda, duplicados y candidatos canónicos) | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `app/archivo/page.tsx; app/api/public/document-archive; tests/document-archive.test.mjs` |
 | Conocimiento | Atlas vivo: clasificación de repositorios, relaciones y deuda canónica | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `lib/atlas/*; app/api/public/atlas-live; app/atlas; tests/live-atlas.test.mjs` |
 | Infraestructura | Instantánea del orquestador (configuración IA, evidencia federada, economía) | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `lib/operations/orchestrator-snapshot.ts; app/api/v1/observability/orchestrator; tests/orchestrator-snapshot.test.mjs` |
+| Conocimiento | Atlas Cognitivo: hipergrafo interactivo y simulación de escenarios 2026–2050 | Parcial | `app/atlas-cognitivo/page.tsx; components/knowledge/atlas-cognitivo-client.tsx; PR #85` |
+| Evidencia | BookPI: registro de evidencias con digest SHA-256 y adaptador PostgreSQL append-only (runtime pendiente) | Parcial | `lib/isabella/cognitive/bookpi-evidence-registry.ts; lib/isabella/cognitive/bookpi-postgres-store.ts; migrations/0065_bookpi_evidence_registry.sql; tests/isabella-bookpi-tina-governance.test.mjs` |
+| Gobernanza | TINA: política determinista fail-closed, clasificación de acciones y traza hash | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `lib/isabella/cognitive/tina-policy.ts; lib/isabella/cognitive/tina-router.ts; tests/isabella-bookpi-tina-governance.test.mjs` |
+| Isabella | Motor cognitivo nativo: Choice/Noul/Score, proveedor GGUF local por CLI y hash de decisión verificable | Implementada con pruebas automatizadas, sin recorrido de extremo a extremo | `lib/isabella/cognitive/engine.ts; lib/isabella/cognitive/llama-provider.ts; scripts/isabella-cognitive-decide.mjs; tests/isabella-cognitive-hardening.test.mjs` |
 <!-- functional-status:end -->
 
+## Auditoría de deuda técnica y capacidades incompletas
+
+Ejecuta `pnpm audit:functional` para validar el esquema del inventario, detectar funciones duplicadas, niveles inválidos, referencias a rutas inexistentes y evidencias demasiado genéricas. Ejecuta también `pnpm audit:account-erasure` para inventariar las referencias de clave foránea hacia `user` y detectar bloqueos de borrado físico; `pnpm audit:account-erasure -- --json` genera el informe procesable y `pnpm audit:account-erasure -- --strict` falla mientras no exista una política de borrado compatible con las restricciones detectadas. Solo después de revisar y aprobar explícitamente la política puede pasarse `--retention-policy-verified`; aun así, el resultado máximo es `READY_FOR_MANUAL_VALIDATION`, no autorización automática para borrar cuentas. Este preflight no borra datos ni sustituye una consulta al catálogo de la base de datos de producción. Usa `pnpm audit:functional -- --json` para obtener un informe procesable y `pnpm audit:functional -- --strict` para fallar cuando existan referencias de evidencia rotas. Complementa el análisis con `pnpm audit:gaps`, `pnpm typecheck`, `pnpm test` y `pnpm build`.
+
+El inventario vigente identifica como **no implementadas** capacidades como eliminación de cuenta por la persona usuaria, modelo de lenguaje propio entrenado, emisión de DOI, anclaje externo con sello de tiempo, notificaciones push, criptografía poscuántica y despliegue federado distribuido con consenso. Entre las capacidades **parciales** figuran Social Relay, el motor de evolución, Atlas Cognitivo y componentes MSR-F. BookPI ya cuenta en esta rama con adaptador PostgreSQL, registro de evidencias cableado en las rutas cognitivas de Isabella/TINA y respuesta explícita del estado de persistencia; sigue pendiente confirmar CI, aplicar/verificar la migración `0065_bookpi_evidence_registry.sql` en cada base objetivo y validar el comportamiento en producción. Por eso no se declara completado el circuito. Consulta el registro JSON para la lista exacta y su evidencia; estos elementos no deben describirse como terminados hasta que exista código integrado y pruebas verificables.
+
+La auditoría estática identifica incoherencias y referencias rotas; no reemplaza pruebas de ejecución, revisión de seguridad, verificación de migraciones ni validación en producción.
+
+### BookPI: estado del cableado de persistencia
+
+- `lib/isabella/cognitive/bookpi-runtime.ts` carga el registro de forma diferida y solo cuando existe una URL PostgreSQL configurada.
+- `POST cognitive/decision` registra la evidencia derivada de la decisión cuando la base está disponible; si la evidencia es obligatoria y el registro no está disponible, responde con error en lugar de simular persistencia.
+- `POST cognitive/tina-plan` inyecta el registro en TINA para verificar referencias y registra la evidencia de decisión generada.
+- Las respuestas distinguen `stored` de `unavailable`; ninguna de estas etiquetas sustituye la comprobación de que la migración esté aplicada y las pruebas hayan pasado.
+- La migración `0065_bookpi_evidence_registry.sql` implementa inserción append-only en PostgreSQL. No se ha aplicado desde esta interacción a ninguna base de datos.
+
+
+
 <!-- /coderabbit-ai-generated:v1 -->
+
+## Atlas Cognitivo TAMV
+
+**Ruta:** [`/atlas-cognitivo`](https://desarrollo-tamv-online-network.vercel.app/atlas-cognitivo) (la disponibilidad de la URL debe verificarse por separado). La interfaz React incorporada en la rama `feature/atlas-cognitivo-hcu-2026-12-23` presenta una visualización interactiva del grafo de conocimiento, filtros por dominio, búsqueda de nodos, selección de escenarios y horizonte temporal 2026–2050.
+
+- **Estado:** implementación en rama de trabajo y PR; no debe describirse como fusionada ni desplegada en producción hasta comprobar esos estados.
+- **Modelo:** los valores de impacto, riesgo, evidencia y propagación son hipótesis declaradas del modelo. No constituyen predicciones validadas ni evidencia empírica independiente.
+- **Alcance actual:** visualización de átomos y relaciones, exploración de escenarios, impulsos y cuarentena de nodos.
+- **Monte Carlo implementado en esta rama:** 128 réplicas con semilla determinista y percentiles P10/P50/P90; los pesos de arista varían ±20 % y ganancia/decadencia ±10 %. Es una banda de sensibilidad del modelo, no un intervalo de confianza empírico.
+- **Pendiente de portabilidad respecto del HTML fuente:** sello SHA3-512 y ledger encadenado verificable; validación/certificación de identidades y niveles de evidencia; persistencia de cambios.
+- **Seguridad de evidencia:** un ledger calculado únicamente en el navegador no sería inmutable ni prueba independiente. Cualquier sello final requerirá verificación reproducible y, para anclaje fuerte, custodia externa.
+- **Criterio de aceptación:** typecheck, lint, pruebas pertinentes y build verdes sobre el SHA candidato; revisión del diff; comprobación de accesibilidad y errores de consola; solo después se considera la fusión y el despliegue.
 
 ## Qué contiene el repositorio
 
 Monorepo con web pública (Next.js), APIs v1/v2, módulos Isabella/MLOps, gobernanza MSR/BookPI, migraciones PostgreSQL, scripts operativos, pruebas y documentación técnica/compliance.
+
+### Actualización total (2026-12-22, evidencia local / repo)
+
+- **Isabella (integrada en código):** `GET /api/v1/isabella/status` (activación declarativa), HAAL (`/api/v1/isabella/haal/*`, policy/admission/journal/budget/replay), mission store `file|db` (`ISABELLA_MISSION_STORE_MODE`) + migración `0064_isabella_mission_store.sql`, sync journal HAAL a DB (guarded), contrato unificado ISA (`/api/v1/isabella/contract|catalog`).
+- **Observabilidad nativa TAMV:** `GET/POST /api/v1/observability/metrics` + `GET /api/v1/observability/insights` (integridad misión/HAAL/DB; complementa Vercel Observability, no la sustituye).
+- **TRKI (contrato de consolidación):** `lib/trki/contract.ts` + `GET /api/v1/trki/contract` (24 subsistemas, F1–F7, mapeo honesto) + doc `docs/architecture/TRKI-HYPERCORE-FUSION-2026-12-22.md`.
+- **IHDR/SSAC (arquitectura de referencia):** `lib/isabella/ihdr-contract.ts` + `GET /api/v1/isabella/ihdr/contract` + doc `docs/architecture/ISABELLA-IHDR-SSAC-2026-12-22.md` (especificado; no SSAC demostrado).
+- **Ingesta documental (staging):** `scripts/ingest-ris-manifest.mjs`, `data/ingest/export-3-4.*`, `docs/ingest/INGESTA-RIS-EXPORT-3-4-2026-12-22.md` (normalizado/dedup/redacción sensibles; no indexado a RAG productivo).
+- **ISRK/SSAC (base ejecutable + evidencia local):** `lib/isabella/isrk.ts` + APIs `status/evaluate/issue`, selftest y evidencias `evidence/isrk/phase1d..phase4-ssac-simulation-matrix.json` (PASS local/simulación; **SSAC real 1/14 no demostrado**).
+- **Evidencia local:** `tsc --noEmit` OK (estado de trabajo). Deploy Vercel previo completado para SHA `2ec7d557` (log compartido); hay commits posteriores en `main`.
+- **Pendiente para producción operativa (no reclamado):** aplicar migraciones 0061–0064 en DB real, configurar secretos/env en Vercel (team `tamv-online-network`), smoke test en URL desplegada, CI verde del SHA final, backup/restore, alertas/runbooks y verificación de reglas GitHub/Vercel.
+
+**Rúbrica de madurez operativa (100 puntos, ponderación fija):**
+
+| Dimensión | Peso máximo | Puntuación registrada | Evidencia / condición para puntuar |
+|---|---:|---:|---|
+| Código e integración | 30 | 26 | Implementación localizada en el repositorio; no implica recorrido completo de usuario. |
+| CI y pruebas del SHA candidato | 15 | 9 | Solo se puntúa evidencia de checks identificados; un check pendiente/cancelado no cuenta como aprobado. |
+| Seguridad y gobernanza activas | 15 | 8 | Controles presentes en código; configuración y operación externa requieren verificación independiente. |
+| Base de datos, migraciones y recuperación | 15 | 4 | Contratos y scripts presentes; faltan pruebas verificadas de migración y restauración en el entorno real. |
+| Despliegue, smoke test y rollback | 15 | 5 | Evidencia histórica de despliegue no sustituye una comprobación del SHA candidato actual. |
+| Observabilidad, cumplimiento y operación | 10 | 2 | Instrumentación parcial; faltan evidencias operativas completas y runbooks validados. |
+| **Total ponderado registrado** | **100** | **54/100** | Suma aritmética: 26 + 9 + 8 + 4 + 5 + 2 = 54. |
+
+**Interpretación:** 54/100 es una puntuación documental de preparación operativa, no un porcentaje de funciones terminadas, disponibilidad, seguridad garantizada ni aprobación para producción. Se conserva el desglose anterior para trazabilidad; debe recalcularse cuando se adjunte evidencia nueva del mismo SHA y entorno.
+
+**Porcentaje de integración de código:** el valor histórico de **81/100** queda retirado como indicador vigente porque no tenía un desglose reproducible por componente y evidencia. No se reemplaza por una cifra inventada: se publicará de nuevo cuando exista un inventario de módulos con criterios de aceptación, pruebas y estado por SHA.
+
+**Regla de actualización:** cada cifra debe incluir fecha de corte, commit SHA, entorno, comando o fuente de evidencia y resultado. Los estados *especificado*, *presente en código*, *integrado*, *probado localmente*, *probado end-to-end* y *verificado en producción* no son intercambiables.
 
 ## Estado técnico y límites
 
 | Señal | Valor observado |
 |---|---|
 | Framework | Next.js 16 (App Router) + React 19 + TypeScript |
-| Runtime / gestor | Node.js 22 (`.nvmrc` / `engines`) · pnpm (`pnpm@12.16.1`) |
-| Superficie web | 91 páginas (`app/**/page.tsx`) |
-| Superficie API | 200 rutas (`app/**/route.ts`) bajo `app/api/` |
+| Runtime / gestor | Node.js 24.x (`package.json` `engines` y acción de CI) · pnpm (`pnpm@12.16.1`) |
+| Superficie web | 95 páginas (`app/**/page.tsx`) |
+| Superficie API | 220 rutas (`app/**/route.ts`) bajo `app/api/` |
 | Base de datos | PostgreSQL (`pg`) + esquema Drizzle (`lib/db/schema*`) |
-| Migraciones SQL | 64 archivos en `migrations/` (con colisiones/gaps históricos documentados en contrato) |
+| Migraciones SQL | 69 archivos en `migrations/` (con colisiones/gaps históricos documentados en contrato) |
 | Isabella | Política/capability gate, SVP, auditoría estática, AIBOM, drift, motor literario, BiblioGraph, MLOps (registro/evaluación/predicción/drift/jobs), heartbeat federado |
 | Gobernanza/evidencia | Contratos MSR/BookPI, ledger, verificaciones y utilidades en `lib/msr/`, `lib/governance/`, `scripts/` |
 | Seguridad observable | Workflows CI/security en `.github/workflows/` (CodeQL, secret scan, SBOM, migraciones). Dependabot alerts abiertas: 0 (consulta API). CodeQL: sujeto a reescaneo tras commits de hardening |
@@ -155,6 +225,16 @@ No se afirma despliegue productivo, migraciones aplicadas en producción, audito
 
 Isabella está implementada como conjunto de módulos y rutas en este repositorio (no como sistema autónomo declarado operativo en producción por defecto).
 
+### Motor cognitivo nativo, TINA y BookPI
+
+- **Motor de decisión:** `lib/isabella/cognitive/engine.ts` valida Choice/Noul/Score, conserva el origen de las probabilidades y genera un hash canónico verificable del registro. El hash detecta cambios; no es una firma digital ni demuestra que el contenido de origen sea verdadero.
+- **Inferencia local:** `lib/isabella/cognitive/llama-provider.ts` y `pnpm isabella:decide` ofrecen un adaptador GGUF invocable desde CLI. No implica que la API web tenga un modelo conectado ni que haya visión multimodal.
+- **TINA:** `lib/isabella/cognitive/tina-router.ts` clasifica la acción solicitada antes de evaluar la política. Riesgo mínimo: `write/publish → high`; `transfer/delete/execute` y acciones desconocidas explícitas → `critical`. El cliente puede elevar el riesgo, nunca reducir el mínimo. El gate es fail-closed y nunca concede autorización de efectos secundarios.
+- **BookPI:** `lib/isabella/cognitive/bookpi-evidence-registry.ts` valida registros y digest SHA-256; `bookpi-postgres-store.ts` implementa el adaptador PostgreSQL y `migrations/0065_bookpi_evidence_registry.sql` define almacenamiento append-only frente a UPDATE/DELETE ordinarios. Los errores del adaptador devuelven `EVIDENCE_STORE_UNAVAILABLE` sin filtrar detalles de conexión.
+- **Límite de integración:** el adaptador PostgreSQL requiere aplicar la migración y conectarse al runtime. No se declara la persistencia operativa verificada, la protección contra un administrador de base de datos ni un ledger WORM.
+- **Pruebas focalizadas:** `tests/isabella-bookpi-tina-governance.test.mjs` y `tests/isabella-cognitive-hardening.test.mjs`. Ejecutar en entorno local/CI; la presencia de archivos de prueba no equivale a resultado PASS del SHA actual.
+- **Comandos de verificación:** `pnpm typecheck`; `node --experimental-strip-types --test tests/isabella-bookpi-tina-governance.test.mjs tests/isabella-cognitive-hardening.test.mjs`; `node scripts/functional-status.mjs --check`; `pnpm build`. Ejecutarlos contra el SHA candidato antes de afirmar que CI o producción están validados.
+
 - **Control y gobernanza:** `policy-evaluator.ts`, `agent-capability-policy.ts`, `governance.ts`, `svp-gate.ts`, `svp-execution-gate.ts`, `static-audit.ts`.
 - **Runtime y conocimiento:** `api.ts`, `research-corpus.ts`, `literary-engine.ts`, `biblio-graph/`, `orion.ts`, `lumen.ts`, `mnemos.ts`, `latido.ts`.
 - **MLOps:** `mlops-store.ts`, `mlops-policy.ts`, `mlops-crypto.ts`, `mlops-metrics.ts`, `mlops-worker.ts`, `aibom-generator.ts`, `drift-detector.ts`.
@@ -168,8 +248,8 @@ Límite: la presencia de código/rutas no equivale a modelo entrenado en producc
 ## Inicio rápido (local)
 
 ### Requisitos
-- Node.js 22.x
-- pnpm 12.x
+- Node.js 24.x (alineado con `package.json` y CI)
+- pnpm 12.16.1
 - PostgreSQL (solo para ejecutar rutas/funciones que usan DB)
 
 ### Instalación

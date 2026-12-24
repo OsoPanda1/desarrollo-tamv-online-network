@@ -17,6 +17,15 @@ function getRoutes(directory = resolve(process.cwd(), "app"), found = []) {
   return found;
 }
 
+function hasOpenApiOperation(spec, path, method) {
+  const lines = spec.split(/\r?\n/);
+  const start = lines.indexOf(`  ${path}:`);
+  if (start < 0) return false;
+  const nextPath = lines.findIndex((line, index) => index > start && (/^ {2}\/.*:$/.test(line) || line === "components:"));
+  const section = lines.slice(start + 1, nextPath < 0 ? lines.length : nextPath);
+  return section.some((line) => new RegExp(`^    ${method}:\\s*`).test(line));
+}
+
 function documentedPaths(spec) {
   return [...spec.matchAll(/^ {2}(\/[^:]+):$/gm)].map((match) => match[1]);
 }
@@ -108,6 +117,8 @@ test("the public contract uses an explicit allowlist for every GET route", () =>
     "/.well-known/jwks.json",
     "/api/health",
     "/api/health/ready",
+    "/api/isabella/status",
+    "/api/v1/capabilities",
     "/api/public/knowledge-cells",
     "/api/public/knowledge-graph",
     "/api/public/atlas-live",
@@ -125,6 +136,7 @@ test("the public contract uses an explicit allowlist for every GET route", () =>
     "/api/v1/achievements",
     "/api/v1/community/status",
     "/api/v1/community/modules",
+    "/api/v1/community/nexus",
     "/api/v1/community/members",
     "/api/v1/ecosystem",
     "/api/v1/ecosystem/metadata",
@@ -136,6 +148,11 @@ test("the public contract uses an explicit allowlist for every GET route", () =>
     "/api/v1/hcu/spec",
     "/api/v1/huggingface",
     "/api/v1/observability",
+    "/api/v1/observability/insights",
+    "/api/v1/observability/metrics",
+    "/api/v1/isabella/ihdr/contract",
+    "/api/v1/isabella/isrk/status",
+    "/api/v1/trki/contract",
     "/api/telemetry/vitals/summary",
     "/api/v1/research/projects",
     "/api/v1/research/topics",
@@ -170,6 +187,9 @@ test("the public contract uses an explicit allowlist for every GET route", () =>
     "/api/v1/governance/operations/[id]",
     "/api/v1/governance/operations/by-idempotency-key/[key]",
     "/api/v1/isabella/[...path]",
+    "/api/v1/opencode/models",
+    "/api/v1/opencode/status",
+    "/api/v1/opencode/usage",
     "/api/v1/isabella/hypercore/health",
     "/api/v1/isabella/hypercore/metrics",
     "/api/v1/msr/[...path]",
@@ -187,6 +207,9 @@ test("the public contract uses an explicit allowlist for every GET route", () =>
     "/api/social-relay/publications/[id]/image",
     "/api/v2/msr/federation/status",
     "/api/v1/federation/status",
+    "/api/v1/federation/domains",
+    "/api/v1/federation/domains/[code]/audit/verify",
+    "/api/v1/federation/events",
     "/api/v1/federation/nodes",
     "/api/v1/federation/jobs/[jobId]",
     "/api/v1/citemesh/monitoring",
@@ -242,7 +265,9 @@ test("the public contract uses an explicit allowlist for every GET route", () =>
     "every GET route must be classified explicitly",
   );
   for (const path of publicGets) {
-    assert.ok(paths.includes(toOpenApiPath(path)), "undocumented public GET route: " + path);
+    const openApiPath = toOpenApiPath(path);
+    assert.ok(paths.includes(openApiPath), "undocumented public GET route: " + path);
+    assert.ok(hasOpenApiOperation(spec, openApiPath, "get"), "OpenAPI path lacks GET operation: " + path);
   }
   for (const path of privateGets) {
     assert.equal(paths.includes(toOpenApiPath(path)), false, "private GET route must not be published: " + path);
