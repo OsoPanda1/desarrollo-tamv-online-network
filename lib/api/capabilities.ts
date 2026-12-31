@@ -76,6 +76,25 @@ function isPlaceholderSecret(value: string): boolean {
  * a sufficiently long token and an explicit model. This reports configuration
  * intent, not upstream reachability or successful inference.
  */
+/** Clave DeepSeek explícita y no marcador. Solo declara intención de configuración. */
+export function deepseekInferenceConfigured(env: Env): boolean {
+  const apiKey = env.DEEPSEEK_API_KEY?.trim() ?? "";
+  return apiKey.length >= 20 && !isPlaceholderSecret(apiKey);
+}
+
+export type GovernedInferenceProvider = "vercel-ai-gateway" | "deepseek";
+
+/**
+ * Proveedor que atiende el chat gobernado (`/api/isabella/chat`): AI Gateway si hay credencial
+ * explícita; si no, DeepSeek. Ambos pasan por el mismo gateway nativo (LUMEN, redacción de
+ * secretos, auditoría). `null` = sin inferencia externa: el camino responde 503.
+ */
+export function governedInferenceProvider(env: Env): GovernedInferenceProvider | null {
+  if (externalInferenceConfigured(env)) return "vercel-ai-gateway";
+  if (deepseekInferenceConfigured(env)) return "deepseek";
+  return null;
+}
+
 export function externalInferenceConfigured(env: Env): boolean {
   const apiKey = env.AI_GATEWAY_API_KEY?.trim() ?? "";
   if (apiKey.length >= 32 && !isPlaceholderSecret(apiKey)) return true;

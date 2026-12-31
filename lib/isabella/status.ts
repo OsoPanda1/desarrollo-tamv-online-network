@@ -4,7 +4,7 @@
  * búsqueda y una respuesta extractiva reales sobre el corpus cargado y
  * declara `not_configured` cuando falta una credencial, sin simularla.
  */
-import { externalInferenceConfigured } from "../api/capabilities.ts";
+import { externalInferenceConfigured, governedInferenceProvider } from "../api/capabilities.ts";
 import { answerQuestion } from "./answer.ts";
 import { loadCorpus } from "./api.ts";
 import { searchCorpus } from "./orion.ts";
@@ -18,6 +18,8 @@ export interface IsabellaStatus {
   corpus: { state: "available" | "unavailable"; documents: number | null };
   localModes: { ask: "available" | "unavailable"; search: "available" | "unavailable" };
   externalInference: "configured" | "not_configured";
+  /** Proveedor del chat gobernado con sesión; null si ninguno está configurado. */
+  governedChatProvider: "vercel-ai-gateway" | "deepseek" | null;
   ml: { train: string; review: string; predict: string };
   crown: { version: string; sixthFactor: string; sixthFactorApproval: "not_approved" };
   latencyMs: { corpusLoad: number; search: number | null; ask: number | null };
@@ -62,6 +64,7 @@ export function buildIsabellaStatus(input: {
       search: corpusAvailable ? "available" : "unavailable",
     },
     externalInference: externalInferenceConfigured(input.env) ? "configured" : "not_configured",
+    governedChatProvider: governedInferenceProvider(input.env),
     ml: {
       train: configured(input.env, "ISABELLA_ML_TRAIN_TOKEN", 32) ? "configured" : "not_configured",
       review: configured(input.env, "ISABELLA_ML_REVIEW_TOKEN", 32) && configured(input.env, "ISABELLA_ML_REVIEWER_ID", 3)

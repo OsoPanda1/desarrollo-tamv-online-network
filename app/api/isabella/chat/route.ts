@@ -14,7 +14,7 @@ import { isGatewayModelId } from "@/lib/isabella/model/config";
 import { apiError, isSameOriginRequest, readJsonBody, RequestBodyError } from "@/lib/http";
 import { enforcePublicRateLimit } from "@/lib/rate-limit/server";
 import { elapsedMs, requestBodyErrorStatus, resolveRequestId, withContractHeaders } from "@/lib/api/contract";
-import { externalInferenceConfigured } from "@/lib/api/capabilities";
+import { governedInferenceProvider } from "@/lib/api/capabilities";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -68,7 +68,8 @@ async function postChat(request: Request, requestId: string, started: number) {
     return apiError("La API interna de Isabella no está configurada.", 503, { requestId, durationMs: elapsedMs(started) });
   }
 
-  if (!externalInferenceConfigured(process.env)) {
+  const provider = governedInferenceProvider(process.env);
+  if (!provider) {
     return Response.json(
       { success: false, error: "MODEL_NOT_CONFIGURED", code: "MODEL_NOT_CONFIGURED",
         message: "La inferencia externa de Isabella no está configurada; no se simula una respuesta.", requestId },
@@ -159,7 +160,7 @@ async function postChat(request: Request, requestId: string, started: number) {
   const audit = await readIsabellaGate(gateResponse, intentByDomain[intentDomain]);
   if (audit instanceof Response) return audit;
 
-  const internalRequest = new Request(new URL("/api/v1/isabella/model/chat", request.url), {
+  const internalRequest = new Request(new URL(provider === "deepseek" ? "/api/v1/isabella/model/deepseek/chat" : "/api/v1/isabella/model/chat", request.url), {
     method: "POST",
     headers: {
       Authorization: `Bearer ${internalToken}`,
@@ -169,7 +170,8 @@ async function postChat(request: Request, requestId: string, started: number) {
     body: JSON.stringify({
       message: parsed.data.message,
       purpose: parsed.data.purpose ?? "general_assistance",
-      model: parsed.data.model,
+      // Un ID provider/model de Gateway no es un modelo DeepSeek: allí manda la configuración del servidor.
+      model: provider === "deepseek" ? undefined : parsed.data.model,
       context: parsed.data.context,
       data_classes: ["internal"],
       consent_granted: true,
@@ -179,7 +181,7 @@ async function postChat(request: Request, requestId: string, started: number) {
     }),
   });
 
-  const upstream = await handleIsabellaRequest(internalRequest, ["model", "chat"], {
+  const upstream = await handleIsabellaRequest(internalRequest, provider === "deepseek" ? ["model", "deepseek", "chat"] : ["model", "chat"], {
     env: process.env,
     governanceContext: {
       principalId: `user:${session.user.id}`,
@@ -237,6 +239,7 @@ async function postChat(request: Request, requestId: string, started: number) {
     requestId,
     ...(typeof record.traceId === "string" ? { traceId: record.traceId } : {}),
     data: {
+      provider,
       content: record.data.content,
       governance: {
         decision: typeof record.data.governance?.decision === "string" ? record.data.governance.decision : "unknown",
